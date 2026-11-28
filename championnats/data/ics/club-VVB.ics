@@ -76,30 +76,35 @@ UID:PFD011@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M11 F · Draguignan Union Club Var VB – Vidauban Volley-Ball
+SUMMARY:M11 F · Draguignan Union Club Var VB – Vidauban Volley-Ball (0
+ -2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 0-2 (4:15\, 11:15)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD015@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M11 F · Vidauban Volley-Ball – Le Luc Volley-Ball
+SUMMARY:M11 F · Vidauban Volley-Ball – Le Luc Volley-Ball (2-0)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 2-0 (15:0\, 15:4)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD018@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 2
+SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 2 
+ (2-0)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 2-0 (15:3\, 15:4)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD022@volley83.github.io

@@ -65,10 +65,12 @@ UID:PFD011@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M11 F · Draguignan Union Club Var VB – Vidauban Volley-Ball
+SUMMARY:M11 F · Draguignan Union Club Var VB – Vidauban Volley-Ball (0
+ -2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 0-2 (4:15\, 11:15)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD016@volley83.github.io
@@ -76,20 +78,22 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 3 – Draguignan Union Club
-  Var VB
+  Var VB (0-2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 0-2 (6:15\, 5:15)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD017@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M11 F · Le Luc Volley-Ball – Draguignan Union Club Var VB
+SUMMARY:M11 F · Le Luc Volley-Ball – Draguignan Union Club Var VB (0-2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 0-2 (9:15\, 6:15)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD020@volley83.github.io
@@ -97,10 +101,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M11 F · Draguignan Union Club Var VB – Sainte-Maxime Cogolin V
- olley 2
+ olley 2 (1-1)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 1-1 (15:13\, 12:15)\nPoule PFD – classement et 
+ résultats : https://volley83.github.io/championnats/#championnats/jeune
+ s/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD023@volley83.github.io
@@ -211,10 +216,12 @@ UID:PMD011@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T130000
 DTEND;TZID=Europe/Paris:20261128T150000
-SUMMARY:M11 M · Fréjus Var Volley – Draguignan Union Club Var VB 1
+SUMMARY:M11 M · Fréjus Var Volley – Draguignan Union Club Var VB 1 (1
+ -1)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule PMD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PMD
+DESCRIPTION:Résultat : 1-1 (15:9\, 11:15)\nPoule PMD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PMD
 END:VEVENT
 BEGIN:VEVENT
 UID:PMD012@volley83.github.io
@@ -222,10 +229,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T130000
 DTEND;TZID=Europe/Paris:20261128T150000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Draguigna
- n Union Club Var VB 2
+ n Union Club Var VB 2 (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule PMD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PMD
+DESCRIPTION:Résultat : 2-0 (15:10\, 15:11)\nPoule PMD – classement et 
+ résultats : https://volley83.github.io/championnats/#championnats/jeune
+ s/PMD
 END:VEVENT
 BEGIN:VEVENT
 UID:PMD015@volley83.github.io
@@ -233,20 +241,23 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T130000
 DTEND;TZID=Europe/Paris:20261128T150000
 SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Club Hyères /
-  Pierrefeu La Londe 1
+  Pierrefeu La Londe 1 (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule PMD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PMD
+DESCRIPTION:Résultat : 2-0 (15:11\, 15:9)\nPoule PMD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PMD
 END:VEVENT
 BEGIN:VEVENT
 UID:PMD016@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T130000
 DTEND;TZID=Europe/Paris:20261128T150000
-SUMMARY:M11 M · Draguignan Union Club Var VB 2 – Fréjus Var Volley
+SUMMARY:M11 M · Draguignan Union Club Var VB 2 – Fréjus Var Volley (0
+ -2)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule PMD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PMD
+DESCRIPTION:Résultat : 0-2 (4:15\, 9:15)\nPoule PMD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PMD
 END:VEVENT
 BEGIN:VEVENT
 UID:PMD018@volley83.github.io
@@ -254,10 +265,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T130000
 DTEND;TZID=Europe/Paris:20261128T150000
 SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Club Hyères /
-  Pierrefeu La Londe 2
+  Pierrefeu La Londe 2 (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule PMD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PMD
+DESCRIPTION:Résultat : 2-0 (15:7\, 15:6)\nPoule PMD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PMD
 END:VEVENT
 BEGIN:VEVENT
 UID:PMD019@volley83.github.io
@@ -265,10 +277,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T130000
 DTEND;TZID=Europe/Paris:20261128T150000
 SUMMARY:M11 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
- VB 2
+ VB 2 (0-2)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule PMD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PMD
+DESCRIPTION:Résultat : 0-2 (11:15\, 12:15)\nPoule PMD – classement et 
+ résultats : https://volley83.github.io/championnats/#championnats/jeune
+ s/PMD
 END:VEVENT
 BEGIN:VEVENT
 UID:PMD021@volley83.github.io
@@ -552,10 +565,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M15 F · Draguignan Union Club Var VB – Volley Pradétan Gardé
- en
+ en (0-2)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Résultat : 0-2 (15:25\, 21:25)\nPoule MFA – classement et 
+ résultats : https://volley83.github.io/championnats/#championnats/jeune
+ s/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA014@volley83.github.io
@@ -563,10 +577,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley – Draguignan Union Club V
- ar VB
+ ar VB (2-0)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Résultat : 2-0 (25:15\, 25:8)\nPoule MFA – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA017@volley83.github.io
@@ -614,20 +629,23 @@ UID:MMA005@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M15 M · Volley-Ball Ollioulais – Draguignan Union Club Var VB
+SUMMARY:M15 M · Volley-Ball Ollioulais – Draguignan Union Club Var VB 
+ (2-1)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MMA
+DESCRIPTION:Résultat : 2-1 (25:20\, 20:25\, 15:5)\nPoule MMA – classem
+ ent et résultats : https://volley83.github.io/championnats/#championnat
+ s/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA008@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M15 M · Draguignan Union Club Var VB – Fréjus Var Volley
+SUMMARY:M15 M · Draguignan Union Club Var VB – Fréjus Var Volley (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MMA
+DESCRIPTION:Résultat : 0-2 (18:25\, 10:25)\nPoule MMA – classement et 
+ résultats : https://volley83.github.io/championnats/#championnats/jeune
+ s/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA010@volley83.github.io

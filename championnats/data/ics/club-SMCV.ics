@@ -126,20 +126,23 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Sainte-Maxime Cogolin
-  Volley 3
+  Volley 3 (2-0)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 2-0 (15:7\, 15:5)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD013@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 1 – Le Luc Volley-Ball
+SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 1 – Le Luc Volley-Ball (2
+ -0)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 2-0 (15:8\, 15:4)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD014@volley83.github.io
@@ -147,10 +150,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Sainte-Maxime Cogolin
-  Volley 1
+  Volley 1 (0-2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 0-2 (5:15\, 14:16)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD016@volley83.github.io
@@ -158,20 +162,23 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 3 – Draguignan Union Club
-  Var VB
+  Var VB (0-2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 0-2 (6:15\, 5:15)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD018@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 2
+SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 2 
+ (2-0)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 2-0 (15:3\, 15:4)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD019@volley83.github.io
@@ -179,10 +186,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 1 – Sainte-Maxime Cogolin
-  Volley 3
+  Volley 3 (2-0)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 2-0 (15:6\, 15:7)\nPoule PFD – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD020@volley83.github.io
@@ -190,10 +198,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M11 F · Draguignan Union Club Var VB – Sainte-Maxime Cogolin V
- olley 2
+ olley 2 (1-1)
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 1-1 (15:13\, 12:15)\nPoule PFD – classement et 
+ résultats : https://volley83.github.io/championnats/#championnats/jeune
+ s/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD021@volley83.github.io
@@ -450,10 +459,11 @@ UID:MFA012@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
-SUMMARY:M15 F · Fréjus Var Volley – Sainte-Maxime Cogolin Volley
+SUMMARY:M15 F · Fréjus Var Volley – Sainte-Maxime Cogolin Volley (0-2)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Résultat : 0-2 (6:25\, 6:25)\nPoule MFA – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA014@volley83.github.io
@@ -461,10 +471,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T133000
 DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley – Draguignan Union Club V
- ar VB
+ ar VB (2-0)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Résultat : 2-0 (25:15\, 25:8)\nPoule MFA – classement et r
+ ésultats : https://volley83.github.io/championnats/#championnats/jeunes
+ /MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA016@volley83.github.io
