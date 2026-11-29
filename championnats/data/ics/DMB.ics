@@ -32,8 +32,8 @@ DTSTART;TZID=Europe/Paris:20261010T191500
 DTEND;TZID=Europe/Paris:20261010T211500
 SUMMARY:SENIORS M · Sud Sainte-Baume Volley Club – Volley Pradétan Ga
  rdéen 2
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB002@volley83.github.io
@@ -43,8 +43,8 @@ DTEND;TZID=Europe/Paris:20261011T143000
 SUMMARY:SENIORS M · Volley Club Méditerranée 1 – Volley-Ball Ollioul
  ais 1 (3-2)
 DESCRIPTION:Résultat : 3-2 (24:26\, 25:19\, 20:25\, 25:13\, 16:14)\nPoul
- e DMB – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/seniors/DMB
+ e DMB – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB003@volley83.github.io
@@ -52,8 +52,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261010
 DTEND;VALUE=DATE:20261011
 SUMMARY:SENIORS M · Exempt – Vidauban Volley-Ball
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB004@volley83.github.io
@@ -61,8 +61,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261017
 DTEND;VALUE=DATE:20261018
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 2 – Exempt
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB005@volley83.github.io
@@ -72,8 +72,8 @@ DTEND;TZID=Europe/Paris:20261025T160000
 SUMMARY:SENIORS M · Volley Club Méditerranée 1 – Vidauban Volley-Bal
  l (3-0)
 DESCRIPTION:Résultat : 3-0 (25:18\, 25:19\, 25:20)\nPoule DMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB006@volley83.github.io
@@ -82,8 +82,8 @@ DTSTART;TZID=Europe/Paris:20261017T203000
 DTEND;TZID=Europe/Paris:20261017T223000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Sud Sainte-Baume Volley
   Club
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB007@volley83.github.io
@@ -94,8 +94,8 @@ SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Volley Pradétan Gardé
  en 2 (3-0)
 LOCATION:Piemontesi
 DESCRIPTION:Résultat : 3-0 (25:11\, 25:13\, 25:13)\nPoule DMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB008@volley83.github.io
@@ -106,8 +106,8 @@ SUMMARY:SENIORS M · Sud Sainte-Baume Volley Club – Vidauban Volley-Bal
  l (3-1)
 LOCATION:Gymnase du College le Vigneret
 DESCRIPTION:Résultat : 3-1 (25:12\, 25:10\, 24:26\, 25:20)\nPoule DMB 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMB
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB009@volley83.github.io
@@ -115,8 +115,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
 SUMMARY:SENIORS M · Exempt – Volley Club Méditerranée 1
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB010@volley83.github.io
@@ -127,8 +127,8 @@ SUMMARY:SENIORS M · Volley Club Méditerranée 1 – Volley Pradétan Ga
  rdéen 2 (3-0)
 LOCATION:Complexe Sportif des Lices
 DESCRIPTION:Résultat : 3-0 (25:22\, 25:8\, 25:11)\nPoule DMB – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/seniors/DMB
+ ent et résultats : https://volley83.fr/championnats/#championnats/senio
+ rs/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB011@volley83.github.io
@@ -136,8 +136,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:SENIORS M · Exempt – Sud Sainte-Baume Volley Club
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB012@volley83.github.io
@@ -148,8 +148,8 @@ SUMMARY:SENIORS M · Vidauban Volley-Ball – Volley-Ball Ollioulais 1 (1
  -3)
 LOCATION:Collège P.E Victor
 DESCRIPTION:Résultat : 1-3 (17:25\, 20:25\, 27:25\, 16:25)\nPoule DMB 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMB
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB013@volley83.github.io
@@ -157,9 +157,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261129T110000
 DTEND;TZID=Europe/Paris:20261129T130000
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 2 – Vidauban Volley-Ball
+  (3-0)
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Résultat : 3-0 (25:22\, 25:16\, 25:23)\nPoule DMB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB014@volley83.github.io
@@ -167,8 +169,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Exempt
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB015@volley83.github.io
@@ -178,8 +180,8 @@ DTEND;TZID=Europe/Paris:20270123T211500
 SUMMARY:SENIORS M · Sud Sainte-Baume Volley Club – Volley Club Médite
  rranée 1
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB016@volley83.github.io
@@ -189,8 +191,8 @@ DTEND;TZID=Europe/Paris:20261213T160000
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 2 – Sud Sainte-Baume Vol
  ley Club
 LOCATION:Gerard Sebastia
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB017@volley83.github.io
@@ -200,8 +202,8 @@ DTEND;TZID=Europe/Paris:20261212T223000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Volley Club Méditerran
  ée 1
 LOCATION:Piemontesi
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB018@volley83.github.io
@@ -209,8 +211,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:SENIORS M · Vidauban Volley-Ball – Exempt
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB019@volley83.github.io
@@ -218,8 +220,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:SENIORS M · Exempt – Volley Pradétan Gardéen 2
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB020@volley83.github.io
@@ -228,8 +230,8 @@ DTSTART;TZID=Europe/Paris:20270110T170000
 DTEND;TZID=Europe/Paris:20270110T190000
 SUMMARY:SENIORS M · Vidauban Volley-Ball – Volley Club Méditerranée 1
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB021@volley83.github.io
@@ -239,8 +241,8 @@ DTEND;TZID=Europe/Paris:20270109T211500
 SUMMARY:SENIORS M · Sud Sainte-Baume Volley Club – Volley-Ball Ollioul
  ais 1
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB022@volley83.github.io
@@ -250,8 +252,8 @@ DTEND;TZID=Europe/Paris:20270117T120000
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 2 – Volley-Ball Ollioula
  is 1
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB023@volley83.github.io
@@ -260,8 +262,8 @@ DTSTART;TZID=Europe/Paris:20270116T170000
 DTEND;TZID=Europe/Paris:20270116T190000
 SUMMARY:SENIORS M · Vidauban Volley-Ball – Sud Sainte-Baume Volley Club
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB024@volley83.github.io
@@ -269,8 +271,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:SENIORS M · Volley Club Méditerranée 1 – Exempt
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB025@volley83.github.io
@@ -280,8 +282,8 @@ DTEND;TZID=Europe/Paris:20270131T180000
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 2 – Volley Club Méditer
  ranée 1
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB026@volley83.github.io
@@ -289,8 +291,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20270130T191500
 DTEND;TZID=Europe/Paris:20270130T211500
 SUMMARY:SENIORS M · Sud Sainte-Baume Volley Club – Exempt
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB027@volley83.github.io
@@ -299,8 +301,8 @@ DTSTART;TZID=Europe/Paris:20270130T180000
 DTEND;TZID=Europe/Paris:20270130T200000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Vidauban Volley-Ball
 LOCATION:Piemontesi
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB028@volley83.github.io
@@ -309,8 +311,8 @@ DTSTART;TZID=Europe/Paris:20270213T170000
 DTEND;TZID=Europe/Paris:20270213T190000
 SUMMARY:SENIORS M · Vidauban Volley-Ball – Volley Pradétan Gardéen 2
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB029@volley83.github.io
@@ -318,8 +320,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:SENIORS M · Exempt – Volley-Ball Ollioulais 1
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB030@volley83.github.io
@@ -329,7 +331,7 @@ DTEND;TZID=Europe/Paris:20270214T120000
 SUMMARY:SENIORS M · Volley Club Méditerranée 1 – Sud Sainte-Baume Vo
  lley Club
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 END:VCALENDAR

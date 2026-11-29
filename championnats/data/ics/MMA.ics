@@ -32,8 +32,7 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Volley-Ball Ollioulais (0-
  2)
 DESCRIPTION:Résultat : 0-2 (23:25\, 10:25)\nPoule MMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA002@volley83.github.io
@@ -42,8 +41,7 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 M · Fréjus Var Volley – Draguignan Union Club Var VB (2-0)
 DESCRIPTION:Résultat : 2-0 (25:18\, 25:18)\nPoule MMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA003@volley83.github.io
@@ -52,8 +50,7 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 M · Fréjus Var Volley – Volley-Ball Ollioulais (2-0)
 DESCRIPTION:Résultat : 2-0 (25:7\, 25:17)\nPoule MMA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MMA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA004@volley83.github.io
@@ -63,8 +60,7 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 M · Draguignan Union Club Var VB – Volley Pradétan Gardé
  en (2-0)
 DESCRIPTION:Résultat : 2-0 (25:12\, 25:9)\nPoule MMA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MMA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA005@volley83.github.io
@@ -75,8 +71,8 @@ SUMMARY:M15 M · Volley-Ball Ollioulais – Draguignan Union Club Var VB
  (2-1)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 2-1 (25:20\, 20:25\, 15:5)\nPoule MMA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/jeunes/MMA
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA006@volley83.github.io
@@ -86,8 +82,7 @@ DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Fréjus Var Volley (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 0-2 (9:25\, 10:25)\nPoule MMA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MMA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA007@volley83.github.io
@@ -98,8 +93,7 @@ SUMMARY:M15 M · Volley-Ball Ollioulais – Volley Pradétan Gardéen (2-
  0)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 2-0 (25:12\, 25:17)\nPoule MMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA008@volley83.github.io
@@ -109,8 +103,7 @@ DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M15 M · Draguignan Union Club Var VB – Fréjus Var Volley (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 0-2 (18:25\, 10:25)\nPoule MMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA009@volley83.github.io
@@ -119,8 +112,8 @@ DTSTART;TZID=Europe/Paris:20261212T160000
 DTEND;TZID=Europe/Paris:20261212T180000
 SUMMARY:M15 M · Volley-Ball Ollioulais – Fréjus Var Volley
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MMA
+DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA010@volley83.github.io
@@ -130,8 +123,8 @@ DTEND;TZID=Europe/Paris:20261212T180000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
  VB
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MMA
+DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA011@volley83.github.io
@@ -140,8 +133,8 @@ DTSTART;TZID=Europe/Paris:20261212T160000
 DTEND;TZID=Europe/Paris:20261212T180000
 SUMMARY:M15 M · Draguignan Union Club Var VB – Volley-Ball Ollioulais
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MMA
+DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA012@volley83.github.io
@@ -150,7 +143,7 @@ DTSTART;TZID=Europe/Paris:20261212T160000
 DTEND;TZID=Europe/Paris:20261212T180000
 SUMMARY:M15 M · Fréjus Var Volley – Volley Pradétan Gardéen
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MMA
+DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MMA
 END:VEVENT
 END:VCALENDAR

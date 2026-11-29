@@ -32,8 +32,8 @@ DTEND;TZID=Europe/Paris:20261010T150000
 SUMMARY:M18 F · Union Athlétique Valettoise – Volley Club Méditerran
  ée 1 (1-2)
 DESCRIPTION:Résultat : 1-2 (20:25\, 25:23\, 13:15)\nPoule CFA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CFA
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA003@volley83.github.io
@@ -43,8 +43,7 @@ DTEND;TZID=Europe/Paris:20261010T150000
 SUMMARY:M18 F · Union Athlétique Valettoise – Volley Club Hyères / P
  ierrefeu La Londe (0-2)
 DESCRIPTION:Résultat : 0-2 (18:25\, 15:25)\nPoule CFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA006@volley83.github.io
@@ -55,8 +54,7 @@ SUMMARY:M18 F · Volley Club Méditerranée 2 – Union Athlétique Valet
  toise (0-2)
 LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Résultat : 0-2 (12:25\, 5:25)\nPoule CFA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /CFA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA010@volley83.github.io
@@ -67,8 +65,7 @@ SUMMARY:M18 F · Volley-Ball Ollioulais – Union Athlétique Valettoise
  (0-2)
 LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Résultat : 0-2 (16:25\, 19:25)\nPoule CFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA011@volley83.github.io
@@ -79,8 +76,7 @@ SUMMARY:M18 F · Volley Club Méditerranée 1 – Union Athlétique Valet
  toise (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Résultat : 2-0 (25:23\, 25:14)\nPoule CFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA013@volley83.github.io
@@ -91,8 +87,7 @@ SUMMARY:M18 F · Volley Club Hyères / Pierrefeu La Londe – Union Athl
  étique Valettoise (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Résultat : 2-0 (25:19\, 25:22)\nPoule CFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA016@volley83.github.io
@@ -102,8 +97,8 @@ DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Union Athlétique Valettoise – Volley Club Méditerran
  ée 2
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CFA
+DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA020@volley83.github.io
@@ -112,8 +107,8 @@ DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Union Athlétique Valettoise – Volley-Ball Ollioulais
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CFA
+DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA002@volley83.github.io
@@ -123,8 +118,7 @@ DTEND;TZID=Europe/Paris:20261010T160000
 SUMMARY:M18 M · Union Athlétique Valettoise – Volley Pradétan Gardé
  en (2-0)
 DESCRIPTION:Résultat : 2-0 (25:14\, 25:16)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA004@volley83.github.io
@@ -134,8 +128,7 @@ DTEND;TZID=Europe/Paris:20261010T160000
 SUMMARY:M18 M · Volley Club Méditerranée – Union Athlétique Valetto
  ise (2-0)
 DESCRIPTION:Résultat : 2-0 (25:22\, 25:21)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA006@volley83.github.io
@@ -146,8 +139,7 @@ SUMMARY:M18 M · Union Athlétique Valettoise – Volley Club Hyères / P
  ierrefeu La Londe (0-2)
 LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Résultat : 0-2 (20:25\, 17:25)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA009@volley83.github.io
@@ -158,8 +150,7 @@ SUMMARY:M18 M · Volley-Ball Ollioulais – Union Athlétique Valettoise
  (0-2)
 LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Résultat : 0-2 (23:25\, 18:25)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA012@volley83.github.io
@@ -170,8 +161,7 @@ SUMMARY:M18 M · Volley Pradétan Gardéen – Union Athlétique Valettoi
  se (0-2)
 LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Résultat : 0-2 (11:25\, 17:25)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA014@volley83.github.io
@@ -182,8 +172,7 @@ SUMMARY:M18 M · Union Athlétique Valettoise – Volley Club Méditerran
  ée (0-2)
 LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Résultat : 0-2 (18:25\, 26:28)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA016@volley83.github.io
@@ -193,8 +182,8 @@ DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 M · Volley Club Hyères / Pierrefeu La Londe – Union Athl
  étique Valettoise
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMA
+DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA019@volley83.github.io
@@ -203,8 +192,8 @@ DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 M · Union Athlétique Valettoise – Volley-Ball Ollioulais
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMA
+DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:M4A002@volley83.github.io
@@ -214,8 +203,8 @@ DTEND;TZID=Europe/Paris:20261016T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Le Luc Volley-Ball – Union Athlétique 
  Valettoise 2 (0-3)
 DESCRIPTION:Résultat : 0-3 (11:25\, 8:25\, 9:25)\nPoule M4A – classeme
- nt et résultats : https://volley83.github.io/championnats/#championnats
- /competlib/M4A
+ nt et résultats : https://volley83.fr/championnats/#championnats/compet
+ lib/M4A
 END:VEVENT
 BEGIN:VEVENT
 UID:M4A003@volley83.github.io
@@ -226,8 +215,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 2 – Sud Sa
  inte-Baume Volley Club 1 (3-0)
 LOCATION:Santoni
 DESCRIPTION:Résultat : 3-0 (25:21\, 25:23\, 25:17)\nPoule M4A – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4A
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4A
 END:VEVENT
 BEGIN:VEVENT
 UID:M4A006@volley83.github.io
@@ -238,8 +227,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Pradétan Gardéen 2 – Union Ath
  létique Valettoise 2 (1-3)
 LOCATION:Guy Moquet 1
 DESCRIPTION:Résultat : 1-3 (17:25\, 17:25\, 25:17\, 11:25)\nPoule M4A 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/competlib/M4A
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/competlib/M4A
 END:VEVENT
 BEGIN:VEVENT
 UID:M4A007@volley83.github.io
@@ -250,8 +239,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Sud Sainte-Baume Volley Club 1 – Union
  Athlétique Valettoise 2 (1-3)
 LOCATION:Compexe Sportif du Beausset
 DESCRIPTION:Résultat : 1-3 (18:25\, 22:25\, 25:22\, 23:25)\nPoule M4A 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/competlib/M4A
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/competlib/M4A
 END:VEVENT
 BEGIN:VEVENT
 UID:M4A010@volley83.github.io
@@ -261,8 +250,8 @@ DTEND;TZID=Europe/Paris:20261204T231500
 SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 2 – Le Luc
   Volley-Ball
 LOCATION:Santoni
-DESCRIPTION:Poule M4A – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4A
+DESCRIPTION:Poule M4A – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4A
 END:VEVENT
 BEGIN:VEVENT
 UID:M4A012@volley83.github.io
@@ -272,8 +261,8 @@ DTEND;TZID=Europe/Paris:20261218T231500
 SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 2 – Volley
   Pradétan Gardéen 2
 LOCATION:Santoni
-DESCRIPTION:Poule M4A – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4A
+DESCRIPTION:Poule M4A – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4A
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H002@volley83.github.io
@@ -283,8 +272,8 @@ DTEND;TZID=Europe/Paris:20261016T231500
 SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Rocbar
  on Club Volley-Ball 3 (3-1)
 DESCRIPTION:Résultat : 3-1 (25:11\, 25:21\, 20:25\, 25:14)\nPoule M4H 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/competlib/M4H
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H004@volley83.github.io
@@ -292,8 +281,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
 SUMMARY:COMPET'LIB 4X4 MIXTE · Exempt – Union Athlétique Valettoise 1
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H005@volley83.github.io
@@ -304,8 +293,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Volley
   Club Méditerranée (3-0)
 LOCATION:Santoni
 DESCRIPTION:Résultat : 3-0 (25:22\, 25:19\, 25:21)\nPoule M4H – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4H
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H008@volley83.github.io
@@ -313,8 +302,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261127T211500
 DTEND;TZID=Europe/Paris:20261127T231500
 SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Exempt
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H010@volley83.github.io
@@ -324,8 +313,8 @@ DTEND;TZID=Europe/Paris:20261203T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 3 – Union Ath
  létique Valettoise 1
 LOCATION:Gymnase Gassendi
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H011@volley83.github.io
@@ -335,8 +324,8 @@ DTEND;TZID=Europe/Paris:20261214T220000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Méditerranée – Union Athl
  étique Valettoise 1
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB002@volley83.github.io
@@ -346,8 +335,8 @@ DTEND;TZID=Europe/Paris:20261010T223000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Sud Sainte-Baume Vo
  lley Club (3-1)
 DESCRIPTION:Résultat : 3-1 (22:25\, 25:23\, 25:19\, 25:23)\nPoule DFB 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DFB
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB005@volley83.github.io
@@ -357,8 +346,8 @@ DTEND;TZID=Europe/Paris:20261017T190000
 SUMMARY:SENIORS F · Vidauban Volley-Ball – Union Athlétique Valettois
  e (2-3)
 DESCRIPTION:Résultat : 2-3 (21:25\, 24:26\, 25:20\, 25:17\, 3:15)\nPoule
-  DFB – classement et résultats : https://volley83.github.io/championn
- ats/#championnats/seniors/DFB
+  DFB – classement et résultats : https://volley83.fr/championnats/#ch
+ ampionnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB009@volley83.github.io
@@ -369,8 +358,8 @@ SUMMARY:SENIORS F · Volley Pradétan Gardéen – Union Athlétique Vale
  ttoise (0-3)
 LOCATION:Jacques Troin
 DESCRIPTION:Résultat : 0-3 (21:25\, 20:25\, 17:25)\nPoule DFB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DFB
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB010@volley83.github.io
@@ -381,8 +370,8 @@ SUMMARY:SENIORS F · Union Athlétique Valettoise – Volley Club Médite
  rranée (0-3)
 LOCATION:Santoni
 DESCRIPTION:Résultat : 0-3 (22:25\, 8:25\, 13:25)\nPoule DFB – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/seniors/DFB
+ ent et résultats : https://volley83.fr/championnats/#championnats/senio
+ rs/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB015@volley83.github.io
@@ -393,8 +382,8 @@ SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Union Athlétique Valet
  toise (3-2)
 LOCATION:Pierre Clère
 DESCRIPTION:Résultat : 3-2 (23:25\, 25:19\, 23:25\, 25:12\, 15:10)\nPoul
- e DFB – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/seniors/DFB
+ e DFB – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB017@volley83.github.io
@@ -404,8 +393,8 @@ DTEND;TZID=Europe/Paris:20261212T190000
 SUMMARY:SENIORS F · Sud Sainte-Baume Volley Club – Union Athlétique V
  alettoise
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB020@volley83.github.io
@@ -414,8 +403,8 @@ DTSTART;TZID=Europe/Paris:20270109T183000
 DTEND;TZID=Europe/Paris:20270109T203000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Vidauban Volley-Ball
 LOCATION:Santoni
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB024@volley83.github.io
@@ -425,8 +414,8 @@ DTEND;TZID=Europe/Paris:20270116T203000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Volley Pradétan Ga
  rdéen
 LOCATION:Santoni
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB025@volley83.github.io
@@ -436,8 +425,8 @@ DTEND;TZID=Europe/Paris:20270131T180000
 SUMMARY:SENIORS F · Volley Club Méditerranée – Union Athlétique Val
  ettoise
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB030@volley83.github.io
@@ -447,8 +436,8 @@ DTEND;TZID=Europe/Paris:20270213T203000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Fréjus Var Volley 
  (M21)
 LOCATION:Santoni
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA001@volley83.github.io
@@ -458,8 +447,8 @@ DTEND;TZID=Europe/Paris:20261011T160000
 SUMMARY:SENIORS M · Union Athlétique Valettoise 1 – Volley Pradétan 
  Gardéen 1 (3-0)
 DESCRIPTION:Résultat : 3-0 (25:19\, 25:11\, 25:22)\nPoule DMA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMA
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA006@volley83.github.io
@@ -469,8 +458,8 @@ DTEND;TZID=Europe/Paris:20261017T200000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 2 – Union Athlétique Valet
  toise 1 (2-3)
 DESCRIPTION:Résultat : 2-3 (21:25\, 25:21\, 28:26\, 22:25\, 13:15)\nPoul
- e DMA – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/seniors/DMA
+ e DMA – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA008@volley83.github.io
@@ -478,8 +467,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
 SUMMARY:SENIORS M · Union Athlétique Valettoise 1 – Exempt
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA011@volley83.github.io
@@ -490,8 +479,8 @@ SUMMARY:SENIORS M · Union Athlétique Valettoise 1 – Volley Club Médi
  terranée 2 (3-0)
 LOCATION:Santoni
 DESCRIPTION:Résultat : 3-0 (25:19\, 25:18\, 25:16)\nPoule DMA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMA
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA015@volley83.github.io
@@ -499,10 +488,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261129T140000
 DTEND;TZID=Europe/Paris:20261129T160000
 SUMMARY:SENIORS M · Union Athlétique Valettoise 1 – Draguignan Union 
- Club Var VB (M21)
+ Club Var VB (M21) (3-1)
 LOCATION:Santoni
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Résultat : 3-1 (25:18\, 25:23\, 19:25\, 25:21)\nPoule DMA 
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA016@volley83.github.io
@@ -512,8 +502,8 @@ DTEND;TZID=Europe/Paris:20261213T120000
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 1 – Union Athlétique Va
  lettoise 1
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA021@volley83.github.io
@@ -523,8 +513,8 @@ DTEND;TZID=Europe/Paris:20270110T160000
 SUMMARY:SENIORS M · Union Athlétique Valettoise 1 – Volley-Ball Ollio
  ulais 2
 LOCATION:Santoni
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA023@volley83.github.io
@@ -532,8 +522,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270116
 DTEND;VALUE=DATE:20270117
 SUMMARY:SENIORS M · Exempt – Union Athlétique Valettoise 1
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA026@volley83.github.io
@@ -543,8 +533,8 @@ DTEND;TZID=Europe/Paris:20270131T130000
 SUMMARY:SENIORS M · Volley Club Méditerranée 2 – Union Athlétique V
  alettoise 1
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA030@volley83.github.io
@@ -554,8 +544,8 @@ DTEND;TZID=Europe/Paris:20270214T170000
 SUMMARY:SENIORS M · Draguignan Union Club Var VB (M21) – Union Athlét
  ique Valettoise 1
 LOCATION:Gymnase Collège Rostand
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC002@volley83.github.io
@@ -565,8 +555,8 @@ DTEND;TZID=Europe/Paris:20261011T170000
 SUMMARY:SENIORS M · Volley Club Seynois – Union Athlétique Valettoise
   2 (1-3)
 DESCRIPTION:Résultat : 1-3 (18:25\, 18:25\, 25:17\, 11:25)\nPoule DMC 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMC
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC003@volley83.github.io
@@ -577,8 +567,8 @@ SUMMARY:SENIORS M · Union Athlétique Valettoise 2 – Volley Club Hyèr
  es / Pierrefeu La Londe (0-3)
 LOCATION:Santoni
 DESCRIPTION:Résultat : 0-3 (18:25\, 18:25\, 19:25)\nPoule DMC – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMC
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC006@volley83.github.io
@@ -587,8 +577,8 @@ DTSTART;TZID=Europe/Paris:20261129T163000
 DTEND;TZID=Europe/Paris:20261129T183000
 SUMMARY:SENIORS M · Fréjus Var Volley – Union Athlétique Valettoise 2
 LOCATION:Halle St Croix
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC007@volley83.github.io
@@ -598,8 +588,8 @@ DTEND;TZID=Europe/Paris:20261212T190000
 SUMMARY:SENIORS M · Volley Club Hyères / Pierrefeu La Londe – Union A
  thlétique Valettoise 2
 LOCATION:Gymnase de Costebelle
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC010@volley83.github.io
@@ -609,8 +599,8 @@ DTEND;TZID=Europe/Paris:20270117T160000
 SUMMARY:SENIORS M · Union Athlétique Valettoise 2 – Volley Club Seyno
  is
 LOCATION:Santoni
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC012@volley83.github.io
@@ -619,7 +609,7 @@ DTSTART;TZID=Europe/Paris:20270206T203000
 DTEND;TZID=Europe/Paris:20270206T223000
 SUMMARY:SENIORS M · Union Athlétique Valettoise 2 – Fréjus Var Volley
 LOCATION:Santoni
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 END:VCALENDAR

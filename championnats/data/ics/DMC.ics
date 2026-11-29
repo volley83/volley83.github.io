@@ -33,8 +33,8 @@ DTEND;TZID=Europe/Paris:20261010T183000
 SUMMARY:SENIORS M · Volley Club Hyères / Pierrefeu La Londe – Fréjus
   Var Volley (1-3)
 DESCRIPTION:Résultat : 1-3 (25:19\, 24:26\, 18:25\, 21:25)\nPoule DMC 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMC
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC002@volley83.github.io
@@ -44,8 +44,8 @@ DTEND;TZID=Europe/Paris:20261011T170000
 SUMMARY:SENIORS M · Volley Club Seynois – Union Athlétique Valettoise
   2 (1-3)
 DESCRIPTION:Résultat : 1-3 (18:25\, 18:25\, 25:17\, 11:25)\nPoule DMC 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMC
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC003@volley83.github.io
@@ -56,8 +56,8 @@ SUMMARY:SENIORS M · Union Athlétique Valettoise 2 – Volley Club Hyèr
  es / Pierrefeu La Londe (0-3)
 LOCATION:Santoni
 DESCRIPTION:Résultat : 0-3 (18:25\, 18:25\, 19:25)\nPoule DMC – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMC
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC004@volley83.github.io
@@ -67,8 +67,8 @@ DTEND;TZID=Europe/Paris:20261115T170000
 SUMMARY:SENIORS M · Fréjus Var Volley – Volley Club Seynois (3-0)
 LOCATION:Halle St Croix
 DESCRIPTION:Résultat : 3-0 (25:16\, 25:18\, 25:17)\nPoule DMC – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMC
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC005@volley83.github.io
@@ -76,10 +76,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261129T103000
 DTEND;TZID=Europe/Paris:20261129T123000
 SUMMARY:SENIORS M · Volley Club Seynois – Volley Club Hyères / Pierre
- feu La Londe
+ feu La Londe (0-3)
 LOCATION:Gymnase Armand Sauvat
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Résultat : 0-3 (15:25\, 10:25\, 23:25)\nPoule DMC – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC006@volley83.github.io
@@ -88,8 +89,8 @@ DTSTART;TZID=Europe/Paris:20261129T163000
 DTEND;TZID=Europe/Paris:20261129T183000
 SUMMARY:SENIORS M · Fréjus Var Volley – Union Athlétique Valettoise 2
 LOCATION:Halle St Croix
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC007@volley83.github.io
@@ -99,8 +100,8 @@ DTEND;TZID=Europe/Paris:20261212T190000
 SUMMARY:SENIORS M · Volley Club Hyères / Pierrefeu La Londe – Union A
  thlétique Valettoise 2
 LOCATION:Gymnase de Costebelle
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC008@volley83.github.io
@@ -109,8 +110,8 @@ DTSTART;TZID=Europe/Paris:20261213T150000
 DTEND;TZID=Europe/Paris:20261213T170000
 SUMMARY:SENIORS M · Volley Club Seynois – Fréjus Var Volley
 LOCATION:Gymnase Armand Sauvat
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC009@volley83.github.io
@@ -120,8 +121,8 @@ DTEND;TZID=Europe/Paris:20270117T183000
 SUMMARY:SENIORS M · Fréjus Var Volley – Volley Club Hyères / Pierref
  eu La Londe
 LOCATION:Halle St Croix
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC010@volley83.github.io
@@ -131,8 +132,8 @@ DTEND;TZID=Europe/Paris:20270117T160000
 SUMMARY:SENIORS M · Union Athlétique Valettoise 2 – Volley Club Seyno
  is
 LOCATION:Santoni
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC011@volley83.github.io
@@ -142,8 +143,8 @@ DTEND;TZID=Europe/Paris:20270206T190000
 SUMMARY:SENIORS M · Volley Club Hyères / Pierrefeu La Londe – Volley 
  Club Seynois
 LOCATION:Gymnase de Costebelle
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC012@volley83.github.io
@@ -152,7 +153,7 @@ DTSTART;TZID=Europe/Paris:20270206T203000
 DTEND;TZID=Europe/Paris:20270206T223000
 SUMMARY:SENIORS M · Union Athlétique Valettoise 2 – Fréjus Var Volley
 LOCATION:Santoni
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMC
+DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMC
 END:VEVENT
 END:VCALENDAR

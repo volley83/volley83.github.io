@@ -31,8 +31,8 @@ DTSTART;TZID=Europe/Paris:20261107T133000
 DTEND;TZID=Europe/Paris:20261107T173000
 SUMMARY:M15 4x4 féminin · Tournoi 1
 LOCATION:Gymnase Costebelle\, Hyères
-DESCRIPTION:Inscriptions jusqu'au 05/11 à 12:00\nhttps://volley83.github
- .io/championnats/#4x4/MFM
+DESCRIPTION:Inscriptions jusqu'au 05/11 à 12:00\nhttps://volley83.fr/cha
+ mpionnats/#4x4/MFM
 END:VEVENT
 BEGIN:VEVENT
 UID:chp-2@volley83.github.io
@@ -41,8 +41,8 @@ DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T180000
 SUMMARY:M15 4x4 féminin · Tournoi 2
 LOCATION:Gymnase Piemontesi\, Ollioules
-DESCRIPTION:Inscriptions jusqu'au 03/12 à 12:00\nhttps://volley83.github
- .io/championnats/#4x4/MFM
+DESCRIPTION:Inscriptions jusqu'au 03/12 à 12:00\nhttps://volley83.fr/cha
+ mpionnats/#4x4/MFM
 END:VEVENT
 BEGIN:VEVENT
 UID:chp-3@volley83.github.io
@@ -51,8 +51,8 @@ DTSTART;TZID=Europe/Paris:20270109T130000
 DTEND;TZID=Europe/Paris:20270109T170000
 SUMMARY:M15 4x4 féminin · Tournoi 3
 LOCATION:Gymnase Costebelle\, Hyères
-DESCRIPTION:Inscriptions jusqu'au 07/01 à 12:00\nhttps://volley83.github
- .io/championnats/#4x4/MFM
+DESCRIPTION:Inscriptions jusqu'au 07/01 à 12:00\nhttps://volley83.fr/cha
+ mpionnats/#4x4/MFM
 END:VEVENT
 BEGIN:VEVENT
 UID:chp-4@volley83.github.io
@@ -61,8 +61,8 @@ DTSTART;TZID=Europe/Paris:20270213T130000
 DTEND;TZID=Europe/Paris:20270213T170000
 SUMMARY:M15 4x4 féminin · Tournoi 4
 LOCATION:Gymnase Jean-Yves Gosse\, Le Luc
-DESCRIPTION:Inscriptions jusqu'au 11/02 à 12:00\nhttps://volley83.github
- .io/championnats/#4x4/MFM
+DESCRIPTION:Inscriptions jusqu'au 11/02 à 12:00\nhttps://volley83.fr/cha
+ mpionnats/#4x4/MFM
 END:VEVENT
 BEGIN:VEVENT
 UID:chp-5@volley83.github.io
@@ -70,8 +70,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:M15 4x4 féminin · Tournoi 5
-DESCRIPTION:Inscriptions jusqu'au 25/03 à 12:00\nhttps://volley83.github
- .io/championnats/#4x4/MFM
+DESCRIPTION:Inscriptions jusqu'au 25/03 à 12:00\nhttps://volley83.fr/cha
+ mpionnats/#4x4/MFM
 END:VEVENT
 BEGIN:VEVENT
 UID:chp-6@volley83.github.io
@@ -79,7 +79,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:M15 4x4 féminin · Tournoi 6
-DESCRIPTION:Inscriptions jusqu'au 06/05 à 12:00\nhttps://volley83.github
- .io/championnats/#4x4/MFM
+DESCRIPTION:Inscriptions jusqu'au 06/05 à 12:00\nhttps://volley83.fr/cha
+ mpionnats/#4x4/MFM
 END:VEVENT
 END:VCALENDAR

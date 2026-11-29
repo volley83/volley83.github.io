@@ -31,8 +31,7 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M18 M · Vidauban Volley-Ball – Le Luc Volley-Ball (0-2)
 DESCRIPTION:Résultat : 0-2 (24:26\, 18:25)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB002@volley83.github.io
@@ -41,8 +40,8 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M18 M · Fréjus Var Volley – Draguignan Union Club Var VB (1-2)
 DESCRIPTION:Résultat : 1-2 (23:25\, 25:21\, 15:17)\nPoule CMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB003@volley83.github.io
@@ -52,8 +51,7 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M18 M · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley (2
  -0)
 DESCRIPTION:Résultat : 2-0 (27:25\, 25:20)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB004@volley83.github.io
@@ -62,8 +60,8 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M18 M · Le Luc Volley-Ball – Fréjus Var Volley (2-1)
 DESCRIPTION:Résultat : 2-1 (17:25\, 25:21\, 15:11)\nPoule CMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB005@volley83.github.io
@@ -73,8 +71,7 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M18 M · Draguignan Union Club Var VB – Sainte-Maxime Cogolin V
  olley (0-2)
 DESCRIPTION:Résultat : 0-2 (23:25\, 20:25)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB006@volley83.github.io
@@ -84,8 +81,8 @@ DTEND;TZID=Europe/Paris:20261107T160000
 SUMMARY:M18 M · Fréjus Var Volley – Vidauban Volley-Ball (1-2)
 LOCATION:College P.E Victor (Vidauban)
 DESCRIPTION:Résultat : 1-2 (22:25\, 26:24\, 13:15)\nPoule CMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB007@volley83.github.io
@@ -95,8 +92,7 @@ DTEND;TZID=Europe/Paris:20261107T160000
 SUMMARY:M18 M · Sainte-Maxime Cogolin Volley – Le Luc Volley-Ball (0-2)
 LOCATION:College P.E Victor (Vidauban)
 DESCRIPTION:Résultat : 0-2 (15:25\, 18:25)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB008@volley83.github.io
@@ -106,8 +102,7 @@ DTEND;TZID=Europe/Paris:20261107T160000
 SUMMARY:M18 M · Le Luc Volley-Ball – Draguignan Union Club Var VB (0-2)
 LOCATION:College P.E Victor (Vidauban)
 DESCRIPTION:Résultat : 0-2 (20:25\, 10:25)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB009@volley83.github.io
@@ -117,8 +112,7 @@ DTEND;TZID=Europe/Paris:20261107T160000
 SUMMARY:M18 M · Sainte-Maxime Cogolin Volley – Fréjus Var Volley (2-0)
 LOCATION:College P.E Victor (Vidauban)
 DESCRIPTION:Résultat : 2-0 (25:23\, 25:23)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB010@volley83.github.io
@@ -129,8 +123,7 @@ SUMMARY:M18 M · Draguignan Union Club Var VB – Vidauban Volley-Ball (2
  -0)
 LOCATION:College P.E Victor (Vidauban)
 DESCRIPTION:Résultat : 2-0 (25:14\, 26:24)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB011@volley83.github.io
@@ -140,8 +133,7 @@ DTEND;TZID=Europe/Paris:20261121T140000
 SUMMARY:M18 M · Le Luc Volley-Ball – Vidauban Volley-Ball (2-0)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 2-0 (25:14\, 25:6)\nPoule CMB – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /CMB
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB012@volley83.github.io
@@ -151,8 +143,7 @@ DTEND;TZID=Europe/Paris:20261121T140000
 SUMMARY:M18 M · Draguignan Union Club Var VB – Fréjus Var Volley (2-0)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 2-0 (25:18\, 25:23)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB013@volley83.github.io
@@ -163,8 +154,8 @@ SUMMARY:M18 M · Sainte-Maxime Cogolin Volley – Vidauban Volley-Ball (1
  -2)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 1-2 (25:20\, 19:25\, 19:21)\nPoule CMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB014@volley83.github.io
@@ -174,8 +165,7 @@ DTEND;TZID=Europe/Paris:20261121T140000
 SUMMARY:M18 M · Fréjus Var Volley – Le Luc Volley-Ball (0-2)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 0-2 (23:25\, 16:25)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB015@volley83.github.io
@@ -186,8 +176,8 @@ SUMMARY:M18 M · Sainte-Maxime Cogolin Volley – Draguignan Union Club V
  ar VB (1-2)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 1-2 (17:25\, 25:17\, 14:16)\nPoule CMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB016@volley83.github.io
@@ -196,8 +186,8 @@ DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
 SUMMARY:M18 M · Vidauban Volley-Ball – Fréjus Var Volley
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMB
+DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB017@volley83.github.io
@@ -206,8 +196,8 @@ DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
 SUMMARY:M18 M · Le Luc Volley-Ball – Sainte-Maxime Cogolin Volley
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMB
+DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB018@volley83.github.io
@@ -216,8 +206,8 @@ DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
 SUMMARY:M18 M · Draguignan Union Club Var VB – Le Luc Volley-Ball
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMB
+DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB019@volley83.github.io
@@ -226,8 +216,8 @@ DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
 SUMMARY:M18 M · Fréjus Var Volley – Sainte-Maxime Cogolin Volley
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMB
+DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB020@volley83.github.io
@@ -236,7 +226,7 @@ DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
 SUMMARY:M18 M · Vidauban Volley-Ball – Draguignan Union Club Var VB
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMB
+DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMB
 END:VEVENT
 END:VCALENDAR

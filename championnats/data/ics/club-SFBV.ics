@@ -32,8 +32,8 @@ DTEND;TZID=Europe/Paris:20261013T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 1 – Six-Fours Bea
  ch Volley (0-3)
 DESCRIPTION:Résultat : 0-3 (13:25\, 7:25\, 12:25)\nPoule 4FA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/4FA
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA005@volley83.github.io
@@ -43,8 +43,8 @@ DTEND;TZID=Europe/Paris:20261029T230000
 SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Volley Pradétan G
  ardéen 2 (3-0)
 DESCRIPTION:Résultat : 3-0 (25:8\, 25:14\, 25:14)\nPoule 4FA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/4FA
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA008@volley83.github.io
@@ -55,8 +55,8 @@ SUMMARY:COMPET'LIB 4X4 F · Rocbaron Club Volley-Ball – Six-Fours Beach
   Volley (0-3)
 LOCATION:Gymnase Gassendi
 DESCRIPTION:Résultat : 0-3 (9:25\, 12:25\, 20:25)\nPoule 4FA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/4FA
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA012@volley83.github.io
@@ -67,8 +67,8 @@ SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Volley Pradétan G
  ardéen 3 (3-0)
 LOCATION:Complexe Sportif du Verger
 DESCRIPTION:Résultat : 3-0 (25:8\, 25:11\, 25:13)\nPoule 4FA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/4FA
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA013@volley83.github.io
@@ -76,8 +76,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:COMPET'LIB 4X4 F · Exempt – Six-Fours Beach Volley
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA018@volley83.github.io
@@ -87,8 +87,8 @@ DTEND;TZID=Europe/Paris:20261203T230000
 SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Volley Pradétan G
  ardéen 1
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA020@volley83.github.io
@@ -98,8 +98,8 @@ DTEND;TZID=Europe/Paris:20261208T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 2 – Six-Fours Bea
  ch Volley
 LOCATION:Guy Moquet 1
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA023@volley83.github.io
@@ -109,8 +109,8 @@ DTEND;TZID=Europe/Paris:20270104T230000
 SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Rocbaron Club Voll
  ey-Ball
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA027@volley83.github.io
@@ -120,8 +120,8 @@ DTEND;TZID=Europe/Paris:20270105T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 3 – Six-Fours Bea
  ch Volley
 LOCATION:Guy Moquet 1
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA028@volley83.github.io
@@ -129,8 +129,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20270114T210000
 DTEND;TZID=Europe/Paris:20270114T230000
 SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Exempt
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B002@volley83.github.io
@@ -139,8 +139,8 @@ DTSTART;TZID=Europe/Paris:20261012T193000
 DTEND;TZID=Europe/Paris:20261012T213000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 2 – Six-Fours Be
  ach Volley 2
-DESCRIPTION:Poule M4B – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4B
+DESCRIPTION:Poule M4B – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B003@volley83.github.io
@@ -151,8 +151,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 2 – Rocbaron Clu
  b Volley-Ball 1 (0-3)
 LOCATION:Complexe Sportif du Verger
 DESCRIPTION:Résultat : 0-3 (14:25\, 18:25\, 17:25)\nPoule M4B – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4B
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B006@volley83.github.io
@@ -163,8 +163,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe
  3 – Six-Fours Beach Volley 2 (3-0)
 LOCATION:Complexe du Pas de la Garenne
 DESCRIPTION:Résultat : 3-0 (25:18\, 25:20\, 25:23)\nPoule M4B – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4B
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B007@volley83.github.io
@@ -175,8 +175,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 1 – Six-Fours
   Beach Volley 2 (3-1)
 LOCATION:Gymnase Gassendi
 DESCRIPTION:Résultat : 3-1 (26:24\, 25:9\, 20:25\, 25:12)\nPoule M4B –
-  classement et résultats : https://volley83.github.io/championnats/#cha
- mpionnats/competlib/M4B
+  classement et résultats : https://volley83.fr/championnats/#championna
+ ts/competlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B010@volley83.github.io
@@ -186,8 +186,8 @@ DTEND;TZID=Europe/Paris:20261203T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 2 – Volley-Ball 
  Ollioulais 2
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule M4B – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4B
+DESCRIPTION:Poule M4B – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B012@volley83.github.io
@@ -197,8 +197,8 @@ DTEND;TZID=Europe/Paris:20261210T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 2 – Volley Club 
  Hyères / Pierrefeu La Londe 3
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule M4B – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4B
+DESCRIPTION:Poule M4B – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E001@volley83.github.io
@@ -207,8 +207,8 @@ DTSTART;TZID=Europe/Paris:20261012T210000
 DTEND;TZID=Europe/Paris:20261012T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 1 – Rocbaron Clu
  b Volley-Ball 2
-DESCRIPTION:Poule M4E – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4E
+DESCRIPTION:Poule M4E – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E003@volley83.github.io
@@ -219,8 +219,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe
  4 – Six-Fours Beach Volley 1 (2-3)
 LOCATION:Complexe du Pas de la Garenne
 DESCRIPTION:Résultat : 2-3 (27:25\, 21:25\, 11:25\, 25:22\, 13:15)\nPoul
- e M4E – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/competlib/M4E
+ e M4E – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/competlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E005@volley83.github.io
@@ -231,8 +231,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Vidauban Volley-Ball – Six-Fours Beach
  Volley 1 (0-3)
 LOCATION:Collège P.E Victor
 DESCRIPTION:Résultat : 0-3 (7:25\, 9:25\, 9:25)\nPoule M4E – classemen
- t et résultats : https://volley83.github.io/championnats/#championnats/
- competlib/M4E
+ t et résultats : https://volley83.fr/championnats/#championnats/competl
+ ib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E007@volley83.github.io
@@ -242,8 +242,8 @@ DTEND;TZID=Europe/Paris:20261210T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 1 – Volley Club 
  Hyères / Pierrefeu La Londe 4
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule M4E – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4E
+DESCRIPTION:Poule M4E – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E009@volley83.github.io
@@ -253,8 +253,8 @@ DTEND;TZID=Europe/Paris:20261201T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 2 – Six-Fours
   Beach Volley 1
 LOCATION:Gymnase Gassendi
-DESCRIPTION:Poule M4E – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4E
+DESCRIPTION:Poule M4E – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E011@volley83.github.io
@@ -264,8 +264,8 @@ DTEND;TZID=Europe/Paris:20261214T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 1 – Vidauban Vol
  ley-Ball
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule M4E – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4E
+DESCRIPTION:Poule M4E – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G001@volley83.github.io
@@ -276,8 +276,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Pradétan Gardéen 1 – Six-Fours
   Beach Volley 3 (1-3)
 LOCATION:Gerard Sébastia
 DESCRIPTION:Résultat : 1-3 (20:25\, 25:23\, 20:25\, 20:25)\nPoule M4G 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/competlib/M4G
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/competlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G004@volley83.github.io
@@ -287,8 +287,8 @@ DTEND;TZID=Europe/Paris:20261207T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Sud Sainte-B
  aume Volley Club 2
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule M4G – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4G
+DESCRIPTION:Poule M4G – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G006@volley83.github.io
@@ -299,8 +299,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Volley-Ball
  Ollioulais 1 (3-0)
 LOCATION:Complexe Sportif du Verger
 DESCRIPTION:Résultat : 3-0 (25:13\, 25:17\, 25:11)\nPoule M4G – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4G
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G008@volley83.github.io
@@ -311,8 +311,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Sud Sainte-Baume Volley Club 2 – Six-Fo
  urs Beach Volley 3 (1-3)
 LOCATION:Compexe Sportif du Beausset
 DESCRIPTION:Résultat : 1-3 (15:25\, 16:25\, 25:21\, 23:25)\nPoule M4G 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/competlib/M4G
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/competlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G009@volley83.github.io
@@ -322,8 +322,8 @@ DTEND;TZID=Europe/Paris:20261130T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Volley Prad
  étan Gardéen 1
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule M4G – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4G
+DESCRIPTION:Poule M4G – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G012@volley83.github.io
@@ -333,7 +333,7 @@ DTEND;TZID=Europe/Paris:20261214T213000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 1 – Six-Fours Be
  ach Volley 3
 LOCATION:La Cordeille
-DESCRIPTION:Poule M4G – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4G
+DESCRIPTION:Poule M4G – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4G
 END:VEVENT
 END:VCALENDAR

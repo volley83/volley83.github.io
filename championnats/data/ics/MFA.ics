@@ -32,8 +32,8 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 F · Volley Pradétan Gardéen – Draguignan Union Club Var 
  VB (2-1)
 DESCRIPTION:Résultat : 2-1 (25:19\, 21:25\, 15:7)\nPoule MFA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/jeunes/MFA
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA002@volley83.github.io
@@ -42,8 +42,7 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley – Fréjus Var Volley (2-0)
 DESCRIPTION:Résultat : 2-0 (25:17\, 25:12)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA003@volley83.github.io
@@ -53,8 +52,7 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 F · Volley Pradétan Gardéen – Volley-Ball Ollioulais (2-
  0)
 DESCRIPTION:Résultat : 2-0 (25:14\, 29:27)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA004@volley83.github.io
@@ -64,8 +62,7 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 F · Draguignan Union Club Var VB – Sainte-Maxime Cogolin V
  olley (0-2)
 DESCRIPTION:Résultat : 0-2 (10:25\, 8:25)\nPoule MFA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MFA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA005@volley83.github.io
@@ -74,8 +71,7 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 F · Fréjus Var Volley – Volley-Ball Ollioulais (2-0)
 DESCRIPTION:Résultat : 2-0 (25:6\, 25:20)\nPoule MFA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MFA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA006@volley83.github.io
@@ -86,8 +82,7 @@ SUMMARY:M15 F · Sainte-Maxime Cogolin Volley – Volley Pradétan Gardé
  en (2-0)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 2-0 (25:9\, 25:6)\nPoule MFA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MFA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA007@volley83.github.io
@@ -98,8 +93,8 @@ SUMMARY:M15 F · Volley-Ball Ollioulais – Draguignan Union Club Var VB
  (1-2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 1-2 (25:21\, 20:25\, 13:15)\nPoule MFA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/MFA
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA008@volley83.github.io
@@ -109,8 +104,8 @@ DTEND;TZID=Europe/Paris:20261114T160000
 SUMMARY:M15 F · Draguignan Union Club Var VB – Fréjus Var Volley (2-1)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 2-1 (25:23\, 20:25\, 15:13)\nPoule MFA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/MFA
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA009@volley83.github.io
@@ -121,8 +116,7 @@ SUMMARY:M15 F · Volley-Ball Ollioulais – Sainte-Maxime Cogolin Volley
  (0-2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 0-2 (10:25\, 11:25)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA010@volley83.github.io
@@ -132,8 +126,7 @@ DTEND;TZID=Europe/Paris:20261114T160000
 SUMMARY:M15 F · Fréjus Var Volley – Volley Pradétan Gardéen (0-2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 0-2 (6:25\, 23:25)\nPoule MFA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MFA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA011@volley83.github.io
@@ -144,8 +137,7 @@ SUMMARY:M15 F · Draguignan Union Club Var VB – Volley Pradétan Gardé
  en (0-2)
 LOCATION:Jacques Troin (La Garde)
 DESCRIPTION:Résultat : 0-2 (15:25\, 21:25)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA012@volley83.github.io
@@ -155,8 +147,7 @@ DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M15 F · Fréjus Var Volley – Sainte-Maxime Cogolin Volley (0-2)
 LOCATION:Jacques Troin (La Garde)
 DESCRIPTION:Résultat : 0-2 (6:25\, 6:25)\nPoule MFA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MFA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA013@volley83.github.io
@@ -167,8 +158,7 @@ SUMMARY:M15 F · Volley-Ball Ollioulais – Volley Pradétan Gardéen (0-
  2)
 LOCATION:Jacques Troin (La Garde)
 DESCRIPTION:Résultat : 0-2 (11:25\, 20:25)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA014@volley83.github.io
@@ -179,8 +169,7 @@ SUMMARY:M15 F · Sainte-Maxime Cogolin Volley – Draguignan Union Club V
  ar VB (2-0)
 LOCATION:Jacques Troin (La Garde)
 DESCRIPTION:Résultat : 2-0 (25:15\, 25:8)\nPoule MFA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MFA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA015@volley83.github.io
@@ -190,8 +179,7 @@ DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M15 F · Volley-Ball Ollioulais – Fréjus Var Volley (2-0)
 LOCATION:Jacques Troin (La Garde)
 DESCRIPTION:Résultat : 2-0 (25:20\, 25:15)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA016@volley83.github.io
@@ -201,8 +189,8 @@ DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M15 F · Volley Pradétan Gardéen – Sainte-Maxime Cogolin Voll
  ey
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Poule MFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA017@volley83.github.io
@@ -211,8 +199,8 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M15 F · Draguignan Union Club Var VB – Volley-Ball Ollioulais
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Poule MFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA018@volley83.github.io
@@ -221,8 +209,8 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M15 F · Fréjus Var Volley – Draguignan Union Club Var VB
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Poule MFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA019@volley83.github.io
@@ -231,8 +219,8 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley – Volley-Ball Ollioulais
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Poule MFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA020@volley83.github.io
@@ -241,7 +229,7 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M15 F · Volley Pradétan Gardéen – Fréjus Var Volley
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Poule MFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MFA
 END:VEVENT
 END:VCALENDAR

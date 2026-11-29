@@ -32,8 +32,7 @@ DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Volley-Ball Ollioulais (
  2-0)
 DESCRIPTION:Résultat : 2-0 (25:13\, 25:20)\nPoule BFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/BFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA003@volley83.github.io
@@ -43,8 +42,7 @@ DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe – Volley-Ball
   Ollioulais (2-0)
 DESCRIPTION:Résultat : 2-0 (25:5\, 25:17)\nPoule BFA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /BFA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA005@volley83.github.io
@@ -55,8 +53,8 @@ SUMMARY:M13 F · Volley-Ball Ollioulais – Volley Pradétan Gardéen 2 (
  2-1)
 LOCATION:Jacques Troin (La Garde)
 DESCRIPTION:Résultat : 2-1 (25:27\, 25:20\, 15:8)\nPoule BFA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/jeunes/BFA
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA007@volley83.github.io
@@ -67,8 +65,7 @@ SUMMARY:M13 F · Volley-Ball Ollioulais – Volley Pradétan Gardéen 1 (
  0-2)
 LOCATION:Jacques Troin (La Garde)
 DESCRIPTION:Résultat : 0-2 (10:25\, 10:25)\nPoule BFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/BFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA009@volley83.github.io
@@ -78,8 +75,8 @@ DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 F · Volley-Ball Ollioulais – Volley Club Hyères / Pierref
  eu La Londe
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BFA
+DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA011@volley83.github.io
@@ -88,8 +85,8 @@ DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Volley-Ball Ollioulais
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BFA
+DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA003@volley83.github.io
@@ -99,8 +96,7 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 F · Volley Pradétan Gardéen – Volley-Ball Ollioulais (2-
  0)
 DESCRIPTION:Résultat : 2-0 (25:14\, 29:27)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA005@volley83.github.io
@@ -109,8 +105,7 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 F · Fréjus Var Volley – Volley-Ball Ollioulais (2-0)
 DESCRIPTION:Résultat : 2-0 (25:6\, 25:20)\nPoule MFA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MFA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA007@volley83.github.io
@@ -121,8 +116,8 @@ SUMMARY:M15 F · Volley-Ball Ollioulais – Draguignan Union Club Var VB
  (1-2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 1-2 (25:21\, 20:25\, 13:15)\nPoule MFA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/MFA
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA009@volley83.github.io
@@ -133,8 +128,7 @@ SUMMARY:M15 F · Volley-Ball Ollioulais – Sainte-Maxime Cogolin Volley
  (0-2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 0-2 (10:25\, 11:25)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA013@volley83.github.io
@@ -145,8 +139,7 @@ SUMMARY:M15 F · Volley-Ball Ollioulais – Volley Pradétan Gardéen (0-
  2)
 LOCATION:Jacques Troin (La Garde)
 DESCRIPTION:Résultat : 0-2 (11:25\, 20:25)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA015@volley83.github.io
@@ -156,8 +149,7 @@ DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M15 F · Volley-Ball Ollioulais – Fréjus Var Volley (2-0)
 LOCATION:Jacques Troin (La Garde)
 DESCRIPTION:Résultat : 2-0 (25:20\, 25:15)\nPoule MFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA017@volley83.github.io
@@ -166,8 +158,8 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M15 F · Draguignan Union Club Var VB – Volley-Ball Ollioulais
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Poule MFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA019@volley83.github.io
@@ -176,8 +168,8 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley – Volley-Ball Ollioulais
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MFA
+DESCRIPTION:Poule MFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA001@volley83.github.io
@@ -187,8 +179,7 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Volley-Ball Ollioulais (0-
  2)
 DESCRIPTION:Résultat : 0-2 (23:25\, 10:25)\nPoule MMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA003@volley83.github.io
@@ -197,8 +188,7 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M15 M · Fréjus Var Volley – Volley-Ball Ollioulais (2-0)
 DESCRIPTION:Résultat : 2-0 (25:7\, 25:17)\nPoule MMA – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /MMA
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA005@volley83.github.io
@@ -209,8 +199,8 @@ SUMMARY:M15 M · Volley-Ball Ollioulais – Draguignan Union Club Var VB
  (2-1)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 2-1 (25:20\, 20:25\, 15:5)\nPoule MMA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/jeunes/MMA
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA007@volley83.github.io
@@ -221,8 +211,7 @@ SUMMARY:M15 M · Volley-Ball Ollioulais – Volley Pradétan Gardéen (2-
  0)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 2-0 (25:12\, 25:17)\nPoule MMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/MMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA009@volley83.github.io
@@ -231,8 +220,8 @@ DTSTART;TZID=Europe/Paris:20261212T160000
 DTEND;TZID=Europe/Paris:20261212T180000
 SUMMARY:M15 M · Volley-Ball Ollioulais – Fréjus Var Volley
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MMA
+DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA011@volley83.github.io
@@ -241,8 +230,8 @@ DTSTART;TZID=Europe/Paris:20261212T160000
 DTEND;TZID=Europe/Paris:20261212T180000
 SUMMARY:M15 M · Draguignan Union Club Var VB – Volley-Ball Ollioulais
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/MMA
+DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA002@volley83.github.io
@@ -252,8 +241,7 @@ DTEND;TZID=Europe/Paris:20261010T150000
 SUMMARY:M18 F · Volley Club Méditerranée 2 – Volley-Ball Ollioulais 
  (0-2)
 DESCRIPTION:Résultat : 0-2 (20:25\, 12:25)\nPoule CFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA005@volley83.github.io
@@ -263,8 +251,8 @@ DTEND;TZID=Europe/Paris:20261010T150000
 SUMMARY:M18 F · Volley-Ball Ollioulais – Volley Club Hyères / Pierref
  eu La Londe (1-2)
 DESCRIPTION:Résultat : 1-2 (19:25\, 25:23\, 7:15)\nPoule CFA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/jeunes/CFA
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA008@volley83.github.io
@@ -275,8 +263,8 @@ SUMMARY:M18 F · Volley Club Méditerranée 1 – Volley-Ball Ollioulais
  (2-1)
 LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Résultat : 2-1 (25:13\, 19:25\, 15:8)\nPoule CFA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/jeunes/CFA
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA010@volley83.github.io
@@ -287,8 +275,7 @@ SUMMARY:M18 F · Volley-Ball Ollioulais – Union Athlétique Valettoise
  (0-2)
 LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Résultat : 0-2 (16:25\, 19:25)\nPoule CFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA012@volley83.github.io
@@ -299,8 +286,7 @@ SUMMARY:M18 F · Volley-Ball Ollioulais – Volley Club Méditerranée 2
  (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Résultat : 2-0 (25:19\, 25:10)\nPoule CFA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CFA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA015@volley83.github.io
@@ -311,8 +297,8 @@ SUMMARY:M18 F · Volley Club Hyères / Pierrefeu La Londe – Volley-Ball
   Ollioulais (1-2)
 LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Résultat : 1-2 (23:25\, 25:23\, 10:15)\nPoule CFA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CFA
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA018@volley83.github.io
@@ -321,8 +307,8 @@ DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Volley-Ball Ollioulais – Volley Club Méditerranée 1
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CFA
+DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA020@volley83.github.io
@@ -331,8 +317,8 @@ DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Union Athlétique Valettoise – Volley-Ball Ollioulais
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CFA
+DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA003@volley83.github.io
@@ -342,8 +328,7 @@ DTEND;TZID=Europe/Paris:20261010T160000
 SUMMARY:M18 M · Volley Club Hyères / Pierrefeu La Londe – Volley-Ball
   Ollioulais (0-2)
 DESCRIPTION:Résultat : 0-2 (24:26\, 12:25)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA005@volley83.github.io
@@ -354,8 +339,7 @@ SUMMARY:M18 M · Volley Pradétan Gardéen – Volley-Ball Ollioulais (0-
  2)
 LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Résultat : 0-2 (10:25\, 11:25)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA007@volley83.github.io
@@ -366,8 +350,7 @@ SUMMARY:M18 M · Volley-Ball Ollioulais – Volley Club Méditerranée (0
  -2)
 LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Résultat : 0-2 (17:25\, 23:25)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA009@volley83.github.io
@@ -378,8 +361,7 @@ SUMMARY:M18 M · Volley-Ball Ollioulais – Union Athlétique Valettoise
  (0-2)
 LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Résultat : 0-2 (23:25\, 18:25)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA013@volley83.github.io
@@ -390,8 +372,8 @@ SUMMARY:M18 M · Volley-Ball Ollioulais – Volley Club Hyères / Pierref
  eu La Londe (2-1)
 LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Résultat : 2-1 (25:15\, 19:25\, 16:14)\nPoule CMA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CMA
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA015@volley83.github.io
@@ -402,8 +384,7 @@ SUMMARY:M18 M · Volley-Ball Ollioulais – Volley Pradétan Gardéen (2-
  0)
 LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Résultat : 2-0 (25:16\, 25:17)\nPoule CMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA017@volley83.github.io
@@ -412,8 +393,8 @@ DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 M · Volley Club Méditerranée – Volley-Ball Ollioulais
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMA
+DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA019@volley83.github.io
@@ -422,8 +403,8 @@ DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 M · Union Athlétique Valettoise – Volley-Ball Ollioulais
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMA
+DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B002@volley83.github.io
@@ -432,8 +413,8 @@ DTSTART;TZID=Europe/Paris:20261012T193000
 DTEND;TZID=Europe/Paris:20261012T213000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 2 – Six-Fours Be
  ach Volley 2
-DESCRIPTION:Poule M4B – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4B
+DESCRIPTION:Poule M4B – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B004@volley83.github.io
@@ -444,8 +425,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe
  3 – Volley-Ball Ollioulais 2 (0-3)
 LOCATION:Complexe du Pas de la Garenne
 DESCRIPTION:Résultat : 0-3 (22:25\, 21:25\, 20:25)\nPoule M4B – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4B
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B005@volley83.github.io
@@ -455,8 +436,8 @@ DTEND;TZID=Europe/Paris:20261207T213000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 2 – Rocbaron Clu
  b Volley-Ball 1
 LOCATION:La Cordeille
-DESCRIPTION:Poule M4B – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4B
+DESCRIPTION:Poule M4B – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B008@volley83.github.io
@@ -467,8 +448,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 2 – Volley Club
  Hyères / Pierrefeu La Londe 3 (3-0)
 LOCATION:La Cordeille
 DESCRIPTION:Résultat : 3-0 (28:26\, 29:27\, 25:14)\nPoule M4B – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4B
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B010@volley83.github.io
@@ -478,8 +459,8 @@ DTEND;TZID=Europe/Paris:20261203T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 2 – Volley-Ball 
  Ollioulais 2
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule M4B – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4B
+DESCRIPTION:Poule M4B – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B011@volley83.github.io
@@ -489,8 +470,8 @@ DTEND;TZID=Europe/Paris:20261215T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 1 – Volley-Ba
  ll Ollioulais 2
 LOCATION:Gymnase Gassendi
-DESCRIPTION:Poule M4B – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4B
+DESCRIPTION:Poule M4B – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G002@volley83.github.io
@@ -500,8 +481,8 @@ DTEND;TZID=Europe/Paris:20261015T233000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Sud Sainte-Baume Volley Club 2 – Volley
  -Ball Ollioulais 1 (3-2)
 DESCRIPTION:Résultat : 3-2 (17:25\, 26:24\, 25:21\, 20:25\, 15:12)\nPoul
- e M4G – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/competlib/M4G
+ e M4G – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/competlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G003@volley83.github.io
@@ -512,8 +493,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 1 – Volley Prad
  étan Gardéen 1 (3-0)
 LOCATION:La Cordeille
 DESCRIPTION:Résultat : 3-0 (25:23\, 25:7\, 25:20)\nPoule M4G – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/M4G
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G006@volley83.github.io
@@ -524,8 +505,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Volley-Ball
  Ollioulais 1 (3-0)
 LOCATION:Complexe Sportif du Verger
 DESCRIPTION:Résultat : 3-0 (25:13\, 25:17\, 25:11)\nPoule M4G – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4G
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G007@volley83.github.io
@@ -536,8 +517,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Pradétan Gardéen 1 – Volley-Ba
  ll Ollioulais 1 (0-3)
 LOCATION:Gerard Sébastia
 DESCRIPTION:Résultat : 0-3 (15:25\, 16:25\, 20:25)\nPoule M4G – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4G
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G010@volley83.github.io
@@ -547,8 +528,8 @@ DTEND;TZID=Europe/Paris:20261130T213000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 1 – Sud Sainte-B
  aume Volley Club 2
 LOCATION:La Cordeille
-DESCRIPTION:Poule M4G – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4G
+DESCRIPTION:Poule M4G – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G012@volley83.github.io
@@ -558,8 +539,8 @@ DTEND;TZID=Europe/Paris:20261214T213000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 1 – Six-Fours Be
  ach Volley 3
 LOCATION:La Cordeille
-DESCRIPTION:Poule M4G – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4G
+DESCRIPTION:Poule M4G – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA002@volley83.github.io
@@ -569,8 +550,8 @@ DTEND;TZID=Europe/Paris:20261010T200000
 SUMMARY:SENIORS F · Volley-Ball Ollioulais – Volley Club Hyères / Pie
  rrefeu La Londe (3-0)
 DESCRIPTION:Résultat : 3-0 (25:15\, 25:16\, 25:17)\nPoule DFA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DFA
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA005@volley83.github.io
@@ -580,8 +561,8 @@ DTEND;TZID=Europe/Paris:20261025T190000
 SUMMARY:SENIORS F · Volley Club Méditerranée – Volley-Ball Ollioulai
  s (0-3)
 DESCRIPTION:Résultat : 0-3 (15:25\, 22:25\, 13:25)\nPoule DFA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DFA
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA009@volley83.github.io
@@ -592,8 +573,8 @@ SUMMARY:SENIORS F · Volley Pradétan Gardéen (M21) – Volley-Ball Olli
  oulais (0-3)
 LOCATION:Jacques Troin
 DESCRIPTION:Résultat : 0-3 (7:25\, 6:25\, 9:25)\nPoule DFA – classemen
- t et résultats : https://volley83.github.io/championnats/#championnats/
- seniors/DFA
+ t et résultats : https://volley83.fr/championnats/#championnats/seniors
+ /DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA010@volley83.github.io
@@ -604,8 +585,8 @@ SUMMARY:SENIORS F · Volley-Ball Ollioulais – Sainte-Maxime Cogolin Vol
  ley (M21) (3-1)
 LOCATION:Piemontesi
 DESCRIPTION:Résultat : 3-1 (25:18\, 22:25\, 25:17\, 25:17)\nPoule DFA 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DFA
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA015@volley83.github.io
@@ -614,8 +595,8 @@ DTSTART;TZID=Europe/Paris:20261205T180000
 DTEND;TZID=Europe/Paris:20261205T200000
 SUMMARY:SENIORS F · Le Luc Volley-Ball – Volley-Ball Ollioulais
 LOCATION:Pierre Gaudin
-DESCRIPTION:Poule DFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFA
+DESCRIPTION:Poule DFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA017@volley83.github.io
@@ -625,8 +606,8 @@ DTEND;TZID=Europe/Paris:20261212T220000
 SUMMARY:SENIORS F · Volley Club Hyères / Pierrefeu La Londe – Volley-
  Ball Ollioulais
 LOCATION:Gymnase de Costebelle
-DESCRIPTION:Poule DFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFA
+DESCRIPTION:Poule DFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA020@volley83.github.io
@@ -635,8 +616,8 @@ DTSTART;TZID=Europe/Paris:20270109T180000
 DTEND;TZID=Europe/Paris:20270109T200000
 SUMMARY:SENIORS F · Volley-Ball Ollioulais – Volley Club Méditerranée
 LOCATION:Piemontesi
-DESCRIPTION:Poule DFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFA
+DESCRIPTION:Poule DFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA024@volley83.github.io
@@ -646,8 +627,8 @@ DTEND;TZID=Europe/Paris:20270117T160000
 SUMMARY:SENIORS F · Volley-Ball Ollioulais – Volley Pradétan Gardéen
   (M21)
 LOCATION:Piemontesi
-DESCRIPTION:Poule DFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFA
+DESCRIPTION:Poule DFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA025@volley83.github.io
@@ -657,8 +638,8 @@ DTEND;TZID=Europe/Paris:20270130T220000
 SUMMARY:SENIORS F · Sainte-Maxime Cogolin Volley (M21) – Volley-Ball O
  llioulais
 LOCATION:Les Bosquettes
-DESCRIPTION:Poule DFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFA
+DESCRIPTION:Poule DFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA030@volley83.github.io
@@ -667,8 +648,8 @@ DTSTART;TZID=Europe/Paris:20270213T180000
 DTEND;TZID=Europe/Paris:20270213T200000
 SUMMARY:SENIORS F · Volley-Ball Ollioulais – Le Luc Volley-Ball
 LOCATION:Piemontesi
-DESCRIPTION:Poule DFA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFA
+DESCRIPTION:Poule DFA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA002@volley83.github.io
@@ -678,8 +659,8 @@ DTEND;TZID=Europe/Paris:20261011T200000
 SUMMARY:SENIORS M · Draguignan Union Club Var VB (M21) – Volley-Ball O
  llioulais 2 (3-0)
 DESCRIPTION:Résultat : 3-0 (26:24\, 25:23\, 25:18)\nPoule DMA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMA
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA006@volley83.github.io
@@ -689,8 +670,8 @@ DTEND;TZID=Europe/Paris:20261017T200000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 2 – Union Athlétique Valet
  toise 1 (2-3)
 DESCRIPTION:Résultat : 2-3 (21:25\, 25:21\, 28:26\, 22:25\, 13:15)\nPoul
- e DMA – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/seniors/DMA
+ e DMA – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA007@volley83.github.io
@@ -701,8 +682,8 @@ SUMMARY:SENIORS M · Volley-Ball Ollioulais 2 – Volley Pradétan Gardé
  en 1 (3-1)
 LOCATION:Piemontesi
 DESCRIPTION:Résultat : 3-1 (25:17\, 21:25\, 26:24\, 25:19)\nPoule DMA 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMA
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA012@volley83.github.io
@@ -710,8 +691,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261121
 DTEND;VALUE=DATE:20261122
 SUMMARY:SENIORS M · Exempt – Volley-Ball Ollioulais 2
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA014@volley83.github.io
@@ -722,8 +703,8 @@ SUMMARY:SENIORS M · Volley-Ball Ollioulais 2 – Volley Club Méditerran
  ée 2 (3-1)
 LOCATION:Piemontesi
 DESCRIPTION:Résultat : 3-1 (25:22\, 25:21\, 24:26\, 25:18)\nPoule DMA 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMA
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA017@volley83.github.io
@@ -733,8 +714,8 @@ DTEND;TZID=Europe/Paris:20261212T203000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 2 – Draguignan Union Club V
  ar VB (M21)
 LOCATION:Piemontesi
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA021@volley83.github.io
@@ -744,8 +725,8 @@ DTEND;TZID=Europe/Paris:20270110T160000
 SUMMARY:SENIORS M · Union Athlétique Valettoise 1 – Volley-Ball Ollio
  ulais 2
 LOCATION:Santoni
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA022@volley83.github.io
@@ -755,8 +736,8 @@ DTEND;TZID=Europe/Paris:20270117T180000
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 1 – Volley-Ball Ollioula
  is 2
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA027@volley83.github.io
@@ -764,8 +745,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270130
 DTEND;VALUE=DATE:20270131
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 2 – Exempt
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA029@volley83.github.io
@@ -775,8 +756,8 @@ DTEND;TZID=Europe/Paris:20270214T170000
 SUMMARY:SENIORS M · Volley Club Méditerranée 2 – Volley-Ball Ollioul
  ais 2
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMA
+DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB002@volley83.github.io
@@ -786,8 +767,8 @@ DTEND;TZID=Europe/Paris:20261011T143000
 SUMMARY:SENIORS M · Volley Club Méditerranée 1 – Volley-Ball Ollioul
  ais 1 (3-2)
 DESCRIPTION:Résultat : 3-2 (24:26\, 25:19\, 20:25\, 25:13\, 16:14)\nPoul
- e DMB – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/seniors/DMB
+ e DMB – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB006@volley83.github.io
@@ -796,8 +777,8 @@ DTSTART;TZID=Europe/Paris:20261017T203000
 DTEND;TZID=Europe/Paris:20261017T223000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Sud Sainte-Baume Volley
   Club
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB007@volley83.github.io
@@ -808,8 +789,8 @@ SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Volley Pradétan Gardé
  en 2 (3-0)
 LOCATION:Piemontesi
 DESCRIPTION:Résultat : 3-0 (25:11\, 25:13\, 25:13)\nPoule DMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB012@volley83.github.io
@@ -820,8 +801,8 @@ SUMMARY:SENIORS M · Vidauban Volley-Ball – Volley-Ball Ollioulais 1 (1
  -3)
 LOCATION:Collège P.E Victor
 DESCRIPTION:Résultat : 1-3 (17:25\, 20:25\, 27:25\, 16:25)\nPoule DMB 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMB
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB014@volley83.github.io
@@ -829,8 +810,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Exempt
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB017@volley83.github.io
@@ -840,8 +821,8 @@ DTEND;TZID=Europe/Paris:20261212T223000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Volley Club Méditerran
  ée 1
 LOCATION:Piemontesi
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB021@volley83.github.io
@@ -851,8 +832,8 @@ DTEND;TZID=Europe/Paris:20270109T211500
 SUMMARY:SENIORS M · Sud Sainte-Baume Volley Club – Volley-Ball Ollioul
  ais 1
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB022@volley83.github.io
@@ -862,8 +843,8 @@ DTEND;TZID=Europe/Paris:20270117T120000
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 2 – Volley-Ball Ollioula
  is 1
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB027@volley83.github.io
@@ -872,8 +853,8 @@ DTSTART;TZID=Europe/Paris:20270130T180000
 DTEND;TZID=Europe/Paris:20270130T200000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Vidauban Volley-Ball
 LOCATION:Piemontesi
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB029@volley83.github.io
@@ -881,7 +862,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:SENIORS M · Exempt – Volley-Ball Ollioulais 1
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 END:VCALENDAR

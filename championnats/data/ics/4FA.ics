@@ -30,8 +30,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261015T210000
 DTEND;TZID=Europe/Paris:20261015T230000
 SUMMARY:COMPET'LIB 4X4 F · Rocbaron Club Volley-Ball – Exempt
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA002@volley83.github.io
@@ -41,8 +41,8 @@ DTEND;TZID=Europe/Paris:20261013T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 2 – Volley Pradé
  tan Gardéen 3 (3-0)
 DESCRIPTION:Résultat : 3-0 (25:17\, 25:16\, 25:14)\nPoule 4FA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/4FA
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA003@volley83.github.io
@@ -52,8 +52,8 @@ DTEND;TZID=Europe/Paris:20261013T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 1 – Six-Fours Bea
  ch Volley (0-3)
 DESCRIPTION:Résultat : 0-3 (13:25\, 7:25\, 12:25)\nPoule 4FA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/4FA
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA004@volley83.github.io
@@ -61,8 +61,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261031
 DTEND;VALUE=DATE:20261101
 SUMMARY:COMPET'LIB 4X4 F · Exempt – Volley Pradétan Gardéen 1
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA005@volley83.github.io
@@ -72,8 +72,8 @@ DTEND;TZID=Europe/Paris:20261029T230000
 SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Volley Pradétan G
  ardéen 2 (3-0)
 DESCRIPTION:Résultat : 3-0 (25:8\, 25:14\, 25:14)\nPoule 4FA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/4FA
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA006@volley83.github.io
@@ -83,8 +83,8 @@ DTEND;TZID=Europe/Paris:20261027T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 3 – Rocbaron Club
   Volley-Ball (0-3)
 DESCRIPTION:Résultat : 0-3 (18:25\, 21:25\, 16:25)\nPoule 4FA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/4FA
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA007@volley83.github.io
@@ -92,8 +92,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261103T210000
 DTEND;TZID=Europe/Paris:20261103T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 3 – Exempt
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA008@volley83.github.io
@@ -104,8 +104,8 @@ SUMMARY:COMPET'LIB 4X4 F · Rocbaron Club Volley-Ball – Six-Fours Beach
   Volley (0-3)
 LOCATION:Gymnase Gassendi
 DESCRIPTION:Résultat : 0-3 (9:25\, 12:25\, 20:25)\nPoule 4FA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/4FA
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA009@volley83.github.io
@@ -116,8 +116,8 @@ SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 1 – Volley Pradé
  tan Gardéen 2 (3-1)
 LOCATION:Guy Moquet 1
 DESCRIPTION:Résultat : 3-1 (26:28\, 25:16\, 25:11\, 25:13)\nPoule 4FA 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/competlib/4FA
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA010@volley83.github.io
@@ -125,8 +125,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261110T210000
 DTEND;TZID=Europe/Paris:20261110T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 2 – Exempt
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA011@volley83.github.io
@@ -137,8 +137,8 @@ SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 1 – Rocbaron Club
   Volley-Ball (2-3)
 LOCATION:Guy Moquet 1
 DESCRIPTION:Résultat : 2-3 (25:17\, 17:25\, 25:23\, 18:25\, 7:15)\nPoule
-  4FA – classement et résultats : https://volley83.github.io/championn
- ats/#championnats/competlib/4FA
+  4FA – classement et résultats : https://volley83.fr/championnats/#ch
+ ampionnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA012@volley83.github.io
@@ -149,8 +149,8 @@ SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Volley Pradétan G
  ardéen 3 (3-0)
 LOCATION:Complexe Sportif du Verger
 DESCRIPTION:Résultat : 3-0 (25:8\, 25:11\, 25:13)\nPoule 4FA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/4FA
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA013@volley83.github.io
@@ -158,8 +158,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261129
 SUMMARY:COMPET'LIB 4X4 F · Exempt – Six-Fours Beach Volley
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA014@volley83.github.io
@@ -170,8 +170,8 @@ SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 3 – Volley Pradé
  tan Gardéen 1 (0-3)
 LOCATION:Guy Moquet 1
 DESCRIPTION:Résultat : 0-3 (16:25\, 15:25\, 11:25)\nPoule 4FA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/4FA
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA015@volley83.github.io
@@ -182,8 +182,8 @@ SUMMARY:COMPET'LIB 4X4 F · Rocbaron Club Volley-Ball – Volley Pradéta
  n Gardéen 2 (3-0)
 LOCATION:Gymnase Gassendi
 DESCRIPTION:Résultat : 3-0 (25:19\, 25:20\, 25:23)\nPoule 4FA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/4FA
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA016@volley83.github.io
@@ -191,8 +191,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:COMPET'LIB 4X4 F · Exempt – Rocbaron Club Volley-Ball
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA017@volley83.github.io
@@ -202,8 +202,8 @@ DTEND;TZID=Europe/Paris:20261201T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 3 – Volley Pradé
  tan Gardéen 2
 LOCATION:Guy Moquet 1
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA018@volley83.github.io
@@ -213,8 +213,8 @@ DTEND;TZID=Europe/Paris:20261203T230000
 SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Volley Pradétan G
  ardéen 1
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA019@volley83.github.io
@@ -222,8 +222,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261208T210000
 DTEND;TZID=Europe/Paris:20261208T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 1 – Exempt
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA020@volley83.github.io
@@ -233,8 +233,8 @@ DTEND;TZID=Europe/Paris:20261208T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 2 – Six-Fours Bea
  ch Volley
 LOCATION:Guy Moquet 1
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA021@volley83.github.io
@@ -244,8 +244,8 @@ DTEND;TZID=Europe/Paris:20261210T230000
 SUMMARY:COMPET'LIB 4X4 F · Rocbaron Club Volley-Ball – Volley Pradéta
  n Gardéen 3
 LOCATION:Gymnase Gassendi
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA022@volley83.github.io
@@ -253,8 +253,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261219
 DTEND;VALUE=DATE:20261220
 SUMMARY:COMPET'LIB 4X4 F · Exempt – Volley Pradétan Gardéen 3
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA023@volley83.github.io
@@ -264,8 +264,8 @@ DTEND;TZID=Europe/Paris:20270104T230000
 SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Rocbaron Club Voll
  ey-Ball
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA024@volley83.github.io
@@ -275,8 +275,8 @@ DTEND;TZID=Europe/Paris:20261215T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 2 – Volley Pradé
  tan Gardéen 1
 LOCATION:Guy Moquet 1
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA025@volley83.github.io
@@ -284,8 +284,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:COMPET'LIB 4X4 F · Exempt – Volley Pradétan Gardéen 2
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA026@volley83.github.io
@@ -295,8 +295,8 @@ DTEND;TZID=Europe/Paris:20270107T230000
 SUMMARY:COMPET'LIB 4X4 F · Rocbaron Club Volley-Ball – Volley Pradéta
  n Gardéen 1
 LOCATION:Gymnase Gassendi
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA027@volley83.github.io
@@ -306,8 +306,8 @@ DTEND;TZID=Europe/Paris:20270105T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 3 – Six-Fours Bea
  ch Volley
 LOCATION:Guy Moquet 1
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA028@volley83.github.io
@@ -315,8 +315,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20270114T210000
 DTEND;TZID=Europe/Paris:20270114T230000
 SUMMARY:COMPET'LIB 4X4 F · Six-Fours Beach Volley – Exempt
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA029@volley83.github.io
@@ -326,8 +326,8 @@ DTEND;TZID=Europe/Paris:20270112T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 1 – Volley Pradé
  tan Gardéen 3
 LOCATION:Guy Moquet 1
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA030@volley83.github.io
@@ -337,7 +337,7 @@ DTEND;TZID=Europe/Paris:20270112T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 2 – Rocbaron Club
   Volley-Ball
 LOCATION:Guy Moquet 1
-DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/4FA
+DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4FA
 END:VEVENT
 END:VCALENDAR

@@ -33,8 +33,7 @@ SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 3
  (2-0)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 2-0 (15:0\, 15:5)\nPoule PFD – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /PFD
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD006@volley83.github.io
@@ -44,8 +43,7 @@ DTEND;TZID=Europe/Paris:20261107T150000
 SUMMARY:M11 F · Le Luc Volley-Ball – Vidauban Volley-Ball (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 0-2 (1:15\, 5:15)\nPoule PFD – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /PFD
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD007@volley83.github.io
@@ -56,8 +54,7 @@ SUMMARY:M11 F · Vidauban Volley-Ball – Draguignan Union Club Var VB (2
  -0)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 2-0 (15:11\, 15:8)\nPoule PFD – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /PFD
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD010@volley83.github.io
@@ -68,8 +65,7 @@ SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 1 – Vidauban Volley-Ball
  (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 0-2 (4:15\, 5:15)\nPoule PFD – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /PFD
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD011@volley83.github.io
@@ -80,8 +76,7 @@ SUMMARY:M11 F · Draguignan Union Club Var VB – Vidauban Volley-Ball (0
  -2)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 0-2 (4:15\, 11:15)\nPoule PFD – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /PFD
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD015@volley83.github.io
@@ -91,8 +86,7 @@ DTEND;TZID=Europe/Paris:20261128T153000
 SUMMARY:M11 F · Vidauban Volley-Ball – Le Luc Volley-Ball (2-0)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 2-0 (15:0\, 15:4)\nPoule PFD – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /PFD
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD018@volley83.github.io
@@ -103,8 +97,7 @@ SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 2
  (2-0)
 LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Résultat : 2-0 (15:3\, 15:4)\nPoule PFD – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /PFD
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD022@volley83.github.io
@@ -113,8 +106,8 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 1
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD026@volley83.github.io
@@ -123,8 +116,8 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Vidauban Volley-Ball
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD029@volley83.github.io
@@ -133,8 +126,8 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 3 – Vidauban Volley-Ball
 LOCATION:Les Bosquettes (Sainte-Maxime)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/PFD
+DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC002@volley83.github.io
@@ -144,8 +137,7 @@ DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Vidauban Volley-Ball 
  (0-2)
 DESCRIPTION:Résultat : 0-2 (21:25\, 7:25)\nPoule BFC – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /BFC
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC003@volley83.github.io
@@ -155,8 +147,8 @@ DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 F · Vidauban Volley-Ball – Draguignan Union Club Var VB 1 
  (1-2)
 DESCRIPTION:Résultat : 1-2 (7:25\, 25:16\, 2:15)\nPoule BFC – classeme
- nt et résultats : https://volley83.github.io/championnats/#championnats
- /jeunes/BFC
+ nt et résultats : https://volley83.fr/championnats/#championnats/jeunes
+ /BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC004@volley83.github.io
@@ -167,8 +159,8 @@ SUMMARY:M13 F · Vidauban Volley-Ball – Draguignan Union Club Var VB 2
  (1-2)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 1-2 (22:25\, 25:18\, 10:15)\nPoule BFC – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/BFC
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC006@volley83.github.io
@@ -179,8 +171,7 @@ SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Vidauban Volley-Ball
  (2-0)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 2-0 (25:18\, 25:16)\nPoule BFC – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/BFC
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC007@volley83.github.io
@@ -189,8 +180,8 @@ DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 F · Vidauban Volley-Ball – Draguignan Union Club Var VB 1
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BFC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BFC
+DESCRIPTION:Poule BFC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC009@volley83.github.io
@@ -199,8 +190,8 @@ DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Vidauban Volley-Ball
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BFC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BFC
+DESCRIPTION:Poule BFC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA001@volley83.github.io
@@ -210,8 +201,8 @@ DTEND;TZID=Europe/Paris:20261010T160000
 SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Vidauban 
  Volley-Ball (1-2)
 DESCRIPTION:Résultat : 1-2 (13:25\, 25:15\, 10:15)\nPoule BMA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/BMA
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA002@volley83.github.io
@@ -221,8 +212,8 @@ DTEND;TZID=Europe/Paris:20261010T160000
 SUMMARY:M13 M · Vidauban Volley-Ball – Volley Club Hyères / Pierrefeu
   La Londe 1 (1-2)
 DESCRIPTION:Résultat : 1-2 (19:25\, 25:19\, 7:15)\nPoule BMA – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/jeunes/BMA
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA004@volley83.github.io
@@ -233,8 +224,7 @@ SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Vidauban
  Volley-Ball (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Résultat : 2-0 (25:11\, 25:22)\nPoule BMA – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/BMA
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA005@volley83.github.io
@@ -245,8 +235,8 @@ SUMMARY:M13 M · Vidauban Volley-Ball – Volley Club Hyères / Pierrefeu
   La Londe 2 (2-1)
 LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Résultat : 2-1 (25:27\, 25:23\, 18:16)\nPoule BMA – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/BMA
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA008@volley83.github.io
@@ -256,8 +246,8 @@ DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Vidauban 
  Volley-Ball
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BMA
+DESCRIPTION:Poule BMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA009@volley83.github.io
@@ -267,8 +257,8 @@ DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 M · Vidauban Volley-Ball – Volley Club Hyères / Pierrefeu
   La Londe 1
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BMA – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BMA
+DESCRIPTION:Poule BMA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB001@volley83.github.io
@@ -277,8 +267,7 @@ DTSTART;TZID=Europe/Paris:20261010T133000
 DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M18 M · Vidauban Volley-Ball – Le Luc Volley-Ball (0-2)
 DESCRIPTION:Résultat : 0-2 (24:26\, 18:25)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB003@volley83.github.io
@@ -288,8 +277,7 @@ DTEND;TZID=Europe/Paris:20261010T153000
 SUMMARY:M18 M · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley (2
  -0)
 DESCRIPTION:Résultat : 2-0 (27:25\, 25:20)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB006@volley83.github.io
@@ -299,8 +287,8 @@ DTEND;TZID=Europe/Paris:20261107T160000
 SUMMARY:M18 M · Fréjus Var Volley – Vidauban Volley-Ball (1-2)
 LOCATION:College P.E Victor (Vidauban)
 DESCRIPTION:Résultat : 1-2 (22:25\, 26:24\, 13:15)\nPoule CMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB010@volley83.github.io
@@ -311,8 +299,7 @@ SUMMARY:M18 M · Draguignan Union Club Var VB – Vidauban Volley-Ball (2
  -0)
 LOCATION:College P.E Victor (Vidauban)
 DESCRIPTION:Résultat : 2-0 (25:14\, 26:24)\nPoule CMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/CMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB011@volley83.github.io
@@ -322,8 +309,7 @@ DTEND;TZID=Europe/Paris:20261121T140000
 SUMMARY:M18 M · Le Luc Volley-Ball – Vidauban Volley-Ball (2-0)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 2-0 (25:14\, 25:6)\nPoule CMB – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /CMB
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB013@volley83.github.io
@@ -334,8 +320,8 @@ SUMMARY:M18 M · Sainte-Maxime Cogolin Volley – Vidauban Volley-Ball (1
  -2)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 1-2 (25:20\, 19:25\, 19:21)\nPoule CMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/CMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB016@volley83.github.io
@@ -344,8 +330,8 @@ DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
 SUMMARY:M18 M · Vidauban Volley-Ball – Fréjus Var Volley
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMB
+DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB020@volley83.github.io
@@ -354,8 +340,8 @@ DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
 SUMMARY:M18 M · Vidauban Volley-Ball – Draguignan Union Club Var VB
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/CMB
+DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E002@volley83.github.io
@@ -365,8 +351,8 @@ DTEND;TZID=Europe/Paris:20261012T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Vidauban Volley-Ball – Volley Club Hyè
  res / Pierrefeu La Londe 4 (0-3)
 DESCRIPTION:Résultat : 0-3 (9:25\, 19:25\, 20:25)\nPoule M4E – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/competlib/M4E
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E004@volley83.github.io
@@ -377,8 +363,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 2 – Vidauban
  Volley-Ball (3-2)
 LOCATION:Gymnase Gassendi
 DESCRIPTION:Résultat : 3-2 (25:16\, 25:27\, 22:25\, 25:20\, 23:21)\nPoul
- e M4E – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/competlib/M4E
+ e M4E – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/competlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E005@volley83.github.io
@@ -389,8 +375,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Vidauban Volley-Ball – Six-Fours Beach
  Volley 1 (0-3)
 LOCATION:Collège P.E Victor
 DESCRIPTION:Résultat : 0-3 (7:25\, 9:25\, 9:25)\nPoule M4E – classemen
- t et résultats : https://volley83.github.io/championnats/#championnats/
- competlib/M4E
+ t et résultats : https://volley83.fr/championnats/#championnats/competl
+ ib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E008@volley83.github.io
@@ -401,8 +387,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Vidauban Volley-Ball – Rocbaron Club Vo
  lley-Ball 2 (0-3)
 LOCATION:Collège P.E Victor
 DESCRIPTION:Résultat : 0-3 (20:25\, 23:25\, 15:25)\nPoule M4E – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4E
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E010@volley83.github.io
@@ -412,8 +398,8 @@ DTEND;TZID=Europe/Paris:20261204T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
  4 – Vidauban Volley-Ball
 LOCATION:Complexe du Pas de la Garenne
-DESCRIPTION:Poule M4E – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4E
+DESCRIPTION:Poule M4E – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E011@volley83.github.io
@@ -423,8 +409,8 @@ DTEND;TZID=Europe/Paris:20261214T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 1 – Vidauban Vol
  ley-Ball
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule M4E – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4E
+DESCRIPTION:Poule M4E – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB003@volley83.github.io
@@ -434,8 +420,8 @@ DTEND;TZID=Europe/Paris:20261011T150000
 SUMMARY:SENIORS F · Volley Pradétan Gardéen – Vidauban Volley-Ball (
  3-0)
 DESCRIPTION:Résultat : 3-0 (25:17\, 25:21\, 25:19)\nPoule DFB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DFB
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB005@volley83.github.io
@@ -445,8 +431,8 @@ DTEND;TZID=Europe/Paris:20261017T190000
 SUMMARY:SENIORS F · Vidauban Volley-Ball – Union Athlétique Valettois
  e (2-3)
 DESCRIPTION:Résultat : 2-3 (21:25\, 24:26\, 25:20\, 25:17\, 3:15)\nPoule
-  DFB – classement et résultats : https://volley83.github.io/championn
- ats/#championnats/seniors/DFB
+  DFB – classement et résultats : https://volley83.fr/championnats/#ch
+ ampionnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB008@volley83.github.io
@@ -455,8 +441,8 @@ DTSTART;TZID=Europe/Paris:20261205T150000
 DTEND;TZID=Europe/Paris:20261205T170000
 SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Vidauban Volley-Ball
 LOCATION:Halle St Croix
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB012@volley83.github.io
@@ -467,18 +453,20 @@ SUMMARY:SENIORS F · Vidauban Volley-Ball – Sud Sainte-Baume Volley Clu
  b (2-3)
 LOCATION:Collège P.E Victor
 DESCRIPTION:Résultat : 2-3 (15:25\, 10:25\, 25:17\, 25:23\, 12:15)\nPoul
- e DFB – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/seniors/DFB
+ e DFB – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB013@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261129T160000
 DTEND;TZID=Europe/Paris:20261129T180000
-SUMMARY:SENIORS F · Volley Club Méditerranée – Vidauban Volley-Ball
+SUMMARY:SENIORS F · Volley Club Méditerranée – Vidauban Volley-Ball 
+ (3-0)
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Résultat : 3-0 (25:15\, 28:26\, 25:21)\nPoule DFB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB018@volley83.github.io
@@ -487,8 +475,8 @@ DTSTART;TZID=Europe/Paris:20261213T140000
 DTEND;TZID=Europe/Paris:20261213T160000
 SUMMARY:SENIORS F · Vidauban Volley-Ball – Volley Pradétan Gardéen
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB020@volley83.github.io
@@ -497,8 +485,8 @@ DTSTART;TZID=Europe/Paris:20270109T183000
 DTEND;TZID=Europe/Paris:20270109T203000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Vidauban Volley-Ball
 LOCATION:Santoni
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB023@volley83.github.io
@@ -507,8 +495,8 @@ DTSTART;TZID=Europe/Paris:20270116T170000
 DTEND;TZID=Europe/Paris:20270116T190000
 SUMMARY:SENIORS F · Vidauban Volley-Ball – Fréjus Var Volley (M21)
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB027@volley83.github.io
@@ -517,8 +505,8 @@ DTSTART;TZID=Europe/Paris:20270130T170000
 DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:SENIORS F · Sud Sainte-Baume Volley Club – Vidauban Volley-Ball
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB028@volley83.github.io
@@ -527,8 +515,8 @@ DTSTART;TZID=Europe/Paris:20270213T170000
 DTEND;TZID=Europe/Paris:20270213T190000
 SUMMARY:SENIORS F · Vidauban Volley-Ball – Volley Club Méditerranée
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB003@volley83.github.io
@@ -536,8 +524,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261010
 DTEND;VALUE=DATE:20261011
 SUMMARY:SENIORS M · Exempt – Vidauban Volley-Ball
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB005@volley83.github.io
@@ -547,8 +535,8 @@ DTEND;TZID=Europe/Paris:20261025T160000
 SUMMARY:SENIORS M · Volley Club Méditerranée 1 – Vidauban Volley-Bal
  l (3-0)
 DESCRIPTION:Résultat : 3-0 (25:18\, 25:19\, 25:20)\nPoule DMB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DMB
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB008@volley83.github.io
@@ -559,8 +547,8 @@ SUMMARY:SENIORS M · Sud Sainte-Baume Volley Club – Vidauban Volley-Bal
  l (3-1)
 LOCATION:Gymnase du College le Vigneret
 DESCRIPTION:Résultat : 3-1 (25:12\, 25:10\, 24:26\, 25:20)\nPoule DMB 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMB
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB012@volley83.github.io
@@ -571,8 +559,8 @@ SUMMARY:SENIORS M · Vidauban Volley-Ball – Volley-Ball Ollioulais 1 (1
  -3)
 LOCATION:Collège P.E Victor
 DESCRIPTION:Résultat : 1-3 (17:25\, 20:25\, 27:25\, 16:25)\nPoule DMB 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DMB
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB013@volley83.github.io
@@ -580,9 +568,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261129T110000
 DTEND;TZID=Europe/Paris:20261129T130000
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 2 – Vidauban Volley-Ball
+  (3-0)
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Résultat : 3-0 (25:22\, 25:16\, 25:23)\nPoule DMB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB018@volley83.github.io
@@ -590,8 +580,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261212
 DTEND;VALUE=DATE:20261213
 SUMMARY:SENIORS M · Vidauban Volley-Ball – Exempt
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB020@volley83.github.io
@@ -600,8 +590,8 @@ DTSTART;TZID=Europe/Paris:20270110T170000
 DTEND;TZID=Europe/Paris:20270110T190000
 SUMMARY:SENIORS M · Vidauban Volley-Ball – Volley Club Méditerranée 1
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB023@volley83.github.io
@@ -610,8 +600,8 @@ DTSTART;TZID=Europe/Paris:20270116T170000
 DTEND;TZID=Europe/Paris:20270116T190000
 SUMMARY:SENIORS M · Vidauban Volley-Ball – Sud Sainte-Baume Volley Club
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB027@volley83.github.io
@@ -620,8 +610,8 @@ DTSTART;TZID=Europe/Paris:20270130T180000
 DTEND;TZID=Europe/Paris:20270130T200000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 1 – Vidauban Volley-Ball
 LOCATION:Piemontesi
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB028@volley83.github.io
@@ -630,7 +620,7 @@ DTSTART;TZID=Europe/Paris:20270213T170000
 DTEND;TZID=Europe/Paris:20270213T190000
 SUMMARY:SENIORS M · Vidauban Volley-Ball – Volley Pradétan Gardéen 2
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DMB
+DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DMB
 END:VEVENT
 END:VCALENDAR

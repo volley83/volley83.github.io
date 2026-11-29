@@ -32,8 +32,7 @@ DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Draguignan Union Club
   Var VB 2 (2-0)
 DESCRIPTION:Résultat : 2-0 (25:19\, 25:15)\nPoule BFC – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/BFC
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC002@volley83.github.io
@@ -43,8 +42,7 @@ DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Vidauban Volley-Ball 
  (0-2)
 DESCRIPTION:Résultat : 0-2 (21:25\, 7:25)\nPoule BFC – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /BFC
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC003@volley83.github.io
@@ -54,8 +52,8 @@ DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 F · Vidauban Volley-Ball – Draguignan Union Club Var VB 1 
  (1-2)
 DESCRIPTION:Résultat : 1-2 (7:25\, 25:16\, 2:15)\nPoule BFC – classeme
- nt et résultats : https://volley83.github.io/championnats/#championnats
- /jeunes/BFC
+ nt et résultats : https://volley83.fr/championnats/#championnats/jeunes
+ /BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC004@volley83.github.io
@@ -66,8 +64,8 @@ SUMMARY:M13 F · Vidauban Volley-Ball – Draguignan Union Club Var VB 2
  (1-2)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 1-2 (22:25\, 25:18\, 10:15)\nPoule BFC – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/jeunes/BFC
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC005@volley83.github.io
@@ -78,8 +76,7 @@ SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Draguignan Union Club
   Var VB 1 (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 0-2 (13:25\, 7:25)\nPoule BFC – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /BFC
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC006@volley83.github.io
@@ -90,8 +87,7 @@ SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Vidauban Volley-Ball
  (2-0)
 LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Résultat : 2-0 (25:18\, 25:16)\nPoule BFC – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/BFC
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC007@volley83.github.io
@@ -100,8 +96,8 @@ DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 F · Vidauban Volley-Ball – Draguignan Union Club Var VB 1
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BFC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BFC
+DESCRIPTION:Poule BFC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC008@volley83.github.io
@@ -111,8 +107,8 @@ DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Draguignan Union Club
   Var VB 2
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BFC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BFC
+DESCRIPTION:Poule BFC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC009@volley83.github.io
@@ -121,7 +117,7 @@ DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Vidauban Volley-Ball
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BFC – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BFC
+DESCRIPTION:Poule BFC – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFC
 END:VEVENT
 END:VCALENDAR

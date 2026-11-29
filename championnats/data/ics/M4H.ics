@@ -30,8 +30,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261012T200000
 DTEND;TZID=Europe/Paris:20261012T220000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Méditerranée – Exempt
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H002@volley83.github.io
@@ -41,8 +41,8 @@ DTEND;TZID=Europe/Paris:20261016T231500
 SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Rocbar
  on Club Volley-Ball 3 (3-1)
 DESCRIPTION:Résultat : 3-1 (25:11\, 25:21\, 20:25\, 25:14)\nPoule M4H 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/competlib/M4H
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H003@volley83.github.io
@@ -53,8 +53,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 3 – Volley Cl
  ub Méditerranée (1-3)
 LOCATION:Gymnase Gassendi
 DESCRIPTION:Résultat : 1-3 (20:25\, 25:20\, 21:25\, 19:25)\nPoule M4H 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/competlib/M4H
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H004@volley83.github.io
@@ -62,8 +62,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261107
 DTEND;VALUE=DATE:20261108
 SUMMARY:COMPET'LIB 4X4 MIXTE · Exempt – Union Athlétique Valettoise 1
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H005@volley83.github.io
@@ -74,8 +74,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Volley
   Club Méditerranée (3-0)
 LOCATION:Santoni
 DESCRIPTION:Résultat : 3-0 (25:22\, 25:19\, 25:21)\nPoule M4H – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4H
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H006@volley83.github.io
@@ -83,8 +83,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261114
 DTEND;VALUE=DATE:20261115
 SUMMARY:COMPET'LIB 4X4 MIXTE · Exempt – Rocbaron Club Volley-Ball 3
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H007@volley83.github.io
@@ -95,8 +95,8 @@ SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Méditerranée – Rocbaron C
  lub Volley-Ball 3 (3-0)
 LOCATION:Complexe Sportif des Lices
 DESCRIPTION:Résultat : 3-0 (25:23\, 26:24\, 25:14)\nPoule M4H – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/competlib/M4H
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H008@volley83.github.io
@@ -104,8 +104,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261127T211500
 DTEND;TZID=Europe/Paris:20261127T231500
 SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Exempt
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H009@volley83.github.io
@@ -113,8 +113,8 @@ DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261205
 DTEND;VALUE=DATE:20261206
 SUMMARY:COMPET'LIB 4X4 MIXTE · Exempt – Volley Club Méditerranée
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H010@volley83.github.io
@@ -124,8 +124,8 @@ DTEND;TZID=Europe/Paris:20261203T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 3 – Union Ath
  létique Valettoise 1
 LOCATION:Gymnase Gassendi
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H011@volley83.github.io
@@ -135,8 +135,8 @@ DTEND;TZID=Europe/Paris:20261214T220000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Méditerranée – Union Athl
  étique Valettoise 1
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 BEGIN:VEVENT
 UID:M4H012@volley83.github.io
@@ -144,7 +144,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261217T210000
 DTEND;TZID=Europe/Paris:20261217T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 3 – Exempt
-DESCRIPTION:Poule M4H – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/competlib/M4H
+DESCRIPTION:Poule M4H – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/M4H
 END:VEVENT
 END:VCALENDAR

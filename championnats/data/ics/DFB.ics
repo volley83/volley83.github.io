@@ -33,8 +33,8 @@ DTEND;TZID=Europe/Paris:20261010T223000
 SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Volley Club Méditerran
  ée (3-2)
 DESCRIPTION:Résultat : 3-2 (24:26\, 26:24\, 20:25\, 25:20\, 15:5)\nPoule
-  DFB – classement et résultats : https://volley83.github.io/championn
- ats/#championnats/seniors/DFB
+  DFB – classement et résultats : https://volley83.fr/championnats/#ch
+ ampionnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB002@volley83.github.io
@@ -44,8 +44,8 @@ DTEND;TZID=Europe/Paris:20261010T223000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Sud Sainte-Baume Vo
  lley Club (3-1)
 DESCRIPTION:Résultat : 3-1 (22:25\, 25:23\, 25:19\, 25:23)\nPoule DFB 
- – classement et résultats : https://volley83.github.io/championnats/#
- championnats/seniors/DFB
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB003@volley83.github.io
@@ -55,8 +55,8 @@ DTEND;TZID=Europe/Paris:20261011T150000
 SUMMARY:SENIORS F · Volley Pradétan Gardéen – Vidauban Volley-Ball (
  3-0)
 DESCRIPTION:Résultat : 3-0 (25:17\, 25:21\, 25:19)\nPoule DFB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DFB
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB004@volley83.github.io
@@ -66,8 +66,8 @@ DTEND;TZID=Europe/Paris:20261018T200000
 SUMMARY:SENIORS F · Volley Club Méditerranée – Volley Pradétan Gard
  éen (3-2)
 DESCRIPTION:Résultat : 3-2 (25:17\, 14:25\, 25:19\, 19:25\, 15:13)\nPoul
- e DFB – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/seniors/DFB
+ e DFB – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB005@volley83.github.io
@@ -77,8 +77,8 @@ DTEND;TZID=Europe/Paris:20261017T190000
 SUMMARY:SENIORS F · Vidauban Volley-Ball – Union Athlétique Valettois
  e (2-3)
 DESCRIPTION:Résultat : 2-3 (21:25\, 24:26\, 25:20\, 25:17\, 3:15)\nPoule
-  DFB – classement et résultats : https://volley83.github.io/championn
- ats/#championnats/seniors/DFB
+  DFB – classement et résultats : https://volley83.fr/championnats/#ch
+ ampionnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB006@volley83.github.io
@@ -88,8 +88,8 @@ DTEND;TZID=Europe/Paris:20261017T190000
 SUMMARY:SENIORS F · Sud Sainte-Baume Volley Club – Fréjus Var Volley 
  (M21) (0-3)
 DESCRIPTION:Résultat : 0-3 (25:27\, 22:25\, 7:25)\nPoule DFB – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/seniors/DFB
+ ent et résultats : https://volley83.fr/championnats/#championnats/senio
+ rs/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB007@volley83.github.io
@@ -100,8 +100,8 @@ SUMMARY:SENIORS F · Sud Sainte-Baume Volley Club – Volley Club Médite
  rranée (0-3)
 LOCATION:Gymnase du College le Vigneret
 DESCRIPTION:Résultat : 0-3 (17:25\, 11:25\, 14:25)\nPoule DFB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DFB
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB008@volley83.github.io
@@ -110,8 +110,8 @@ DTSTART;TZID=Europe/Paris:20261205T150000
 DTEND;TZID=Europe/Paris:20261205T170000
 SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Vidauban Volley-Ball
 LOCATION:Halle St Croix
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB009@volley83.github.io
@@ -122,8 +122,8 @@ SUMMARY:SENIORS F · Volley Pradétan Gardéen – Union Athlétique Vale
  ttoise (0-3)
 LOCATION:Jacques Troin
 DESCRIPTION:Résultat : 0-3 (21:25\, 20:25\, 17:25)\nPoule DFB – classe
- ment et résultats : https://volley83.github.io/championnats/#championna
- ts/seniors/DFB
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB010@volley83.github.io
@@ -134,8 +134,8 @@ SUMMARY:SENIORS F · Union Athlétique Valettoise – Volley Club Médite
  rranée (0-3)
 LOCATION:Santoni
 DESCRIPTION:Résultat : 0-3 (22:25\, 8:25\, 13:25)\nPoule DFB – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/seniors/DFB
+ ent et résultats : https://volley83.fr/championnats/#championnats/senio
+ rs/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB011@volley83.github.io
@@ -146,8 +146,8 @@ SUMMARY:SENIORS F · Volley Pradétan Gardéen – Fréjus Var Volley (M2
  1) (0-3)
 LOCATION:Jacques Troin
 DESCRIPTION:Résultat : 0-3 (17:25\, 14:25\, 9:25)\nPoule DFB – classem
- ent et résultats : https://volley83.github.io/championnats/#championnat
- s/seniors/DFB
+ ent et résultats : https://volley83.fr/championnats/#championnats/senio
+ rs/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB012@volley83.github.io
@@ -158,18 +158,20 @@ SUMMARY:SENIORS F · Vidauban Volley-Ball – Sud Sainte-Baume Volley Clu
  b (2-3)
 LOCATION:Collège P.E Victor
 DESCRIPTION:Résultat : 2-3 (15:25\, 10:25\, 25:17\, 25:23\, 12:15)\nPoul
- e DFB – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/seniors/DFB
+ e DFB – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB013@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261129T160000
 DTEND;TZID=Europe/Paris:20261129T180000
-SUMMARY:SENIORS F · Volley Club Méditerranée – Vidauban Volley-Ball
+SUMMARY:SENIORS F · Volley Club Méditerranée – Vidauban Volley-Ball 
+ (3-0)
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Résultat : 3-0 (25:15\, 28:26\, 25:21)\nPoule DFB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB014@volley83.github.io
@@ -179,8 +181,8 @@ DTEND;TZID=Europe/Paris:20261205T190000
 SUMMARY:SENIORS F · Sud Sainte-Baume Volley Club – Volley Pradétan Ga
  rdéen
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB015@volley83.github.io
@@ -191,8 +193,8 @@ SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Union Athlétique Valet
  toise (3-2)
 LOCATION:Pierre Clère
 DESCRIPTION:Résultat : 3-2 (23:25\, 25:19\, 23:25\, 25:12\, 15:10)\nPoul
- e DFB – classement et résultats : https://volley83.github.io/champion
- nats/#championnats/seniors/DFB
+ e DFB – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB016@volley83.github.io
@@ -202,8 +204,8 @@ DTEND;TZID=Europe/Paris:20261213T200000
 SUMMARY:SENIORS F · Volley Club Méditerranée – Fréjus Var Volley (M
  21)
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB017@volley83.github.io
@@ -213,8 +215,8 @@ DTEND;TZID=Europe/Paris:20261212T190000
 SUMMARY:SENIORS F · Sud Sainte-Baume Volley Club – Union Athlétique V
  alettoise
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB018@volley83.github.io
@@ -223,8 +225,8 @@ DTSTART;TZID=Europe/Paris:20261213T140000
 DTEND;TZID=Europe/Paris:20261213T160000
 SUMMARY:SENIORS F · Vidauban Volley-Ball – Volley Pradétan Gardéen
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB019@volley83.github.io
@@ -234,8 +236,8 @@ DTEND;TZID=Europe/Paris:20270110T180000
 SUMMARY:SENIORS F · Volley Pradétan Gardéen – Volley Club Méditerra
  née
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB020@volley83.github.io
@@ -244,8 +246,8 @@ DTSTART;TZID=Europe/Paris:20270109T183000
 DTEND;TZID=Europe/Paris:20270109T203000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Vidauban Volley-Ball
 LOCATION:Santoni
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB021@volley83.github.io
@@ -255,8 +257,8 @@ DTEND;TZID=Europe/Paris:20270109T223000
 SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Sud Sainte-Baume Volley
   Club
 LOCATION:Halle St Croix
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB022@volley83.github.io
@@ -266,8 +268,8 @@ DTEND;TZID=Europe/Paris:20270117T180000
 SUMMARY:SENIORS F · Volley Club Méditerranée – Sud Sainte-Baume Voll
  ey Club
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB023@volley83.github.io
@@ -276,8 +278,8 @@ DTSTART;TZID=Europe/Paris:20270116T170000
 DTEND;TZID=Europe/Paris:20270116T190000
 SUMMARY:SENIORS F · Vidauban Volley-Ball – Fréjus Var Volley (M21)
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB024@volley83.github.io
@@ -287,8 +289,8 @@ DTEND;TZID=Europe/Paris:20270116T203000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Volley Pradétan Ga
  rdéen
 LOCATION:Santoni
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB025@volley83.github.io
@@ -298,8 +300,8 @@ DTEND;TZID=Europe/Paris:20270131T180000
 SUMMARY:SENIORS F · Volley Club Méditerranée – Union Athlétique Val
  ettoise
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB026@volley83.github.io
@@ -309,8 +311,8 @@ DTEND;TZID=Europe/Paris:20270130T223000
 SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Volley Pradétan Gardé
  en
 LOCATION:Pierre Clere
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB027@volley83.github.io
@@ -319,8 +321,8 @@ DTSTART;TZID=Europe/Paris:20270130T170000
 DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:SENIORS F · Sud Sainte-Baume Volley Club – Vidauban Volley-Ball
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB028@volley83.github.io
@@ -329,8 +331,8 @@ DTSTART;TZID=Europe/Paris:20270213T170000
 DTEND;TZID=Europe/Paris:20270213T190000
 SUMMARY:SENIORS F · Vidauban Volley-Ball – Volley Club Méditerranée
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB029@volley83.github.io
@@ -340,8 +342,8 @@ DTEND;TZID=Europe/Paris:20270214T130000
 SUMMARY:SENIORS F · Volley Pradétan Gardéen – Sud Sainte-Baume Volle
  y Club
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB030@volley83.github.io
@@ -351,7 +353,7 @@ DTEND;TZID=Europe/Paris:20270213T203000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Fréjus Var Volley 
  (M21)
 LOCATION:Santoni
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/seniors/DFB
+DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/seniors/DFB
 END:VEVENT
 END:VCALENDAR

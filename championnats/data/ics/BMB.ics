@@ -32,8 +32,7 @@ DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 M · Fréjus Var Volley 1 – Draguignan Union Club Var VB (0
  -2)
 DESCRIPTION:Résultat : 0-2 (9:25\, 16:25)\nPoule BMB – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /BMB
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB002@volley83.github.io
@@ -43,8 +42,7 @@ DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 M · Draguignan Union Club Var VB – Fréjus Var Volley 2 (2
  -0)
 DESCRIPTION:Résultat : 2-0 (25:13\, 25:8)\nPoule BMB – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /BMB
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB003@volley83.github.io
@@ -53,8 +51,7 @@ DTSTART;TZID=Europe/Paris:20261011T093000
 DTEND;TZID=Europe/Paris:20261011T113000
 SUMMARY:M13 M · Fréjus Var Volley 2 – Fréjus Var Volley 1 (0-2)
 DESCRIPTION:Résultat : 0-2 (21:25\, 8:25)\nPoule BMB – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /BMB
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB004@volley83.github.io
@@ -65,8 +62,7 @@ SUMMARY:M13 M · Fréjus Var Volley 2 – Draguignan Union Club Var VB (0
  -2)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 0-2 (3:25\, 12:25)\nPoule BMB – classement et r
- ésultats : https://volley83.github.io/championnats/#championnats/jeunes
- /BMB
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB005@volley83.github.io
@@ -77,8 +73,7 @@ SUMMARY:M13 M · Draguignan Union Club Var VB – Fréjus Var Volley 1 (2
  -0)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 2-0 (25:19\, 25:16)\nPoule BMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/BMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB006@volley83.github.io
@@ -88,8 +83,7 @@ DTEND;TZID=Europe/Paris:20261122T120000
 SUMMARY:M13 M · Fréjus Var Volley 1 – Fréjus Var Volley 2 (2-0)
 LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Résultat : 2-0 (25:10\, 25:21)\nPoule BMB – classement et 
- résultats : https://volley83.github.io/championnats/#championnats/jeune
- s/BMB
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB007@volley83.github.io
@@ -98,8 +92,8 @@ DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 M · Fréjus Var Volley 2 – Fréjus Var Volley 1
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule BMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BMB
+DESCRIPTION:Poule BMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB008@volley83.github.io
@@ -108,8 +102,8 @@ DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 M · Fréjus Var Volley 1 – Draguignan Union Club Var VB
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule BMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BMB
+DESCRIPTION:Poule BMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB009@volley83.github.io
@@ -118,7 +112,7 @@ DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 M · Draguignan Union Club Var VB – Fréjus Var Volley 2
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule BMB – classement et résultats : https://volley83.git
- hub.io/championnats/#championnats/jeunes/BMB
+DESCRIPTION:Poule BMB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BMB
 END:VEVENT
 END:VCALENDAR
