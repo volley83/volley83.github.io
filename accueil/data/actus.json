@@ -1,14 +1,6 @@
 {
  "posts": [
   {
-   "page": "comite",
-   "id": "555416511265788_1862305595250907",
-   "date": "2026-11-25T12:31:53+0000",
-   "texte": "Photos de la publication de Tournoi International Poussins / Poussines Volley-Ball",
-   "lien": "https://www.facebook.com/1846973570117443/posts/1862305595250907",
-   "image": "data/img/7c8b8cb5f22de25b.jpg"
-  },
-  {
    "page": "tip",
    "id": "153504378165081_1670784784847409",
    "date": "2026-11-25T12:30:09+0000",
@@ -119,6 +111,14 @@
    "texte": "CHANGEMENT DE DATE‼️‼️‼️\n29-31 OCT INSCRIPTIONS OUVERT : VOLLEY83@GMAIL.COM \nPOUR TUTES NIVEAU 🏐",
    "lien": "https://www.facebook.com/1751303376998589/posts/1701253702003557",
    "image": "data/img/d0ee76332a2bbf09.jpg"
+  },
+  {
+   "page": "beach",
+   "id": "223787071420252_1681768070618787",
+   "date": "2026-09-12T08:50:29+0000",
+   "texte": "Tournoi Final du Beach Var Tour 2026 pour les M18 Masculin aujourd'hui à Sollies-Pont 🏐👍🏐\n\nDommage pour les équipes filles, avec 4 annulations au milieu de la nuit, et une équipe qui découvre en arrivant qu'elle n'a plus d'adversaires... \n\nUne belle journée de Beach pour les garçons sur le super site de Sollies-Pont !",
+   "lien": "https://www.facebook.com/1751303376998589/posts/1681768070618787",
+   "image": "data/img/1890ceee6e856bde.jpg"
   }
  ]
 }
