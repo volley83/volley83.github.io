@@ -81,6 +81,8 @@ def publications(cle, jeton):
         if not p.get('permalink_url'):
             continue
         texte_pj, img_pj = piece_jointe(p)
+        if not p.get('message') and texte_pj.startswith(('Photos de la publication de', 'Publication de')):
+            continue   # simple partage d'une autre page (déjà affichée par sa propre page) : on évite le doublon
         texte = (p.get('message') or '').strip() or texte_pj
         img = p.get('full_picture') or img_pj
         if not (texte or img):
