@@ -28,7 +28,7 @@ CLUBS = {   # code : nom affiché (même liste que l'admin des compétitions OPE
     'RCVB': 'Rocbaron Club Volley-Ball', 'SFBV': 'Six-Fours Beach Volley', 'VCSM': 'Volley Club de Saint-Maximin',
 }
 NOM_FFVB = {'RCVB': 'ROCBARON CLUB VOLLEY-BALL - RCVB'}   # quand la FFvolley écrit le nom autrement
-UA = 'Mozilla/5.0 (compatible; Comite-Var-Volley/1.0; +https://volley83.github.io/championnats/)'
+UA = 'Mozilla/5.0 (compatible; Comite-Var-Volley/1.0; +https://volley83.fr/championnats/)'
 
 
 def lire(url, local=None):
@@ -271,7 +271,7 @@ def match_evt(cat, p, m):
         desc = f"Résultat : {m['sd']}-{m['se']} ({m.get('sets', '')})"
     else:
         desc = ''
-    desc = (desc + '\n' if desc else '') + f"Poule {p['code']} – classement et résultats : https://volley83.github.io/championnats/#championnats/{p.get('groupe', 'jeunes')}/{p['code']}"
+    desc = (desc + '\n' if desc else '') + f"Poule {p['code']} – classement et résultats : https://volley83.fr/championnats/#championnats/{p.get('groupe', 'jeunes')}/{p['code']}"
     return evenement(m['code'], m['date'], m.get('heure'), titre, lieu_joli(m.get('lieu') or ''), desc)
 
 
@@ -294,7 +294,7 @@ def open_evts():
         nom = 'Tournoi final' if c.get('famille') == 'open' and t['numero'] == dernier else f"Tournoi {t['numero']}"
         lieu = ', '.join(x for x in (t.get('lieu'), t.get('ville')) if x)
         rub = 'open' if c.get('famille') == 'open' else '4x4'
-        desc = f"https://volley83.github.io/championnats/#{rub}/{t['competition']}"
+        desc = f"https://volley83.fr/championnats/#{rub}/{t['competition']}"
         if t.get('date_limite'):
             desc = f"Inscriptions jusqu'au {t['date_limite'][8:10]}/{t['date_limite'][5:7]} à {t.get('heure_limite') or '12:00'}\n" + desc
         par_comp.setdefault(t['competition'], []).append(evenement(f"chp-{t['id']}", t['date'], t.get('heure'), f"{c.get('nom', '')} · {nom}", lieu, desc, 4))

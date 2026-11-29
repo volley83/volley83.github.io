@@ -368,7 +368,8 @@
 // ======================== CONFIG ========================
 const SUPABASE_URL = 'https://nssdhgpvkdbgdewsnlgl.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GeMMc45mQbDOq-ZkU5vXZw_lYJe9KXf';
-const SITE_URL = 'https://volley83.github.io/championnats/';
+const SITE_URL = 'https://volley83.fr/championnats/';
+const ESPACE_CLUB = 'https://volley83.fr/espace-club/';
 const SEXES_OPEN = ['Filles', 'Garçons', 'Mixte'];
 const REGLES_NIVEAUX = {
   O11: [
@@ -493,7 +494,7 @@ function reglementsCat(titre) {   // championnats fédéraux : règlements selon
 }
 const reglBtnsCat = titre => reglementsCat(titre).map(([h, l]) => `<a class="btn ghost sm agenda-b" href="${h}" target="_blank" rel="noopener">📄 ${l}</a>`).join(' ');
 const reglBtn = k => REGLEMENTS[k] ? `<a class="btn ghost sm agenda-b" href="${REGLEMENTS[k]}" target="_blank" rel="noopener">📄 Règlement</a>` : '';
-const ICS_BASE = 'volley83.github.io/championnats/data/ics/';
+const ICS_BASE = 'volley83.fr/championnats/data/ics/';
 function agendaBtn(choix) {   // choix = [[fichier, libellé], …]
   return `<button type="button" class="btn ghost sm agenda-b" data-agenda='${esc(JSON.stringify(choix))}'>📅 Ajouter à mon agenda</button>`;
 }
@@ -788,7 +789,7 @@ function render4x4(code) {
     <div class="k">Championnats départementaux · Saison 2026-2027</div>
     <h1>Championnats OPEN – M15 et M18 4x4</h1>
     <p>Des tournois tout au long de la saison, filles et garçons. Le classement général est mis à jour après chaque tournoi.</p>
-    <div class="btnrow"><a class="btn accent" href="#inscription">Inscrire une équipe</a><a class="btn ghost" href="#club">🔑 Espace club recevant</a></div>
+    <div class="btnrow"><a class="btn accent" href="#inscription">Inscrire une équipe</a><a class="btn ghost" href="/espace-club/">🔑 Espace club</a></div>
   </div></div>
   <main class="wrap stack">
     ${weekendHTML()}
@@ -1110,7 +1111,10 @@ function renderClub() {
   $('app').innerHTML = `
   <div class="hero"><div class="wrap"><div class="k">Club recevant</div><h1>Espace du club recevant</h1>
     <p>Pour le club qui reçoit un tournoi : liste des équipes inscrites, documents à imprimer et, en M15 / M18 4x4, saisie du classement final envoyé au Comité, qui le valide.</p></div></div>
-  <main class="wrap"><form class="card form" id="orga-login">
+  <main class="wrap"><div class="card" style="margin-bottom:16px"><h2>Connectez-vous à votre espace club</h2>
+    <p class="muted" style="margin-top:6px">Avec votre n° de club et votre mot de passe, vous retrouvez tous les tournois que vous organisez, sans code.</p>
+    <div class="btnrow"><a class="btn primary" href="/espace-club/">🔑 Espace club</a></div></div>
+    <form class="card form" id="orga-login"><p class="small muted" style="margin-bottom:10px">Vous avez reçu un code de tournoi ? Vous pouvez encore l'utiliser ici.</p>
     <div class="field"><label for="o-t">Tournoi</label><select id="o-t" required>${list.map(t => `<option value="${t.id}" ${near && near.id === t.id ? 'selected' : ''}>${esc(comp(t.competition).nom)} · Tournoi ${t.numero} · ${esc(fmtD(t.date, true, false))}</option>`).join('')}</select></div>
     <div class="field" style="margin-top:14px"><label for="o-code">Code du tournoi</label><input id="o-code" required autocomplete="off" placeholder="Communiqué par le Comité"></div>
     <div id="o-err" class="msg err" hidden style="margin-top:12px"></div>
@@ -1376,7 +1380,7 @@ function adminTournois() {
   const c = aComp(ACOMP), ts = A.tournois.filter(t => t.competition === ACOMP).sort((a, b) => a.numero - b.numero);
   $('a-body').innerHTML = `<div class="stack">
     <div class="tabs">${A.competitions.map(x => `<button class="tab ${kind(x)} ${x.code === ACOMP ? 'on' : ''}" data-c="${x.code}"><span class="sw ${kind(x)}"></span>${esc(x.nom)}</button>`).join('')}</div>
-    <p class="small muted">Les modifications sont enregistrées dès que vous quittez un champ. Inscriptions « Auto » : ouvertes 6 semaines avant le tournoi, jusqu'au jeudi précédent à 12 h (la date limite se recalcule quand vous changez la date du tournoi). Le code est à donner au club recevant (bouton « ✉ Envoyer le code ») : avec lui, le club accède à l'espace club, <a href="${SITE_URL}#club" target="_blank">${SITE_URL}#club</a>, pour voir les inscrits, télécharger les documents du tournoi${c.famille === '4x4' ? ' et saisir le classement' : ''}.</p>
+    <p class="small muted">Les modifications sont enregistrées dès que vous quittez un champ. Inscriptions « Auto » : ouvertes 6 semaines avant le tournoi, jusqu'au jeudi précédent à 12 h (la date limite se recalcule quand vous changez la date du tournoi). Le club recevant retrouve ses tournois dans son <a href="/espace-club/" target="_blank">espace club</a> (n° de club + mot de passe) : inscrits, documents du tournoi${c.famille === '4x4' ? ' et saisie du classement' : ''}. Le bouton « ✉ Mail au club recevant » lui envoie les informations du tournoi. Le code reste un accès de secours, sans connexion.</p>
     <div class="tlist">${ts.map(t => `<div class="trow" data-id="${t.id}">
       <div class="tr-l">
         <label class="tf" style="width:64px"><span>N°</span><input data-f="numero" type="number" value="${t.numero}"></label>
@@ -1391,7 +1395,7 @@ function adminTournois() {
         <label class="tf" style="width:78px"><span>Heure lim.</span><input data-f="heure_limite" value="${esc(t.heure_limite || '')}"></label>
         <label class="tf" style="width:170px"><span>Inscriptions <b class="${t.ouvert ? 'ok' : 'muted'}">${t.ouvert ? '● ouvertes' : 'closes'}</b></span><select data-f="inscriptions">${[['auto', 'Auto'], ['ouvertes', 'Forcer ouvertes'], ['fermees', 'Fermées']].map(([v, l]) => `<option value="${v}" ${t.inscriptions === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
         <label class="tf" style="width:220px"><span>Code club recevant</span><span class="tf-in"><input data-f="code_orga" class="code" value="${esc(t.code_orga || '')}"><button type="button" class="linkbtn" data-gen>Générer</button></span></label>
-        ${t.code_orga ? `<div class="tf" style="padding-bottom:6px"><button type="button" class="btn ghost sm" data-mail title="Ouvre un brouillon Gmail pour le club recevant, avec le code et les explications">✉ Envoyer le code</button></div>` : ''}
+        ${t.code_orga ? `<div class="tf" style="padding-bottom:6px"><button type="button" class="btn ghost sm" data-mail title="Ouvre un brouillon Gmail pour le club recevant, avec les informations du tournoi et le lien de son espace club">✉ Mail au club recevant</button></div>` : ''}
         <div class="tf tf-end">${['ouvert', 'annule'].includes(t.statut) ? `<label class="tf-chk"><input type="checkbox" data-annule ${t.statut === 'annule' ? 'checked' : ''}> Annulé</label>` : '<span class="small muted">' + (t.statut === 'valide' ? 'Joué' : 'Classement saisi') + '</span>'}<button type="button" class="linkbtn red" data-del>Supprimer</button></div>
       </div></div>`).join('') || '<div class="card muted">Aucun tournoi pour le moment.</div>'}</div>
     <div><button class="btn ghost" id="a-add">+ Ajouter un tournoi</button></div>
@@ -1943,9 +1947,9 @@ Les poules ont été constituées en serpentin d'après le classement général 
 ${milieu.trim()}
 
 Pour le club recevant (${orga}) :
-En vous connectant à l'espace club organisateurs sur le nouveau site des championnats (${SITE_URL}#club), vous pouvez télécharger les feuilles de poule et de composition d'équipes. Vous allez recevoir vos identifiants dans un mail séparé.
+En vous connectant à votre espace club (${ESPACE_CLUB}, avec votre n° de club et votre mot de passe), vous pouvez télécharger les feuilles de poule et de composition d'équipes.
 Après le tournoi :
-${q4 ? '* Vous connecter à l\'espace club organisateurs pour saisir le classement\n' : ''}* Envoyer par mail (${MAIL_COMITE}) la fiche de composition des équipes
+${q4 ? '* Vous connecter à votre espace club pour saisir le classement\n' : ''}* Envoyer par mail (${MAIL_COMITE}) la fiche de composition des équipes
 ${q4 ? `
 Pour tous :
 Le classement sera mis à jour très rapidement grâce à ce nouveau système, et n'apparaîtra que sur la nouvelle page (${SITE_URL}#4x4), plus sur le serveur FF Volley.
@@ -1966,15 +1970,14 @@ async function mailCodeOrga(t, c) {
   const insc = [...new Set(A.inscriptions.filter(i => i.club === t.organisateur && tsC.includes(i.tournoi_id) && i.contact_email).map(i => i.contact_email.trim()))];
   const to = (t.organisateur && mails[t.organisateur]) || insc.join(',');
   const quand = fmtD(t.date, true, false) + (t.heure ? ' à ' + fmtH(t.heure) : '');
-  const sujet = `${c.nom} – Tournoi ${t.numero} du ${fmtD(t.date, true, false)} : votre code club recevant`;
+  const sujet = `${c.nom} – Tournoi ${t.numero} du ${fmtD(t.date, true, false)} : informations club recevant`;
   const corps = `Bonjour,\n\n`
     + `Vous recevez le tournoi ${t.numero} de ${c.nom}, le ${quand}${t.lieu ? ', ' + lieuTxt(t) : ''}. Merci pour votre accueil !\n\n`
-    + `Votre code club recevant : ${t.code_orga}\n\n`
-    + `Avec ce code, connectez-vous à l'espace club (choisissez le tournoi, puis saisissez le code) :\n${SITE_URL}#club\n\n`
-    + `Vous y trouverez :\n`
+    + `Connectez-vous à votre espace club avec votre n° de club et votre mot de passe :\n${ESPACE_CLUB}\n\n`
+    + `Dans la rubrique « Tournois que vous organisez », ce tournoi vous donne accès à :\n`
     + `- la liste des équipes inscrites et les contacts des clubs (inscriptions closes le jeudi précédant le tournoi à 12 h) ;\n`
     + `- les documents à imprimer pour le tournoi : feuille de composition des équipes, feuilles de poule (de 3 à 6 équipes) et règlement.\n\n`
-    + (c.famille === '4x4' ? `Après le tournoi, reconnectez-vous avec le même code pour saisir le classement final et l'envoyer au Comité, qui le validera avant sa publication.\n\n` : '')
+    + (c.famille === '4x4' ? `Après le tournoi, reconnectez-vous à votre espace club pour saisir le classement final et l'envoyer au Comité, qui le validera avant sa publication.\n\n` : '')
     + `N'oubliez pas d'envoyer la feuille de composition des équipes, remplie, par mail au Comité : ${MAIL_COMITE}\n\n`
     + `Sportivement,\n\nClément ROBEAU\nComité du Var de Volley-Ball`;
   await gmailMisEnForme({ to, su: sujet, body: corps });

@@ -261,7 +261,7 @@ function vueBord() {
   ${blocAVenir(R)}
   ${GROUPES.map(g => `<h2 class="sec">${esc(g.titre)}</h2><div class="tiles">${g.items.map(i =>
     `<a class="tile ${g.ext ? 'ext' : ''}" href="${i.href}"${g.ext ? ' target="_blank" rel="noopener"' : ''}><span class="ic" aria-hidden="true">${i.ic}</span><span><b>${esc(i.nom)}${g.ext ? ' ↗' : ''}</b><span class="s">${esc(i.txt)}</span></span></a>`).join('')}</div>`).join('')}
-  <p class="small muted" style="margin-top:26px">La page des vérificateurs (<a href="../ris/">volley83.github.io/ris</a>) fonctionne avec leurs codes personnels, pas avec le mot de passe du Comité. Les codes se gèrent dans Facturation › RIS.</p>`;
+  <p class="small muted" style="margin-top:26px">La page des vérificateurs (<a href="../ris/">volley83.fr/ris</a>) fonctionne avec leurs codes personnels, pas avec le mot de passe du Comité. Les codes se gèrent dans Facturation › RIS.</p>`;
 }
 async function actualiser(btn) {
   btn.disabled = true;
