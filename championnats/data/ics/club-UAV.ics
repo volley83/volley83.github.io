@@ -575,10 +575,12 @@ UID:DMC006@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261129T163000
 DTEND;TZID=Europe/Paris:20261129T183000
-SUMMARY:SENIORS M · Fréjus Var Volley – Union Athlétique Valettoise 2
+SUMMARY:SENIORS M · Fréjus Var Volley – Union Athlétique Valettoise 
+ 2 (3-1)
 LOCATION:Halle St Croix
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DMC
+DESCRIPTION:Résultat : 3-1 (25:20\, 22:25\, 25:22\, 25:19)\nPoule DMC 
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC007@volley83.github.io
