@@ -338,7 +338,8 @@ begin
     'mails', jsonb_build_object(
        'en_attente', (select count(*) from mail_file where envoye_le is null and essais < 5),
        'en_erreur', (select count(*) from mail_file where envoye_le is null and essais >= 5),
-       'dernier_envoi', (select max(envoye_le) from mail_file)));
+       'dernier_envoi', (select max(envoye_le) from mail_file),
+       'plus_ancien', (select min(cree_le) from mail_file where envoye_le is null and essais < 5)));
 end $$;
 
 create or replace function mod_admin_demander(pwd text, p_demandeur text, p jsonb) returns bigint

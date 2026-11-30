@@ -573,7 +573,8 @@ async function vueDemandesComite(msg) {
   const enCours = ds.filter(d => d.statut === 'attente' && !aDecider.includes(d));
   const aSaisir = ds.filter(d => d.statut === 'acceptee' && !d.ffvb_fait);
   const finies = ds.filter(d => !aDecider.includes(d) && !enCours.includes(d) && !aSaisir.includes(d)).reverse();
-  const m = MODA.mails || {}, vieux = m.en_attente && (!m.dernier_envoi || Date.now() - new Date(m.dernier_envoi) > 30 * 60e3);
+  // alerte seulement si un mail attend depuis plus de 15 min (le script Google passe toutes les 5 min)
+  const m = MODA.mails || {}, vieux = !!m.en_attente && (m.plus_ancien ? Date.now() - new Date(m.plus_ancien) > 15 * 60e3 : !!m.dernier_envoi && Date.now() - new Date(m.dernier_envoi) > 30 * 60e3);
   const tags = d => [d.hors_delai && '<span class="badge b-bad">Hors délai (J-10)</span>', d.report && '<span class="badge b-bad">Report</span>', d.penalites && `<span class="badge b-no">Au RIS : ${esc(d.penalites)}</span>`].filter(Boolean).join(' ');
   const actions = d => {
     const surFF = dejaSurFFVB(d), manq = d.reponses.filter(r => !r.reponse).length;
@@ -591,7 +592,7 @@ async function vueDemandesComite(msg) {
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     <div class="card"><div class="row" style="justify-content:space-between"><div><h2>Demandes de modification</h2><p class="small muted">Tournois des championnats jeunes M11 à M18. Les clubs demandent et répondent dans leur espace club ; tu décides, puis tu reportes la modification sur le site FF Volley.</p></div>
       <button class="btn ghost" id="mc-new">＋ Nouvelle demande</button></div><div id="mc-form"></div>
-      <div class="small ${vieux || m.en_erreur ? '' : 'muted'}" style="${vieux || m.en_erreur ? 'color:var(--bad)' : ''}">Mails automatiques (Gmail du Comité) : ${m.en_attente ? pl(m.en_attente, 'mail en attente d\'envoi', 'mails en attente d\'envoi') : 'aucun en attente'}${m.dernier_envoi ? ' · dernier envoi le ' + esc(new Date(m.dernier_envoi).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) : ' · aucun mail envoyé pour l\'instant'}${vieux ? ' · le script Google d\'envoi n\'est pas installé ou ne tourne pas' : ''}${m.en_erreur ? ` · <b>${m.en_erreur} en erreur</b> <button class="linkbtn" id="mc-retry">Réessayer</button>` : ''}</div></div>
+      <div class="small ${vieux || m.en_erreur ? '' : 'muted'}" style="${vieux || m.en_erreur ? 'color:var(--bad)' : ''}">Mails automatiques (Gmail du Comité) : ${m.en_attente ? pl(m.en_attente, 'mail en attente d\'envoi', 'mails en attente d\'envoi') + (vieux ? '' : ' (envoi dans les 5 minutes)') : 'aucun en attente'}${m.dernier_envoi ? ' · dernier envoi le ' + esc(new Date(m.dernier_envoi).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) : ' · aucun mail envoyé pour l\'instant'}${vieux ? ' · le script Google d\'envoi n\'est pas installé ou ne tourne pas' : ''}${m.en_erreur ? ` · <b>${m.en_erreur} en erreur</b> <button class="linkbtn" id="mc-retry">Réessayer</button>` : ''}</div></div>
     ${liste('À décider', aDecider, 'Rien à décider pour le moment.', true)}
     ${liste('Acceptées : à saisir sur le site FF Volley', aSaisir, 'Tout est à jour sur le site FF Volley.', true)}
     ${liste('En attente des réponses des clubs', enCours, 'Aucune demande en attente.')}
