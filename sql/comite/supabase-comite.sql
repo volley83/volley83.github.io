@@ -59,6 +59,14 @@ begin
     r := r || jsonb_build_object('fiches_clubs', (select count(*) from clb_clubs where proposition is not null and actif));
   exception when others then null; end;
 
+  -- Demandes de modification des tournois jeunes : à décider (tous les clubs ont répondu, ou un refus) + acceptées à saisir sur le site FF Volley
+  begin
+    r := r || jsonb_build_object('modifications', (select count(*) from mod_demandes d
+      where (d.statut = 'acceptee' and not d.ffvb_fait)
+         or (d.statut = 'attente' and (exists (select 1 from mod_reponses x where x.demande_id = d.id and x.reponse = 'refuse')
+              or not exists (select 1 from unnest(d.clubs) c where not exists (select 1 from mod_reponses x where x.demande_id = d.id and x.club = c))))));
+  exception when others then null; end;
+
   -- Classements OPEN / 4x4 saisis par le club recevant, à valider
   begin
     r := r || jsonb_build_object('classements', (select count(*) from chp_tournois where statut = 'saisi'));

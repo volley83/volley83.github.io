@@ -78,6 +78,17 @@
   }
   .solde { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 12px 14px; border-radius: 10px; background: #F4F6FA; }
   .solde b { font-size: 18px; color: var(--navy); }
+  .dm { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .dm.hot { border-color: #E7C65A; background: #FFFCF0; }
+  .dm .t { font-weight: 700; color: var(--navy); }
+  .dm .chg { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 14px; }
+  .dm .chg span:nth-child(odd) { color: var(--muted); font-weight: 600; }
+  .dm .rep { display: flex; flex-wrap: wrap; gap: 6px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+  textarea { font-family: inherit; font-size: 15px; color: var(--text); border: 1px solid #C9D2E2; border-radius: 10px; padding: 10px 12px; width: 100%; min-height: 80px; }
+  .tabsC { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabsC a { padding: 8px 14px; border-radius: 10px; border: 1px solid #C9D2E2; background: #fff; font-weight: 700; text-decoration: none; color: var(--text); }
+  .tabsC a.on { background: var(--navy); color: #fff; border-color: var(--navy); }
   footer { border-top: 1px solid var(--line); background: #fff; }
   footer .wrap { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; font-size: 13px; color: var(--muted); }
 </style>
@@ -121,7 +132,7 @@ const JETON = {
    1. CONNEXION DU CLUB
    ===================================================================== */
 function vueConnexion(err) {
-  $('app').innerHTML = `<div><h1>Espace club</h1><p class="muted" style="margin-top:6px;max-width:640px">Réservé aux clubs du Var : les tournois que vous organisez, vos factures du Comité, la fiche de votre club dans l'annuaire, et bientôt les demandes de modification de rencontres.</p></div>
+  $('app').innerHTML = `<div><h1>Espace club</h1><p class="muted" style="margin-top:6px;max-width:640px">Réservé aux clubs du Var : les demandes de modification des tournois jeunes, les tournois que vous organisez, vos factures du Comité et la fiche de votre club dans l'annuaire.</p></div>
     <form class="card" id="lg" style="max-width:460px">
       <div class="field"><label for="num">N° de club</label><input id="num" inputmode="numeric" autocomplete="username" placeholder="Ex. : 0839914" required></div>
       <div class="field"><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required></div>
@@ -186,6 +197,11 @@ async function vueClub(msg) {
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     ${CLUB.compte && !CLUB.compte.mdp_change_le ? `<div class="msg info">Vous utilisez le mot de passe envoyé par le Comité. Vous pouvez le remplacer par le vôtre en bas de cette page.</div>` : ''}
 
+    <section class="card" id="modifs">
+      <div class="ttl"><span class="ic" aria-hidden="true">📅</span><div><h2>Demandes de modification</h2><div class="small muted">Championnats jeunes M11 à M18 en tournoi : date, horaire ou gymnase</div></div></div>
+      <div id="modifs-in" class="muted">Chargement…</div>
+    </section>
+
     <section class="card">
       <div class="ttl"><span class="ic" aria-hidden="true">🏐</span><div><h2>Tournois que vous organisez</h2><div class="small muted">Compétitions OPEN 2x2 / 4x4 et M15 / M18 4x4 de la saison</div></div></div>
       ${tournois.length ? `<div>${tournois.filter(aVenir).concat(tournois.filter(t => !aVenir(t)).reverse()).map(ligneT).join('')}</div>`
@@ -215,7 +231,6 @@ async function vueClub(msg) {
     <section class="card">
       <div class="ttl"><span class="ic" aria-hidden="true">🛠️</span><div><h2>Bientôt dans votre espace</h2></div></div>
       <div class="soon">
-        <div><b>Demandes de modification</b><p class="small muted">Championnats jeunes en tournoi : demander aux autres clubs un changement de date, d'horaire ou de gymnase, et répondre à leurs demandes.</p></div>
         <div><b>Suivi de vos licenciés en stage</b> <span class="badge b-new">En construction</span><p class="small muted">Stages du Comité (Centre Départemental, beach-volley, stages d'été) : vos licenciés convoqués ou inscrits, leur présence et les points travaillés.</p></div>
       </div>
     </section>
@@ -243,11 +258,165 @@ async function vueClub(msg) {
       location.href = '/pitchounvolley/#organisateur'; }
   };
   chargeFactures();
+  chargeModifs();
   $('fm-mdp').onsubmit = async ev => {
     ev.preventDefault(); const e = $('m-err'); e.hidden = true;
     if ($('m-new').value !== $('m-new2').value) { e.textContent = 'Les deux nouveaux mots de passe ne sont pas identiques.'; e.hidden = false; return; }
     try { await rpc('ecl_mdp', { p_jeton: JETON.get(), p_ancien: $('m-old').value, p_nouveau: $('m-new').value }); vueClub('Mot de passe changé. Il sert désormais pour toutes les connexions du club.'); window.scrollTo(0, 0); }
     catch (x) { e.textContent = x.message; e.hidden = false; }
+  };
+}
+
+/* =====================================================================
+   DEMANDES DE MODIFICATION des tournois des championnats jeunes (M11 à M18)
+   Tournois lus dans /championnats/data/ffvb.json (robot FF Volley) ; données dans Supabase (mod_*).
+   Règles : tout club du tournoi peut demander ; les autres clubs répondent ; le Comité décide puis saisit sur le site FF Volley.
+   ===================================================================== */
+const MOD = { ffvb: null, gym: null };
+const normN = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+const hFr = h => h ? String(h).slice(0, 5).replace(':', 'h') : '';
+const jourCourt = s => s ? dt(s).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
+const joliCat = t => String(t || '').toLowerCase().replace(/(^|\s)(\S)/g, (m, a, b) => a + b.toUpperCase());
+async function modDonnees() {
+  if (!MOD.ffvb) MOD.ffvb = await (await fetch('/championnats/data/ffvb.json', { cache: 'no-cache' })).json();
+  if (!MOD.gym) { try { MOD.gym = await rpc('chp_gymnases_public'); } catch (e) { MOD.gym = {}; } }
+}
+// Équipe FF Volley (« SAINTE-MAXIME COGOLIN VOLLEY 2 ») → sigle du club, d'après les noms des clubs du Comité
+function clubDeEquipe(nom, clubs) {
+  const n = normN(nom); if (!n || /^X{3,}$/.test(n)) return '';
+  const noms = [];
+  clubs.forEach(c => [c.nom, c.nom_fac, ...String(c.alias || '').split(',')].forEach(x => { const k = normN(x); if (k.length >= 4) noms.push([k, c.code]); }));
+  noms.sort((a, b) => b[0].length - a[0].length);
+  const t = noms.find(([k]) => n.startsWith(k)); return t ? t[1] : '';
+}
+// Tournois à venir des championnats jeunes, avec les clubs participants
+function tournoisJeunes(clubs) {
+  const t0 = auj(), res = [];
+  (MOD.ffvb.categories || []).filter(c => c.groupe === 'jeunes').forEach(c => (c.poules || []).forEach(p => (p.journees || []).forEach(j => {
+    const ms = (j.matchs || []).filter(m => m.date); if (!ms.length) return;
+    const date = ms.map(m => m.date).sort()[0]; if (date < t0) return;
+    const heure = ms.filter(m => m.date === date).map(m => m.heure).filter(Boolean).sort()[0] || '';
+    const lieu = (ms.find(m => m.lieu) || {}).lieu || '';
+    const equipes = [...new Set(ms.flatMap(m => [m.dom, m.ext]).filter(e => e && !/^X{3,}$/i.test(String(e).trim())))];
+    const cl = [...new Set(equipes.map(e => clubDeEquipe(e, clubs)).filter(Boolean))];
+    res.push({ cle: p.code + '|' + j.titre, categorie: c.titre, poule: p.code, poule_titre: p.titre, journee: j.titre, date, heure, lieu, equipes, clubs: cl,
+      inconnues: equipes.filter(e => !clubDeEquipe(e, clubs)) });
+  })));
+  return res.sort((a, b) => a.date.localeCompare(b.date) || a.categorie.localeCompare(b.categorie) || a.poule.localeCompare(b.poule));
+}
+// Valeurs actuelles d'un tournoi sur le site FF Volley (pour savoir si une modification acceptée y est déjà)
+function tournoiFFVB(poule, journee) {
+  for (const c of MOD.ffvb.categories || []) for (const p of c.poules || []) if (p.code === poule)
+    for (const j of p.journees || []) if (j.titre === journee) {
+      const ms = (j.matchs || []).filter(m => m.date); if (!ms.length) return null;
+      const date = ms.map(m => m.date).sort()[0];
+      return { date, heure: ms.filter(m => m.date === date).map(m => m.heure).filter(Boolean).sort()[0] || '', lieu: (ms.find(m => m.lieu) || {}).lieu || '' };
+    }
+  return null;
+}
+const dejaSurFFVB = d => { const f = tournoiFFVB(d.poule, d.journee); if (!f) return false;
+  return (!d.date_new || f.date === d.date_new) && (!d.heure_new || hFr(f.heure) === hFr(d.heure_new)) && (!d.lieu_new || normN(f.lieu) === normN(d.lieu_new)); };
+function gymOptions() {
+  const l = Object.values(MOD.gym || {}).map(g => g.nom + (g.ville ? ' (' + g.ville + ')' : '')).sort((a, b) => a.localeCompare(b, 'fr'));
+  return `<option value="">Inchangé</option>${l.map(x => `<option>${esc(x)}</option>`).join('')}<option value="__autre">Autre gymnase…</option>`;
+}
+const etatDemande = d => d.statut === 'acceptee' ? ['b-ok', d.ffvb_fait ? 'Acceptée · calendrier FF Volley mis à jour' : 'Acceptée par le Comité']
+  : d.statut === 'refusee' ? ['b-bad', 'Refusée par le Comité'] : d.statut === 'annulee' ? ['b-no', 'Annulée']
+  : d.reponses.some(r => r.reponse === 'refuse') ? ['b-bad', 'Refusée par un club · décision du Comité']
+  : d.reponses.every(r => r.reponse === 'accepte') ? ['b-new', 'Acceptée par les clubs · décision du Comité'] : ['b-new', 'En attente des réponses des clubs'];
+function blocDemande(d, opts = {}) {
+  const [k, s] = etatDemande(d), moi = opts.club, maRep = moi && d.reponses.find(r => r.club === moi);
+  const chg = [d.date_new && ['Date', `${esc(fmtLong(d.date_init, false))} → <b>${esc(fmtLong(d.date_new, false))}</b>`],
+    d.heure_new && ['Horaire', `${esc(hFr(d.heure_init) || '?')} → <b>${esc(hFr(d.heure_new))}</b>`],
+    d.lieu_new && ['Gymnase', `${esc(d.lieu_init || '?')} → <b>${esc(d.lieu_new)}</b>`]].filter(Boolean);
+  const rep = d.reponses.map(r => `<span class="badge ${r.reponse === 'accepte' ? 'b-ok' : r.reponse === 'refuse' ? 'b-bad' : 'b-no'}" title="${esc(r.commentaire || '')}">${r.reponse === 'accepte' ? '✓' : r.reponse === 'refuse' ? '✗' : '…'} ${esc(r.nom)}</span>`).join('');
+  return `<div class="dm ${opts.hot ? 'hot' : ''}">
+    <div class="row" style="justify-content:space-between"><span class="t">${esc(joliCat(d.categorie))} · ${esc(d.journee)} du ${esc(fmtLong(d.date_init, false))}</span><span class="badge ${k}">${s}</span></div>
+    <div class="small muted">${esc(d.poule_titre || d.poule)} · prévu ${hFr(d.heure_init) ? 'à ' + esc(hFr(d.heure_init)) + ', ' : ''}${esc(d.lieu_init || 'lieu ?')}</div>
+    <div class="chg">${chg.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join('')}</div>
+    <div class="small"><b>Demande de ${esc(d.demandeur_nom)}</b> le ${esc(fmtJ(d.cree_le))}${d.commentaire ? ' : ' + esc(d.commentaire) : ''}</div>
+    ${d.reponses.length ? `<div class="rep">${rep}</div>` : ''}
+    ${d.reponses.filter(r => r.reponse === 'refuse' && r.commentaire).map(r => `<div class="small" style="color:var(--bad)">Refus de ${esc(r.nom)} : ${esc(r.commentaire)}</div>`).join('')}
+    ${d.motif && d.statut !== 'attente' ? `<div class="small"><b>Comité :</b> ${esc(d.motif)}</div>` : ''}
+    ${opts.extra || ''}
+    ${opts.club && d.statut === 'attente' ? (moi === d.demandeur ? `<div class="row"><button class="linkbtn" data-annuler="${d.id}">Annuler ma demande</button></div>`
+      : `<div class="row"><button class="btn primary sm" data-rep="accepte" data-id="${d.id}">${maRep && maRep.reponse === 'accepte' ? '✓ Accepté' : 'Accepter'}</button><button class="btn red sm" data-rep="refuse" data-id="${d.id}">${maRep && maRep.reponse === 'refuse' ? '✗ Refusé' : 'Refuser'}</button>${maRep && maRep.reponse ? '<span class="small muted">Vous pouvez changer votre réponse tant que le Comité n\'a pas décidé.</span>' : ''}</div>`) : ''}
+  </div>`;
+}
+// Formulaire de demande (club, ou Comité avec choix du demandeur)
+function formDemande(box, tournois, opts) {
+  box.innerHTML = `<form class="dm" id="fd" style="gap:12px">
+    <h3>Nouvelle demande de modification</h3>
+    ${tournois.length ? `<div class="field"><label for="fd-t">Tournoi</label><select id="fd-t" required><option value="">— Choisir le tournoi —</option>${tournois.map((t, i) => `<option value="${i}">${esc(jourCourt(t.date))} · ${esc(joliCat(t.categorie))} · ${esc(t.journee)} (${esc(t.poule)}) · ${esc(t.lieu || 'lieu ?')}</option>`).join('')}</select></div>`
+      : `<p class="muted">${opts.comite ? 'Aucun tournoi jeunes à venir.' : 'Aucun tournoi à venir où votre club a une équipe engagée.'}</p>`}
+    <div id="fd-det" hidden>
+      <div class="msg info small" id="fd-info"></div>
+      ${opts.comite ? `<div class="field" style="margin-top:12px;max-width:360px"><label for="fd-dem">Demande faite par</label><select id="fd-dem"></select></div>` : ''}
+      <div class="grid2" style="margin-top:12px">
+        <div class="field"><label for="fd-date">Nouvelle date</label><input type="date" id="fd-date" min="${auj()}"><span class="small muted">Vide = inchangée</span></div>
+        <div class="field"><label for="fd-h">Nouvel horaire (début)</label><input type="time" id="fd-h" step="900"><span class="small muted">Vide = inchangé</span></div>
+        <div class="field"><label for="fd-g">Nouveau gymnase</label><select id="fd-g">${gymOptions()}</select><input id="fd-ga" placeholder="Nom du gymnase (ville)" hidden style="margin-top:6px"></div>
+      </div>
+      <div class="field" style="margin-top:12px"><label for="fd-com">Motif de la demande</label><textarea id="fd-com" required placeholder="Ex. : gymnase indisponible (compétition municipale), proposition d'un autre gymnase…"></textarea></div>
+      <div id="fd-warn" class="msg warn small" hidden style="margin-top:12px"></div>
+    </div>
+    <div class="msg err" id="fd-err" hidden></div>
+    <div class="row"><button class="btn primary" type="submit" ${tournois.length ? '' : 'disabled'}>Envoyer la demande</button><button class="btn ghost" type="button" id="fd-x">Fermer</button></div>
+    <p class="small muted">Tous les autres clubs du tournoi reçoivent un mail et répondent dans leur espace club. Le Comité décide ensuite et met à jour le calendrier sur le site de la FF Volley.</p>
+  </form>`;
+  const T = () => tournois[+$('fd-t').value];
+  const avert = () => { const t = $('fd-t') && $('fd-t').value !== '' ? T() : null, w = $('fd-warn'); if (!t || !w) return;
+    const dem = opts.comite ? $('fd-dem').value : opts.club, j10 = dt(t.date) - dt(auj()) < 10 * 864e5, rep = $('fd-date').value && $('fd-date').value !== t.date;
+    const l = []; if (dem !== 'COMITE') { if (j10) l.push('<b>Hors délai</b> : la demande est faite moins de 10 jours avant le tournoi (pénalité prévue au règlement : 30 €).'); if (rep) l.push('<b>Report</b> : la date change (pénalité prévue au règlement : 20 €).'); }
+    w.innerHTML = l.join('<br>') + (l.length ? '<br><span class="small">Le Comité décide de l\'application de la pénalité au moment de valider la demande.</span>' : ''); w.hidden = !l.length; };
+  if ($('fd-t')) $('fd-t').onchange = () => { const det = $('fd-det'); if ($('fd-t').value === '') { det.hidden = true; return; } const t = T(); det.hidden = false;
+    $('fd-info').innerHTML = `<b>Prévu au calendrier :</b> ${esc(fmtLong(t.date))}${t.heure ? ' à ' + esc(hFr(t.heure)) : ''} · ${esc(t.lieu || 'lieu non indiqué')}<br><b>Clubs du tournoi :</b> ${esc(t.clubs.map(c => (opts.noms[c] || c)).join(', ') || '—')}${t.inconnues.length ? `<br><span class="small">Équipes non reconnues (prévenir le Comité) : ${esc(t.inconnues.join(', '))}</span>` : ''}`;
+    if (opts.comite) $('fd-dem').innerHTML = `<option value="COMITE">Le Comité</option>${t.clubs.map(c => `<option value="${esc(c)}">${esc(opts.noms[c] || c)}</option>`).join('')}`;
+    avert(); };
+  $('fd-date').onchange = avert; if (opts.comite) $('fd-dem').onchange = avert;
+  $('fd-g').onchange = () => { $('fd-ga').hidden = $('fd-g').value !== '__autre'; if (!$('fd-ga').hidden) $('fd-ga').focus(); };
+  $('fd-x').onclick = () => { box.innerHTML = ''; if (opts.ferme) opts.ferme(); };
+  $('fd').onsubmit = async ev => {
+    ev.preventDefault(); const e = $('fd-err'); e.hidden = true;
+    const t = T(); if (!t) return;
+    const g = $('fd-g').value === '__autre' ? $('fd-ga').value.trim() : $('fd-g').value;
+    const p = { categorie: t.categorie, poule: t.poule, poule_titre: t.poule_titre, journee: t.journee, date_init: t.date, heure_init: hFr(t.heure), lieu_init: t.lieu,
+      date_new: $('fd-date').value || null, heure_new: $('fd-h').value ? hFr($('fd-h').value) : null, lieu_new: g || null, commentaire: $('fd-com').value.trim(), clubs: t.clubs };
+    if (!p.date_new && !p.heure_new && !p.lieu_new) { e.textContent = 'Indiquez au moins une modification : date, horaire ou gymnase.'; e.hidden = false; return; }
+    if (!confirm('Envoyer la demande ? Les ' + (t.clubs.length - 1) + ' autre(s) club(s) du tournoi recevront un mail.')) return;
+    try { await opts.envoyer(p, opts.comite ? $('fd-dem').value : null); box.innerHTML = ''; }
+    catch (x) { e.textContent = x.message; e.hidden = false; }
+  };
+}
+
+// ----- Côté club -----
+let MODC = null;
+async function chargeModifs(msg) {
+  const box = $('modifs-in'); if (!box) return;
+  try { [MODC] = await Promise.all([rpc('mod_club_get', { p_jeton: JETON.get() }), modDonnees()]); }
+  catch (e) { box.innerHTML = `<div class="msg err">Demandes de modification indisponibles pour le moment : ${esc(e.message)}</div>`; return; }
+  const moi = CLUB.club.code, ds = MODC.demandes || [];
+  const noms = Object.fromEntries((MODC.clubs || []).map(c => [c.code, c.nom]));
+  const aRepondre = ds.filter(d => d.statut === 'attente' && d.demandeur !== moi && !d.reponses.some(r => r.club === moi && r.reponse));
+  const autres = ds.filter(d => !aRepondre.includes(d));
+  const tournois = tournoisJeunes(MODC.clubs || []).filter(t => t.clubs.includes(moi));
+  box.className = '';
+  box.innerHTML = `${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    ${aRepondre.length ? `<h3 style="margin-top:4px">À vous de répondre (${aRepondre.length})</h3>${aRepondre.map(d => blocDemande(d, { club: moi, hot: true })).join('')}` : ''}
+    <div class="row"><button class="btn ${aRepondre.length ? 'ghost' : 'primary'}" id="md-new">＋ Faire une demande de modification</button><span class="small muted">${pl(tournois.length, 'tournoi jeunes à venir', 'tournois jeunes à venir')} avec une équipe de votre club</span></div>
+    <div id="md-form"></div>
+    ${autres.length ? `<h3>Demandes en cours et récentes</h3>${autres.map(d => blocDemande(d, { club: moi })).join('')}` : (aRepondre.length ? '' : '<p class="small muted">Aucune demande en cours concernant votre club.</p>')}`;
+  $('md-new').onclick = () => { formDemande($('md-form'), tournois, { club: moi, noms,
+    envoyer: async p => { await rpc('mod_club_demander', { p_jeton: JETON.get(), p }); chargeModifs('Demande envoyée : les autres clubs du tournoi ont été prévenus par mail.'); } }); $('md-form').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  box.onclick = async ev => {
+    const b = ev.target.closest('[data-rep]'), a = ev.target.closest('[data-annuler]');
+    if (b) { const refus = b.dataset.rep === 'refuse';
+      const com = refus ? prompt('Raison du refus (transmise au club demandeur et au Comité) :') : (prompt('Commentaire (facultatif) :') ?? null);
+      if (refus && !com) return; if (!refus && com === null) return;
+      try { await rpc('mod_club_repondre', { p_jeton: JETON.get(), p_id: +b.dataset.id, p_reponse: b.dataset.rep, p_commentaire: com || '' }); chargeModifs(refus ? 'Refus enregistré : le club demandeur et le Comité sont prévenus.' : 'Réponse enregistrée. Merci !'); }
+      catch (x) { alert(x.message); } }
+    if (a) { if (!confirm('Annuler votre demande ? Les clubs du tournoi seront prévenus par mail.')) return;
+      try { await rpc('mod_club_annuler', { p_jeton: JETON.get(), p_id: +a.dataset.annuler }); chargeModifs('Demande annulée.'); } catch (x) { alert(x.message); } }
   };
 }
 
@@ -313,12 +482,13 @@ function vueLoginComite(err) {
   $('lg').onsubmit = ev => { ev.preventDefault(); entrerComite($('pwd').value); };
 }
 async function entrerComite(pwd) {
-  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} vueComite(); }
+  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : vueComite(); }
   catch (e) { try { sessionStorage.removeItem('ecl_admin'); } catch (x) {} vueLoginComite(/refus/i.test(e.message) ? 'Mot de passe incorrect.' : e.message); }
 }
 function vueComite(msg, nouveau) {
   const nb = ADM.filter(c => c.acces).length, vus = ADM.filter(c => c.derniere_connexion).length;
-  $('app').innerHTML = `<div class="row" style="justify-content:space-between"><h1>Accès des clubs</h1><button class="linkbtn" id="out">Se déconnecter</button></div>
+  $('app').onclick = null; $('app').onchange = null;
+  $('app').innerHTML = `${ongletsComite('acces')}<h1>Accès des clubs</h1>
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     ${nouveau ? `<div class="msg warn">Mot de passe de <b>${esc(nouveau.nom)}</b> : <span class="mdp">${esc(nouveau.mdp)}</span><br><span class="small">Il n'est affiché qu'une fois. Le brouillon Gmail s'est ouvert avec les identifiants ; si ce n'est pas le cas, autorisez les fenêtres pour ce site ou notez-le maintenant.</span></div>` : ''}
     <div class="card">
@@ -366,7 +536,7 @@ ${premier ? `Le Comité du Var de Volley-Ball ouvre un espace réservé à chaqu
 - vos factures du Comité : bordereaux, PDF à télécharger et paiements enregistrés ;
 - la fiche de votre club dans l'annuaire du site, à mettre à jour quand vous le souhaitez.
 
-Prochainement : les demandes de modification des rencontres des championnats jeunes.
+- les demandes de modification (date, horaire, gymnase) des tournois des championnats jeunes M11 à M18 : en faire une et répondre à celles des autres clubs.
 ` : `Voici un nouveau mot de passe pour l'espace club de ${c.nom} sur le site du Comité. L'ancien ne fonctionne plus.
 `}
 Adresse : ${urlEspace()}
@@ -379,10 +549,78 @@ Vous pourrez remplacer ce mot de passe par le vôtre une fois connecté. Il est 
   return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(c.email || '') + '&su=' + encodeURIComponent((premier ? 'Votre espace club sur le site du Comité du Var – ' : 'Nouveau mot de passe de votre espace club – ') + c.nom) + '&body=' + encodeURIComponent(corps);
 }
 
+/* ---------- Accès Comité : demandes de modification ---------- */
+const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
+const lierSortie = () => { $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); } catch (e) {} location.hash = ''; route(); }; };
+let MODA = null;
+async function vueDemandesComite(msg) {
+  $('app').innerHTML = ongletsComite('demandes') + '<div class="muted">Chargement…</div>'; lierSortie();
+  try { [MODA] = await Promise.all([rpc('mod_admin_get', { pwd: PWD }), modDonnees()]); }
+  catch (e) { $('app').innerHTML = ongletsComite('demandes') + `<div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Le script sql/espace-club/supabase-modifications.sql n\'a pas encore été lancé dans Supabase.' : e.message)}</div>`; lierSortie(); return; }
+  const ds = MODA.demandes || [], noms = Object.fromEntries((MODA.clubs || []).map(c => [c.code, c.nom]));
+  const repondu = d => d.reponses.every(r => r.reponse), refus = d => d.reponses.some(r => r.reponse === 'refuse');
+  const aDecider = ds.filter(d => d.statut === 'attente' && (repondu(d) || refus(d)));
+  const enCours = ds.filter(d => d.statut === 'attente' && !aDecider.includes(d));
+  const aSaisir = ds.filter(d => d.statut === 'acceptee' && !d.ffvb_fait);
+  const finies = ds.filter(d => !aDecider.includes(d) && !enCours.includes(d) && !aSaisir.includes(d)).reverse();
+  const m = MODA.mails || {}, vieux = m.en_attente && (!m.dernier_envoi || Date.now() - new Date(m.dernier_envoi) > 30 * 60e3);
+  const tags = d => [d.hors_delai && '<span class="badge b-bad">Hors délai (J-10)</span>', d.report && '<span class="badge b-bad">Report</span>', d.penalites && `<span class="badge b-no">Au RIS : ${esc(d.penalites)}</span>`].filter(Boolean).join(' ');
+  const actions = d => {
+    const surFF = dejaSurFFVB(d), manq = d.reponses.filter(r => !r.reponse).length;
+    if (d.statut === 'attente') return `<div class="row" style="gap:6px">${tags(d)}</div>
+      <div class="row"><button class="btn primary sm" data-acc="${d.id}">Accepter…</button><button class="btn red sm" data-ref="${d.id}">Refuser…</button>
+        ${manq ? `<button class="btn ghost sm" data-rel="${d.id}">✉ Relancer ${pl(manq, 'club')} sans réponse</button>` : ''}<button class="linkbtn" data-ann="${d.id}">Annuler la demande</button></div>
+      ${d.relance_le ? `<div class="small muted">Relance envoyée le ${esc(fmtJ(d.relance_le))}</div>` : ''}<div id="acc-${d.id}"></div>`;
+    if (d.statut === 'acceptee') return `<div class="row" style="gap:6px">${tags(d)}${surFF ? '<span class="badge b-ok">Déjà à jour sur le site FF Volley ✓</span>' : ''}</div>
+      <label class="chk"><input type="checkbox" data-ff="${d.id}" ${d.ffvb_fait ? 'checked' : ''}> Modification faite sur le site FF Volley${d.ffvb_le ? ' (le ' + esc(fmtJ(d.ffvb_le)) + ')' : ''}</label>`;
+    return tags(d) ? `<div class="row" style="gap:6px">${tags(d)}</div>` : '';
+  };
+  const liste = (titre, l, vide, hot) => `<section class="card"><h2>${titre} ${l.length ? `<span class="badge ${hot && l.length ? 'b-new' : 'b-no'}" style="vertical-align:4px">${l.length}</span>` : ''}</h2>
+    ${l.length ? l.map(d => blocDemande(d, { hot, extra: actions(d) })).join('') : `<p class="small muted">${vide}</p>`}</section>`;
+  $('app').innerHTML = ongletsComite('demandes') + `
+    ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    <div class="card"><div class="row" style="justify-content:space-between"><div><h2>Demandes de modification</h2><p class="small muted">Tournois des championnats jeunes M11 à M18. Les clubs demandent et répondent dans leur espace club ; tu décides, puis tu reportes la modification sur le site FF Volley.</p></div>
+      <button class="btn ghost" id="mc-new">＋ Nouvelle demande</button></div><div id="mc-form"></div>
+      <div class="small ${vieux || m.en_erreur ? '' : 'muted'}" style="${vieux || m.en_erreur ? 'color:var(--bad)' : ''}">Mails automatiques (Gmail du Comité) : ${m.en_attente ? pl(m.en_attente, 'mail en attente d\'envoi', 'mails en attente d\'envoi') : 'aucun en attente'}${m.dernier_envoi ? ' · dernier envoi le ' + esc(new Date(m.dernier_envoi).toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })) : ' · aucun mail envoyé pour l\'instant'}${vieux ? ' · le script Google d\'envoi n\'est pas installé ou ne tourne pas' : ''}${m.en_erreur ? ` · <b>${m.en_erreur} en erreur</b> <button class="linkbtn" id="mc-retry">Réessayer</button>` : ''}</div></div>
+    ${liste('À décider', aDecider, 'Rien à décider pour le moment.', true)}
+    ${liste('Acceptées : à saisir sur le site FF Volley', aSaisir, 'Tout est à jour sur le site FF Volley.', true)}
+    ${liste('En attente des réponses des clubs', enCours, 'Aucune demande en attente.')}
+    ${finies.length ? `<details class="card"><summary style="cursor:pointer;font-weight:700">Demandes terminées de la saison (${finies.length})</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${finies.map(d => blocDemande(d, { extra: actions(d) })).join('')}</div></details>` : ''}`;
+  lierSortie();
+  if ($('mc-retry')) $('mc-retry').onclick = async () => { try { const n = await rpc('mod_admin_mails_relancer', { pwd: PWD }); vueDemandesComite(n + ' mail(s) remis en file d\'envoi.'); } catch (e) { alert(e.message); } };
+  $('mc-new').onclick = () => formDemande($('mc-form'), tournoisJeunes(MODA.clubs || []), { comite: true, noms,
+    envoyer: async (p, dem) => { await rpc('mod_admin_demander', { pwd: PWD, p_demandeur: dem, p }); vueDemandesComite('Demande créée : les clubs du tournoi ont été prévenus par mail.'); } });
+  $('app').onclick = async ev => {
+    const g = (k) => ev.target.closest('[data-' + k + ']'), D = id => ds.find(d => d.id === +id);
+    let b;
+    if ((b = g('acc'))) { const d = D(b.dataset.acc), box = $('acc-' + d.id), club = d.demandeur !== 'COMITE';
+      box.innerHTML = `<div class="dm" style="gap:10px;background:#F7FAF8">
+        ${!repondu(d) ? '<div class="msg warn small">Tous les clubs n\'ont pas encore répondu.</div>' : ''}${refus(d) ? '<div class="msg warn small">Au moins un club a refusé : tu peux quand même accepter.</div>' : ''}
+        ${club ? `<div class="lab">Pénalités à envoyer au RIS (${esc(d.demandeur_nom)}) — elles arrivent dans « Signalements à vérifier »</div>
+          <label class="chk"><input type="checkbox" id="pen-hd-${d.id}" ${d.hors_delai ? 'checked' : ''}> Demande de modification hors délai (J-10) – 30 €</label>
+          <label class="chk"><input type="checkbox" id="pen-rp-${d.id}" ${d.report ? 'checked' : ''}> Demande de report de match – 20 €</label>` : ''}
+        <div class="field"><label for="acc-m-${d.id}">Précision pour les clubs (facultatif, dans le mail)</label><input id="acc-m-${d.id}"></div>
+        <div class="row"><button class="btn primary sm" data-ok="${d.id}">Valider l'acceptation</button><button class="btn ghost sm" data-x="${d.id}">Fermer</button></div></div>`; return; }
+    if ((b = g('x'))) { $('acc-' + b.dataset.x).innerHTML = ''; return; }
+    if ((b = g('ok'))) { const id = +b.dataset.ok, pen = [];
+      if ($('pen-hd-' + id) && $('pen-hd-' + id).checked) pen.push('hors_delai'); if ($('pen-rp-' + id) && $('pen-rp-' + id).checked) pen.push('report');
+      b.disabled = true;
+      try { await rpc('mod_admin_decider', { pwd: PWD, p_id: id, p_decision: 'acceptee', p_motif: $('acc-m-' + id).value, p_penalites: pen }); vueDemandesComite('Demande acceptée : les clubs sont prévenus par mail.' + (pen.length ? ' Pénalité(s) à vérifier dans Facturation › RIS.' : '') + ' Pense à modifier le calendrier sur le site FF Volley.'); }
+      catch (e) { alert(e.message); b.disabled = false; } return; }
+    if ((b = g('ref'))) { const motif = prompt('Motif du refus (envoyé aux clubs du tournoi) :'); if (!motif) return;
+      try { await rpc('mod_admin_decider', { pwd: PWD, p_id: +b.dataset.ref, p_decision: 'refusee', p_motif: motif, p_penalites: [] }); vueDemandesComite('Demande refusée : les clubs sont prévenus par mail.'); } catch (e) { alert(e.message); } return; }
+    if ((b = g('rel'))) { try { const n = await rpc('mod_admin_relancer', { pwd: PWD, p_id: +b.dataset.rel }); vueDemandesComite(`Relance envoyée à ${pl(n, 'club')}.`); } catch (e) { alert(e.message); } return; }
+    if ((b = g('ann'))) { if (!confirm('Annuler cette demande (sans mail aux clubs) ?')) return;
+      try { await rpc('mod_admin_annuler', { pwd: PWD, p_id: +b.dataset.ann }); vueDemandesComite('Demande annulée.'); } catch (e) { alert(e.message); } return; }
+  };
+  $('app').onchange = async ev => { const c = ev.target.closest('[data-ff]'); if (!c) return;
+    try { await rpc('mod_admin_ffvb', { pwd: PWD, p_id: +c.dataset.ff, p_fait: c.checked }); vueDemandesComite(c.checked ? 'Noté : calendrier FF Volley à jour.' : ''); } catch (e) { alert(e.message); c.checked = !c.checked; } };
+}
+
 /* ---------- Aiguillage ---------- */
 function route() {
-  if (location.hash === '#comite') {
-    if (PWD) return vueComite();
+  if (location.hash === '#comite' || location.hash === '#comite/demandes') {
+    if (PWD) return location.hash === '#comite' ? vueComite() : vueDemandesComite();
     let mem = ''; try { mem = sessionStorage.getItem('ecl_admin') || ''; } catch (e) {}
     return mem ? entrerComite(mem) : vueLoginComite();
   }
