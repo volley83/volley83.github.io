@@ -314,6 +314,9 @@ function tournoiFFVB(poule, journee) {
     }
   return null;
 }
+// Jeudi 18 h précédant le tournoi : plus de demande d'un club après (même règle que mod_cloture côté base)
+function clotureDemande(date) { const v = dt(date); v.setDate(v.getDate() - 1); while (v.getDay() !== 5) v.setDate(v.getDate() - 1); v.setDate(v.getDate() - 1); v.setHours(18, 0, 0, 0); return v; }
+const tropTard = t => new Date() >= clotureDemande(t.date);
 const dejaSurFFVB = d => { const f = tournoiFFVB(d.poule, d.journee); if (!f) return false;
   return (!d.date_new || f.date === d.date_new) && (!d.heure_new || hFr(f.heure) === hFr(d.heure_new)) && (!d.lieu_new || normN(f.lieu) === normN(d.lieu_new)); };
 function gymOptions() {
@@ -351,7 +354,8 @@ function blocDemande(d, opts = {}) {
 function formDemande(box, tournois, opts) {
   box.innerHTML = `<form class="dm" id="fd" style="gap:12px">
     <h3>Nouvelle demande de modification</h3>
-    ${tournois.length ? `<div class="field"><label for="fd-t">Tournoi</label><select id="fd-t" required><option value="">— Choisir le tournoi —</option>${tournois.map((t, i) => `<option value="${i}">${esc(jourCourt(t.date))} · ${esc(joliCat(t.categorie))} · ${esc(t.journee)} (${esc(t.poule)}) · ${esc(t.lieu || 'lieu ?')}</option>`).join('')}</select></div>`
+    ${tournois.length ? `<div class="field"><label for="fd-t">Tournoi</label><select id="fd-t" required><option value="">— Choisir le tournoi —</option>${tournois.map((t, i) => { const off = !opts.comite && tropTard(t); return `<option value="${i}" ${off ? 'disabled' : ''}>${esc(jourCourt(t.date))} · ${esc(joliCat(t.categorie))} · ${esc(t.journee)} (${esc(t.poule)}) · ${esc(t.lieu || 'lieu ?')}${off ? ' — trop tard (jeudi 18 h passé)' : ''}</option>`; }).join('')}</select>
+      ${opts.comite ? '' : '<span class="small muted">Demandes possibles jusqu\'au jeudi 18 h précédant le tournoi. Après, contactez directement le Comité.</span>'}</div>`
       : `<p class="muted">${opts.comite ? 'Aucun tournoi jeunes à venir.' : 'Aucun tournoi à venir où votre club a une équipe engagée.'}</p>`}
     <div id="fd-det" hidden>
       <div class="msg info small" id="fd-info"></div>
@@ -366,7 +370,7 @@ function formDemande(box, tournois, opts) {
     </div>
     <div class="msg err" id="fd-err" hidden></div>
     <div class="row"><button class="btn primary" type="submit" ${tournois.length ? '' : 'disabled'}>Envoyer la demande</button><button class="btn ghost" type="button" id="fd-x">Fermer</button></div>
-    <p class="small muted">Tous les autres clubs du tournoi reçoivent un mail et ont 7 jours pour répondre dans leur espace club (au plus tard la veille du tournoi à midi) ; sans réponse, ils sont considérés comme d'accord. Le Comité décide ensuite et met à jour le calendrier sur le site de la FF Volley.</p>
+    <p class="small muted">Tous les autres clubs du tournoi reçoivent un mail et ont 7 jours pour répondre dans leur espace club (au plus tard le vendredi 14 h précédant le tournoi) ; sans réponse, ils sont considérés comme d'accord. Le Comité décide ensuite et met à jour le calendrier sur le site de la FF Volley.</p>
   </form>`;
   const T = () => tournois[+$('fd-t').value];
   const avert = () => { const t = $('fd-t') && $('fd-t').value !== '' ? T() : null, w = $('fd-warn'); if (!t || !w) return;

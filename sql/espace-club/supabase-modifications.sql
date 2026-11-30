@@ -6,8 +6,10 @@
 --  - tout club qui a une équipe dans le tournoi peut demander (date, horaire,
 --    gymnase, commentaire) ; le Comité aussi, depuis son accès ;
 --  - tous les autres clubs du tournoi répondent (accepter / refuser) dans les 7 jours ;
---    sans réponse au bout de 7 jours (au plus tard la veille du tournoi à midi),
---    le club est réputé d'accord (accord tacite, ajout du 30/11/2026) ;
+--    sans réponse au bout de 7 jours (au plus tard le vendredi 14 h précédant le
+--    tournoi, pour que tout soit réglé avant le week-end), le club est réputé
+--    d'accord (accord tacite, ajout du 30/11/2026) ;
+--  - plus de demande de club à partir du jeudi 18 h précédant le tournoi ;
 --  - le Comité décide ensuite (il peut trancher même en cas de refus), puis
 --    reporte la modification sur le site FF Volley ;
 --  - demande à moins de 10 jours (J-10) = hors délai (30 €), changement de date
@@ -155,11 +157,23 @@ language sql stable as $$
   select prefixe || ' – ' || initcap(lower(d.categorie)) || ', ' || d.journee || ' du ' || mod_jour(d.date_init);
 $$;
 
--- Date limite de réponse des clubs : 7 jours après la demande, au plus tard la veille du tournoi à midi
+-- Vendredi qui précède le tournoi (samedi ou dimanche → le vendredi d'avant)
+create or replace function mod_vendredi(d date) returns date
+language sql immutable as $$
+  select (d - 1) - ((extract(dow from d - 1)::int - 5 + 7) % 7);
+$$;
+
+-- Date limite de réponse des clubs : 7 jours après la demande, au plus tard le vendredi 14 h précédant le tournoi
 create or replace function mod_echeance(d mod_demandes) returns timestamptz
 language sql stable as $$
   select least(d.cree_le + interval '7 days',
-               ((least(d.date_init, coalesce(d.date_new, d.date_init)) - 1) + time '12:00') at time zone 'Europe/Paris');
+               (mod_vendredi(least(d.date_init, coalesce(d.date_new, d.date_init))) + time '14:00') at time zone 'Europe/Paris');
+$$;
+
+-- Plus de demande d'un club à partir du jeudi 18 h précédant le tournoi
+create or replace function mod_cloture(d date) returns timestamptz
+language sql immutable as $$
+  select ((mod_vendredi(d) - 1) + time '18:00') at time zone 'Europe/Paris';
 $$;
 
 -- « jeudi 3 décembre à 12h »
@@ -219,6 +233,8 @@ begin
   if p_demandeur <> 'COMITE' and not (p_demandeur = any(tous)) then raise exception 'Votre club n''a pas d''équipe dans ce tournoi'; end if;
   if di is null or coalesce(p->>'poule', '') = '' or coalesce(p->>'journee', '') = '' then raise exception 'Tournoi inconnu'; end if;
   if di < current_date then raise exception 'Ce tournoi est déjà passé'; end if;
+  if p_demandeur <> 'COMITE' and now() >= mod_cloture(di) then
+    raise exception 'Trop tard : les demandes de modification ne sont plus possibles à partir du jeudi 18 h précédant le tournoi. Contactez directement le Comité.'; end if;
   if dn is not null and dn < current_date then raise exception 'La nouvelle date est déjà passée'; end if;
   if dn = di then dn := null; end if;
   if dn is null and coalesce(trim(p->>'heure_new'), '') = '' and coalesce(trim(p->>'lieu_new'), '') = '' then
