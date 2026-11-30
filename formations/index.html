@@ -168,6 +168,11 @@ function formInscription(id) {
   const T = TYPES[f.type];
   box.innerHTML = `<form id="fi" class="card" style="background:#FAFBFD;gap:14px">
     <h3>Inscription</h3>
+    <div class="field"><span class="lab">Personne qui remplit le formulaire</span>
+      <label class="chk"><input type="checkbox" id="i-moi"> Je m'inscris moi-même</label>
+      <div class="g3" id="i-par"><div class="field"><label for="i-pn">Nom, prénom</label><input id="i-pn" autocomplete="name" placeholder="Ex. : responsable du club"></div>
+        <div class="field"><label for="i-pm">Adresse mail</label><input id="i-pm" type="email" autocomplete="email"></div></div></div>
+    <div class="lab">Stagiaire</div>
     <div class="g3"><div class="field"><label for="i-nom">Nom</label><input id="i-nom" required autocomplete="family-name"></div>
       <div class="field"><label for="i-pre">Prénom</label><input id="i-pre" required autocomplete="given-name"></div>
       <div class="field"><label for="i-nai">Date de naissance</label><input id="i-nai" type="date" required></div>
@@ -190,6 +195,7 @@ function formInscription(id) {
   </form>`;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   $('i-club').onchange = () => { $('i-hors').hidden = $('i-club').value !== '__hors'; };
+  $('i-moi').onchange = () => { $('i-par').hidden = $('i-moi').checked; };
   $('i-x').onclick = () => { box.innerHTML = ''; history.replaceState(null, '', '#'); };
   $('fi').onsubmit = async ev => {
     ev.preventDefault(); const e = $('i-err'); e.hidden = true;
@@ -199,9 +205,11 @@ function formInscription(id) {
       club_nom: hors ? $('i-cn').value : null, club_adresse: hors ? $('i-ca').value : null, club_email: hors ? $('i-cm').value : null,
       prise_en_charge: r('pec') === '1', taille: $('i-taille') ? $('i-taille').value : null, coupe: $('i-coupe') ? $('i-coupe').value : null,
       jour_choisi: r('jour') || null, commentaire: $('i-com').value };
+    const moi = $('i-moi').checked;
+    p.inscrit_par = moi ? `${p.prenom} ${p.nom}`.trim() : $('i-pn').value; p.inscrit_par_email = moi ? p.email : $('i-pm').value;
     const btn = ev.submitter; if (btn) btn.disabled = true;
     try { const res = await rpc('frm_inscrire', { p });
-      box.innerHTML = `<div class="msg ok"><b>Inscription enregistrée.</b> Un mail de confirmation est envoyé à ${esc(p.email)}.
+      box.innerHTML = `<div class="msg ok"><b>Inscription enregistrée.</b> Un mail de confirmation est envoyé à ${esc(p.email)}${p.inscrit_par_email && p.inscrit_par_email !== p.email ? ' (copie à ' + esc(p.inscrit_par_email) + ')' : ''}.
         ${p.prise_en_charge ? '<br>Les frais seront facturés à votre club par le Comité.' : res.helloasso_url ? `<br>Réglez maintenant les frais de formation (${euro(res.prix)}) : <a href="${esc(res.helloasso_url)}" target="_blank" rel="noopener"><b>payer sur HelloAsso</b></a>.` : '<br>Le lien de paiement vous sera envoyé.'}</div>`;
       history.replaceState(null, '', '#'); }
     catch (x) { e.textContent = x.message; e.hidden = false; if (btn) btn.disabled = false; }
@@ -226,7 +234,8 @@ function colonnes(type, admin) {
   C.push(['Adresse mail', i => i.email || ''], ['Téléphone', i => i.telephone || '']);
   if (type === 'marqueur') C.push(['Taille de polo (coupe unisexe)', i => i.coupe !== 'femme' ? i.taille || '' : ''], ['Taille de polo (coupe Femme)', i => i.coupe === 'femme' ? i.taille || '' : '']);
   if (type === 'dre1' || type === 'dre2') C.push(['Taille de tee-shirt', i => i.taille || '']);
-  C.push(['Journée choisie', i => i.jour_choisi || '', 'jour'], ['Commentaire', i => i.commentaire || '', 'com']);
+  C.push(['Journée choisie', i => i.jour_choisi || '', 'jour'], ['Commentaire', i => i.commentaire || '', 'com'],
+    ['Inscrit par', i => i.inscrit_par && i.inscrit_par_email !== i.email ? `${i.inscrit_par}${i.inscrit_par_email ? ' (' + i.inscrit_par_email + ')' : ''}` : '', 'par']);
   if (admin) { C.push(['Adresse de facturation (hors Var)', i => [i.club_adresse, i.club_email].filter(Boolean).join(' · '), 'hors']); if (type === 'arbitre') C.push(['Paiement', paiement]); C.push(['Notes du Comité', i => i.notes || '']); }
   return C;
 }

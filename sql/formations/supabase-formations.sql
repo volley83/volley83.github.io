@@ -71,6 +71,9 @@ create table if not exists frm_inscriptions (
   created_at      timestamptz not null default now()
 );
 create index if not exists frm_inscriptions_f on frm_inscriptions(formation_id);
+-- Personne qui remplit le formulaire (souvent un responsable du club ; question des Google Forms)
+alter table frm_inscriptions add column if not exists inscrit_par text;
+alter table frm_inscriptions add column if not exists inscrit_par_email text;
 
 alter table frm_formations   enable row level security;
 alter table frm_inscriptions enable row level security;
@@ -109,7 +112,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- p = {formation_id, nom, prenom, date_naissance, licence, email, telephone, club_code | (club_nom, club_adresse, club_email),
---      prise_en_charge, taille, coupe, jour_choisi, commentaire}
+--      prise_en_charge, taille, coupe, jour_choisi, commentaire, inscrit_par, inscrit_par_email}
 create or replace function frm_inscrire(p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare f frm_formations; v_id bigint; cc text := nullif(upper(trim(p->>'club_code')), ''); cn text; pec boolean := coalesce((p->>'prise_en_charge')::boolean, false); t text;
@@ -122,6 +125,8 @@ begin
   if nullif(p->>'date_naissance', '') is null then raise exception 'Indiquez la date de naissance'; end if;
   if coalesce(trim(p->>'email'), '') !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'Adresse mail invalide'; end if;
   if coalesce(trim(p->>'telephone'), '') = '' then raise exception 'Indiquez un numéro de téléphone'; end if;
+  if coalesce(trim(p->>'inscrit_par'), '') = '' then raise exception 'Indiquez le nom de la personne qui remplit le formulaire'; end if;
+  if coalesce(trim(p->>'inscrit_par_email'), '') !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'Adresse mail de la personne qui remplit le formulaire invalide'; end if;
   if cc is not null then
     select nom into cn from fac_clubs where code = cc and actif;
     if cn is null then raise exception 'Club inconnu'; end if;
@@ -139,11 +144,12 @@ begin
   if (select count(*) from frm_inscriptions where created_at > now() - interval '1 hour') > 60 then raise exception 'Trop d''inscriptions en peu de temps : réessayez plus tard'; end if;
 
   insert into frm_inscriptions (formation_id, nom, prenom, date_naissance, licence, email, telephone, club_code, club_nom, club_adresse, club_email,
-                                prise_en_charge, taille, coupe, jour_choisi, commentaire)
+                                prise_en_charge, taille, coupe, jour_choisi, commentaire, inscrit_par, inscrit_par_email)
   values (f.id, upper(trim(p->>'nom')), initcap(lower(trim(p->>'prenom'))), (p->>'date_naissance')::date, nullif(left(trim(p->>'licence'), 20), ''),
           lower(trim(p->>'email')), left(trim(p->>'telephone'), 20), cc, left(cn, 120),
           case when cc is null then nullif(left(trim(p->>'club_adresse'), 300), '') end, case when cc is null then nullif(lower(left(trim(p->>'club_email'), 120)), '') end,
-          pec, nullif(left(trim(p->>'taille'), 10), ''), nullif(p->>'coupe', ''), nullif(left(trim(p->>'jour_choisi'), 120), ''), nullif(left(trim(p->>'commentaire'), 1000), ''))
+          pec, nullif(left(trim(p->>'taille'), 10), ''), nullif(p->>'coupe', ''), nullif(left(trim(p->>'jour_choisi'), 120), ''), nullif(left(trim(p->>'commentaire'), 1000), ''),
+          left(trim(p->>'inscrit_par'), 120), lower(left(trim(p->>'inscrit_par_email'), 120)))
   returning id into v_id;
 
   -- Confirmation par mail (file des mails automatiques, si elle est installée)
@@ -156,7 +162,9 @@ begin
                    || coalesce(' sur HelloAsso :' || E'\n' || f.helloasso_url, ' (le lien de paiement vous sera envoyé)') || E'\n' end
       || E'\nVous recevrez ensuite directement le lien de connexion et les informations complémentaires sur la formation.';
     t := t || E'\n\nSportivement,\n\nComité du Var de Volley-Ball\nhttps://volley83.fr\n\n(Mail envoyé automatiquement par le site du Comité.)';
-    insert into mail_file (a, sujet, texte, html) values (lower(trim(p->>'email')), 'Inscription : ' || f.titre, t, mod_html(t));
+    -- au stagiaire, et en copie à la personne qui a rempli le formulaire si c'est quelqu'un d'autre
+    insert into mail_file (a, cci, sujet, texte, html) values (lower(trim(p->>'email')),
+      nullif(lower(trim(p->>'inscrit_par_email')), lower(trim(p->>'email'))), 'Inscription : ' || f.titre, t, mod_html(t));
   end if;
   return jsonb_build_object('id', v_id, 'helloasso_url', case when not pec then f.helloasso_url end, 'prix', f.prix);
 end $$;
@@ -223,6 +231,7 @@ begin
     jour_choisi = case when p ? 'jour_choisi' then nullif(trim(p->>'jour_choisi'), '') else jour_choisi end,
     licence_arb = case when p ? 'licence_arb' then nullif(p->>'licence_arb', '') else licence_arb end,
     marqueur = case when p ? 'marqueur' then nullif(p->>'marqueur', '') else marqueur end,
+    inscrit_par = case when p ? 'inscrit_par' then nullif(trim(p->>'inscrit_par'), '') else inscrit_par end,
     notes = case when p ? 'notes' then nullif(trim(p->>'notes'), '') else notes end,
     paye = case when p ? 'paye' then (p->>'paye')::boolean else paye end,
     paye_le = case when p ? 'paye' then case when (p->>'paye')::boolean then coalesce(nullif(p->>'paye_le', '')::date, i.paye_le, current_date) end
@@ -305,7 +314,8 @@ begin
     'inscriptions', (select coalesce(jsonb_agg(jsonb_build_object('id', i.id, 'formation_id', i.formation_id, 'nom', i.nom, 'prenom', i.prenom,
                        'date_naissance', i.date_naissance, 'licence', i.licence, 'email', i.email, 'telephone', i.telephone, 'club_nom', i.club_nom,
                        'prise_en_charge', i.prise_en_charge, 'taille', i.taille, 'coupe', i.coupe, 'jour_choisi', i.jour_choisi,
-                       'commentaire', i.commentaire, 'created_at', i.created_at) order by i.nom, i.prenom), '[]')
+                       'commentaire', i.commentaire, 'inscrit_par', i.inscrit_par, 'inscrit_par_email', i.inscrit_par_email,
+                       'created_at', i.created_at) order by i.nom, i.prenom), '[]')
                        from frm_inscriptions i join frm_formations f on f.id = i.formation_id
                       where f.type in ('arbitre', 'marqueur') and not i.annule));
 end $$;
