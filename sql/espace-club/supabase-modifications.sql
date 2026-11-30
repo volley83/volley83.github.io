@@ -13,7 +13,7 @@
 --  - le Comité décide ensuite (il peut trancher même en cas de refus), puis
 --    reporte la modification sur le site FF Volley ;
 --  - demande à moins de 10 jours (J-10) = hors délai (30 €), changement de date
---    = report (20 €) : proposés au RIS à l'acceptation, le Comité valide.
+--    à une date ULTÉRIEURE = report (20 €) : proposés au RIS à l'acceptation, le Comité valide.
 --  - mails : file d'attente « mail_file », vidée toutes les 5 minutes par un
 --    script Google installé sur volley83@gmail.com (scripts/apps-script-mails.gs).
 --
@@ -253,7 +253,7 @@ begin
           di, nullif(left(trim(p->>'heure_init'), 10), ''), nullif(left(trim(p->>'lieu_init'), 120), ''),
           dn, nullif(left(trim(p->>'heure_new'), 10), ''), nullif(left(trim(p->>'lieu_new'), 120), ''),
           left(trim(p->>'commentaire'), 1500), p_demandeur, array_remove(tous, p_demandeur),
-          p_demandeur <> 'COMITE' and current_date > di - 10, p_demandeur <> 'COMITE' and dn is not null)
+          p_demandeur <> 'COMITE' and current_date > di - 10, p_demandeur <> 'COMITE' and dn is not null and dn > di)
   returning * into d;
 
   if p_sans_mail then return d.id; end if;

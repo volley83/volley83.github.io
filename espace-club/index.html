@@ -380,8 +380,8 @@ function formDemande(box, tournois, opts) {
   </form>`;
   const T = () => tournois[+$('fd-t').value];
   const avert = () => { const t = $('fd-t') && $('fd-t').value !== '' ? T() : null, w = $('fd-warn'); if (!t || !w) return;
-    const dem = opts.comite ? $('fd-dem').value : opts.club, j10 = dt(t.date) - dt(auj()) < 10 * 864e5, rep = $('fd-date').value && $('fd-date').value !== t.date;
-    const l = []; if (dem !== 'COMITE') { if (j10) l.push('<b>Hors délai</b> : la demande est faite moins de 10 jours avant le tournoi (pénalité prévue au règlement : 30 €).'); if (rep) l.push('<b>Report</b> : la date change (pénalité prévue au règlement : 20 €).'); }
+    const dem = opts.comite ? $('fd-dem').value : opts.club, j10 = dt(t.date) - dt(auj()) < 10 * 864e5, rep = $('fd-date').value && $('fd-date').value > t.date;   // report = tournoi déplacé à une date ultérieure
+    const l = []; if (dem !== 'COMITE') { if (j10) l.push('<b>Hors délai</b> : la demande est faite moins de 10 jours avant le tournoi (pénalité prévue au règlement : 30 €).'); if (rep) l.push('<b>Report</b> : le tournoi est déplacé à une date ultérieure (pénalité prévue au règlement : 20 €).'); }
     w.innerHTML = l.join('<br>') + (l.length ? '<br><span class="small">Le Comité décide de l\'application de la pénalité au moment de valider la demande.</span>' : ''); w.hidden = !l.length;
     if (opts.comite) { const club = dem !== 'COMITE'; $('fd-pen').hidden = !($('fd-val').checked && club);
       $('fd-pen-hd').checked = club && j10; $('fd-pen-rp').checked = club && !!rep; } };
