@@ -110,7 +110,10 @@ create or replace function frm_public() returns jsonb
 language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
     'formations', (select coalesce(jsonb_agg(frm_formation_json(f, true) - 'facture_le' order by f.date_debut nulls last, f.id), '[]')
-                     from frm_formations f where f.visible and coalesce(f.date_debut, f.date_limite, current_date) >= current_date - 30),
+                     from frm_formations f where f.visible
+                      -- toutes les formations visibles de la saison en cours (même commencées ou presque terminées, demande de Clément du 30/11)
+                      and f.saison >= case when extract(month from current_date) >= 8 then extract(year from current_date)::int || '-' || (extract(year from current_date)::int + 1)
+                                           else (extract(year from current_date)::int - 1) || '-' || extract(year from current_date)::int end),
     'clubs', (select coalesce(jsonb_agg(jsonb_build_object('code', code, 'nom', nom) order by nom), '[]') from fac_clubs where actif and code <> 'GSD'));
 $$;
 

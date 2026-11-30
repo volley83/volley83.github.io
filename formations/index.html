@@ -158,7 +158,7 @@ function carte(f) {
       ${f.date_limite ? `<span>Inscriptions</span><span>jusqu'au ${esc(fmtD(f.date_limite))}</span>` : ''}
       ${f.places ? `<span>Places</span><span>${f.places}</span>` : ''}</div>
     ${f.min_inscrits ? `<div class="small muted">S'il y a moins de ${f.min_inscrits} inscrits, la formation ne pourra pas démarrer.</div>` : ''}
-    <div class="row">${clos ? '<span class="badge b-no">Inscriptions closes</span>' : complet ? '<span class="badge b-bad">Complet</span>' : `<button class="btn primary" data-ins="${f.id}">S'inscrire</button>`}
+    <div class="row">${clos ? `<span class="badge b-no">${f.date_debut && f.date_debut <= auj() ? 'Formation en cours · inscriptions closes' : 'Inscriptions closes'}</span>` : complet ? '<span class="badge b-bad">Complet</span>' : `<button class="btn primary" data-ins="${f.id}">S'inscrire</button>`}
       ${f.presentation_url ? `<a class="btn ghost" href="${esc(f.presentation_url)}" target="_blank" rel="noopener">📄 Présentation (PDF)</a>` : ''}</div>
     <div id="fi-${f.id}"></div></div>`;
 }
