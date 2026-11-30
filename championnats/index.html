@@ -1510,10 +1510,10 @@ async function adminFormules() {
 const LOGO_MAIL = SITE_URL + 'logo-comite-var.jpg';
 // La signature Gmail (Sportivement, nom, logo) est ajoutée par Gmail lui-même : on ne la colle pas une 2e fois.
 const sansSignature = txt => { const k = txt.lastIndexOf('Sportivement,'); return (k >= 0 ? txt.slice(0, k) : txt).replace(/\s+$/, ''); };
-const sansMarques = s => s.replace(/\*\*([\s\S]+?)\*\*/g, '$1').replace(/!!([\s\S]+?)!!/g, '$1');
+const sansMarques = s => s.replace(/\*\*([\s\S]+?)\*\*/g, '$1').replace(/!!([\s\S]+?)!!(?!!)/g, '$1');
 function mailHTML(txt) {
   const lien = s => s.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1">$1</a>').replace(/([\w.+-]+@[\w-]+\.[\w.-]+)/g, m => m.includes('href') ? m : `<a href="mailto:${m}">${m}</a>`);
-  const corps = esc(txt).replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>').replace(/!!([\s\S]+?)!!/g, '<span style="color:#d00000">$1</span>')
+  const corps = esc(txt).replace(/\*\*([\s\S]+?)\*\*/g, '<b>$1</b>').replace(/!!([\s\S]+?)!!(?!!)/g, '<span style="color:#d00000">$1</span>')
     .split('\n').map(l => lien(l) || '&nbsp;').join('<br>');
   return `<div style="font-family: Garamond, 'EB Garamond', 'Times New Roman', serif; font-size: 13pt; color: #1a1a1a">${corps}<br><br></div>`;
 }
@@ -1543,10 +1543,12 @@ function adressesSaison() {
   const l = Object.values(MAILS_CLUBS || {}).concat(A.inscriptions.map(i => i.contact_email || ''));
   return [...new Set(l.flatMap(m => String(m).split(/[,;\s]+/)).map(m => m.trim().toLowerCase()).filter(m => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)))];
 }
+// Tournoi sans club recevant : phrase en rouge (!!…!!) ajoutée à sa ligne dans le rappel du week-end
+const SANS_ORGA = "!!Aucune implantation pour le moment ! Merci de nous en proposer une pour éviter d'annuler le tournoi !!!";
 function mailRappel(ts) {
   const lim = ts.map(t => t.date_limite).filter(Boolean).sort()[0], hl = ts.find(t => t.date_limite === lim)?.heure_limite || '12:00';
   const lignes = ts.map(t => { const c = A.competitions.find(x => x.code === t.competition) || {}, nom = /^OPEN/i.test(c.nom || '') ? c.nom : 'OPEN ' + (c.nom || '');
-    return `* ${nom} - ${capMots(fmtD(t.date, true, false))}${t.heure ? ' à ' + hMail(t.heure) : ''}${t.ville ? ' à ' + t.ville : ''}${t.lieu ? ' (' + t.lieu.replace(/^Gymnase\s+/i, '') + ')' : ''}`; }).join('\n');
+    return `* ${nom} - ${capMots(fmtD(t.date, true, false))}${t.heure ? ' à ' + hMail(t.heure) : ''}${t.ville ? ' à ' + t.ville : ''}${t.lieu ? ' (' + t.lieu.replace(/^Gymnase\s+/i, '') + ')' : ''}${t.organisateur ? '' : ' ' + SANS_ORGA}`; }).join('\n');
   const open = ts.some(t => (A.competitions.find(x => x.code === t.competition) || {}).famille === 'open');
   return `Bonjour à tous,
 
