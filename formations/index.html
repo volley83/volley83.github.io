@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="/comite/session.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formations – Comité du Var de Volley-Ball</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Formations des entraîneurs et des officiels (arbitres, marqueurs) du Comité du Var de Volley-Ball : présentation et inscription.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #0B2149; --blue: #1E4FA3; --accent: #F6C21B; --bg: #F4F6FA; --line: #E2E7F0; --text: #14203A; --muted: #56627A;
+    --ok: #11672F; --ok-bg: #E7F6EC; --warn: #8A5A00; --warn-bg: #FFF4D6; --bad: #A3231D; --bad-bg: #FCE9E8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; min-height: 100vh; }
+  [hidden] { display: none !important; }
+  a { color: var(--blue); } a:hover { color: var(--navy); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 0 24px; }
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+  .head img { height: 48px; display: block; }
+  .head .t { flex: 1 1 auto; min-width: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; text-transform: uppercase; letter-spacing: .5px; color: var(--navy); line-height: 1; }
+  .head .back { font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; min-height: 44px; }
+  main.wrap { padding-top: 26px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 18px; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; color: var(--navy); letter-spacing: .5px; font-weight: 800; }
+  h1 { font-size: 36px; line-height: 1; } h2 { font-size: 24px; line-height: 1.1; }
+  @media (max-width: 620px) { .head .t { font-size: 22px; } h1 { font-size: 30px; } }
+  .muted { color: var(--muted); } .small { font-size: 13px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  label, .lab { font-size: 14px; font-weight: 700; }
+  input, select, textarea { font-family: inherit; font-size: 16px; color: var(--text); background: #fff; border: 1px solid #C9D2E2; border-radius: 10px; padding: 10px 12px; width: 100%; outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,79,163,.15); }
+  textarea { min-height: 70px; resize: vertical; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid transparent; font-weight: 700; font-size: 14px; font-family: inherit; cursor: pointer; text-decoration: none; white-space: nowrap; }
+  .btn.primary { background: var(--navy); color: #fff; } .btn.ghost { background: #fff; border-color: #C9D2E2; color: var(--navy); } .btn.red { background: #fff; border-color: #E5B5B2; color: var(--bad); }
+  .btn.sm { min-height: 38px; padding: 0 12px; font-size: 13px; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .msg { border-radius: 10px; padding: 12px 14px; }
+  .msg.ok { background: var(--ok-bg); color: var(--ok); } .msg.err { background: var(--bad-bg); color: var(--bad); } .msg.info { background: #E9EFFA; color: var(--navy); } .msg.warn { background: var(--warn-bg); color: var(--warn); }
+  .linkbtn { background: none; border: 0; color: var(--blue); font-weight: 600; cursor: pointer; font-family: inherit; font-size: 14px; text-decoration: underline; padding: 0; min-height: 32px; }
+  .badge { display: inline-flex; padding: 2px 9px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .b-new { background: var(--warn-bg); color: var(--warn); } .b-no { background: #EEF1F5; color: #3F4B63; } .b-bad { background: var(--bad-bg); color: var(--bad); }
+
+    .b-ok { background: var(--ok-bg); color: var(--ok); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+  .fo { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .fo .t { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; color: var(--navy); line-height: 1.1; }
+  .fo .lib { font-size: 13px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .5px; }
+  .fo ul { padding-left: 20px; display: flex; flex-direction: column; gap: 2px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; }
+  .kv > span:nth-child(odd) { color: var(--muted); font-weight: 600; }
+  .g3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+  .chk { display: flex; gap: 9px; align-items: center; font-weight: 500; font-size: 14px; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; flex: 0 0 auto; }
+  .radios { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+  .tw { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+  table.tbl { border-collapse: collapse; width: 100%; font-size: 13.5px; background: #fff; }
+  .tbl th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .4px; color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; background: #FAFBFD; position: sticky; top: 0; }
+  .tbl td { padding: 8px 10px; border-bottom: 1px solid #EEF1F5; vertical-align: top; }
+  .tbl tr.annule td { opacity: .45; text-decoration: line-through; }
+  .tbl select, .tbl input:not([type=checkbox]) { font-size: 13px; padding: 5px 8px; min-width: 90px; }
+  .tabsC { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabsC a, .tabsC button { padding: 8px 14px; border-radius: 10px; border: 1px solid #C9D2E2; background: #fff; font-weight: 700; text-decoration: none; color: var(--text); font-family: inherit; font-size: 14px; cursor: pointer; }
+  .tabsC .on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  details > summary { cursor: pointer; font-weight: 700; }
+  footer { border-top: 1px solid var(--line); background: #fff; }
+  footer .wrap { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <a href="/" aria-label="Accueil du Comité"><img src="logo-comite-var.jpg" alt=""></a>
+  <div class="t">Formations</div>
+  <a class="back" href="/">← Accueil</a>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap"><span>Comité du Var de Volley-Ball · <a href="mailto:contact@volley83.fr">contact@volley83.fr</a></span><span><a href="#responsable">Accès responsable</a> · <a href="#comite">Accès Comité</a></span></div></footer>
+
+<script src="xlsx.full.min.js" defer></script>  <!-- SheetJS 0.18.5 (Apache 2.0), copie locale pour l'export Excel -->
+<script>
+/* =====================================================================
+   FORMATIONS du Comité du Var — commencé le 30/11/2026, PAS ENCORE EN LIGNE
+   Public : présentation et inscription (remplace les Google Forms).
+   #comite : formations, inscrits, colonnes à compléter, Excel, paiement HelloAsso, facturation.
+   #responsable : consultation des inscrits des formations d'officiels (arbitre, marqueur).
+   Base : sql/formations/supabase-formations.sql
+   ===================================================================== */
+const EN_LIGNE = false;   // false : page publique visible seulement avec la connexion Comité (aperçu)
+const SUPABASE_URL = 'https://nssdhgpvkdbgdewsnlgl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_GeMMc45mQbDOq-ZkU5vXZw_lYJe9KXf';
+const MAIL_COMITE = 'contact@volley83.fr';
+const $ = id => document.getElementById(id);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(fn, args) {
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) });
+  const txt = await res.text();
+  if (!res.ok) { let m = txt; try { m = JSON.parse(txt).message || txt; } catch(e) {} throw new Error(m); }
+  return txt ? JSON.parse(txt) : null;
+}
+const dt = s => new Date(String(s).slice(0, 10) + 'T12:00:00');
+const fmtD = s => s ? dt(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const fmtC = s => s ? dt(s).toLocaleDateString('fr-FR') : '';
+const auj = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const euro = n => (+n || 0).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 }) + ' €';
+const pl = (n, s, p) => n + ' ' + (n > 1 ? (p || s + 's') : s);
+const saisonCourante = () => { const d = new Date(), y = d.getFullYear(); return d.getMonth() >= 7 ? `${y}-${y + 1}` : `${y - 1}-${y}`; };
+const lignes = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+// Texte de présentation : lignes « * … » ou « - … » = puces
+const texteHtml = t => { let h = '', ul = false; lignes(t).forEach(l => { const m = l.match(/^[*•-]\s*(.*)$/);
+  if (m) { if (!ul) { h += '<ul>'; ul = true; } h += `<li>${esc(m[1])}</li>`; } else { if (ul) { h += '</ul>'; ul = false; } h += `<p>${esc(l)}</p>`; } });
+  return h + (ul ? '</ul>' : ''); };
+const store = { get(k) { try { return sessionStorage.getItem(k) || ''; } catch (e) { return ''; } }, set(k, v) { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch (e) {} } };
+const apercuComite = () => { try { return !!(store.get('frm_admin') || sessionStorage.getItem('v83_admin') || localStorage.getItem('v83_admin')); } catch (e) { return false; } };
+
+const TYPES = {
+  dre1:     { theme: 'entraineurs', nom: 'DRE 1 – Certificat d\'Animateur Volley', taille: 'tee-shirt' },
+  dre2:     { theme: 'entraineurs', nom: 'DRE 2 – Module 2 « Accueil et formation des jeunes »', taille: 'tee-shirt' },
+  arbitre:  { theme: 'officiels', nom: 'Arbitre départemental et arbitre jeune', taille: '' },
+  marqueur: { theme: 'officiels', nom: 'Marqueur officiel', taille: 'polo' }
+};
+const THEMES = [['entraineurs', 'Formation des entraîneurs', 'Diplômes régionaux d\'entraîneur (DRE) de la FF Volley, organisés par le Comité.'],
+                ['officiels', 'Formation des officiels', 'Formations de la Commission d\'Arbitrage : arbitres et marqueurs officiels.']];
+const TAILLES = ['XS', 'S', 'M', 'L', 'XL', '2 XL', '3 XL'];
+// Jeune / Départemental (arbitre) : mineur à la date de début de la formation
+const age = (naiss, ref) => { if (!naiss) return null; const n = dt(naiss), r = dt(ref || auj()); let a = r.getFullYear() - n.getFullYear(); if (r.getMonth() < n.getMonth() || (r.getMonth() === n.getMonth() && r.getDate() < n.getDate())) a--; return a; };
+const jd = (i, f) => { const a = age(i.date_naissance, f.date_debut); return a == null ? '' : a < 18 ? 'J' : 'D'; };
+
+/* =====================================================================
+   PUBLIC
+   ===================================================================== */
+let PUB = null;
+async function vuePublique() {
+  const app = $('app');
+  if (!EN_LIGNE && !apercuComite()) {
+    app.innerHTML = `<div class="card"><h1>Formations</h1><p>Les inscriptions aux formations des entraîneurs et des officiels (arbitres, marqueurs) se feront bientôt directement sur cette page.</p>
+      <p class="muted">En attendant, les clubs reçoivent les informations et les liens d'inscription par mail. Contact : <a href="mailto:${MAIL_COMITE}">${MAIL_COMITE}</a></p></div>`; return; }
+  app.innerHTML = '<p class="muted">Chargement…</p>';
+  try { PUB = await rpc('frm_public'); } catch (e) { app.innerHTML = `<div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Rubrique bientôt disponible.' : e.message)}</div>`; return; }
+  const fs = PUB.formations || [], h = location.hash.match(/^#inscription\/(\d+)/);
+  app.innerHTML = `${EN_LIGNE ? '' : '<div class="msg warn">Aperçu Comité : cette page n\'est pas encore en ligne pour le public.</div>'}
+    <div><h1>Formations</h1><p class="muted" style="margin-top:6px;max-width:760px">Formations des entraîneurs et des officiels organisées par le Comité du Var. Inscription en ligne ; la formation peut être prise en charge par le club (facturé directement par le Comité) ou réglée par le stagiaire sur HelloAsso.</p></div>
+    ${THEMES.map(([k, t, d]) => { const l = fs.filter(f => f.theme === k); return `<section class="card"><h2>${t}</h2><p class="small muted">${d}</p>
+      ${l.length ? `<div class="grid">${l.map(carte).join('')}</div>` : '<p class="muted">Aucune session programmée pour le moment.</p>'}</section>`; }).join('')}`;
+  app.onclick = ev => { const b = ev.target.closest('[data-ins]'); if (b) { location.hash = '#inscription/' + b.dataset.ins; } };
+  if (h) formInscription(+h[1]);
+}
+function carte(f) {
+  const clos = !f.ouvert || (f.date_limite && auj() > f.date_limite), complet = f.places && f.inscrits >= f.places;
+  return `<div class="fo" id="fo-${f.id}">
+    <div class="lib">${esc(TYPES[f.type].nom)}</div><div class="t">${esc(f.titre)}</div>
+    ${f.session ? `<div class="small muted">${esc(f.session)}</div>` : ''}
+    ${f.description ? `<div class="small">${texteHtml(f.description)}</div>` : ''}
+    <div class="kv">${f.dates ? `<span>Dates</span><span>${texteHtml(f.dates)}</span>` : ''}
+      <span>Frais</span><span><b>${euro(f.prix)}</b> par stagiaire</span>
+      ${f.date_limite ? `<span>Inscriptions</span><span>jusqu'au ${esc(fmtD(f.date_limite))}</span>` : ''}
+      ${f.places ? `<span>Places</span><span>${f.places}</span>` : ''}</div>
+    ${f.min_inscrits ? `<div class="small muted">S'il y a moins de ${f.min_inscrits} inscrits, la formation ne pourra pas démarrer.</div>` : ''}
+    <div class="row">${clos ? '<span class="badge b-no">Inscriptions closes</span>' : complet ? '<span class="badge b-bad">Complet</span>' : `<button class="btn primary" data-ins="${f.id}">S'inscrire</button>`}
+      ${f.presentation_url ? `<a class="btn ghost" href="${esc(f.presentation_url)}" target="_blank" rel="noopener">📄 Présentation (PDF)</a>` : ''}</div>
+    <div id="fi-${f.id}"></div></div>`;
+}
+function formInscription(id) {
+  const f = (PUB.formations || []).find(x => x.id === id), box = f && $('fi-' + id); if (!box) return;
+  const T = TYPES[f.type];
+  box.innerHTML = `<form id="fi" class="card" style="background:#FAFBFD;gap:14px">
+    <h3>Inscription</h3>
+    <div class="g3"><div class="field"><label for="i-nom">Nom</label><input id="i-nom" required autocomplete="family-name"></div>
+      <div class="field"><label for="i-pre">Prénom</label><input id="i-pre" required autocomplete="given-name"></div>
+      <div class="field"><label for="i-nai">Date de naissance</label><input id="i-nai" type="date" required></div>
+      <div class="field"><label for="i-lic">N° de licence</label><input id="i-lic" inputmode="numeric"></div>
+      <div class="field"><label for="i-mail">Adresse mail</label><input id="i-mail" type="email" required autocomplete="email"></div>
+      <div class="field"><label for="i-tel">Téléphone</label><input id="i-tel" type="tel" required autocomplete="tel"></div></div>
+    <div class="field"><label for="i-club">Club</label><select id="i-club" required><option value="">— Choisir le club —</option>${PUB.clubs.map(c => `<option value="${esc(c.code)}">${esc(c.nom)}</option>`).join('')}<option value="__hors">Club hors Var…</option></select></div>
+    <div id="i-hors" hidden class="g3"><div class="field"><label for="i-cn">Nom du club</label><input id="i-cn"></div>
+      <div class="field"><label for="i-ca">Adresse de facturation du club</label><input id="i-ca"></div>
+      <div class="field"><label for="i-cm">Mail de facturation du club</label><input id="i-cm" type="email"></div></div>
+    <div class="field"><span class="lab">Formation prise en charge par le club (le club sera facturé directement)</span>
+      <div class="radios"><label class="chk"><input type="radio" name="pec" value="1" required> Oui</label><label class="chk"><input type="radio" name="pec" value="0"> Non, je règle moi-même (${euro(f.prix)} sur HelloAsso)</label></div></div>
+    ${T.taille === 'polo' ? `<div class="g3"><div class="field"><label for="i-coupe">Polo de marqueur : coupe</label><select id="i-coupe" required><option value="unisexe">Coupe unisexe</option><option value="femme">Coupe femme</option></select></div>
+      <div class="field"><label for="i-taille">Taille</label><select id="i-taille" required><option value="">—</option>${TAILLES.map(t => `<option>${t}</option>`).join('')}</select></div></div>` : ''}
+    ${T.taille === 'tee-shirt' ? `<div class="field" style="max-width:300px"><label for="i-taille">Taille du tee-shirt de la formation</label><select id="i-taille" required><option value="">—</option>${TAILLES.map(t => `<option>${t}</option>`).join('')}</select></div>` : ''}
+    ${(f.jours_choix || []).length ? `<div class="field"><span class="lab">Journée au choix</span><div class="radios">${f.jours_choix.map(j => `<label class="chk"><input type="radio" name="jour" value="${esc(j)}" required> ${esc(j)}</label>`).join('')}</div></div>` : ''}
+    <div class="field"><label for="i-com">Commentaire (facultatif)</label><textarea id="i-com"></textarea></div>
+    <div class="msg err" id="i-err" hidden></div>
+    <div class="row"><button class="btn primary" type="submit">Valider l'inscription</button><button class="btn ghost" type="button" id="i-x">Annuler</button></div>
+  </form>`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('i-club').onchange = () => { $('i-hors').hidden = $('i-club').value !== '__hors'; };
+  $('i-x').onclick = () => { box.innerHTML = ''; history.replaceState(null, '', '#'); };
+  $('fi').onsubmit = async ev => {
+    ev.preventDefault(); const e = $('i-err'); e.hidden = true;
+    const hors = $('i-club').value === '__hors', r = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
+    const p = { formation_id: f.id, nom: $('i-nom').value, prenom: $('i-pre').value, date_naissance: $('i-nai').value, licence: $('i-lic').value,
+      email: $('i-mail').value, telephone: $('i-tel').value, club_code: hors ? null : $('i-club').value,
+      club_nom: hors ? $('i-cn').value : null, club_adresse: hors ? $('i-ca').value : null, club_email: hors ? $('i-cm').value : null,
+      prise_en_charge: r('pec') === '1', taille: $('i-taille') ? $('i-taille').value : null, coupe: $('i-coupe') ? $('i-coupe').value : null,
+      jour_choisi: r('jour') || null, commentaire: $('i-com').value };
+    const btn = ev.submitter; if (btn) btn.disabled = true;
+    try { const res = await rpc('frm_inscrire', { p });
+      box.innerHTML = `<div class="msg ok"><b>Inscription enregistrée.</b> Un mail de confirmation est envoyé à ${esc(p.email)}.
+        ${p.prise_en_charge ? '<br>Les frais seront facturés à votre club par le Comité.' : res.helloasso_url ? `<br>Réglez maintenant les frais de formation (${euro(res.prix)}) : <a href="${esc(res.helloasso_url)}" target="_blank" rel="noopener"><b>payer sur HelloAsso</b></a>.` : '<br>Le lien de paiement vous sera envoyé.'}</div>`;
+      history.replaceState(null, '', '#'); }
+    catch (x) { e.textContent = x.message; e.hidden = false; if (btn) btn.disabled = false; }
+  };
+}
+
+/* =====================================================================
+   COLONNES (tableaux et export Excel, dans l'ordre des fichiers Excel actuels)
+   ===================================================================== */
+const ouiNon = b => b ? 'OUI' : 'NON';
+const nomPrenom = i => `${i.nom} ${i.prenom}`;
+const clubDe = i => i.club_nom || i.club_code || '';
+const paiement = i => i.prise_en_charge ? (i.facture || 'Club') : i.paye ? 'HelloAsso' + (i.paye_le ? ' ' + fmtC(i.paye_le) : '') : '';
+function colonnes(type, admin) {
+  const C = [];
+  if (type === 'arbitre') C.push(['J / D', (i, f) => jd(i, f)]);
+  C.push(['Nom du club', clubDe], ['Formation prise en charge par le club\n(le club sera facturé directement)', i => ouiNon(i.prise_en_charge)]);
+  if (type !== 'arbitre' && admin) C.push(['Paiement', paiement]);
+  C.push(['NOM, Prénom', nomPrenom], ['Date de naissance', i => i.date_naissance ? { date: String(i.date_naissance).slice(0, 10) } : ''], ['Numéro de licence', i => i.licence || '']);
+  if (admin && (type === 'arbitre' || type === 'marqueur')) C.push(['Licence ARB', i => i.licence_arb || '']);
+  if (admin && type === 'arbitre') C.push(['Marqueur', i => i.marqueur || '']);
+  C.push(['Adresse mail', i => i.email || ''], ['Téléphone', i => i.telephone || '']);
+  if (type === 'marqueur') C.push(['Taille de polo (coupe unisexe)', i => i.coupe !== 'femme' ? i.taille || '' : ''], ['Taille de polo (coupe Femme)', i => i.coupe === 'femme' ? i.taille || '' : '']);
+  if (type === 'dre1' || type === 'dre2') C.push(['Taille de tee-shirt', i => i.taille || '']);
+  C.push(['Journée choisie', i => i.jour_choisi || '', 'jour'], ['Commentaire', i => i.commentaire || '', 'com']);
+  if (admin) { C.push(['Adresse de facturation (hors Var)', i => [i.club_adresse, i.club_email].filter(Boolean).join(' · '), 'hors']); if (type === 'arbitre') C.push(['Paiement', paiement]); C.push(['Notes du Comité', i => i.notes || '']); }
+  return C;
+}
+// Colonnes facultatives : seulement si au moins une valeur
+const colsUtiles = (C, l, f) => C.filter(c => !c[2] || l.some(i => c[1](i, f)));
+function exporterExcel(f, l) {
+  if (!window.XLSX) { alert('Le module Excel est encore en cours de chargement : réessayez dans quelques secondes.'); return; }
+  const C = colsUtiles(colonnes(f.type, true), l, f);
+  // dates : vraies dates Excel (n° de série, format jj/mm/aaaa), sans décalage d'heure
+  const cell = v => v && v.date ? { t: 'n', v: (Date.UTC(+v.date.slice(0, 4), +v.date.slice(5, 7) - 1, +v.date.slice(8, 10)) - Date.UTC(1899, 11, 30)) / 864e5, z: 'dd/mm/yyyy' } : v;
+  const rows = [C.map(c => c[0])].concat(l.map(i => C.map(c => cell(c[1](i, f)))));
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols'] = C.map((c, k) => ({ wch: Math.min(40, Math.max(10, ...rows.map(r => (r[k] && r[k].z ? 10 : String(r[k] == null ? '' : r[k]).length) + 2))) }));
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Réponses au formulaire 1');
+  XLSX.writeFile(wb, `${f.titre.replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_')}.xlsx`);
+}
+const celluleTexte = v => v && v.date ? esc(fmtC(v.date)) : esc(v);
+
+/* =====================================================================
+   COMITÉ
+   ===================================================================== */
+let PWD = '', ADM = null, SEL = null, FILTRE = 'tous';
+function vueLogin(titre, cle, texte, entrer) {
+  $('app').innerHTML = `<form class="card" id="lg" style="max-width:460px"><h1>${titre}</h1><p class="small muted">${texte}</p>
+    <div class="field"><label for="lg-p">Mot de passe</label><input id="lg-p" type="password" required autocomplete="current-password"></div>
+    <div class="msg err" id="lg-e" hidden></div><div class="row"><button class="btn primary">Entrer</button><a href="#" class="small">Retour aux formations</a></div></form>`;
+  $('lg').onsubmit = async e => { e.preventDefault(); const p = $('lg-p').value; try { await entrer(p); store.set(cle, p); } catch (x) { $('lg-e').textContent = /refus|incorrect/i.test(x.message) ? 'Mot de passe incorrect.' : x.message; $('lg-e').hidden = false; } };
+}
+async function entrerComite(p) { ADM = await rpc('frm_admin_get', { pwd: p }); PWD = p; vueComite(); }
+const fDe = id => ADM.formations.find(f => f.id === id);
+const insDe = id => ADM.inscriptions.filter(i => i.formation_id === id);
+async function recharger(msg) { ADM = await rpc('frm_admin_get', { pwd: PWD }); vueComite(msg); }
+function vueComite(msg) {
+  const app = $('app'); app.onclick = null; app.onchange = null;
+  const fs = ADM.formations, sel = SEL && fDe(SEL);
+  const parTheme = THEMES.map(([k, t]) => [t, fs.filter(f => f.theme === k)]);
+  app.innerHTML = `<div class="row" style="justify-content:space-between"><h1>Formations · Espace Comité</h1><div class="row"><a class="btn ghost sm" href="#">Voir la page publique</a><button class="linkbtn" id="out">Se déconnecter</button></div></div>
+    ${EN_LIGNE ? '' : '<div class="msg warn small">La page publique n\'est pas encore en ligne : seule la connexion Comité la voit (aperçu). Mise en ligne : sur demande.</div>'}
+    ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    <section class="card"><div class="row" style="justify-content:space-between"><h2>Formations</h2><button class="btn primary sm" id="f-new">＋ Nouvelle formation / session</button></div>
+      ${parTheme.map(([t, l]) => `<div><div class="lab" style="margin:6px 0">${t}</div>${l.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Saison</th><th>Formation</th><th>Début</th><th>Inscriptions</th><th>Inscrits</th><th>Prix</th><th></th></tr></thead><tbody>
+        ${l.map(f => { const li = insDe(f.id).filter(i => !i.annule), np = li.filter(i => !i.prise_en_charge && !i.paye).length, af = li.filter(i => i.prise_en_charge && !i.facture).length;
+          return `<tr><td>${esc(f.saison)}</td><td><b>${esc(f.titre)}</b><div class="small muted">${esc(TYPES[f.type].nom)}${f.visible ? '' : ' · masquée'}</div></td><td>${esc(fmtC(f.date_debut))}</td>
+          <td>${f.ouvert && !(f.date_limite && auj() > f.date_limite) ? `<span class="badge b-ok">ouvertes</span>${f.date_limite ? ` <span class="small muted">→ ${esc(fmtC(f.date_limite))}</span>` : ''}` : '<span class="badge b-no">closes</span>'}</td>
+          <td><b>${li.length}</b>${f.places ? ' / ' + f.places : ''}${np ? ` <span class="badge b-new">${np} à payer</span>` : ''}${af ? ` <span class="badge b-new">${af} à facturer</span>` : ''}</td><td>${euro(f.prix)}</td>
+          <td><button class="btn ${SEL === f.id ? 'primary' : 'ghost'} sm" data-sel="${f.id}">Inscrits</button></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="small muted">Aucune formation.</p>'}</div>`).join('')}
+      <div id="f-form"></div></section>
+    ${sel ? blocInscrits(sel) : ''}
+    <section class="card"><h2>Accès responsable</h2><p class="small muted">Pour le responsable des formations d'officiels (arbitres et marqueurs) : il voit, en consultation seulement, la liste des inscrits au fur et à mesure (tout ce que les stagiaires ont rempli), à l'adresse <a href="#responsable">volley83.fr/formations/#responsable</a>. Rien d'autre : pas de modification, pas d'export, pas de paiement ni de facturation.</p>
+      <p class="small">${ADM.resp_mdp ? '<span class="badge b-ok">Mot de passe défini</span>' : '<span class="badge b-no">Pas encore de mot de passe</span>'}</p>
+      <div class="row"><input id="r-mdp" type="text" placeholder="Nouveau mot de passe (6 caractères au moins)" style="max-width:320px" autocomplete="off"><button class="btn ghost sm" id="r-ok">Enregistrer</button>${ADM.resp_mdp ? '<button class="linkbtn" id="r-del">Supprimer l\'accès</button>' : ''}</div></section>`;
+  $('out').onclick = () => { PWD = ''; store.set('frm_admin', ''); location.hash = ''; route(); };
+  $('f-new').onclick = () => formFormation({ saison: saisonCourante(), type: 'marqueur', ouvert: true, visible: true, jours_choix: [] });
+  $('r-ok').onclick = async () => { try { await rpc('frm_admin_resp_mdp', { pwd: PWD, p_mdp: $('r-mdp').value }); recharger('Mot de passe du responsable enregistré : transmets-le lui avec l\'adresse volley83.fr/formations/#responsable.'); } catch (e) { alert(e.message); } };
+  if ($('r-del')) $('r-del').onclick = async () => { if (!confirm('Supprimer l\'accès responsable ?')) return; try { await rpc('frm_admin_resp_mdp', { pwd: PWD, p_mdp: '' }); recharger('Accès responsable supprimé.'); } catch (e) { alert(e.message); } };
+  app.onclick = async ev => {
+    const b = ev.target.closest('[data-sel]'); if (b) { SEL = +b.dataset.sel; FILTRE = 'tous'; vueComite(); $('ins').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (ev.target.closest('#f-edit')) { formFormation(sel); return; }
+    if (ev.target.closest('#x-xls')) { exporterExcel(sel, listeFiltree(sel).filter(i => !i.annule)); return; }
+    if (ev.target.closest('#x-fac')) { facturer(sel); return; }
+    const fl = ev.target.closest('[data-filtre]'); if (fl) { FILTRE = fl.dataset.filtre; vueComite(); $('ins').scrollIntoView(); return; }
+    const sup = ev.target.closest('[data-sup]'); if (sup) { if (!confirm('Supprimer définitivement cette inscription ? (Pour un désistement, cochez plutôt « annulé ».)')) return;
+      try { await rpc('frm_admin_inscription', { pwd: PWD, p_id: +sup.dataset.sup, p: { supprimer: true } }); recharger('Inscription supprimée.'); } catch (e) { alert(e.message); } }
+  };
+  app.onchange = async ev => {
+    const c = ev.target.closest('[data-ch]'); if (!c) return;
+    const k = c.dataset.ch, v = c.type === 'checkbox' ? c.checked : c.value, i = ADM.inscriptions.find(x => x.id === +c.dataset.id);
+    try { await rpc('frm_admin_inscription', { pwd: PWD, p_id: i.id, p: { [k]: v } }); i[k] = v; if (k === 'paye' || k === 'annule') { if (k === 'paye') i.paye_le = v ? auj() : null; vueComite(); $('ins').scrollIntoView(); } }
+    catch (e) { alert(e.message); c.type === 'checkbox' ? (c.checked = !v) : null; }
+  };
+}
+function listeFiltree(f) {
+  const l = insDe(f.id).sort((a, b) => a.nom.localeCompare(b.nom, 'fr') || a.prenom.localeCompare(b.prenom, 'fr'));
+  return FILTRE === 'apayer' ? l.filter(i => !i.annule && !i.prise_en_charge && !i.paye) : FILTRE === 'afacturer' ? l.filter(i => !i.annule && i.prise_en_charge && !i.facture) : l;
+}
+function blocInscrits(f) {
+  const tous = insDe(f.id), actifs = tous.filter(i => !i.annule), l = listeFiltree(f);
+  const np = actifs.filter(i => !i.prise_en_charge && !i.paye).length, af = actifs.filter(i => i.prise_en_charge && !i.facture).length;
+  // tableau : identité d'abord, puis les colonnes à compléter, puis les coordonnées
+  const tout = colsUtiles(colonnes(f.type, false), l, f).filter(c => c[0] !== 'Commentaire'), deb = ['J / D', 'NOM, Prénom', 'Nom du club'];
+  const C1 = deb.map(n => tout.find(c => c[0] === n)).filter(Boolean), C2 = tout.filter(c => !deb.includes(c[0])), C = C1;
+  return `<section class="card" id="ins"><div class="row" style="justify-content:space-between"><div><h2>${esc(f.titre)}</h2><div class="small muted">${esc(TYPES[f.type].nom)} · ${esc(f.saison)} · ${pl(actifs.length, 'inscrit')}${tous.length > actifs.length ? ` (+ ${tous.length - actifs.length} annulé${tous.length - actifs.length > 1 ? 's' : ''})` : ''}${f.min_inscrits && actifs.length < f.min_inscrits ? ` · <b style="color:var(--bad)">minimum ${f.min_inscrits} pour démarrer</b>` : ''}</div></div>
+      <div class="row"><button class="btn ghost sm" id="f-edit">✎ Modifier la formation</button><button class="btn ghost sm" id="x-xls">⬇ Fichier Excel</button><button class="btn primary sm" id="x-fac" ${af ? '' : 'disabled'}>Facturer la formation${af ? ` (${af})` : ''}</button></div></div>
+    <div class="tabsC"><button data-filtre="tous" class="${FILTRE === 'tous' ? 'on' : ''}">Tous (${tous.length})</button><button data-filtre="apayer" class="${FILTRE === 'apayer' ? 'on' : ''}">À payer sur HelloAsso (${np})</button><button data-filtre="afacturer" class="${FILTRE === 'afacturer' ? 'on' : ''}">Club à facturer (${af})</button></div>
+    ${f.facture_le ? `<div class="small muted">Dernière facturation le ${esc(fmtC(f.facture_le))}. Les inscrits ajoutés depuis peuvent être facturés avec le même bouton (jamais deux fois la même personne).</div>` : ''}
+    ${l.length ? `<div class="tw"><table class="tbl"><thead><tr>${C.map(c => `<th>${esc(c[0].split('\n')[0].replace('Formation prise en charge par le club', 'Pris en charge'))}</th>`).join('')}
+      ${f.type === 'arbitre' || f.type === 'marqueur' ? '<th>Licence ARB</th>' : ''}${f.type === 'arbitre' ? '<th>Marqueur</th>' : ''}<th>Paiement / facture</th><th>Notes</th><th>Annulé</th><th></th>${C2.map(c => `<th>${esc(c[0].split('\n')[0].replace('Formation prise en charge par le club', 'Pris en charge'))}</th>`).join('')}</tr></thead><tbody>
+      ${l.map(i => `<tr class="${i.annule ? 'annule' : ''}">${C.map(c => `<td>${celluleTexte(c[1](i, f))}</td>`).join('')}
+        ${f.type === 'arbitre' || f.type === 'marqueur' ? `<td><select data-ch="licence_arb" data-id="${i.id}"><option value=""></option>${['OUI', 'NON'].map(o => `<option ${i.licence_arb === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td>` : ''}
+        ${f.type === 'arbitre' ? `<td><select data-ch="marqueur" data-id="${i.id}"><option value=""></option>${['OUI', 'OUI -V3', 'NON', 'Inscrit session janvier'].map(o => `<option ${i.marqueur === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td>` : ''}
+        <td>${i.prise_en_charge ? (i.facture ? `<span class="badge b-ok">${esc(i.facture)}</span>` : '<span class="badge b-new">club à facturer</span>')
+          : `<label class="chk"><input type="checkbox" data-ch="paye" data-id="${i.id}" ${i.paye ? 'checked' : ''}> Payé HelloAsso${i.paye_le ? ' ' + esc(fmtC(i.paye_le)) : ''}</label>`}
+          ${!i.club_code && i.prise_en_charge ? `<div class="small muted">${esc([i.club_adresse, i.club_email].filter(Boolean).join(' · '))}</div>` : ''}</td>
+        <td><input data-ch="notes" data-id="${i.id}" value="${esc(i.notes || '')}" placeholder="…"></td>
+        <td><input type="checkbox" data-ch="annule" data-id="${i.id}" ${i.annule ? 'checked' : ''} aria-label="Annulé"></td>
+        <td><button class="linkbtn" data-sup="${i.id}" title="Supprimer">✕</button>${i.commentaire ? `<span title="${esc(i.commentaire)}" style="cursor:help"> 💬</span>` : ''}</td>${C2.map(c => `<td>${celluleTexte(c[1](i, f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      : '<p class="muted">Aucune inscription pour ce filtre.</p>'}
+    <p class="small muted">Les colonnes Licence ARB, Marqueur, paiement HelloAsso et Notes sont enregistrées dès que tu les modifies et apparaissent dans le fichier Excel. « Annulé » garde la personne dans la liste (barrée) sans la facturer ni l'exporter.</p></section>`;
+}
+async function facturer(f) {
+  const l = insDe(f.id).filter(i => !i.annule && i.prise_en_charge && !i.facture), v = l.filter(i => i.club_code), h = l.filter(i => !i.club_code);
+  if (!l.length) return;
+  const parClub = a => Object.entries(a.reduce((m, i) => { const k = i.club_nom || i.club_code; m[k] = (m[k] || 0) + 1; return m; }, {})).map(([k, n]) => `${k} : ${n} × ${euro(f.prix)}`).join('\n');
+  if (!confirm(`Facturer « ${f.titre} » (${euro(f.prix)} par stagiaire) ?\n\n`
+    + (v.length ? `Clubs du Var → lignes ajoutées au bordereau en préparation (brouillon) de la saison :\n${parClub(v)}\n\n` : '')
+    + (h.length ? `Clubs hors Var → une facture « hors clubs » (brouillon) par club :\n${parClub(h)}\n\n` : '')
+    + 'Tu pourras tout vérifier dans la Facturation avant envoi.')) return;
+  try { const r = await rpc('frm_admin_facturer', { pwd: PWD, p_formation: f.id });
+    recharger(`Facturation faite : ${r.clubs_var ? `${pl(r.clubs_var, 'stagiaire')} ajouté(s) au bordereau n° ${r.bordereau}` : ''}${r.clubs_var && r.hors_var ? ' ; ' : ''}${r.hors_var ? (r.factures || []).map(x => `facture n° ${x.numero} (${x.club})`).join(', ') : ''}. À vérifier dans la Facturation.`); }
+  catch (e) { alert(e.message); }
+}
+function formFormation(f) {
+  const box = $('f-form'); f = Object.assign({}, f);
+  box.innerHTML = `<form class="card" id="ff" style="background:#FAFBFD;gap:12px;margin-top:10px"><h3>${f.id ? 'Modifier la formation' : 'Nouvelle formation / session'}</h3>
+    <div class="g3"><div class="field"><label for="ff-type">Formation</label><select id="ff-type">${Object.entries(TYPES).map(([k, t]) => `<option value="${k}" ${f.type === k ? 'selected' : ''}>${esc(t.nom)}</option>`).join('')}</select></div>
+      <div class="field"><label for="ff-sai">Saison</label><input id="ff-sai" value="${esc(f.saison || '')}"></div>
+      <div class="field"><label for="ff-ses">Session (facultatif)</label><input id="ff-ses" value="${esc(f.session || '')}" placeholder="Session 1 – septembre"></div></div>
+    <div class="field"><label for="ff-tit">Titre affiché</label><input id="ff-tit" value="${esc(f.titre || '')}" required placeholder="Formation de marqueur officiel – 1re session"></div>
+    <div class="field"><label for="ff-desc">Présentation (une ligne commençant par * = une puce)</label><textarea id="ff-desc" rows="6">${esc(f.description || '')}</textarea></div>
+    <div class="field"><label for="ff-dates">Dates et lieux (une ligne par date)</label><textarea id="ff-dates" rows="4">${esc(f.dates || '')}</textarea></div>
+    <div class="field"><label for="ff-jours">Journée au choix à l'inscription (une ligne par possibilité, vide = pas de choix)</label><textarea id="ff-jours" rows="3">${esc((f.jours_choix || []).join('\n'))}</textarea></div>
+    <div class="g3"><div class="field"><label for="ff-deb">1re date de la formation</label><input id="ff-deb" type="date" value="${esc(f.date_debut || '')}"></div>
+      <div class="field"><label for="ff-lim">Inscriptions jusqu'au</label><input id="ff-lim" type="date" value="${esc(f.date_limite || '')}"></div>
+      <div class="field"><label for="ff-prix">Frais par stagiaire (€)</label><input id="ff-prix" inputmode="decimal" value="${esc(f.prix != null ? String(f.prix).replace('.', ',') : '')}"></div>
+      <div class="field"><label for="ff-pl">Places maximum (facultatif)</label><input id="ff-pl" type="number" min="1" value="${esc(f.places || '')}"></div>
+      <div class="field"><label for="ff-min">Minimum pour démarrer (facultatif)</label><input id="ff-min" type="number" min="1" value="${esc(f.min_inscrits || '')}"></div></div>
+    <div class="field"><label for="ff-ha">Lien de paiement HelloAsso (stagiaires qui règlent eux-mêmes)</label><input id="ff-ha" type="url" value="${esc(f.helloasso_url || '')}" placeholder="https://www.helloasso.com/…"></div>
+    <div class="field"><label for="ff-pdf">Lien du PDF de présentation (facultatif, par exemple un document de la rubrique Documents)</label><input id="ff-pdf" type="url" value="${esc(f.presentation_url || '')}"></div>
+    <div class="row"><label class="chk"><input type="checkbox" id="ff-ouv" ${f.ouvert !== false ? 'checked' : ''}> Inscriptions ouvertes</label><label class="chk"><input type="checkbox" id="ff-vis" ${f.visible !== false ? 'checked' : ''}> Visible sur la page publique</label></div>
+    <div class="msg err" id="ff-e" hidden></div>
+    <div class="row"><button class="btn primary">Enregistrer</button><button class="btn ghost" type="button" id="ff-x">Fermer</button>${f.id ? '<button class="btn red" type="button" id="ff-del">Supprimer</button>' : ''}</div></form>`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('ff-x').onclick = () => { box.innerHTML = ''; };
+  if ($('ff-del')) $('ff-del').onclick = async () => { if (!confirm('Supprimer cette formation ?')) return; try { await rpc('frm_admin_formation', { pwd: PWD, p: { id: f.id, supprimer: true } }); SEL = null; recharger('Formation supprimée.'); } catch (e) { alert(e.message); } };
+  $('ff').onsubmit = async ev => { ev.preventDefault();
+    const p = { id: f.id, type: $('ff-type').value, saison: $('ff-sai').value.trim(), session: $('ff-ses').value, titre: $('ff-tit').value, description: $('ff-desc').value, dates: $('ff-dates').value,
+      jours_choix: lignes($('ff-jours').value), date_debut: $('ff-deb').value, date_limite: $('ff-lim').value, prix: $('ff-prix').value, places: $('ff-pl').value, min_inscrits: $('ff-min').value,
+      helloasso_url: $('ff-ha').value, presentation_url: $('ff-pdf').value, ouvert: $('ff-ouv').checked, visible: $('ff-vis').checked };
+    try { const id = await rpc('frm_admin_formation', { pwd: PWD, p }); SEL = id; recharger('Formation enregistrée.'); } catch (e) { $('ff-e').textContent = e.message; $('ff-e').hidden = false; } };
+}
+
+/* =====================================================================
+   RESPONSABLE (formations d'officiels, consultation seulement)
+   ===================================================================== */
+let RESP = null;
+async function entrerResp(p) { RESP = await rpc('frm_resp_get', { p_mdp: p }); vueResp(); }
+function vueResp() {
+  const app = $('app'); app.onclick = null; app.onchange = null;
+  const fs = RESP.formations || [];
+  app.innerHTML = `<div class="row" style="justify-content:space-between"><h1>Formations des officiels · inscrits</h1><div class="row"><button class="btn ghost sm" id="rs-maj">↻ Actualiser</button><button class="linkbtn" id="rs-out">Se déconnecter</button></div></div>
+    <p class="small muted">Consultation des inscrits aux formations d'arbitre et de marqueur, mise à jour à chaque actualisation. Pour toute modification, contacte le Comité (${MAIL_COMITE}).</p>
+    ${fs.length ? fs.map(f => { const l = (RESP.inscriptions || []).filter(i => i.formation_id === f.id), C = colsUtiles(colonnes(f.type, false), l, f);
+      return `<section class="card"><h2>${esc(f.titre)}</h2><div class="small muted">${esc(TYPES[f.type].nom)}${f.dates ? ' · ' + esc(lignes(f.dates).join(' · ')) : ''} · <b>${pl(l.length, 'inscrit')}</b>${f.date_limite ? ' · inscriptions jusqu\'au ' + esc(fmtD(f.date_limite)) : ''}</div>
+        ${l.length ? `<div class="tw"><table class="tbl"><thead><tr>${C.map(c => `<th>${esc(c[0].split('\n')[0].replace('Formation prise en charge par le club', 'Pris en charge'))}</th>`).join('')}</tr></thead><tbody>
+          ${l.map(i => `<tr>${C.map(c => `<td>${celluleTexte(c[1](i, f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="muted">Aucun inscrit pour le moment.</p>'}</section>`; }).join('')
+      : '<div class="card"><p class="muted">Aucune formation d\'officiels pour le moment.</p></div>'}`;
+  $('rs-out').onclick = () => { store.set('frm_resp', ''); RESP = null; location.hash = ''; route(); };
+  $('rs-maj').onclick = async () => { try { await entrerResp(store.get('frm_resp')); } catch (e) { alert(e.message); } };
+}
+
+/* =====================================================================
+   AIGUILLAGE
+   ===================================================================== */
+async function route() {
+  const h = location.hash;
+  if (h === '#comite') {
+    if (PWD) return vueComite();
+    const mem = store.get('frm_admin');
+    if (mem) { try { return await entrerComite(mem); } catch (e) { store.set('frm_admin', ''); } }
+    return vueLogin('Formations · Accès Comité', 'frm_admin', 'Mot de passe du Comité.', entrerComite);
+  }
+  if (h === '#responsable') {
+    const mem = store.get('frm_resp');
+    if (mem) { try { return await entrerResp(mem); } catch (e) { store.set('frm_resp', ''); } }
+    return vueLogin('Accès responsable', 'frm_resp', 'Responsable des formations d\'officiels : consultation des inscrits. Mot de passe transmis par le Comité.', entrerResp);
+  }
+  if (h.startsWith('#inscription/') && PUB) { formInscription(+h.split('/')[1]); return; }
+  vuePublique();
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
