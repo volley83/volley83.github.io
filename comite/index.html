@@ -227,6 +227,7 @@ function blocTodo(R) {
     { k: 'classements', t: 'Classements OPEN / 4x4', s: 'saisis par les clubs, à valider', href: '../championnats/#admin/classements' },
     { k: 'plateaux', t: "Plateaux Pitchoun'", s: 'résultats saisis, à valider', href: '../pitchounvolley/#admin' },
     { k: 'modifications', t: 'Demandes de modification', s: 'tournois jeunes : à décider ou à saisir FF Volley', href: '../espace-club/#comite/demandes' },
+    { k: 'clubs_stagiaires', t: 'Clubs des stagiaires', s: 'écritures de club non reconnues, à rattacher', href: '../espace-club/#comite/stages', siBesoin: true },
     { k: 'fiches_clubs', t: 'Fiches clubs', s: 'modifiées par les clubs, à valider', href: '../clubs/#comite', siBesoin: true },   // affichée seulement s'il y a une fiche à valider (toutes les fiches reçues, 30/11/2026)
     { k: 'factures_impayees', t: 'Factures non réglées', s: 'envoyées, en attente de paiement', href: '../facturation/#factures' },
   ].filter(i => R[i.k] != null && (!i.siBesoin || +R[i.k] > 0));

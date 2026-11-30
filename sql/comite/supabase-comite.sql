@@ -68,6 +68,15 @@ begin
               or not exists (select 1 from unnest(d.clubs) c where not exists (select 1 from mod_reponses x where x.demande_id = d.id and x.club = c))))));
   exception when others then null; end;
 
+  -- Stagiaires dont le club n'est pas reconnu (suivi des licenciés en stage de l'espace club du Comité)
+  begin
+    r := r || jsonb_build_object('clubs_stagiaires', (select count(*) from (
+      select ecl_norm(e.club) k, min(e.club) t from stg_enfants e join stg_convocations v on v.enfant_id = e.id join stg_stages s on s.id = v.stage_id
+       where coalesce(s.date_fin, s.date_debut) >= ecl_debut_saison() and coalesce(trim(e.club), '') <> ''
+       group by ecl_norm(e.club)) g
+      where stg_club_de(g.t) is null and not exists (select 1 from stg_club_alias a where a.cle = g.k)));
+  exception when others then null; end;
+
   -- Classements OPEN / 4x4 saisis par le club recevant, à valider
   begin
     r := r || jsonb_build_object('classements', (select count(*) from chp_tournois where statut = 'saisi'));

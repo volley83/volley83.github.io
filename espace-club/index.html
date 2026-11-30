@@ -132,7 +132,7 @@ const JETON = {
    1. CONNEXION DU CLUB
    ===================================================================== */
 function vueConnexion(err) {
-  $('app').innerHTML = `<div><h1>Espace club du Comité</h1><p class="muted" style="margin-top:6px;max-width:640px">Espace des clubs sur le site du Comité du Var (à ne pas confondre avec l'espace club du site fédéral), réservé aux clubs du Var : les demandes de modification des tournois jeunes, les tournois que vous organisez, vos factures du Comité et la fiche de votre club dans l'annuaire.</p></div>
+  $('app').innerHTML = `<div><h1>Espace club du Comité</h1><p class="muted" style="margin-top:6px;max-width:640px">Espace des clubs sur le site du Comité du Var (à ne pas confondre avec l'espace club du site fédéral), réservé aux clubs du Var : les demandes de modification des tournois jeunes, les tournois que vous organisez, le suivi de vos licenciés en stage, vos factures du Comité et la fiche de votre club dans l'annuaire.</p></div>
     <form class="card" id="lg" style="max-width:460px">
       <div class="field"><label for="num">N° de club</label><input id="num" inputmode="numeric" autocomplete="username" placeholder="Ex. : 0839914" required></div>
       <div class="field"><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required></div>
@@ -228,11 +228,9 @@ async function vueClub(msg) {
       <div id="factu-in" class="muted">Chargement…</div>
     </section>
 
-    <section class="card">
-      <div class="ttl"><span class="ic" aria-hidden="true">🛠️</span><div><h2>Bientôt dans votre espace</h2></div></div>
-      <div class="soon">
-        <div><b>Suivi de vos licenciés en stage</b> <span class="badge b-new">En construction</span><p class="small muted">Stages du Comité (Centre Départemental, beach-volley, stages d'été) : vos licenciés convoqués ou inscrits, leur présence et les points travaillés.</p></div>
-      </div>
+    <section class="card" id="stg">
+      <div class="ttl"><span class="ic" aria-hidden="true">🎓</span><div><h2>Suivi de vos licenciés en stage</h2><div class="small muted">Stages du Comité : Centre Départemental (convocations et réponses), beach-volley et stages d'été (inscriptions)</div></div></div>
+      <div id="stg-in" class="muted">Chargement…</div>
     </section>
 
     <section class="card" style="max-width:560px">
@@ -259,6 +257,7 @@ async function vueClub(msg) {
   };
   chargeFactures();
   chargeModifs();
+  chargeStages();
   $('fm-mdp').onsubmit = async ev => {
     ev.preventDefault(); const e = $('m-err'); e.hidden = true;
     if ($('m-new').value !== $('m-new2').value) { e.textContent = 'Les deux nouveaux mots de passe ne sont pas identiques.'; e.hidden = false; return; }
@@ -441,6 +440,33 @@ async function chargeModifs(msg) {
   };
 }
 
+/* ---------- Suivi des licenciés du club en stage (stages du Comité) : nom, prénom, réponse — jamais de coordonnées ni de paiement ---------- */
+async function chargeStages() {
+  const box = $('stg-in'); if (!box) return;
+  let L;
+  try { L = await rpc('ecl_stages', { p_jeton: JETON.get() }); }
+  catch (e) { box.innerHTML = `<div class="msg err">Suivi des stages indisponible pour le moment : ${esc(/function|schema cache/i.test(e.message) ? 'bientôt en service.' : e.message)}</div>`; return; }
+  box.className = '';
+  if (!L.length) { box.innerHTML = '<p class="muted">Aucun licencié de votre club n\'est convoqué ou inscrit à un stage du Comité cette saison.</p>'; return; }
+  const typeNom = s => s.type === 'beach' ? 'Beach-volley' : s.type === 'ete' ? 'Stage d\'été' : 'Centre Départemental';
+  const etat = (s, x) => x.statut === 'attente' ? ['b-no', 'Liste d\'attente' + (x.rang ? ' n° ' + x.rang : '')]
+    : s.inscription ? ['b-ok', 'Inscrit(e)']
+    : x.reponse === 'present' ? ['b-ok', 'Présent(e)'] : x.reponse === 'absent' ? ['b-bad', 'Absent(e)'] : ['b-new', 'Sans réponse'];
+  const bloc = s => {
+    const es = s.enfants || [], sr = !s.inscription && !s.termine ? es.filter(x => x.statut !== 'attente' && x.reponse === 'attente').length : 0;
+    return `<div class="dm">
+      <div class="row" style="justify-content:space-between"><span class="t">${esc(s.titre)}</span><span class="badge ${s.termine ? 'b-no' : 'b-new'}">${s.termine ? 'Terminé' : typeNom(s)}</span></div>
+      <div class="small muted">${esc(fmtLong(s.date_debut))}${s.date_fin && s.date_fin !== s.date_debut ? ' au ' + esc(fmtLong(s.date_fin)) : ''}${s.lieu ? ' · ' + esc(s.lieu) : ''}${!s.termine && s.date_limite && !s.inscription ? ' · réponse des familles avant le ' + esc(fmtLong(s.date_limite, false)) : ''}</div>
+      ${sr ? `<div class="msg warn small">${pl(sr, 'licencié(e) sans réponse', 'licencié(e)s sans réponse')} : pensez à relancer les familles.</div>` : ''}
+      <table class="tbl"><tbody>${es.map(x => { const [k, t] = etat(s, x); return `<tr><td data-l="Licencié(e)"><b>${esc(x.prenom)} ${esc(x.nom)}</b></td><td data-l="${s.inscription ? 'Inscription' : 'Réponse'}" class="r"><span class="badge ${k}">${t}</span></td></tr>`; }).join('')}</tbody></table>
+      ${s.termine ? (s.points_url ? `<div class="row"><a class="btn ghost sm" href="${esc(s.points_url)}" target="_blank" rel="noopener">📄 Points travaillés pendant le stage</a></div>` : '<div class="small muted">Le document des points travaillés sera mis en ligne prochainement.</div>') : ''}
+    </div>`; };
+  const venir = L.filter(s => !s.termine), finis = L.filter(s => s.termine);
+  box.innerHTML = `${venir.map(bloc).join('')}
+    ${finis.length ? `<details ${venir.length ? '' : 'open'}><summary class="small" style="cursor:pointer;font-weight:700">Stages terminés de la saison (${finis.length})</summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">${finis.map(bloc).join('')}</div></details>` : ''}
+    <p class="small muted">Seuls vos licencié(e)s sont affiché(e)s, avec leur réponse à la convocation (ou leur inscription). Les coordonnées et les paiements restent entre les familles et le Comité. Un licencié manquant ou rattaché au mauvais club : écrivez au Comité, <a href="mailto:${MAIL_COMITE}">${MAIL_COMITE}</a>.</p>`;
+}
+
 /* ---------- Facturation du club (calcul et PDF : /facturation/facture-commun.js, communs avec le Comité) ---------- */
 let D = null;      // données de facturation, au format de la Facturation du Comité
 async function chargeFactures(saison) {
@@ -503,7 +529,7 @@ function vueLoginComite(err) {
   $('lg').onsubmit = ev => { ev.preventDefault(); entrerComite($('pwd').value); };
 }
 async function entrerComite(pwd) {
-  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : vueComite(); }
+  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : location.hash === '#comite/stages' ? vueStagesComite() : vueComite(); }
   catch (e) { try { sessionStorage.removeItem('ecl_admin'); } catch (x) {} vueLoginComite(/refus/i.test(e.message) ? 'Mot de passe incorrect.' : e.message); }
 }
 function vueComite(msg, nouveau) {
@@ -555,7 +581,8 @@ ${premier ? `Le Comité du Var de Volley-Ball ouvre un espace réservé à chaqu
 - les tournois que vous organisez (OPEN 2x2 / 4x4, M15 / M18 4x4) : équipes inscrites, documents à imprimer et saisie du classement ;
 - les plateaux Pitchoun' Volley que vous accueillez : inscrits et saisie des résultats ;
 - vos factures du Comité : bordereaux, PDF à télécharger et paiements enregistrés ;
-- la fiche de votre club dans l'annuaire du site, à mettre à jour quand vous le souhaitez.
+- la fiche de votre club dans l'annuaire du site, à mettre à jour quand vous le souhaitez ;
+- le suivi de vos licenciés convoqués ou inscrits aux stages du Comité.
 
 - les demandes de modification (date, horaire, gymnase) des tournois des championnats jeunes M11 à M18 : en faire une et répondre à celles des autres clubs.
 ` : `Voici un nouveau mot de passe pour l'espace club du Comité de ${c.nom} (site du Comité du Var, à ne pas confondre avec l'espace club du site fédéral). L'ancien ne fonctionne plus.
@@ -571,7 +598,7 @@ Vous pourrez remplacer ce mot de passe par le vôtre une fois connecté. Il est 
 }
 
 /* ---------- Accès Comité : demandes de modification ---------- */
-const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
+const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
 const lierSortie = () => { $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); } catch (e) {} location.hash = ''; route(); }; };
 let MODA = null;
 async function vueDemandesComite(msg) {
@@ -640,10 +667,36 @@ async function vueDemandesComite(msg) {
     try { await rpc('mod_admin_ffvb', { pwd: PWD, p_id: +c.dataset.ff, p_fait: c.checked }); vueDemandesComite(c.checked ? 'Noté : calendrier FF Volley à jour.' : ''); } catch (e) { alert(e.message); c.checked = !c.checked; } };
 }
 
+/* ---------- Accès Comité : rattacher les écritures de club des stagiaires à un club ---------- */
+async function vueStagesComite(msg) {
+  $('app').onclick = null; $('app').onchange = null;
+  $('app').innerHTML = ongletsComite('stages') + '<div class="muted">Chargement…</div>'; lierSortie();
+  let R;
+  try { R = await rpc('stg_admin_clubs', { pwd: PWD }); }
+  catch (e) { $('app').innerHTML = ongletsComite('stages') + `<div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Le script sql/espace-club/supabase-suivi-stages.sql n\'a pas encore été lancé dans Supabase.' : e.message)}</div>`; lierSortie(); return; }
+  const T = (R.textes || []).filter(t => t.texte), nonRec = T.filter(t => !t.code && !t.hors), vides = (R.textes || []).find(t => !t.texte);
+  const opt = t => `<select data-al="${esc(t.texte)}"><option value="">${t.code && !t.manuel ? 'Reconnu automatiquement' : '— Choisir le club —'}</option>${R.clubs.map(c => `<option value="${esc(c.code)}" ${t.manuel && t.code === c.code ? 'selected' : ''}>${esc(c.nom)} (${esc(c.code)})</option>`).join('')}<option value="__hors" ${t.hors ? 'selected' : ''}>Hors comité / autre</option></select>`;
+  const ligne = t => `<tr><td data-l="Écrit"><b>${esc(t.texte)}</b><div class="small muted">${esc((t.exemples || []).join(', '))}${t.nb > 3 ? '…' : ''}</div></td>
+    <td data-l="Enfants" class="r">${t.nb}</td><td data-l="Club">${t.code ? `<span class="badge b-ok">${esc(t.code)}</span>` : t.hors ? '<span class="badge b-no">Hors comité</span>' : '<span class="badge b-bad">Non reconnu</span>'}</td><td data-l="Rattacher">${opt(t)}</td></tr>`;
+  $('app').innerHTML = ongletsComite('stages') + `
+    ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    <div class="card"><h2>Clubs des stagiaires</h2>
+      <p class="small muted">Pour le « Suivi de vos licenciés en stage » de l'espace club du Comité : chaque club ne voit que les enfants rattachés à son sigle (nom, prénom, réponse). Le club de l'enfant est le texte de l'import ou du formulaire beach ; il est reconnu d'après le sigle, le nom ou les autres noms du club (Facturation › Clubs), ou le début du nom. Sinon, rattache-le ici : le choix vaut pour tous les enfants écrits pareil.</p>
+      ${nonRec.length ? `<div class="msg warn">${pl(nonRec.length, 'écriture non reconnue', 'écritures non reconnues')} : les enfants concernés n'apparaissent dans aucun espace club.</div>` : '<div class="msg ok">Tous les clubs des stagiaires de la saison sont reconnus.</div>'}
+      ${vides ? `<div class="small muted">${pl(vides.nb, 'enfant sans club indiqué', 'enfants sans club indiqué')} (${esc((vides.exemples || []).join(', '))}${vides.nb > 3 ? '…' : ''}) : à compléter dans la rubrique Stages.</div>` : ''}
+      <table class="tbl"><thead><tr><th>Écrit dans les fiches</th><th class="r">Enfants</th><th>Club</th><th>Rattacher à</th></tr></thead><tbody>${T.map(ligne).join('')}</tbody></table>
+    </div>`;
+  lierSortie();
+  $('app').onchange = async ev => { const s = ev.target.closest('[data-al]'); if (!s) return;
+    const code = s.value === '__hors' ? '' : s.value || null;
+    try { await rpc('stg_admin_club_alias', { pwd: PWD, p_texte: s.dataset.al, p_code: code }); vueStagesComite(code === null ? `« ${s.dataset.al} » : retour à la reconnaissance automatique.` : `« ${s.dataset.al} » rattaché à ${code || 'hors comité'}.`); }
+    catch (e) { alert(e.message); } };
+}
+
 /* ---------- Aiguillage ---------- */
 function route() {
-  if (location.hash === '#comite' || location.hash === '#comite/demandes') {
-    if (PWD) return location.hash === '#comite' ? vueComite() : vueDemandesComite();
+  if (['#comite', '#comite/demandes', '#comite/stages'].includes(location.hash)) {
+    if (PWD) return location.hash === '#comite' ? vueComite() : location.hash === '#comite/stages' ? vueStagesComite() : vueDemandesComite();
     let mem = ''; try { mem = sessionStorage.getItem('ecl_admin') || ''; } catch (e) {}
     return mem ? entrerComite(mem) : vueLoginComite();
   }
