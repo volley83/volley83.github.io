@@ -367,6 +367,12 @@ function formDemande(box, tournois, opts) {
       </div>
       <div class="field" style="margin-top:12px"><label for="fd-com">Motif de la demande</label><textarea id="fd-com" required placeholder="Ex. : gymnase indisponible (compétition municipale), proposition d'un autre gymnase…"></textarea></div>
       <div id="fd-warn" class="msg warn small" hidden style="margin-top:12px"></div>
+      ${opts.comite ? `<div class="dm" style="margin-top:12px;background:#F7FAF8;gap:8px">
+        <label class="chk"><input type="checkbox" id="fd-val"> <b>Valider tout de suite</b> : les clubs sont déjà d'accord, pas de réponse à leur demander</label>
+        <span class="small muted">Les clubs reçoivent seulement le mail « Modification acceptée » ; la demande passe dans « à saisir sur le site FF Volley ».</span>
+        <div id="fd-pen" hidden style="display:flex;flex-direction:column;gap:6px">
+          <label class="chk"><input type="checkbox" id="fd-pen-hd"> Pénalité au RIS : demande de modification hors délai (J-10) – 30 €</label>
+          <label class="chk"><input type="checkbox" id="fd-pen-rp"> Pénalité au RIS : demande de report de match – 20 €</label></div></div>` : ''}
     </div>
     <div class="msg err" id="fd-err" hidden></div>
     <div class="row"><button class="btn primary" type="submit" ${tournois.length ? '' : 'disabled'}>Envoyer la demande</button><button class="btn ghost" type="button" id="fd-x">Fermer</button></div>
@@ -376,12 +382,14 @@ function formDemande(box, tournois, opts) {
   const avert = () => { const t = $('fd-t') && $('fd-t').value !== '' ? T() : null, w = $('fd-warn'); if (!t || !w) return;
     const dem = opts.comite ? $('fd-dem').value : opts.club, j10 = dt(t.date) - dt(auj()) < 10 * 864e5, rep = $('fd-date').value && $('fd-date').value !== t.date;
     const l = []; if (dem !== 'COMITE') { if (j10) l.push('<b>Hors délai</b> : la demande est faite moins de 10 jours avant le tournoi (pénalité prévue au règlement : 30 €).'); if (rep) l.push('<b>Report</b> : la date change (pénalité prévue au règlement : 20 €).'); }
-    w.innerHTML = l.join('<br>') + (l.length ? '<br><span class="small">Le Comité décide de l\'application de la pénalité au moment de valider la demande.</span>' : ''); w.hidden = !l.length; };
+    w.innerHTML = l.join('<br>') + (l.length ? '<br><span class="small">Le Comité décide de l\'application de la pénalité au moment de valider la demande.</span>' : ''); w.hidden = !l.length;
+    if (opts.comite) { const club = dem !== 'COMITE'; $('fd-pen').hidden = !($('fd-val').checked && club);
+      $('fd-pen-hd').checked = club && j10; $('fd-pen-rp').checked = club && !!rep; } };
   if ($('fd-t')) $('fd-t').onchange = () => { const det = $('fd-det'); if ($('fd-t').value === '') { det.hidden = true; return; } const t = T(); det.hidden = false;
     $('fd-info').innerHTML = `<b>Prévu au calendrier :</b> ${esc(fmtLong(t.date))}${t.heure ? ' à ' + esc(hFr(t.heure)) : ''} · ${esc(t.lieu || 'lieu non indiqué')}<br><b>Clubs du tournoi :</b> ${esc(t.clubs.map(c => (opts.noms[c] || c)).join(', ') || '—')}${t.inconnues.length ? `<br><span class="small">Équipes non reconnues (prévenir le Comité) : ${esc(t.inconnues.join(', '))}</span>` : ''}`;
     if (opts.comite) $('fd-dem').innerHTML = `<option value="COMITE">Le Comité</option>${t.clubs.map(c => `<option value="${esc(c)}">${esc(opts.noms[c] || c)}</option>`).join('')}`;
     avert(); };
-  $('fd-date').onchange = avert; if (opts.comite) $('fd-dem').onchange = avert;
+  $('fd-date').onchange = avert; if (opts.comite) { $('fd-dem').onchange = avert; $('fd-val').onchange = avert; }
   $('fd-g').onchange = () => { $('fd-ga').hidden = $('fd-g').value !== '__autre'; if (!$('fd-ga').hidden) $('fd-ga').focus(); };
   $('fd-x').onclick = () => { box.innerHTML = ''; if (opts.ferme) opts.ferme(); };
   $('fd').onsubmit = async ev => {
@@ -392,9 +400,12 @@ function formDemande(box, tournois, opts) {
       date_new: $('fd-date').value || null, heure_new: $('fd-h').value ? hFr($('fd-h').value) : null, lieu_new: g || null, commentaire: $('fd-com').value.trim(), clubs: t.clubs };
     if (!p.date_new && !p.heure_new && !p.lieu_new) { e.textContent = 'Indiquez au moins une modification : date, horaire ou gymnase.'; e.hidden = false; return; }
     const dem = opts.comite ? $('fd-dem').value : opts.club, autres = t.clubs.filter(c => c !== dem).length;
-    if (!confirm('Envoyer la demande ? ' + (dem === 'COMITE' ? (autres > 1 ? `Les ${autres} clubs` : 'Le club') + ' du tournoi'
+    const valider = opts.comite && $('fd-val').checked;
+    const pen = valider && !$('fd-pen').hidden ? [$('fd-pen-hd').checked && 'hors_delai', $('fd-pen-rp').checked && 'report'].filter(Boolean) : [];
+    if (valider ? !confirm('Valider tout de suite cette modification ? Les clubs du tournoi recevront le mail « Modification acceptée ».' + (pen.length ? ' Pénalité(s) envoyée(s) au RIS.' : ''))
+      : !confirm('Envoyer la demande ? ' + (dem === 'COMITE' ? (autres > 1 ? `Les ${autres} clubs` : 'Le club') + ' du tournoi'
       : autres > 1 ? `Les ${autres} autres clubs du tournoi` : autres === 1 ? 'L\'autre club du tournoi' : 'Le Comité') + (autres > 1 ? ' recevront' : ' recevra') + ' un mail.')) return;
-    try { await opts.envoyer(p, opts.comite ? $('fd-dem').value : null); box.innerHTML = ''; }
+    try { await opts.envoyer(p, opts.comite ? dem : null, valider, pen); box.innerHTML = ''; }
     catch (x) { e.textContent = x.message; e.hidden = false; }
   };
 }
@@ -600,7 +611,8 @@ async function vueDemandesComite(msg) {
   lierSortie();
   if ($('mc-retry')) $('mc-retry').onclick = async () => { try { const n = await rpc('mod_admin_mails_relancer', { pwd: PWD }); vueDemandesComite(n + ' mail(s) remis en file d\'envoi.'); } catch (e) { alert(e.message); } };
   $('mc-new').onclick = () => formDemande($('mc-form'), tournoisJeunes(MODA.clubs || []), { comite: true, noms,
-    envoyer: async (p, dem) => { await rpc('mod_admin_demander', { pwd: PWD, p_demandeur: dem, p }); vueDemandesComite('Demande créée : les clubs du tournoi ont été prévenus par mail.'); } });
+    envoyer: async (p, dem, valider, pen) => { await rpc('mod_admin_demander', { pwd: PWD, p_demandeur: dem, p, p_valider: !!valider, p_penalites: pen || [] });
+      vueDemandesComite(valider ? 'Modification validée : les clubs reçoivent le mail « Modification acceptée ». Pense à la saisir sur le site FF Volley.' : 'Demande créée : les clubs du tournoi ont été prévenus par mail.'); } });
   $('app').onclick = async ev => {
     const g = (k) => ev.target.closest('[data-' + k + ']'), D = id => ds.find(d => d.id === +id);
     let b;

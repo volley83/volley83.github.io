@@ -131,7 +131,7 @@ $$;
 
 create or replace function mail_ajouter(p_a text, p_cci text, p_sujet text, p_texte text) returns void
 language plpgsql security definer set search_path = public as $$
-declare t text := p_texte || E'\n\nSportivement,\n\nLe Comité du Var de Volley-Ball\nhttps://volley83.fr\n\n(Mail envoyé automatiquement par le site du Comité.)';
+declare t text := p_texte || E'\n\nSportivement,\n\nComité du Var de Volley-Ball\nLa Commission Sportive\nhttps://volley83.fr\n\n(Mail envoyé automatiquement par le site du Comité.)';
 begin
   if coalesce(trim(p_a), '') = '' and coalesce(trim(p_cci), '') = '' then return; end if;
   insert into mail_file (a, cci, sujet, texte, html)
@@ -225,7 +225,9 @@ end $$;
 
 -- Création d'une demande (club ou Comité). p = {categorie, poule, poule_titre, journee, date_init, heure_init, lieu_init,
 --   date_new, heure_new, lieu_new, commentaire, clubs: [sigles de tous les clubs du tournoi]}
-create or replace function mod_creer(p_demandeur text, p jsonb) returns bigint
+drop function if exists mod_creer(text, jsonb);   -- remplacée par la version à 3 paramètres (30/11/2026)
+-- p_sans_mail : demande du Comité validée tout de suite (un seul mail, celui de la décision)
+create or replace function mod_creer(p_demandeur text, p jsonb, p_sans_mail boolean default false) returns bigint
 language plpgsql security definer set search_path = public as $$
 declare d mod_demandes; tous text[]; v_id bigint; di date := (p->>'date_init')::date; dn date := nullif(p->>'date_new', '')::date;
 begin
@@ -254,6 +256,7 @@ begin
           p_demandeur <> 'COMITE' and current_date > di - 10, p_demandeur <> 'COMITE' and dn is not null)
   returning * into d;
 
+  if p_sans_mail then return d.id; end if;
   perform mail_ajouter('volley83@gmail.com', mod_mails(d.clubs || d.demandeur), mod_sujet(d, 'Demande de modification'),
     E'Bonjour à tous,\n\nUne demande de modification a été faite pour le tournoi suivant :\n\n' || mod_texte(d)
     || case when cardinality(d.clubs) > 0 then
@@ -342,11 +345,17 @@ begin
        'plus_ancien', (select min(cree_le) from mail_file where envoye_le is null and essais < 5)));
 end $$;
 
-create or replace function mod_admin_demander(pwd text, p_demandeur text, p jsonb) returns bigint
+-- Demande saisie par le Comité ; p_valider = accord déjà obtenu : acceptée tout de suite (pénalités au RIS si demandeur club),
+-- les clubs reçoivent seulement le mail « Modification acceptée »
+drop function if exists mod_admin_demander(text, text, jsonb);
+create or replace function mod_admin_demander(pwd text, p_demandeur text, p jsonb, p_valider boolean default false, p_penalites jsonb default '[]') returns bigint
 language plpgsql security definer set search_path = public as $$
+declare v_id bigint;
 begin
   if not ecl_is_admin(pwd) then raise exception 'Accès refusé'; end if;
-  return mod_creer(coalesce(nullif(upper(trim(p_demandeur)), ''), 'COMITE'), p);
+  v_id := mod_creer(coalesce(nullif(upper(trim(p_demandeur)), ''), 'COMITE'), p, coalesce(p_valider, false));
+  if p_valider then perform mod_admin_decider(pwd, v_id, 'acceptee', null, coalesce(p_penalites, '[]')); end if;
+  return v_id;
 end $$;
 
 -- Décision : p_decision 'acceptee' ou 'refusee' ; p_penalites = ['hors_delai', 'report'] à envoyer au RIS (signalements à vérifier)
@@ -455,12 +464,12 @@ begin
 end $$;
 
 -- ---------- Droits ----------
-revoke execute on function mod_creer(text, jsonb), mod_apres_reponse(bigint), mod_echeances(), mail_ajouter(text, text, text, text),
+revoke execute on function mod_creer(text, jsonb, boolean), mod_apres_reponse(bigint), mod_echeances(), mail_ajouter(text, text, text, text),
   mod_mails(text[]), mod_nom(text), mod_json(mod_demandes), mod_texte(mod_demandes)
   from public, anon, authenticated;
 grant execute on function
   mod_club_get(text), mod_club_demander(text, jsonb), mod_club_repondre(text, bigint, text, text), mod_club_annuler(text, bigint),
-  mod_admin_get(text), mod_admin_demander(text, text, jsonb), mod_admin_decider(text, bigint, text, text, jsonb),
+  mod_admin_get(text), mod_admin_demander(text, text, jsonb, boolean, jsonb), mod_admin_decider(text, bigint, text, text, jsonb),
   mod_admin_ffvb(text, bigint, boolean), mod_admin_relancer(text, bigint), mod_admin_annuler(text, bigint), mod_admin_mails_relancer(text),
   mail_lot(text), mail_fait(text, bigint, text)
 to anon;
