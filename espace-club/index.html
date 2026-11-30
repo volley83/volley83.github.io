@@ -132,7 +132,7 @@ const JETON = {
    1. CONNEXION DU CLUB
    ===================================================================== */
 function vueConnexion(err) {
-  $('app').innerHTML = `<div><h1>Espace club du Comité</h1><p class="muted" style="margin-top:6px;max-width:640px">Espace des clubs sur le site du Comité du Var (à ne pas confondre avec l'espace club du site fédéral), réservé aux clubs du Var : les demandes de modification des tournois jeunes, les tournois que vous organisez, le suivi de vos licenciés en stage, vos factures du Comité et la fiche de votre club dans l'annuaire.</p></div>
+  $('app').innerHTML = `<div><h1>Espace club du Comité</h1><p class="muted" style="margin-top:6px;max-width:640px">Espace des clubs sur le site du Comité du Var (à ne pas confondre avec l'espace club du site fédéral), réservé aux clubs du Var : les demandes de modification des tournois jeunes, les tournois que vous organisez, ${suiviOuvert() ? 'le suivi de vos licenciés en stage, ' : ''}vos factures du Comité et la fiche de votre club dans l'annuaire.</p></div>
     <form class="card" id="lg" style="max-width:460px">
       <div class="field"><label for="num">N° de club</label><input id="num" inputmode="numeric" autocomplete="username" placeholder="Ex. : 0839914" required></div>
       <div class="field"><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required></div>
@@ -440,9 +440,18 @@ async function chargeModifs(msg) {
   };
 }
 
+// Mise en ligne programmée du suivi des stages pour les clubs (décision de Clément du 30/11 : annonce le lundi 7 décembre,
+// pour ne pas annoncer deux nouveautés le même jour). Avant : visible seulement avec la connexion Comité (aperçu).
+const SUIVI_STAGES_DES = '2026-12-07';
+const suiviOuvert = () => auj() >= SUIVI_STAGES_DES;
+const apercuComite = () => { try { return !!(sessionStorage.getItem('ecl_admin') || sessionStorage.getItem('v83_admin') || localStorage.getItem('v83_admin')); } catch (e) { return false; } };
 /* ---------- Suivi des licenciés du club en stage (stages du Comité) : nom, prénom, réponse — jamais de coordonnées ni de paiement ---------- */
 async function chargeStages() {
   const box = $('stg-in'); if (!box) return;
+  if (!suiviOuvert()) {
+    if (!apercuComite()) { $('stg').remove(); return; }
+    box.insertAdjacentHTML('beforebegin', `<div class="msg warn small">Aperçu Comité : cette rubrique sera visible par les clubs à partir du ${esc(fmtLong(SUIVI_STAGES_DES))}.</div>`);
+  }
   let L;
   try { L = await rpc('ecl_stages', { p_jeton: JETON.get() }); }
   catch (e) { box.innerHTML = `<div class="msg err">Suivi des stages indisponible pour le moment : ${esc(/function|schema cache/i.test(e.message) ? 'bientôt en service.' : e.message)}</div>`; return; }
@@ -581,8 +590,8 @@ ${premier ? `Le Comité du Var de Volley-Ball ouvre un espace réservé à chaqu
 - les tournois que vous organisez (OPEN 2x2 / 4x4, M15 / M18 4x4) : équipes inscrites, documents à imprimer et saisie du classement ;
 - les plateaux Pitchoun' Volley que vous accueillez : inscrits et saisie des résultats ;
 - vos factures du Comité : bordereaux, PDF à télécharger et paiements enregistrés ;
-- la fiche de votre club dans l'annuaire du site, à mettre à jour quand vous le souhaitez ;
-- le suivi de vos licenciés convoqués ou inscrits aux stages du Comité.
+- la fiche de votre club dans l'annuaire du site, à mettre à jour quand vous le souhaitez${suiviOuvert() ? ` ;
+- le suivi de vos licenciés convoqués ou inscrits aux stages du Comité.` : '.'}
 
 - les demandes de modification (date, horaire, gymnase) des tournois des championnats jeunes M11 à M18 : en faire une et répondre à celles des autres clubs.
 ` : `Voici un nouveau mot de passe pour l'espace club du Comité de ${c.nom} (site du Comité du Var, à ne pas confondre avec l'espace club du site fédéral). L'ancien ne fonctionne plus.
