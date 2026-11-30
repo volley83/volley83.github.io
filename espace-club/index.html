@@ -449,7 +449,9 @@ const apercuComite = () => { try { return !!(sessionStorage.getItem('ecl_admin')
 async function chargeStages() {
   const box = $('stg-in'); if (!box) return;
   if (!suiviOuvert()) {
-    if (!apercuComite()) { $('stg').remove(); return; }
+    if (!apercuComite()) {   // clubs : carte « Bientôt disponible » jusqu'à la mise en ligne
+      box.className = ''; box.innerHTML = `<div class="soon"><div><b>Suivi de vos licenciés en stage</b> <span class="badge b-new">Bientôt disponible</span><p class="small muted">Stages du Comité (Centre Départemental, beach-volley, stages d'été) : vos licenciés convoqués ou inscrits et leur réponse, puis les points travaillés une fois le stage terminé. Ouverture le ${esc(fmtLong(SUIVI_STAGES_DES))}.</p></div></div>`;
+      return; }
     box.insertAdjacentHTML('beforebegin', `<div class="msg warn small">Aperçu Comité : cette rubrique sera visible par les clubs à partir du ${esc(fmtLong(SUIVI_STAGES_DES))}.</div>`);
   }
   let L;
