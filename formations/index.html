@@ -124,7 +124,6 @@ const TYPES = {
 };
 const THEMES = [['entraineurs', 'Formation des entraîneurs', 'Diplômes régionaux d\'entraîneur (DRE) de la FF Volley, organisés par le Comité.'],
                 ['officiels', 'Formation des officiels', 'Formations de la Commission d\'Arbitrage : arbitres et marqueurs officiels.']];
-const TAILLES = ['XS', 'S', 'M', 'L', 'XL', '2 XL', '3 XL'];
 // Jeune / Départemental (arbitre) : mineur à la date de début de la formation
 const age = (naiss, ref) => { if (!naiss) return null; const n = dt(naiss), r = dt(ref || auj()); let a = r.getFullYear() - n.getFullYear(); if (r.getMonth() < n.getMonth() || (r.getMonth() === n.getMonth() && r.getDate() < n.getDate())) a--; return a; };
 const jd = (i, f) => { const a = age(i.date_naissance, f.date_debut); return a == null ? '' : a < 18 ? 'J' : 'D'; };
@@ -163,56 +162,80 @@ function carte(f) {
       ${f.presentation_url ? `<a class="btn ghost" href="${esc(f.presentation_url)}" target="_blank" rel="noopener">📄 Présentation (PDF)</a>` : ''}</div>
     <div id="fi-${f.id}"></div></div>`;
 }
+// Tailles proposées (d'après les Google Forms)
+const TAILLES_TYPE = { tee: ['S', 'M', 'L', 'XL', 'XXL'], unisexe: ['16 ans', 'S', 'M', 'L', 'XL', 'XXL', '3 XL'], femme: ['S', 'M', 'L', 'XL', 'XXL'] };
+function blocStagiaire(f, n) {
+  const T = TYPES[f.type], dre = T.theme === 'entraineurs';
+  return `<fieldset class="card stg" data-n="${n}" style="gap:12px;padding:16px">
+    <div class="row" style="justify-content:space-between"><span class="lab">Stagiaire ${n}</span>${n > 1 ? '<button type="button" class="linkbtn" data-retire>Retirer ce stagiaire</button>' : ''}</div>
+    <div class="g3"><div class="field"><label>Nom</label><input data-k="nom" required autocomplete="family-name"></div>
+      <div class="field"><label>Prénom</label><input data-k="prenom" required autocomplete="given-name"></div>
+      ${dre ? '' : `<div class="field"><label>Date de naissance</label><input data-k="date_naissance" type="date" required></div>
+      <div class="field"><label>N° de licence</label><input data-k="licence" inputmode="numeric" required></div>`}
+      <div class="field"><label>Adresse mail</label><input data-k="email" type="email" required autocomplete="email"></div>
+      <div class="field"><label>Téléphone</label><input data-k="telephone" type="tel" required autocomplete="tel"></div></div>
+    ${f.type === 'marqueur' ? `<div class="g3"><div class="field"><label>Polo officiel : coupe</label><select data-k="coupe" required><option value="unisexe">Coupe unisexe</option><option value="femme">Coupe femme</option></select></div>
+      <div class="field"><label>Taille du polo</label><select data-k="taille" required><option value="">—</option>${TAILLES_TYPE.unisexe.map(t => `<option>${t}</option>`).join('')}</select></div></div>` : ''}
+    ${dre ? `<div class="g3"><div class="field"><label>Taille de tee-shirt</label><select data-k="taille" required><option value="">—</option>${TAILLES_TYPE.tee.map(t => `<option>${t}</option>`).join('')}<option value="__autre">Autre…</option></select><input data-k="taille_autre" placeholder="Taille" hidden style="margin-top:6px"></div></div>
+      <div class="field"><label>Équipe(s) entraînée(s) en ${esc(f.saison.replace('-', ' / '))}</label><textarea data-k="equipes" required rows="2"></textarea></div>
+      <div class="field"><label>${f.type === 'dre2' ? 'Nombre de saisons d\'encadrement chez des 15 ans et moins' : 'Nombre de saisons d\'encadrement et catégories'}</label><input data-k="experience" required></div>` : ''}
+    ${(f.jours_choix || []).length ? `<div class="field"><span class="lab">Journée au choix</span><div class="radios">${f.jours_choix.map(j => `<label class="chk"><input type="radio" name="jour-${n}" data-k="jour_choisi" value="${esc(j)}" required> ${esc(j)}</label>`).join('')}</div></div>` : ''}
+  </fieldset>`;
+}
 function formInscription(id) {
   const f = (PUB.formations || []).find(x => x.id === id), box = f && $('fi-' + id); if (!box) return;
-  const T = TYPES[f.type];
+  const off = TYPES[f.type].theme === 'officiels';
+  let n = 1;
   box.innerHTML = `<form id="fi" class="card" style="background:#FAFBFD;gap:14px">
     <h3>Inscription</h3>
+    ${off ? '<div class="msg info small">Merci de compléter toutes les informations. N\'oubliez pas de faire une <b>licence Arbitre</b> à vos stagiaires.</div>' : ''}
     <div class="field"><span class="lab">Personne qui remplit le formulaire</span>
-      <label class="chk"><input type="checkbox" id="i-moi"> Je m'inscris moi-même</label>
+      <label class="chk"><input type="checkbox" id="i-moi"> Je m'inscris moi-même (un seul stagiaire)</label>
       <div class="g3" id="i-par"><div class="field"><label for="i-pn">Nom, prénom</label><input id="i-pn" autocomplete="name" placeholder="Ex. : responsable du club"></div>
         <div class="field"><label for="i-pm">Adresse mail</label><input id="i-pm" type="email" autocomplete="email"></div></div></div>
-    <div class="lab">Stagiaire</div>
-    <div class="g3"><div class="field"><label for="i-nom">Nom</label><input id="i-nom" required autocomplete="family-name"></div>
-      <div class="field"><label for="i-pre">Prénom</label><input id="i-pre" required autocomplete="given-name"></div>
-      <div class="field"><label for="i-nai">Date de naissance</label><input id="i-nai" type="date" required></div>
-      <div class="field"><label for="i-lic">N° de licence</label><input id="i-lic" inputmode="numeric"></div>
-      <div class="field"><label for="i-mail">Adresse mail</label><input id="i-mail" type="email" required autocomplete="email"></div>
-      <div class="field"><label for="i-tel">Téléphone</label><input id="i-tel" type="tel" required autocomplete="tel"></div></div>
-    <div class="field"><label for="i-club">Club</label><select id="i-club" required><option value="">— Choisir le club —</option>${PUB.clubs.map(c => `<option value="${esc(c.code)}">${esc(c.nom)}</option>`).join('')}<option value="__hors">Club hors Var…</option></select></div>
+    <div class="field"><label for="i-club">Nom du club</label><select id="i-club" required><option value="">— Choisir le club —</option>${PUB.clubs.map(c => `<option value="${esc(c.code)}">${esc(c.nom)}</option>`).join('')}<option value="__hors">Club hors Var…</option></select></div>
     <div id="i-hors" hidden class="g3"><div class="field"><label for="i-cn">Nom du club</label><input id="i-cn"></div>
       <div class="field"><label for="i-ca">Adresse de facturation du club</label><input id="i-ca"></div>
       <div class="field"><label for="i-cm">Mail de facturation du club</label><input id="i-cm" type="email"></div></div>
     <div class="field"><span class="lab">Formation prise en charge par le club (le club sera facturé directement)</span>
-      <div class="radios"><label class="chk"><input type="radio" name="pec" value="1" required> Oui</label><label class="chk"><input type="radio" name="pec" value="0"> Non, je règle moi-même (${euro(f.prix)} sur HelloAsso)</label></div></div>
-    ${T.taille === 'polo' ? `<div class="g3"><div class="field"><label for="i-coupe">Polo de marqueur : coupe</label><select id="i-coupe" required><option value="unisexe">Coupe unisexe</option><option value="femme">Coupe femme</option></select></div>
-      <div class="field"><label for="i-taille">Taille</label><select id="i-taille" required><option value="">—</option>${TAILLES.map(t => `<option>${t}</option>`).join('')}</select></div></div>` : ''}
-    ${T.taille === 'tee-shirt' ? `<div class="field" style="max-width:300px"><label for="i-taille">Taille du tee-shirt de la formation</label><select id="i-taille" required><option value="">—</option>${TAILLES.map(t => `<option>${t}</option>`).join('')}</select></div>` : ''}
-    ${(f.jours_choix || []).length ? `<div class="field"><span class="lab">Journée au choix</span><div class="radios">${f.jours_choix.map(j => `<label class="chk"><input type="radio" name="jour" value="${esc(j)}" required> ${esc(j)}</label>`).join('')}</div></div>` : ''}
+      <div class="radios"><label class="chk"><input type="radio" name="pec" value="1" required> Oui</label><label class="chk"><input type="radio" name="pec" value="0"> Non, chaque stagiaire règle ${euro(f.prix)} sur HelloAsso</label></div></div>
+    <div id="i-stg">${blocStagiaire(f, 1)}</div>
+    <div><button type="button" class="btn ghost sm" id="i-plus">＋ Ajouter un stagiaire</button></div>
     <div class="field"><label for="i-com">Commentaire (facultatif)</label><textarea id="i-com"></textarea></div>
     <div class="msg err" id="i-err" hidden></div>
     <div class="row"><button class="btn primary" type="submit">Valider l'inscription</button><button class="btn ghost" type="button" id="i-x">Annuler</button></div>
   </form>`;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const lier = () => box.querySelectorAll('select[data-k="coupe"]').forEach(s => s.onchange = () => { const t = s.closest('.stg').querySelector('select[data-k="taille"]');
+    t.innerHTML = `<option value="">—</option>${TAILLES_TYPE[s.value].map(x => `<option>${x}</option>`).join('')}`; });
+  lier();
+  box.querySelector('#i-stg').onchange = ev => { const s = ev.target; if (s.dataset.k === 'taille' && s.tagName === 'SELECT') { const a = s.parentNode.querySelector('[data-k="taille_autre"]'); if (a) a.hidden = s.value !== '__autre'; } };
+  box.querySelector('#i-stg').onclick = ev => { const r = ev.target.closest('[data-retire]'); if (r) r.closest('.stg').remove(); };
+  $('i-plus').onclick = () => { n++; $('i-stg').insertAdjacentHTML('beforeend', blocStagiaire(f, n)); lier(); $('i-moi').checked = false; $('i-par').hidden = false; };
   $('i-club').onchange = () => { $('i-hors').hidden = $('i-club').value !== '__hors'; };
-  $('i-moi').onchange = () => { $('i-par').hidden = $('i-moi').checked; };
+  $('i-moi').onchange = () => { $('i-par').hidden = $('i-moi').checked; $('i-plus').hidden = $('i-moi').checked; };
   $('i-x').onclick = () => { box.innerHTML = ''; history.replaceState(null, '', '#'); };
   $('fi').onsubmit = async ev => {
     ev.preventDefault(); const e = $('i-err'); e.hidden = true;
-    const hors = $('i-club').value === '__hors', r = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value;
-    const p = { formation_id: f.id, nom: $('i-nom').value, prenom: $('i-pre').value, date_naissance: $('i-nai').value, licence: $('i-lic').value,
-      email: $('i-mail').value, telephone: $('i-tel').value, club_code: hors ? null : $('i-club').value,
-      club_nom: hors ? $('i-cn').value : null, club_adresse: hors ? $('i-ca').value : null, club_email: hors ? $('i-cm').value : null,
-      prise_en_charge: r('pec') === '1', taille: $('i-taille') ? $('i-taille').value : null, coupe: $('i-coupe') ? $('i-coupe').value : null,
-      jour_choisi: r('jour') || null, commentaire: $('i-com').value };
-    const moi = $('i-moi').checked;
-    p.inscrit_par = moi ? `${p.prenom} ${p.nom}`.trim() : $('i-pn').value; p.inscrit_par_email = moi ? p.email : $('i-pm').value;
+    const hors = $('i-club').value === '__hors', pec = (document.querySelector('input[name="pec"]:checked') || {}).value === '1', moi = $('i-moi').checked;
+    const commun = { formation_id: f.id, club_code: hors ? null : $('i-club').value, club_nom: hors ? $('i-cn').value : null, club_adresse: hors ? $('i-ca').value : null,
+      club_email: hors ? $('i-cm').value : null, prise_en_charge: pec, commentaire: $('i-com').value };
+    const stg = [...box.querySelectorAll('.stg')].map(b => { const o = {}; b.querySelectorAll('[data-k]').forEach(x => { if (x.type === 'radio') { if (x.checked) o[x.dataset.k] = x.value; } else o[x.dataset.k] = x.value; });
+      if (o.taille === '__autre') o.taille = o.taille_autre; delete o.taille_autre; return o; });
     const btn = ev.submitter; if (btn) btn.disabled = true;
-    try { const res = await rpc('frm_inscrire', { p });
-      box.innerHTML = `<div class="msg ok"><b>Inscription enregistrée.</b> Un mail de confirmation est envoyé à ${esc(p.email)}${p.inscrit_par_email && p.inscrit_par_email !== p.email ? ' (copie à ' + esc(p.inscrit_par_email) + ')' : ''}.
-        ${p.prise_en_charge ? '<br>Les frais seront facturés à votre club par le Comité.' : res.helloasso_url ? `<br>Réglez maintenant les frais de formation (${euro(res.prix)}) : <a href="${esc(res.helloasso_url)}" target="_blank" rel="noopener"><b>payer sur HelloAsso</b></a>.` : '<br>Le lien de paiement vous sera envoyé.'}</div>`;
-      history.replaceState(null, '', '#'); }
-    catch (x) { e.textContent = x.message; e.hidden = false; if (btn) btn.disabled = false; }
+    const ok = [], ko = [];
+    for (const s of stg) {
+      const p = Object.assign({}, commun, s, { inscrit_par: moi ? `${s.prenom} ${s.nom}`.trim() : $('i-pn').value, inscrit_par_email: moi ? s.email : $('i-pm').value });
+      try { const r = await rpc('frm_inscrire', { p }); ok.push([s, r]); } catch (x) { ko.push([s, x.message]); }
+    }
+    // stagiaires enregistrés : retirés du formulaire ; les autres restent avec leur erreur
+    box.querySelectorAll('.stg').forEach((b, k) => { if (ok.some(([s]) => s === stg[k])) b.remove(); });
+    const lien = ok.length && ok[0][1].helloasso_url;
+    const bilan = ok.length ? `<div class="msg ok"><b>${ok.length > 1 ? ok.length + ' inscriptions enregistrées' : 'Inscription enregistrée'}</b> (${ok.map(([s]) => esc(s.prenom + ' ' + s.nom)).join(', ')}). Un mail de confirmation est envoyé à chaque stagiaire${moi ? '' : ' (copie à ' + esc($('i-pm').value) + ')'}.
+      ${pec ? '<br>Les frais seront facturés au club par le Comité.' : lien ? `<br>Chaque stagiaire règle maintenant les frais de formation (${euro(ok[0][1].prix)}) : <a href="${esc(lien)}" target="_blank" rel="noopener"><b>payer sur HelloAsso</b></a> (lien aussi dans le mail).` : '<br>Le lien de paiement sera envoyé.'}</div>` : '';
+    if (!ko.length) { box.innerHTML = bilan; history.replaceState(null, '', '#'); return; }
+    box.insertAdjacentHTML('afterbegin', bilan);
+    e.innerHTML = ko.map(([s, m]) => `${esc((s.prenom + ' ' + s.nom).trim() || 'Stagiaire')} : ${esc(m)}`).join('<br>'); e.hidden = false; if (btn) btn.disabled = false;
   };
 }
 
@@ -228,12 +251,14 @@ function colonnes(type, admin) {
   if (type === 'arbitre') C.push(['J / D', (i, f) => jd(i, f)]);
   C.push(['Nom du club', clubDe], ['Formation prise en charge par le club\n(le club sera facturé directement)', i => ouiNon(i.prise_en_charge)]);
   if (type !== 'arbitre' && admin) C.push(['Paiement', paiement]);
-  C.push(['NOM, Prénom', nomPrenom], ['Date de naissance', i => i.date_naissance ? { date: String(i.date_naissance).slice(0, 10) } : ''], ['Numéro de licence', i => i.licence || '']);
+  C.push(['NOM, Prénom', nomPrenom]);
+  if (type === 'arbitre' || type === 'marqueur') C.push(['Date de naissance', i => i.date_naissance ? { date: String(i.date_naissance).slice(0, 10) } : ''], ['Numéro de licence', i => i.licence || '']);
   if (admin && (type === 'arbitre' || type === 'marqueur')) C.push(['Licence ARB', i => i.licence_arb || '']);
   if (admin && type === 'arbitre') C.push(['Marqueur', i => i.marqueur || '']);
   C.push(['Adresse mail', i => i.email || ''], ['Téléphone', i => i.telephone || '']);
   if (type === 'marqueur') C.push(['Taille de polo (coupe unisexe)', i => i.coupe !== 'femme' ? i.taille || '' : ''], ['Taille de polo (coupe Femme)', i => i.coupe === 'femme' ? i.taille || '' : '']);
-  if (type === 'dre1' || type === 'dre2') C.push(['Taille de tee-shirt', i => i.taille || '']);
+  if (type === 'dre1' || type === 'dre2') C.push(['Taille de Tee-Shirt', i => i.taille || ''], ['Equipe(s) entrainée(s)', i => i.equipes || ''],
+    [type === 'dre2' ? 'Nombre de saisons d\'encadrement chez des 15 ans et moins' : 'Nombre de saisons d\'encadrement et catégories', i => i.experience || '']);
   C.push(['Journée choisie', i => i.jour_choisi || '', 'jour'], ['Commentaire', i => i.commentaire || '', 'com'],
     ['Inscrit par', i => i.inscrit_par && i.inscrit_par_email !== i.email ? `${i.inscrit_par}${i.inscrit_par_email ? ' (' + i.inscrit_par_email + ')' : ''}` : '', 'par']);
   if (admin) { C.push(['Adresse de facturation (hors Var)', i => [i.club_adresse, i.club_email].filter(Boolean).join(' · '), 'hors']); if (type === 'arbitre') C.push(['Paiement', paiement]); C.push(['Notes du Comité', i => i.notes || '']); }

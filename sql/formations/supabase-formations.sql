@@ -74,6 +74,9 @@ create index if not exists frm_inscriptions_f on frm_inscriptions(formation_id);
 -- Personne qui remplit le formulaire (souvent un responsable du club ; question des Google Forms)
 alter table frm_inscriptions add column if not exists inscrit_par text;
 alter table frm_inscriptions add column if not exists inscrit_par_email text;
+-- Entraîneurs (DRE) : questions des Google Forms
+alter table frm_inscriptions add column if not exists equipes text;      -- équipe(s) entraînée(s) dans la saison
+alter table frm_inscriptions add column if not exists experience text;   -- nombre de saisons d'encadrement (et catégories)
 
 alter table frm_formations   enable row level security;
 alter table frm_inscriptions enable row level security;
@@ -122,7 +125,11 @@ begin
   if not f.ouvert or (f.date_limite is not null and current_date > f.date_limite) then raise exception 'Les inscriptions à cette formation sont closes'; end if;
   if f.places is not null and (select count(*) from frm_inscriptions where formation_id = f.id and not annule) >= f.places then raise exception 'Cette formation est complète'; end if;
   if coalesce(trim(p->>'nom'), '') = '' or coalesce(trim(p->>'prenom'), '') = '' then raise exception 'Indiquez le nom et le prénom'; end if;
-  if nullif(p->>'date_naissance', '') is null then raise exception 'Indiquez la date de naissance'; end if;
+  -- officiels : date de naissance et licence ; entraîneurs : équipes entraînées et expérience (questions des Google Forms)
+  if f.type in ('arbitre', 'marqueur') and nullif(p->>'date_naissance', '') is null then raise exception 'Indiquez la date de naissance'; end if;
+  if f.type in ('arbitre', 'marqueur') and coalesce(trim(p->>'licence'), '') = '' then raise exception 'Indiquez le numéro de licence'; end if;
+  if f.type in ('dre1', 'dre2') and (coalesce(trim(p->>'equipes'), '') = '' or coalesce(trim(p->>'experience'), '') = '') then
+    raise exception 'Indiquez les équipes entraînées et le nombre de saisons d''encadrement'; end if;
   if coalesce(trim(p->>'email'), '') !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'Adresse mail invalide'; end if;
   if coalesce(trim(p->>'telephone'), '') = '' then raise exception 'Indiquez un numéro de téléphone'; end if;
   if coalesce(trim(p->>'inscrit_par'), '') = '' then raise exception 'Indiquez le nom de la personne qui remplit le formulaire'; end if;
@@ -139,17 +146,18 @@ begin
   if f.type in ('marqueur', 'dre1', 'dre2') and coalesce(trim(p->>'taille'), '') = '' then raise exception 'Indiquez la taille'; end if;
   if cardinality(f.jours_choix) > 0 and coalesce(trim(p->>'jour_choisi'), '') = '' then raise exception 'Choisissez la journée'; end if;
   if exists (select 1 from frm_inscriptions where formation_id = f.id and not annule and lower(nom) = lower(trim(p->>'nom'))
-              and lower(prenom) = lower(trim(p->>'prenom')) and date_naissance = (p->>'date_naissance')::date) then
+              and lower(prenom) = lower(trim(p->>'prenom')) and date_naissance is not distinct from nullif(p->>'date_naissance', '')::date) then
     raise exception 'Cette personne est déjà inscrite à cette formation'; end if;
   if (select count(*) from frm_inscriptions where created_at > now() - interval '1 hour') > 60 then raise exception 'Trop d''inscriptions en peu de temps : réessayez plus tard'; end if;
 
   insert into frm_inscriptions (formation_id, nom, prenom, date_naissance, licence, email, telephone, club_code, club_nom, club_adresse, club_email,
-                                prise_en_charge, taille, coupe, jour_choisi, commentaire, inscrit_par, inscrit_par_email)
-  values (f.id, upper(trim(p->>'nom')), initcap(lower(trim(p->>'prenom'))), (p->>'date_naissance')::date, nullif(left(trim(p->>'licence'), 20), ''),
+                                prise_en_charge, taille, coupe, jour_choisi, commentaire, inscrit_par, inscrit_par_email, equipes, experience)
+  values (f.id, upper(trim(p->>'nom')), initcap(lower(trim(p->>'prenom'))), nullif(p->>'date_naissance', '')::date, nullif(left(trim(p->>'licence'), 20), ''),
           lower(trim(p->>'email')), left(trim(p->>'telephone'), 20), cc, left(cn, 120),
           case when cc is null then nullif(left(trim(p->>'club_adresse'), 300), '') end, case when cc is null then nullif(lower(left(trim(p->>'club_email'), 120)), '') end,
           pec, nullif(left(trim(p->>'taille'), 10), ''), nullif(p->>'coupe', ''), nullif(left(trim(p->>'jour_choisi'), 120), ''), nullif(left(trim(p->>'commentaire'), 1000), ''),
-          left(trim(p->>'inscrit_par'), 120), lower(left(trim(p->>'inscrit_par_email'), 120)))
+          left(trim(p->>'inscrit_par'), 120), lower(left(trim(p->>'inscrit_par_email'), 120)),
+          nullif(left(trim(p->>'equipes'), 1000), ''), nullif(left(trim(p->>'experience'), 300), ''))
   returning id into v_id;
 
   -- Confirmation par mail (file des mails automatiques, si elle est installée)
@@ -314,7 +322,7 @@ begin
     'inscriptions', (select coalesce(jsonb_agg(jsonb_build_object('id', i.id, 'formation_id', i.formation_id, 'nom', i.nom, 'prenom', i.prenom,
                        'date_naissance', i.date_naissance, 'licence', i.licence, 'email', i.email, 'telephone', i.telephone, 'club_nom', i.club_nom,
                        'prise_en_charge', i.prise_en_charge, 'taille', i.taille, 'coupe', i.coupe, 'jour_choisi', i.jour_choisi,
-                       'commentaire', i.commentaire, 'inscrit_par', i.inscrit_par, 'inscrit_par_email', i.inscrit_par_email,
+                       'commentaire', i.commentaire, 'equipes', i.equipes, 'experience', i.experience, 'inscrit_par', i.inscrit_par, 'inscrit_par_email', i.inscrit_par_email,
                        'created_at', i.created_at) order by i.nom, i.prenom), '[]')
                        from frm_inscriptions i join frm_formations f on f.id = i.formation_id
                       where f.type in ('arbitre', 'marqueur') and not i.annule));
