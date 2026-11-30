@@ -6,7 +6,7 @@ create table if not exists doc_documents (
   id          bigint generated always as identity primary key,
   slug        text not null unique,             -- identifiant stable, utilisé dans les liens (documents/?doc=…)
   titre       text not null,
-  categorie   text not null,                    -- reglements, calendriers, feuilles, formulaires, formations, comite
+  categorie   text not null,                    -- reglements, calendriers, feuilles, formulaires, formations, comite, ris
   description text,
   ordre       int not null default 0,
   visible     boolean not null default true,
@@ -73,7 +73,7 @@ declare v_id bigint := nullif(p->>'id', '')::bigint; v_titre text := trim(coales
 begin
   if not doc_is_admin(pwd) then raise exception 'Accès refusé'; end if;
   if v_titre = '' then raise exception 'Titre manquant'; end if;
-  if coalesce(p->>'categorie', '') not in ('reglements', 'calendriers', 'feuilles', 'formulaires', 'formations', 'comite') then raise exception 'Catégorie inconnue'; end if;
+  if coalesce(p->>'categorie', '') not in ('reglements', 'calendriers', 'feuilles', 'formulaires', 'formations', 'comite', 'ris') then raise exception 'Catégorie inconnue'; end if;
   if v_id is null then
     v_slug := coalesce(nullif(doc_slug(v_titre), ''), 'document');
     while exists (select 1 from doc_documents where slug = v_slug || case when n = 1 then '' else '-' || n end) loop n := n + 1; end loop;
@@ -105,6 +105,24 @@ begin
   on conflict (document_id) do update set nom = excluded.nom, type = excluded.type, taille = excluded.taille, data = excluded.data, maj_le = now();
 end $$;
 
+-- Publication automatique d'un document par une autre page du Comité (ajout du 30/11/2026 : RIS générés dans la Facturation).
+-- p = {slug, titre, categorie, description, ordre, nom, type, data (base64)} : crée le document s'il n'existe pas, sinon le met à jour
+-- (titre, description, ordre ; la case « visible » choisie dans Documents est respectée), puis dépose ou remplace le fichier.
+create or replace function doc_admin_publier(pwd text, p jsonb) returns bigint
+language plpgsql security definer set search_path = public as $$
+declare v_id bigint; v_slug text := doc_slug(p->>'slug');
+begin
+  if not doc_is_admin(pwd) then raise exception 'Accès refusé'; end if;
+  if coalesce(v_slug, '') = '' then raise exception 'Identifiant manquant'; end if;
+  if coalesce(p->>'categorie', '') not in ('reglements', 'calendriers', 'feuilles', 'formulaires', 'formations', 'comite', 'ris') then raise exception 'Catégorie inconnue'; end if;
+  insert into doc_documents (slug, titre, categorie, description, ordre, visible)
+  values (v_slug, coalesce(nullif(trim(p->>'titre'), ''), v_slug), p->>'categorie', nullif(trim(p->>'description'), ''), coalesce((p->>'ordre')::int, 0), true)
+  on conflict (slug) do update set titre = excluded.titre, categorie = excluded.categorie, description = excluded.description, ordre = excluded.ordre
+  returning id into v_id;
+  perform doc_admin_fichier(pwd, v_id, p->>'nom', p->>'type', p->>'data');
+  return v_id;
+end $$;
+
 create or replace function doc_admin_suppr(pwd text, p_id bigint) returns void
 language plpgsql security definer set search_path = public as $$
 begin
@@ -116,7 +134,8 @@ end $$;
 revoke execute on function doc_is_admin(text) from public, anon, authenticated;
 grant execute on function
   doc_public(), doc_fichier(text),
-  doc_admin_get(text), doc_admin_save(text, jsonb), doc_admin_fichier(text, bigint, text, text, text), doc_admin_suppr(text, bigint)
+  doc_admin_get(text), doc_admin_save(text, jsonb), doc_admin_fichier(text, bigint, text, text, text), doc_admin_suppr(text, bigint),
+  doc_admin_publier(text, jsonb)
 to anon;
 
 -- ---------- Documents repris de volley83.fr (sans fichier : à déposer depuis l'Espace Comité) ----------

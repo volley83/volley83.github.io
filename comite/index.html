@@ -215,6 +215,11 @@ const jour = iso => iso ? new Date(String(iso).slice(0, 10) + 'T12:00:00').toLoc
 const dans = iso => { const n = Math.round((new Date(String(iso).slice(0, 10) + 'T12:00:00') - new Date(new Date().toDateString() + ' 12:00')) / 864e5);
   return n < 0 ? 'en cours' : n === 0 ? "aujourd'hui" : n === 1 ? 'demain' : `dans ${n} jours`; };
 const pl = (n, s, p) => n + ' ' + (n > 1 ? (p || s + 's') : s);
+const nbJours = iso => Math.round((new Date(String(iso).slice(0, 10) + 'T12:00:00') - new Date(new Date().toDateString() + ' 12:00')) / 864e5);
+// Mail de rappel aux clubs : envoyé (date), ou pas encore (alerte à 7 jours ou moins). Absent si le script SQL n'a pas été relancé.
+const tagRappel = (o, href) => !('rappel' in o) ? '' : o.rappel
+  ? `<span class="tag g">✉ rappel envoyé le ${jour(o.rappel)}</span>`
+  : `<a class="tag ${nbJours(o.date) <= 7 ? 'r' : 'w'}" href="${href}" style="text-decoration:none">✉ rappel pas encore envoyé</a>`;
 
 function blocTodo(R) {
   const items = [
@@ -242,10 +247,10 @@ function blocAVenir(R) {
     : '<p class="muted small">Aucun stage dans les 60 prochains jours.</p>'}</div>`);
   if (R.tournois) cartes.push(`<div class="card"><h3>🏐 Tournois OPEN et 4x4</h3>${R.tournois.length ? `<ul>${R.tournois.map(t =>
     `<li><a href="../championnats/#admin/inscriptions" class="d">${esc(t.competition)}</a><div class="small muted">${jour(t.date)} · ${dans(t.date)}${t.lieu ? ' · ' + esc(t.lieu) : ''}</div>
-      <div class="tags"><span class="tag ${t.equipes ? 'g' : ''}">${t.equipes ? pl(t.equipes, 'équipe inscrite', 'équipes inscrites') : 'aucune inscription'}</span></div></li>`).join('')}</ul>`
+      <div class="tags"><span class="tag ${t.equipes ? 'g' : ''}">${t.equipes ? pl(t.equipes, 'équipe inscrite', 'équipes inscrites') : 'aucune inscription'}</span>${tagRappel(t, '../championnats/#admin/rappel')}</div></li>`).join('')}</ul>`
     : '<p class="muted small">Aucun tournoi dans les 30 prochains jours.</p>'}</div>`);
   if ('prochain_plateau' in R) { const p = R.prochain_plateau;
-    cartes.push(`<div class="card"><h3>⭐ Pitchoun' Volley</h3>${p ? `<ul><li><a href="../pitchounvolley/#admin" class="d">Prochain plateau</a><div class="small muted">${jour(p.date)}${p.heure ? ' à ' + esc(p.heure) : ''} · ${dans(p.date)}</div><div class="small">${esc([p.lieu, p.ville].filter(Boolean).join(', '))}</div></li></ul>` : '<p class="muted small">Aucun plateau programmé.</p>'}</div>`); }
+    cartes.push(`<div class="card"><h3>⭐ Pitchoun' Volley</h3>${p ? `<ul><li><a href="../pitchounvolley/#admin" class="d">Prochain plateau</a><div class="small muted">${jour(p.date)}${p.heure ? ' à ' + esc(p.heure) : ''} · ${dans(p.date)}</div><div class="small">${esc([p.lieu, p.ville].filter(Boolean).join(', '))}</div><div class="tags">${tagRappel(p, '../pitchounvolley/#admin/rappel')}</div></li></ul>` : '<p class="muted small">Aucun plateau programmé.</p>'}</div>`); }
   return cartes.length ? `<h2 class="sec">À venir</h2><div class="soon">${cartes.join('')}</div>` : '';
 }
 

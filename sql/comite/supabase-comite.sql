@@ -2,6 +2,40 @@
 -- À lancer une fois dans Supabase › SQL Editor (même projet que le TIP). Relançable sans risque.
 -- Chaque partie est protégée : si une table n'existe pas (encore), son compteur est simplement absent.
 
+-- Mails de rappel envoyés aux clubs (ajout du 30/11/2026) : une ligne par tournoi OPEN / 4x4 (cle « chp:<id> »)
+-- ou par plateau Pitchoun' (cle « pit:<id> »), notée quand le mail est ouvert dans Gmail depuis l'admin.
+create table if not exists comite_rappels (
+  cle text primary key,
+  envoye_le timestamptz not null default now(),
+  nb int not null default 1
+);
+alter table comite_rappels enable row level security;
+
+create or replace function comite_rappel_envoye(pwd text, p_cles text[]) returns jsonb
+language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from private_config where key = 'admin_password' and value = pwd) then
+    raise exception 'Accès refusé';
+  end if;
+  insert into comite_rappels (cle) select distinct c from unnest(p_cles) c where c ~ '^(chp|pit):[0-9]+$'
+  on conflict (cle) do update set envoye_le = now(), nb = comite_rappels.nb + 1;
+  return comite_rappels_lire(pwd, p_cles);
+end $$;
+
+create or replace function comite_rappels_lire(pwd text, p_cles text[]) returns jsonb
+language plpgsql stable security definer set search_path = public as $$
+begin
+  if not exists (select 1 from private_config where key = 'admin_password' and value = pwd) then
+    raise exception 'Accès refusé';
+  end if;
+  return coalesce((select jsonb_object_agg(cle, jsonb_build_object('le', envoye_le, 'nb', nb)) from comite_rappels where cle = any(p_cles)), '{}'::jsonb);
+end $$;
+
+revoke all on function comite_rappel_envoye(text, text[]) from public;
+revoke all on function comite_rappels_lire(text, text[]) from public;
+grant execute on function comite_rappel_envoye(text, text[]) to anon, authenticated;
+grant execute on function comite_rappels_lire(text, text[]) to anon, authenticated;
+
 create or replace function comite_resume(pwd text) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 declare r jsonb := '{}'::jsonb; x jsonb;
@@ -33,7 +67,8 @@ begin
   -- Prochains tournois OPEN / 4x4 (30 jours) avec le nombre d'équipes inscrites
   begin
     select coalesce(jsonb_agg(jsonb_build_object('date', t.date, 'competition', coalesce(c.nom, t.competition), 'lieu', t.lieu,
-             'equipes', (select coalesce(sum(i.nb_equipes), 0) from chp_inscriptions i where i.tournoi_id = t.id)) order by t.date), '[]')
+             'equipes', (select coalesce(sum(i.nb_equipes), 0) from chp_inscriptions i where i.tournoi_id = t.id),
+             'rappel', (select envoye_le from comite_rappels k where k.cle = 'chp:' || t.id)) order by t.date), '[]')
       into x
       from chp_tournois t left join chp_competitions c on c.code = t.competition
      where t.statut <> 'annule' and t.date between current_date and current_date + 30;
@@ -60,7 +95,8 @@ begin
   begin
     r := r || jsonb_build_object('plateaux', (select count(*) from pitchoun_plateaux where statut = 'saisi'));
     select to_jsonb(p) into x from (
-      select date, heure, lieu, ville from pitchoun_plateaux where date >= current_date order by date limit 1) p;
+      select pl.id, pl.date, pl.heure, pl.lieu, pl.ville, (select envoye_le from comite_rappels k where k.cle = 'pit:' || pl.id) as rappel
+        from pitchoun_plateaux pl where pl.date >= current_date order by pl.date limit 1) p;
     r := r || jsonb_build_object('prochain_plateau', x);
   exception when others then null; end;
 

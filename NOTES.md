@@ -16,7 +16,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - **Commits** : auteur `volley83 <volley83@users.noreply.github.com>`. Push direct sur `main`.
 - **Autres dépôts** :
   - `volley83/tip2026` : TIP, https://volley83.github.io/tip/
-  - `volley83/pitchounvolley` : Pitchoun' Volley
+  - `volley83/pitchounvolley` : Pitchoun' Volley. Onglets publics : Classement, Calendrier & inscriptions, Les niveaux de jeu (fiche de chaque couleur), **Règlement** (séparé des niveaux le 30/11 : terrain et matchs, niveau de départ, changer de couleur, Plateau Final ; niveau de départ reformulé : Blanc pour tous, seules exceptions M11 → Jaune et M13 → Bleu au choix de l'éducateur), Historique.
 - **But final** : tout regrouper sous www.volley83.fr (Sportsregions aujourd'hui) en fin de saison 2026-2027, avec transfert du domaine.
 
 ## Rubrique Stages — `stages/index.html`
@@ -153,7 +153,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 
 ## Page d'accueil du portail — `accueil/index.html` (adresse provisoire)
 
-- **Adresse** : https://volley83.github.io/accueil/ (non indexée). La racine `index.html` redirige toujours vers www.volley83.fr : ne la remplacer que sur demande de Clément.
+- **Adresse** : depuis la bascule du 27/11, la page d'accueil est la racine `/index.html` (https://volley83.fr/) ; voir « Bascule volley83.fr ».
 - Maquette validée par Clément le 11/11/2026 (artifact Design « Portail Comité du Var – maquette accueil »).
 - En-tête blanc : logo du Comité à gauche, nom centré, logo FFvolley à droite ; menu sur une 2e ligne avec « Nous contacter » à droite. Bandeau bleu : « Toutes les informations sur le volley-ball dans le Var », 3 gros boutons, bande « Prochain rendez-vous ».
 - **Actualités** = publications Facebook récupérées par un robot (le Page Plugin officiel de Meta n'affiche plus les publications, seulement l'en-tête : abandonné le 11/11/2026).
@@ -163,7 +163,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - **À venir** : automatique. Stages (`stg_public_stages`) et tournois OPEN / M15-M18 4x4 (`chp_public`, regroupés par date et par famille, hors annulés), plus le petit tableau manuel `AGENDA` en haut du script pour ce qui n'existe nulle part ailleurs (dates du TIP). 6 lignes au plus ; ce qui tombe entièrement sur le week-end en cours n'y est pas répété (déjà dans « Ce week-end ») ; le premier rendez-vous à venir, week-end compris, alimente « Prochain rendez-vous ». Plateaux Pitchoun' Volley lus directement dans la table `pitchoun_plateaux` (lecture publique), dans « À venir » comme dans « Ce week-end ». **Formations** : à relier de la même façon quand la rubrique existera (demande de Clément du 13/11).
 - **Ce week-end** (`chargeWeekend`) : samedi et dimanche de la semaine en cours. Matchs FFVB lus dans `championnats/data/ffvb.json`, résumés par catégorie et par jour (nombre de matchs, première heure, « résultats en ligne » quand tout est joué), sans les matchs contre un exempt (équipe « xxxxx », sans horaire, datés du samedi) ; tournois OPEN et M15/M18 4x4 lus par `chp_public` (hors annulés). Stages du Comité lus par `stg_public_stages` : affichés en tête de chaque jour du week-end qu'ils couvrent (un stage en semaine n'y figure pas). Sans rien ce week-end : « Pas de match… Prochain rendez-vous : <date> ». Si rien n'est lisible, le texte par défaut reste.
 - Robot Facebook : une clé refusée fait échouer l'exécution (croix rouge + mail GitHub), les anciennes actualités restent affichées.
-- Cartes Documents, Clubs, Formations, Bénévoles : « Bientôt disponible » (pages à construire). Pas de lien public vers `facturation/` ni `frais/`.
+- Cartes Formations, Bénévoles : « Bientôt disponible » (pages à construire). Documents et Clubs sont reliés depuis la bascule. Pas de lien public vers `facturation/` ni `frais/`.
 - Pied de page : adresse, 06 13 30 34 25, contact@volley83.fr, itinéraire Google Maps (fiche du Comité), Facebook ×2, Instagram `comite_var_volley`.
 
 ## Signalement d'infractions — `ris/index.html` (mise à jour 13/11)
@@ -177,7 +177,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - Correction : bouton « Modifier » sur les signalements en attente (`fac_signal_modifier`, refusé dès que le Comité a validé ou rejeté).
 - Confidentialité : champ « Précisions : nom du joueur, n° de licence… » (`fac_signalements.details` → `fac_ris_items.detail`). Jamais imprimé sur le RIS ; ajouté aux précisions de la ligne de facture du club. L'intitulé (publié sur le RIS) reste général.
 
-## Clubs du Var — `clubs/index.html` (https://volley83.github.io/clubs/, non indexée, pas encore liée depuis l'accueil)
+## Clubs du Var — `clubs/index.html` (https://volley83.fr/clubs/, reliée à l'accueil)
 
 - **Principe (décidé le 16/11/2026)** : chaque club remplit lui-même sa fiche par un **lien personnel** (`clubs/?club=CODE`, code de 8 caractères), le Comité **valide** avant publication. Pas d'espace club à mot de passe.
 - **Base** : table `clb_clubs` (script `sql/clubs/supabase-clubs.sql`) : `fiche` et `logo` = publiés ; `proposition` et `logo_propose` = envoyés par le club, en attente. Clubs repris de `fac_clubs` (actifs) à l'installation. RLS sans accès direct ; fonctions `clb_public`, `clb_fiche`, `clb_proposer` (club), `clb_admin_get / _publier / _refuser / _club` (Comité, mot de passe admin commun).
@@ -185,18 +185,18 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - **Logo** : réduit dans le navigateur à 360 px (PNG, ou JPEG si trop lourd) et stocké dans la base en « data:image/… » (400 000 caractères au plus côté serveur). Pas de Supabase Storage.
 - **Vues** : annuaire public (recherche ville/club, filtre catégorie ; fiches remplies en tête, dans l'ordre de la base, puis les clubs sans fiche dans une liste compacte « Autres clubs du Var ») ; sur chaque carte : nom, villes, labels fédéraux mis en avant juste sous le nom, catégories, puis bouton « Voir la présentation, les gymnases et le contact » qui déplie le reste (replié par défaut) ; formulaire du club ; `#comite` (Accès Comité en pied de page) : état de chaque club, « Voir et valider », « Envoyer le lien » (brouillon Gmail, adresse prise dans `fac_clubs.email`, date d'envoi notée ; si le lien a déjà été envoyé et que le club n'a rien renvoyé ni rien de publié, le bouton devient « Envoyer un rappel » : objet préfixé « RAPPEL – », mail commençant par « Nous n'avons pas eu de réponse à notre mail du <date du dernier envoi>. », demande de Clément du 24/11/2026), « Copier le lien », export CSV des liens pour publipostage, « Autres… » (nom, masquer, changer le lien, retirer la fiche).
 - **GSD du Var** (sigle `GSD83`, script `sql/clubs/supabase-clubs-gsd.sql`) : dans l'annuaire à la demande de Clément (licences des arbitres, entraîneurs et personnes d'associations non affiliées ; sport santé), affiché **en premier** dans l'annuaire, avant les clubs (constante `EN_TETE` dans `clubs/index.html`, décision du 18/11/2026 ; son `ordre` 100 en base ne compte plus pour l'annuaire public). Fiche remplie par Clément depuis l'Espace Comité. Toujours absent de la facturation.
-- Liens envoyés aux clubs le 16/11/2026 ; en attente des premières fiches.
+- Liens envoyés aux clubs le 16/11/2026 ; **tous les clubs ont répondu** (30/11/2026).
 - **Carte (faite le 18/11/2026, 10 fiches publiées sur 19)** : en haut de la page Clubs, entre la recherche et les fiches (440 px, 300 px sur téléphone). Leaflet 1.9.4 copié dans `clubs/leaflet/` (pas de CDN), fond OpenStreetMap. Un repère par lieu ; bulle : logo, club, gymnase, adresse, « Voir la fiche du club » (déplie et met en évidence la carte du club). Filtrée avec la liste. Molette désactivée ; sur téléphone, pas de glisser (zoom à deux doigts) pour ne pas bloquer le défilement.
 - **Positions** : géocodage par l'API de la Géoplateforme IGN (`data.geopf.fr/geocodage/search`, ex-API Adresse, sans clé). À la **publication par le Comité**, `lat` / `lon` / `approx` sont enregistrés dans chaque lieu de la fiche. Pour les fiches publiées avant, la page géocode à l'affichage et garde le résultat dans le navigateur (localStorage `clb_geo`). `approx` = seule la commune trouvée (« Position approximative »). Si le géocodage ne répond pas, la carte est masquée et l'annuaire reste utilisable.
-- **Reste à faire** :, lien depuis l'accueil (carte « Clubs du Var » et menu) au moment de la bascule, retirer `noindex`.
 
-## Documents — `documents/index.html` (https://volley83.github.io/documents/, non indexée, pas encore liée depuis l'accueil)
+## Documents — `documents/index.html` (https://volley83.fr/documents/, reliée à l'accueil)
 
 - Reprise de volley83.fr/documents (33 fichiers relevés le 16/11/2026). Décisions de Clément : **feuilles électroniques abandonnées** (on garde les feuilles papier, à utiliser en cas de problème avec l'application) ; Pitchoun' Volley et TIP : renvoi vers leurs sites, pas de doublon ; documents ajoutés et remplacés par Clément lui-même dans l'Espace Comité.
 - Catégories (identifiants contrôlés par la base, ne pas renommer) : `reglements`, `calendriers`, `feuilles`, `formulaires`, `formations`, `comite` (« Vie du Comité »).
 - **Base** (script `sql/documents/supabase-documents.sql`) : `doc_documents` (slug stable, titre, catégorie, description, ordre, visible) et `doc_fichiers` (fichier en bytea, **8 Mo au plus**). RLS sans accès direct ; `doc_public`, `doc_fichier(slug)` (public), `doc_admin_get / _save / _fichier / _suppr` (mot de passe admin commun). Le script pré-crée les 23 documents à reprendre, **sans fichier** : ils n'apparaissent sur la page publique qu'une fois le fichier déposé.
 - **Page publique** : recherche, filtres par catégorie, badge « Nouveau » 30 jours après un dépôt, PDF ouverts dans un nouvel onglet, autres fichiers téléchargés ; lien direct `documents/?doc=<slug>` (document mis en évidence ; « Copier le lien » dans l'Espace Comité).
-- À vérifier par Clément au dépôt : la présentation TIP était celle de 2026 (non reprise, renvoi vers le site du TIP).
+- Fichiers déposés par Clément (30/11/2026).
+- **RIS publiés automatiquement** (30/11/2026, demande de Clément) : catégorie `ris` « Relevés des infractions (RIS) ». Dans la Facturation, « Générer le RIS et facturer » publie aussi le PDF du RIS (`publierRis`) ; bouton « 📄 Publier dans Documents » sur chaque RIS pour (re)publier à la main. RPC `doc_admin_publier(pwd, p)` : création ou mise à jour par slug (`ris-<saison>-n<numero>`, même adresse à chaque republication, fichier remplacé, case « visible » respectée), `ordre` = -(année × 100 + n°) pour avoir le plus récent en tête. Le RIS ne contient jamais les précisions confidentielles (`detail`).
 
 ## Espace Comité (tableau de bord) — `comite/index.html` (24/11/2026)
 
@@ -207,6 +207,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
   - Case « Rester connecté sur cet ordinateur » (Espace Comité seulement) → `localStorage`.
   - Bouton flottant « ◂ Espace Comité » en bas à gauche de chaque page quand on est connecté.
   - Pitchoun' : `#admin` se connecte tout seul avec le mot de passe commun. TIP : `…/tip/#admin` ouvre directement le panneau d'administration.
+- **Mails de rappel** (30/11/2026) : table `comite_rappels` (cle `chp:<tournoi>` / `pit:<plateau>`, `envoye_le`, `nb`), RPC `comite_rappel_envoye(pwd, cles[])` (appelée par « ✉ Ouvrir dans Gmail » du Rappel week-end des championnats et du Mail de rappel du Pitchoun') et `comite_rappels_lire`. Les 2 onglets affichent « déjà envoyé le … » ou « pas encore envoyé ». Dans « À venir » : étiquette « rappel envoyé le … » (vert) ou « rappel pas encore envoyé » (rouge à 7 jours ou moins, sinon orange), lien vers `championnats/#admin/rappel` ou `pitchounvolley/#admin/rappel` (le Pitchoun' accepte maintenant `#admin/<onglet>`). Noté à l'ouverture de Gmail : un mail ouvert mais pas envoyé compte comme envoyé.
 - **Tableau de bord** : « À traiter » (infractions signalées, classements OPEN/4x4 saisis, plateaux Pitchoun' saisis, fiches clubs reçues, factures non réglées), « À venir » (stages à 60 jours avec convoqués / sans réponse / présents non payés, tournois OPEN-4x4 à 30 jours avec équipes inscrites, prochain plateau Pitchoun'), puis les tuiles de toutes les fonctions et des outils (Supabase, GitHub, Gmail).
   - Données : fonction `comite_resume(pwd)` (script `sql/comite/supabase-comite.sql`). Sans ce script, la page marche quand même (mot de passe vérifié par `doc_admin_get`) mais sans compteurs.
 
@@ -218,6 +219,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - **Contenu** : tournois OPEN / M15-M18 4x4 de la saison dont le club est `organisateur` ; plateaux Pitchoun' dont l'organisateur (nom, autres noms de `fac_clubs.alias`, nom de `clb_clubs` ou adresse mail) correspond au club ; fiche annuaire (bouton vers `clubs/?club=<acces>`).
   - Plus de code à taper : `ecl_get` crée le code club recevant s'il manque (`chp_tournois.code_orga`, `pitchoun_codes`), et le bouton met `{t, code}` dans `sessionStorage.chp_orga` (ou `{plateau, code}` dans `pitchoun-orga`) puis ouvre `/championnats/#club` ou `/pitchounvolley/#organisateur`, qui se connectent seuls. Les pages championnats et Pitchoun' ne sont pas modifiées.
 - **Accès Comité** (`#comite`, clé `ecl_admin` dans `session.js`, tuile « Espace club » dans l'Espace Comité) : liste des clubs actifs de la Facturation, « Créer l'accès et envoyer » / « Nouveau mot de passe » (mot de passe affiché une fois + brouillon Gmail aux contacts `fac_clubs.email`), « Couper l'accès ».
+- **Bientôt dans votre espace** : « Demandes de modification » et « Suivi de vos licenciés en stage » (carte « En construction », demande de Clément du 30/11 : licenciés du club convoqués ou inscrits aux stages du Comité, présence, points travaillés).
 - **À faire, dans l'ordre décidé** :
   1. ~~Lancement~~ fait le 29/11 : « Espace club » de l'accueil et bouton des championnats → `/espace-club/` ; mail « ✉ Mail au club recevant » (ex « Envoyer le code ») et rappel week-end renvoient à l'espace club (n° de club + mot de passe) ; la page `championnats/#club` invite à passer par l'espace club, le code reste un accès de secours. Liens des mails et calendriers passés en volley83.fr (UID des .ics inchangés). Identifiants envoyés aux clubs le 30/11 au matin ;
   2. ~~Facturation~~ : faite le 27/11 (voir ci-dessous) ;
@@ -248,7 +250,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
   - passage de la phase 1 à la phase 2 ;
   - verrouillage des scores ;
   - palmarès manquants.
-- **Portail** : accueil fait (adresse provisoire `accueil/`) ; clubs : formulaire et annuaire faits, fiches à collecter auprès des clubs ; documents : rubrique faite, fichiers à déposer par Clément. Restent : formations, bénévoles. Plan de Clément (16/11) : faire Documents et Clubs, puis mettre l'accueil à la racine, basculer volley83.fr et faire **une seule annonce** aux clubs.
+- **Portail** : accueil, clubs (toutes les fiches reçues) et documents faits, volley83.fr basculé et annoncé. Restent : formations, bénévoles ; suivi des licenciés en stage dans l'espace club.
 
 ### Formules sportives (M15/M18 4x4 et OPEN)
 - Table `chp_formules` (famille, nb_equipes, nom, poules « 4 (remarque), 3 », texte avec `{POULES}`) ; RPC `chp_admin_formules` / `chp_admin_formule` (fid null = création, p null = suppression). Script : `sql/championnats/supabase-championnats-formules.sql`.

@@ -1024,6 +1024,7 @@ function renderRis(r) {
   <div class="card stack">
     <div class="ttl"><div><h2>Relevé des Infractions Sportives n° ${r.numero}</h2><p class="muted">${its.length} infraction${its.length > 1 ? 's' : ''} · ${euros(its.reduce((x, i) => x + num(i.montant), 0))}${afact.length ? ` · <b>${afact.length} à facturer</b>` : ''}${its.filter(i => !num(i.montant) && !i.sans_sanction).length ? ` · <b style="color:var(--bad)">${its.filter(i => !num(i.montant) && !i.sans_sanction).length} sans montant</b>` : ''}</p></div>
       <div class="btnrow"><button class="btn ghost" onclick="pdfRis(${r.id})" ${its.length ? '' : 'disabled'}>⬇ PDF du RIS</button>
+        <button class="btn ghost" onclick="publierRisBouton(${r.id}, this)" ${its.length ? '' : 'disabled'} title="Publie (ou remplace) le PDF de ce RIS dans la rubrique Documents du site">📄 Publier dans Documents</button>
         <button class="btn primary" onclick="genererRis(${r.id})" ${its.length ? '' : 'disabled'}>✓ Générer le RIS et facturer</button>
         <button class="btn danger" onclick="supprRis(${r.id})">Supprimer</button></div></div>
     <div class="grid g3"><div class="field"><label>Arrêté au</label><input type="date" value="${esc(r.date)}" onchange="majRis(${r.id},{date:this.value})"></div>
@@ -1108,7 +1109,10 @@ async function genererRis(id) {
       await enregistrerLignes(lignes); await load();
       toast(`✓ ${lignes.length} infraction(s) ajoutée(s) au bordereau n° ${cible.numero}`);
     }
-    await pdfRis(id); route();
+    await pdfRis(id);
+    try { await publierRis(id, true); toast(`✓ RIS n° ${r.numero} généré et publié dans la rubrique Documents`); }
+    catch(e) { alert('Le RIS est généré, mais sa publication dans la rubrique Documents a échoué : ' + e.message + '\n\nVous pourrez le publier avec le bouton « Publier dans Documents ».'); }
+    route();
   } catch(e) { fail(e); }
 }
 let LOGO_FF = null, LOGO_CARRE = null;
@@ -1122,7 +1126,7 @@ async function logoFF() {
   try { const bl = await (await fetch('logo-ffvolley.jpg')).blob(); LOGO_FF = await new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.readAsDataURL(bl); }); } catch(e) { LOGO_FF = ''; }
   return LOGO_FF;
 }
-async function pdfRis(id) {
+async function pdfRis(id, sansTelecharger) {
   if (!window.jspdf) { alert('Le module PDF n\'a pas pu se charger. Vérifiez votre connexion et réessayez.'); return; }
   const r = risDe(id), its = itemsDe(id), { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const W = 210, M = 16, CW = W - 2 * M, NAVY = [11, 33, 73], GOLD = [246, 194, 27], TXT = [20, 32, 58], GRIS = [100, 112, 135], LIGNE = [226, 231, 240];
@@ -1224,7 +1228,22 @@ async function pdfRis(id) {
     pied.forEach((tx, k) => { doc.setFont('helvetica', k ? 'normal' : 'bold'); doc.text(tx, M, 282 + k * 3.3); });
     doc.setFont('helvetica', 'normal'); doc.text(`${p} / ${n}`, W - M, 282, { align: 'right' });
   }
+  if (sansTelecharger) return doc;
   doc.save(`RIS-${r.numero}-${SAISON}.pdf`);
+}
+// Publication du RIS dans la rubrique Documents du site (catégorie « ris ») : faite à la génération, ou à la main.
+// Un même RIS garde la même adresse (slug ris-<saison>-n<numero>) : une nouvelle publication remplace le fichier.
+async function publierRis(id, silencieux) {
+  const r = risDe(id), doc = await pdfRis(id, true); if (!doc) return;
+  const data = doc.output('datauristring').split(',')[1], an = parseInt(SAISON, 10) || 0;
+  await rpc('doc_admin_publier', { pwd: PWD, p: { slug: `ris-${SAISON}-n${r.numero}`, categorie: 'ris',
+    titre: `RIS n° ${r.numero} – saison ${SAISON.replace('-', '/')}`, description: `Relevé des Infractions Sportives arrêté au ${fmtD(r.date)}.`,
+    ordre: -(an * 100 + Number(r.numero || 0)), nom: `RIS-${r.numero}-${SAISON}.pdf`, type: 'application/pdf', data } });
+  if (!silencieux) toast(`✓ RIS n° ${r.numero} publié dans la rubrique Documents`);
+}
+async function publierRisBouton(id, btn) {
+  btn.disabled = true;
+  try { await publierRis(id); } catch(e) { fail(e); } finally { btn.disabled = false; }
 }
 
 // ======================== PDF ========================

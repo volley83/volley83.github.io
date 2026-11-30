@@ -1533,7 +1533,8 @@ async function gmailMisEnForme({ to = '', bcc = '', su = '', body = '' }) {
 }
 
 // ----- Rappel des tournois du week-end (mail à tous les clubs, avec le lien d'inscription) -----
-let RAP_SAMEDI = null;
+let RAP_SAMEDI = null, RAP_ENVOIS = {};   // mails de rappel déjà envoyés (comite_rappels, cle « chp:<id> »), affichés dans l'Espace Comité
+const dateHeure = iso => new Date(iso).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const isoLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function prochainSamedi() { const d = parseD(today()), j = d.getDay(); d.setDate(d.getDate() + (j === 0 ? 6 : 6 - j)); return isoLocal(d); }
 const hMail = h => h ? String(h).slice(0, 5).replace(/^0/, '').replace(':00', 'h').replace(':', 'h') : '';
@@ -1573,12 +1574,20 @@ function adminRappel() {
   const ts = A.tournois.filter(t => t.date >= sam && t.date <= dim && t.statut !== 'annule' && ['4x4', 'open'].includes((A.competitions.find(c => c.code === t.competition) || {}).famille))
     .sort((a, b) => a.date.localeCompare(b.date) || String(a.heure).localeCompare(String(b.heure)) || (A.competitions.findIndex(c => c.code === a.competition) - A.competitions.findIndex(c => c.code === b.competition)));
   const auto = adressesSaison(), extra = store.get('chp_rappel_extra', '');
+  const cles = ts.map(t => 'chp:' + t.id), cleK = cles.join(',');
+  if (cles.length && RAP_ENVOIS._k !== cleK) { RAP_ENVOIS = { _k: cleK };
+    rpc('comite_rappels_lire', { pwd: ADMIN_PWD, p_cles: cles }).then(r => { RAP_ENVOIS = Object.assign({ _k: cleK }, r || {}); if (ATAB === 'rappel') adminRappel(); }).catch(() => {}); }
+  const envois = cles.map(k => RAP_ENVOIS[k]).filter(Boolean), dernier = envois.map(e => e.le).sort().pop();
+  const etatEnvoi = !ts.length ? '' : dernier
+    ? `<div class="msg ok" style="margin:0">✓ Mail de rappel déjà envoyé le ${esc(dateHeure(dernier))}${envois.length < ts.length ? ` (pour ${envois.length} tournoi(s) sur ${ts.length} : un tournoi a été ajouté depuis)` : ''}.</div>`
+    : `<div class="msg warn" style="margin:0">Le mail de rappel de ce week-end n'a pas encore été envoyé.</div>`;
   $('a-body').innerHTML = `<div class="card stack">
     <div class="rank-head"><h2>Rappel des tournois du week-end</h2><span class="muted small">mail à tous les clubs, avec le lien d'inscription en ligne</span></div>
     <div class="row" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
       <div class="field" style="margin:0"><label for="r-sam">Week-end du samedi</label><input id="r-sam" type="date" value="${sam}"></div>
       <span class="muted small" style="padding-bottom:10px">${ts.length ? ts.length + ' tournoi(s) M15 · M18 4x4 et OPEN ce week-end' : 'Aucun tournoi M15 · M18 4x4 ou OPEN ce week-end'}</span>
     </div>
+    ${etatEnvoi}
     ${ts.length ? `
     <div class="field"><label>Destinataires en Cci (${auto.length} adresses : fiches clubs de la Facturation + contacts des inscriptions de la saison)</label><textarea readonly style="min-height:56px;font-size:12.5px">${esc(auto.join(', '))}</textarea></div>
     <div class="field"><label for="r-extra">Autres destinataires (membres du Comité, éducateurs…) · gardés sur cet ordinateur</label><textarea id="r-extra" style="min-height:44px;font-size:12.5px" placeholder="adresse1@…, adresse2@…">${esc(extra)}</textarea></div>
@@ -1593,6 +1602,7 @@ function adminRappel() {
   $('r-copy').onclick = async () => { try { await navigator.clipboard.writeText(tous().join(', ')); saveMark('ok', `✓ ${tous().length} adresses copiées`); } catch(e) { saveMark('err', '⚠ Copie impossible'); } };
   $('r-go').onclick = () => {
     gmailMisEnForme({ bcc: tous().join(','), su: $('r-su').value, body: $('r-body').value });
+    rpc('comite_rappel_envoye', { pwd: ADMIN_PWD, p_cles: cles }).then(r => { RAP_ENVOIS = Object.assign({ _k: cleK }, r || {}); }).catch(e => console.warn('Rappel non noté :', e.message));
   };
 }
 
