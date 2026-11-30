@@ -1582,7 +1582,7 @@ function adminRappel() {
   const envois = cles.map(k => RAP_ENVOIS[k]).filter(Boolean), dernier = envois.map(e => e.le).sort().pop();
   const etatEnvoi = !ts.length ? '' : dernier
     ? `<div class="msg ok" style="margin:0">✓ Mail de rappel déjà envoyé le ${esc(dateHeure(dernier))}${envois.length < ts.length ? ` (pour ${envois.length} tournoi(s) sur ${ts.length} : un tournoi a été ajouté depuis)` : ''}.</div>`
-    : `<div class="msg warn" style="margin:0">Le mail de rappel de ce week-end n'a pas encore été envoyé.</div>`;
+    : `<div class="msg warn" style="margin:0">Le mail de rappel de ce week-end n'a pas encore été envoyé. <button class="linkbtn" id="r-fait" style="margin-left:6px">Déjà envoyé : le marquer comme envoyé</button></div>`;
   $('a-body').innerHTML = `<div class="card stack">
     <div class="rank-head"><h2>Rappel des tournois du week-end</h2><span class="muted small">mail à tous les clubs, avec le lien d'inscription en ligne</span></div>
     <div class="row" style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
@@ -1600,6 +1600,8 @@ function adminRappel() {
   $('r-sam').onchange = () => { RAP_SAMEDI = $('r-sam').value || null; adminRappel(); };
   if (!ts.length) return;
   $('r-extra').oninput = () => store.set('chp_rappel_extra', $('r-extra').value);
+  if ($('r-fait')) $('r-fait').onclick = () => rpc('comite_rappel_envoye', { pwd: ADMIN_PWD, p_cles: cles })
+    .then(r => { RAP_ENVOIS = Object.assign({ _k: cleK }, r || {}); saveMark('ok', '✓ Rappel noté comme envoyé'); adminRappel(); }).catch(e => saveMark('err', '⚠ ' + e.message));
   const tous = () => [...new Set(auto.concat($('r-extra').value.split(/[,;\s]+/).map(m => m.trim().toLowerCase()).filter(m => /@/.test(m))))];
   $('r-copy').onclick = async () => { try { await navigator.clipboard.writeText(tous().join(', ')); saveMark('ok', `✓ ${tous().length} adresses copiées`); } catch(e) { saveMark('err', '⚠ Copie impossible'); } };
   $('r-go').onclick = () => {
