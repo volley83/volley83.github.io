@@ -391,7 +391,9 @@ function formDemande(box, tournois, opts) {
     const p = { categorie: t.categorie, poule: t.poule, poule_titre: t.poule_titre, journee: t.journee, date_init: t.date, heure_init: hFr(t.heure), lieu_init: t.lieu,
       date_new: $('fd-date').value || null, heure_new: $('fd-h').value ? hFr($('fd-h').value) : null, lieu_new: g || null, commentaire: $('fd-com').value.trim(), clubs: t.clubs };
     if (!p.date_new && !p.heure_new && !p.lieu_new) { e.textContent = 'Indiquez au moins une modification : date, horaire ou gymnase.'; e.hidden = false; return; }
-    if (!confirm('Envoyer la demande ? Les ' + (t.clubs.length - 1) + ' autre(s) club(s) du tournoi recevront un mail.')) return;
+    const dem = opts.comite ? $('fd-dem').value : opts.club, autres = t.clubs.filter(c => c !== dem).length;
+    if (!confirm('Envoyer la demande ? ' + (dem === 'COMITE' ? (autres > 1 ? `Les ${autres} clubs` : 'Le club') + ' du tournoi'
+      : autres > 1 ? `Les ${autres} autres clubs du tournoi` : autres === 1 ? 'L\'autre club du tournoi' : 'Le Comité') + (autres > 1 ? ' recevront' : ' recevra') + ' un mail.')) return;
     try { await opts.envoyer(p, opts.comite ? $('fd-dem').value : null); box.innerHTML = ''; }
     catch (x) { e.textContent = x.message; e.hidden = false; }
   };
