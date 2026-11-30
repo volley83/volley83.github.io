@@ -5,7 +5,9 @@
 --  Règles décidées avec Clément (30/11/2026) :
 --  - tout club qui a une équipe dans le tournoi peut demander (date, horaire,
 --    gymnase, commentaire) ; le Comité aussi, depuis son accès ;
---  - tous les autres clubs du tournoi répondent (accepter / refuser) ;
+--  - tous les autres clubs du tournoi répondent (accepter / refuser) dans les 7 jours ;
+--    sans réponse au bout de 7 jours (au plus tard la veille du tournoi à midi),
+--    le club est réputé d'accord (accord tacite, ajout du 30/11/2026) ;
 --  - le Comité décide ensuite (il peut trancher même en cas de refus), puis
 --    reporte la modification sur le site FF Volley ;
 --  - demande à moins de 10 jours (J-10) = hors délai (30 €), changement de date
@@ -72,6 +74,8 @@ create table if not exists mail_file (
   essais      int not null default 0,
   erreur      text
 );
+alter table mod_reponses add column if not exists tacite boolean not null default false;   -- accord tacite : pas de réponse dans le délai
+
 create index if not exists mail_file_attente on mail_file(id) where envoye_le is null;
 
 alter table mod_demandes enable row level security;
@@ -151,13 +155,40 @@ language sql stable as $$
   select prefixe || ' – ' || initcap(lower(d.categorie)) || ', ' || d.journee || ' du ' || mod_jour(d.date_init);
 $$;
 
+-- Date limite de réponse des clubs : 7 jours après la demande, au plus tard la veille du tournoi à midi
+create or replace function mod_echeance(d mod_demandes) returns timestamptz
+language sql stable as $$
+  select least(d.cree_le + interval '7 days',
+               ((least(d.date_init, coalesce(d.date_new, d.date_init)) - 1) + time '12:00') at time zone 'Europe/Paris');
+$$;
+
+-- « jeudi 3 décembre à 12h »
+create or replace function mod_quand(t timestamptz) returns text
+language sql stable as $$
+  select mod_jour((t at time zone 'Europe/Paris')::date) || ' à ' || to_char(t at time zone 'Europe/Paris', 'HH24"h"MI');
+$$;
+
+-- Accords tacites : clubs sans réponse après l'échéance (lancé à chaque lecture et par le script Google toutes les 5 min)
+create or replace function mod_echeances() returns void
+language plpgsql security definer set search_path = public as $$
+declare d mod_demandes; n int;
+begin
+  for d in select * from mod_demandes where statut = 'attente' and mod_echeance(mod_demandes) < now() loop
+    insert into mod_reponses (demande_id, club, reponse, commentaire, tacite)
+    select d.id, c, 'accepte', 'Sans réponse dans le délai : accord tacite', true from unnest(d.clubs) c
+    on conflict (demande_id, club) do nothing;
+    get diagnostics n = row_count;
+    if n > 0 then perform mod_apres_reponse(d.id); end if;
+  end loop;
+end $$;
+
 -- Demande vue par un club ou par le Comité
 create or replace function mod_json(d mod_demandes) returns jsonb
 language sql stable security definer set search_path = public as $$
   select to_jsonb(d) || jsonb_build_object(
-    'demandeur_nom', mod_nom(d.demandeur),
+    'demandeur_nom', mod_nom(d.demandeur), 'echeance', mod_echeance(d),
     'reponses', coalesce((select jsonb_agg(jsonb_build_object('club', c, 'nom', mod_nom(c),
-                    'reponse', r.reponse, 'commentaire', r.commentaire, 'le', r.le) order by mod_nom(c))
+                    'reponse', r.reponse, 'commentaire', r.commentaire, 'le', r.le, 'tacite', coalesce(r.tacite, false)) order by mod_nom(c))
                   from unnest(d.clubs) c left join mod_reponses r on r.demande_id = d.id and r.club = c), '[]'));
 $$;
 
@@ -170,7 +201,10 @@ begin
   if d.statut = 'attente' and not exists (select 1 from unnest(d.clubs) c where not exists
        (select 1 from mod_reponses r where r.demande_id = d.id and r.club = c and r.reponse = 'accepte')) then
     perform mail_ajouter('volley83@gmail.com', null, mod_sujet(d, 'À valider : modification acceptée par tous les clubs'),
-      E'Tous les clubs ont accepté la demande de modification suivante :\n\n' || mod_texte(d)
+      E'Tous les clubs ont accepté la demande de modification suivante'
+      || case when exists (select 1 from mod_reponses r where r.demande_id = d.id and r.tacite) then
+           ' (dont ' || (select string_agg(mod_nom(r.club), ', ') from mod_reponses r where r.demande_id = d.id and r.tacite) || ', sans réponse dans le délai de 7 jours : accord tacite)' else '' end
+      || E' :\n\n' || mod_texte(d)
       || E'\n\nÀ valider dans l''espace club, accès Comité : https://volley83.fr/espace-club/#comite');
   end if;
 end $$;
@@ -207,7 +241,8 @@ begin
   perform mail_ajouter('volley83@gmail.com', mod_mails(d.clubs || d.demandeur), mod_sujet(d, 'Demande de modification'),
     E'Bonjour à tous,\n\nUne demande de modification a été faite pour le tournoi suivant :\n\n' || mod_texte(d)
     || case when cardinality(d.clubs) > 0 then
-         E'\n\nClubs du tournoi, merci d''y répondre (accepter ou refuser) dans votre espace club, rubrique « Demandes de modification » :\nhttps://volley83.fr/espace-club/'
+         E'\n\nClubs du tournoi, merci d''y répondre (accepter ou refuser) dans votre espace club, rubrique « Demandes de modification », au plus tard le '
+         || mod_quand(mod_echeance(d)) || E'. Sans réponse à cette date, votre club sera considéré comme d''accord.\nhttps://volley83.fr/espace-club/'
          || E'\n\nLe Comité prendra sa décision une fois les réponses reçues et vous en informera par mail.'
        else E'\n\nLe Comité prendra sa décision et vous en informera par mail.' end);
   if cardinality(d.clubs) = 0 then perform mod_apres_reponse(d.id); end if;
@@ -219,6 +254,7 @@ create or replace function mod_club_get(p_jeton text) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare c text := ecl_club(p_jeton);
 begin
+  perform mod_echeances();
   return jsonb_build_object(
     'club', c,
     -- clubs du Comité, pour reconnaître les équipes FF Volley (nom, autres noms)
@@ -240,9 +276,12 @@ create or replace function mod_club_repondre(p_jeton text, p_id bigint, p_repons
 language plpgsql security definer set search_path = public as $$
 declare c text := ecl_club(p_jeton); d mod_demandes; avant text;
 begin
+  perform mod_echeances();
   select * into d from mod_demandes where id = p_id;
   if d.id is null or not (c = any(d.clubs)) then raise exception 'Demande inconnue'; end if;
   if d.statut <> 'attente' then raise exception 'Le Comité a déjà pris sa décision sur cette demande'; end if;
+  if exists (select 1 from mod_reponses where demande_id = p_id and club = c and tacite) then
+    raise exception 'Le délai de réponse est dépassé : votre club est considéré comme d''accord. Pour un problème, contactez le Comité.'; end if;
   if p_reponse not in ('accepte', 'refuse') then raise exception 'Réponse inconnue'; end if;
   if p_reponse = 'refuse' and coalesce(trim(p_commentaire), '') = '' then raise exception 'Indiquez la raison du refus'; end if;
   select reponse into avant from mod_reponses where demande_id = p_id and club = c;
@@ -274,6 +313,7 @@ create or replace function mod_admin_get(pwd text) returns jsonb
 language plpgsql security definer set search_path = public as $$
 begin
   if not ecl_is_admin(pwd) then raise exception 'Accès refusé'; end if;
+  perform mod_echeances();
   return jsonb_build_object(
     'clubs', (select coalesce(jsonb_agg(jsonb_build_object('code', f.code, 'nom', coalesce(k.nom, f.nom), 'nom_fac', f.nom, 'alias', f.alias, 'email', f.email)), '[]')
                 from fac_clubs f left join chp_clubs k on k.code = f.code where f.actif),
@@ -356,7 +396,8 @@ begin
   perform mail_ajouter('volley83@gmail.com', mod_mails(manq), mod_sujet(d, 'RAPPEL – Réponse attendue à une demande de modification'),
     E'Bonjour,\n\nNous n''avons pas encore reçu votre réponse à la demande de modification suivante, envoyée le '
     || to_char(d.cree_le at time zone 'Europe/Paris', 'DD/MM/YYYY') || E' :\n\n' || mod_texte(d)
-    || E'\n\nMerci d''y répondre (accepter ou refuser) dans votre espace club, rubrique « Demandes de modification » :\nhttps://volley83.fr/espace-club/');
+    || E'\n\nMerci d''y répondre (accepter ou refuser) dans votre espace club, rubrique « Demandes de modification », au plus tard le '
+    || mod_quand(mod_echeance(d)) || E'. Sans réponse à cette date, votre club sera considéré comme d''accord.\nhttps://volley83.fr/espace-club/');
   update mod_demandes set relance_le = now() where id = p_id;
   return cardinality(manq);
 end $$;
@@ -383,6 +424,7 @@ create or replace function mail_lot(p_cle text) returns jsonb
 language plpgsql security definer set search_path = public as $$
 begin
   if not exists (select 1 from private_config where key = 'mail_cle' and value = p_cle) then raise exception 'Accès refusé'; end if;
+  perform mod_echeances();   -- accords tacites : le mail « À valider » part ainsi même si personne n'ouvre le site
   return (select coalesce(jsonb_agg(jsonb_build_object('id', id, 'a', a, 'cci', cci, 'sujet', sujet, 'texte', texte, 'html', html) order by id), '[]')
             from (select * from mail_file where envoye_le is null and essais < 5 order by id limit 20) m);
 end $$;
@@ -396,7 +438,7 @@ begin
 end $$;
 
 -- ---------- Droits ----------
-revoke execute on function mod_creer(text, jsonb), mod_apres_reponse(bigint), mail_ajouter(text, text, text, text),
+revoke execute on function mod_creer(text, jsonb), mod_apres_reponse(bigint), mod_echeances(), mail_ajouter(text, text, text, text),
   mod_mails(text[]), mod_nom(text), mod_json(mod_demandes), mod_texte(mod_demandes)
   from public, anon, authenticated;
 grant execute on function

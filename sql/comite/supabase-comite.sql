@@ -37,7 +37,7 @@ grant execute on function comite_rappel_envoye(text, text[]) to anon, authentica
 grant execute on function comite_rappels_lire(text, text[]) to anon, authenticated;
 
 create or replace function comite_resume(pwd text) returns jsonb
-language plpgsql stable security definer set search_path = public as $$
+language plpgsql security definer set search_path = public as $$
 declare r jsonb := '{}'::jsonb; x jsonb;
 begin
   if not exists (select 1 from private_config where key = 'admin_password' and value = pwd) then
@@ -59,6 +59,7 @@ begin
     r := r || jsonb_build_object('fiches_clubs', (select count(*) from clb_clubs where proposition is not null and actif));
   exception when others then null; end;
 
+  begin perform mod_echeances(); exception when others then null; end;   -- accords tacites (7 jours sans réponse)
   -- Demandes de modification des tournois jeunes : à décider (tous les clubs ont répondu, ou un refus) + acceptées à saisir sur le site FF Volley
   begin
     r := r || jsonb_build_object('modifications', (select count(*) from mod_demandes d

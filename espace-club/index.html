@@ -329,17 +329,21 @@ function blocDemande(d, opts = {}) {
   const chg = [d.date_new && ['Date', `${esc(fmtLong(d.date_init, false))} → <b>${esc(fmtLong(d.date_new, false))}</b>`],
     d.heure_new && ['Horaire', `${esc(hFr(d.heure_init) || '?')} → <b>${esc(hFr(d.heure_new))}</b>`],
     d.lieu_new && ['Gymnase', `${esc(d.lieu_init || '?')} → <b>${esc(d.lieu_new)}</b>`]].filter(Boolean);
-  const rep = d.reponses.map(r => `<span class="badge ${r.reponse === 'accepte' ? 'b-ok' : r.reponse === 'refuse' ? 'b-bad' : 'b-no'}" title="${esc(r.commentaire || '')}">${r.reponse === 'accepte' ? '✓' : r.reponse === 'refuse' ? '✗' : '…'} ${esc(r.nom)}</span>`).join('');
+  const rep = d.reponses.map(r => `<span class="badge ${r.reponse === 'accepte' ? 'b-ok' : r.reponse === 'refuse' ? 'b-bad' : 'b-no'}" title="${esc(r.commentaire || '')}">${r.reponse === 'accepte' ? '✓' : r.reponse === 'refuse' ? '✗' : '…'} ${esc(r.nom)}${r.tacite ? ' (sans réponse : accord tacite)' : ''}</span>`).join('');
+  const ech = d.echeance ? new Date(d.echeance).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(':', 'h') : '';
+  const attenteRep = d.statut === 'attente' && d.reponses.some(r => !r.reponse);
   return `<div class="dm ${opts.hot ? 'hot' : ''}">
     <div class="row" style="justify-content:space-between"><span class="t">${esc(joliCat(d.categorie))} · ${esc(d.journee)} du ${esc(fmtLong(d.date_init, false))}</span><span class="badge ${k}">${s}</span></div>
     <div class="small muted">${esc(d.poule_titre || d.poule)} · prévu ${hFr(d.heure_init) ? 'à ' + esc(hFr(d.heure_init)) + ', ' : ''}${esc(d.lieu_init || 'lieu ?')}</div>
     <div class="chg">${chg.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join('')}</div>
     <div class="small"><b>Demande de ${esc(d.demandeur_nom)}</b> le ${esc(fmtJ(d.cree_le))}${d.commentaire ? ' : ' + esc(d.commentaire) : ''}</div>
     ${d.reponses.length ? `<div class="rep">${rep}</div>` : ''}
+    ${attenteRep && ech ? `<div class="small" style="color:var(--warn)">Réponses attendues jusqu'au <b>${esc(ech)}</b> : sans réponse, le club est considéré comme d'accord.</div>` : ''}
     ${d.reponses.filter(r => r.reponse === 'refuse' && r.commentaire).map(r => `<div class="small" style="color:var(--bad)">Refus de ${esc(r.nom)} : ${esc(r.commentaire)}</div>`).join('')}
     ${d.motif && d.statut !== 'attente' ? `<div class="small"><b>Comité :</b> ${esc(d.motif)}</div>` : ''}
     ${opts.extra || ''}
     ${opts.club && d.statut === 'attente' ? (moi === d.demandeur ? `<div class="row"><button class="linkbtn" data-annuler="${d.id}">Annuler ma demande</button></div>`
+      : maRep && maRep.tacite ? '<div class="small muted">Délai de réponse dépassé : votre club est considéré comme d\'accord.</div>'
       : `<div class="row"><button class="btn primary sm" data-rep="accepte" data-id="${d.id}">${maRep && maRep.reponse === 'accepte' ? '✓ Accepté' : 'Accepter'}</button><button class="btn red sm" data-rep="refuse" data-id="${d.id}">${maRep && maRep.reponse === 'refuse' ? '✗ Refusé' : 'Refuser'}</button>${maRep && maRep.reponse ? '<span class="small muted">Vous pouvez changer votre réponse tant que le Comité n\'a pas décidé.</span>' : ''}</div>`) : ''}
   </div>`;
 }
@@ -362,7 +366,7 @@ function formDemande(box, tournois, opts) {
     </div>
     <div class="msg err" id="fd-err" hidden></div>
     <div class="row"><button class="btn primary" type="submit" ${tournois.length ? '' : 'disabled'}>Envoyer la demande</button><button class="btn ghost" type="button" id="fd-x">Fermer</button></div>
-    <p class="small muted">Tous les autres clubs du tournoi reçoivent un mail et répondent dans leur espace club. Le Comité décide ensuite et met à jour le calendrier sur le site de la FF Volley.</p>
+    <p class="small muted">Tous les autres clubs du tournoi reçoivent un mail et ont 7 jours pour répondre dans leur espace club (au plus tard la veille du tournoi à midi) ; sans réponse, ils sont considérés comme d'accord. Le Comité décide ensuite et met à jour le calendrier sur le site de la FF Volley.</p>
   </form>`;
   const T = () => tournois[+$('fd-t').value];
   const avert = () => { const t = $('fd-t') && $('fd-t').value !== '' ? T() : null, w = $('fd-warn'); if (!t || !w) return;
