@@ -211,7 +211,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - **Tableau de bord** : « À traiter » (infractions signalées, classements OPEN/4x4 saisis, plateaux Pitchoun' saisis, fiches clubs reçues, factures non réglées), « À venir » (stages à 60 jours avec convoqués / sans réponse / présents non payés, tournois OPEN-4x4 à 30 jours avec équipes inscrites, prochain plateau Pitchoun'), puis les tuiles de toutes les fonctions et des outils (Supabase, GitHub, Gmail).
   - Données : fonction `comite_resume(pwd)` (script `sql/comite/supabase-comite.sql`). Sans ce script, la page marche quand même (mot de passe vérifié par `doc_admin_get`) mais sans compteurs.
 
-## Espace club — `espace-club/index.html` (commencé le 27/11/2026)
+## Espace club du Comité — `espace-club/index.html` (commencé le 27/11/2026 ; renommé « Espace club du Comité » le 30/11 pour ne pas le confondre avec l'espace club du site fédéral)
 
 - **Adresse** : https://volley83.fr/espace-club/ (noindex), reliée à l'accueil depuis le 29/11.
 - **Connexion permanente** (décision du 27/11) : identifiant = **n° de club** (`fac_clubs.numero`, zéros de tête et espaces ignorés), mot de passe créé par le Comité (format `XXXX-XXXX`), que le club peut remplacer (8 caractères mini). Session = jeton de 90 jours (`sessionStorage`, ou `localStorage` si « Rester connecté »).

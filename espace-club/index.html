@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Espace club – Comité du Var de Volley-Ball</title>
+<title>Espace club du Comité – Comité du Var de Volley-Ball</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="/facturation/facture-commun.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -96,7 +96,7 @@
 <body>
 <header><div class="wrap head">
   <a href="/" aria-label="Accueil du Comité"><img src="/accueil/logo-comite-var.jpg" alt=""></a>
-  <div class="t">Espace club</div>
+  <div class="t">Espace club du Comité</div>
   <a class="back" href="/">← Accueil</a>
 </div></header>
 <main class="wrap" id="app"><div class="muted">Chargement…</div></main>
@@ -132,7 +132,7 @@ const JETON = {
    1. CONNEXION DU CLUB
    ===================================================================== */
 function vueConnexion(err) {
-  $('app').innerHTML = `<div><h1>Espace club</h1><p class="muted" style="margin-top:6px;max-width:640px">Réservé aux clubs du Var : les demandes de modification des tournois jeunes, les tournois que vous organisez, vos factures du Comité et la fiche de votre club dans l'annuaire.</p></div>
+  $('app').innerHTML = `<div><h1>Espace club du Comité</h1><p class="muted" style="margin-top:6px;max-width:640px">Espace des clubs sur le site du Comité du Var (à ne pas confondre avec l'espace club du site fédéral), réservé aux clubs du Var : les demandes de modification des tournois jeunes, les tournois que vous organisez, vos factures du Comité et la fiche de votre club dans l'annuaire.</p></div>
     <form class="card" id="lg" style="max-width:460px">
       <div class="field"><label for="num">N° de club</label><input id="num" inputmode="numeric" autocomplete="username" placeholder="Ex. : 0839914" required></div>
       <div class="field"><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required></div>
@@ -192,7 +192,7 @@ async function vueClub(msg) {
     : f.publiee ? `<span class="badge b-ok">En ligne dans l'annuaire</span>` : `<span class="badge b-no">Pas encore remplie</span>`;
 
   $('app').innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end">
-      <div><div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:1px">Espace club</div><h1>${esc(CLUB.club.nom)}</h1><div class="small muted" style="margin-top:4px">N° de club ${esc(CLUB.club.numero || '')}</div></div>
+      <div><div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:1px">Espace club du Comité</div><h1>${esc(CLUB.club.nom)}</h1><div class="small muted" style="margin-top:4px">N° de club ${esc(CLUB.club.numero || '')}</div></div>
       <button class="linkbtn" id="out">Se déconnecter</button></div>
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     ${CLUB.compte && !CLUB.compte.mdp_change_le ? `<div class="msg info">Vous utilisez le mot de passe envoyé par le Comité. Vous pouvez le remplacer par le vôtre en bas de cette page.</div>` : ''}
@@ -376,7 +376,7 @@ function formDemande(box, tournois, opts) {
     </div>
     <div class="msg err" id="fd-err" hidden></div>
     <div class="row"><button class="btn primary" type="submit" ${tournois.length ? '' : 'disabled'}>Envoyer la demande</button><button class="btn ghost" type="button" id="fd-x">Fermer</button></div>
-    <p class="small muted">Tous les autres clubs du tournoi reçoivent un mail et ont 7 jours pour répondre dans leur espace club (au plus tard le vendredi 14 h précédant le tournoi) ; sans réponse, ils sont considérés comme d'accord. Le Comité décide ensuite et met à jour le calendrier sur le site de la FF Volley.</p>
+    <p class="small muted">Tous les autres clubs du tournoi reçoivent un mail et ont 7 jours pour répondre dans leur espace club du Comité (au plus tard le vendredi 14 h précédant le tournoi) ; sans réponse, ils sont considérés comme d'accord. Le Comité décide ensuite et met à jour le calendrier sur le site de la FF Volley.</p>
   </form>`;
   const T = () => tournois[+$('fd-t').value];
   const avert = () => { const t = $('fd-t') && $('fd-t').value !== '' ? T() : null, w = $('fd-warn'); if (!t || !w) return;
@@ -498,7 +498,7 @@ function vueLoginComite(err) {
   $('app').innerHTML = `<form class="card" id="lg" style="max-width:460px"><h2>Accès Comité</h2>
     <div class="field"><label for="pwd">Mot de passe</label><input id="pwd" type="password" autocomplete="current-password" required></div>
     ${err ? `<div class="msg err">${esc(err)}</div>` : ''}
-    <div class="row"><button class="btn primary" type="submit">Entrer</button><a href="./" class="small">Espace club</a></div></form>`;
+    <div class="row"><button class="btn primary" type="submit">Entrer</button><a href="./" class="small">Espace club du Comité</a></div></form>`;
   $('pwd').focus();
   $('lg').onsubmit = ev => { ev.preventDefault(); entrerComite($('pwd').value); };
 }
@@ -515,7 +515,7 @@ function vueComite(msg, nouveau) {
     <div class="card">
       <div class="row"><span class="badge b-ok">${nb} club(s) avec un accès</span><span class="badge b-no">${vus} déjà connecté(s)</span><span class="badge b-new">${ADM.length - nb} sans accès</span></div>
       <p class="small muted">Identifiant = n° de club (onglet Clubs de la Facturation). « Créer l'accès » fabrique un mot de passe et ouvre un brouillon Gmail aux contacts du club. Un nouveau mot de passe remplace l'ancien et déconnecte le club partout. Le club peut ensuite choisir le sien.</p>
-      <div class="row"><a class="btn ghost sm" href="./" target="_blank" rel="noopener">Ouvrir l'espace club</a></div>
+      <div class="row"><a class="btn ghost sm" href="./" target="_blank" rel="noopener">Ouvrir l'espace club du Comité</a></div>
     </div>
     <div class="card" id="rows">${ADM.map(c => `<div class="adm">
         <div><b>${esc(c.nom)}</b> <span class="muted">· ${esc(c.code)} · n° ${esc(c.numero || '—')}</span>
@@ -558,7 +558,7 @@ ${premier ? `Le Comité du Var de Volley-Ball ouvre un espace réservé à chaqu
 - la fiche de votre club dans l'annuaire du site, à mettre à jour quand vous le souhaitez.
 
 - les demandes de modification (date, horaire, gymnase) des tournois des championnats jeunes M11 à M18 : en faire une et répondre à celles des autres clubs.
-` : `Voici un nouveau mot de passe pour l'espace club de ${c.nom} sur le site du Comité. L'ancien ne fonctionne plus.
+` : `Voici un nouveau mot de passe pour l'espace club du Comité de ${c.nom} (site du Comité du Var, à ne pas confondre avec l'espace club du site fédéral). L'ancien ne fonctionne plus.
 `}
 Adresse : ${urlEspace()}
 N° de club (identifiant) : ${c.numero}
@@ -567,7 +567,7 @@ Mot de passe : ${mdp}
 Vous pourrez remplacer ce mot de passe par le vôtre une fois connecté. Il est commun à tout le club : merci de le communiquer seulement aux dirigeants qui en ont besoin.
 
 `;
-  return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(c.email || '') + '&su=' + encodeURIComponent((premier ? 'Votre espace club sur le site du Comité du Var – ' : 'Nouveau mot de passe de votre espace club – ') + c.nom) + '&body=' + encodeURIComponent(corps);
+  return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(c.email || '') + '&su=' + encodeURIComponent((premier ? 'Votre espace club du Comité sur le site du Comité du Var – ' : 'Nouveau mot de passe de votre espace club du Comité – ') + c.nom) + '&body=' + encodeURIComponent(corps);
 }
 
 /* ---------- Accès Comité : demandes de modification ---------- */

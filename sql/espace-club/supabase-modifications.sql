@@ -219,7 +219,7 @@ begin
       || case when exists (select 1 from mod_reponses r where r.demande_id = d.id and r.tacite) then
            ' (dont ' || (select string_agg(mod_nom(r.club), ', ') from mod_reponses r where r.demande_id = d.id and r.tacite) || ', sans réponse dans le délai de 7 jours : accord tacite)' else '' end
       || E' :\n\n' || mod_texte(d)
-      || E'\n\nÀ valider dans l''espace club, accès Comité : https://volley83.fr/espace-club/#comite');
+      || E'\n\nÀ valider dans l''espace club du Comité, accès Comité : https://volley83.fr/espace-club/#comite');
   end if;
 end $$;
 
@@ -260,7 +260,7 @@ begin
   perform mail_ajouter('volley83@gmail.com', mod_mails(d.clubs || d.demandeur), mod_sujet(d, 'Demande de modification'),
     E'Bonjour à tous,\n\nUne demande de modification a été faite pour le tournoi suivant :\n\n' || mod_texte(d)
     || case when cardinality(d.clubs) > 0 then
-         E'\n\nClubs du tournoi, merci d''y répondre (accepter ou refuser) dans votre espace club, rubrique « Demandes de modification », au plus tard le '
+         E'\n\nClubs du tournoi, merci d''y répondre (accepter ou refuser) dans votre espace club du Comité (site du Comité du Var), rubrique « Demandes de modification », au plus tard le '
          || mod_quand(mod_echeance(d)) || E'. Sans réponse à cette date, votre club sera considéré comme d''accord.\nhttps://volley83.fr/espace-club/'
          || E'\n\nLe Comité prendra sa décision une fois les réponses reçues et vous en informera par mail.'
        else E'\n\nLe Comité prendra sa décision et vous en informera par mail.' end);
@@ -422,7 +422,7 @@ begin
   perform mail_ajouter('volley83@gmail.com', mod_mails(manq), mod_sujet(d, 'RAPPEL – Réponse attendue à une demande de modification'),
     E'Bonjour,\n\nNous n''avons pas encore reçu votre réponse à la demande de modification suivante, envoyée le '
     || to_char(d.cree_le at time zone 'Europe/Paris', 'DD/MM/YYYY') || E' :\n\n' || mod_texte(d)
-    || E'\n\nMerci d''y répondre (accepter ou refuser) dans votre espace club, rubrique « Demandes de modification », au plus tard le '
+    || E'\n\nMerci d''y répondre (accepter ou refuser) dans votre espace club du Comité (site du Comité du Var), rubrique « Demandes de modification », au plus tard le '
     || mod_quand(mod_echeance(d)) || E'. Sans réponse à cette date, votre club sera considéré comme d''accord.\nhttps://volley83.fr/espace-club/');
   update mod_demandes set relance_le = now() where id = p_id;
   return cardinality(manq);

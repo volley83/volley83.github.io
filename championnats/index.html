@@ -789,7 +789,7 @@ function render4x4(code) {
     <div class="k">Championnats départementaux · Saison 2026-2027</div>
     <h1>Championnats OPEN – M15 et M18 4x4</h1>
     <p>Des tournois tout au long de la saison, filles et garçons. Le classement général est mis à jour après chaque tournoi.</p>
-    <div class="btnrow"><a class="btn accent" href="#inscription">Inscrire une équipe</a><a class="btn ghost" href="/espace-club/">🔑 Espace club</a></div>
+    <div class="btnrow"><a class="btn accent" href="#inscription">Inscrire une équipe</a><a class="btn ghost" href="/espace-club/">🔑 Espace club du Comité</a></div>
   </div></div>
   <main class="wrap stack">
     ${weekendHTML()}
@@ -1111,9 +1111,9 @@ function renderClub() {
   $('app').innerHTML = `
   <div class="hero"><div class="wrap"><div class="k">Club recevant</div><h1>Espace du club recevant</h1>
     <p>Pour le club qui reçoit un tournoi : liste des équipes inscrites, documents à imprimer et, en M15 / M18 4x4, saisie du classement final envoyé au Comité, qui le valide.</p></div></div>
-  <main class="wrap"><div class="card" style="margin-bottom:16px"><h2>Connectez-vous à votre espace club</h2>
+  <main class="wrap"><div class="card" style="margin-bottom:16px"><h2>Connectez-vous à votre espace club du Comité</h2>
     <p class="muted" style="margin-top:6px">Avec votre n° de club et votre mot de passe, vous retrouvez tous les tournois que vous organisez, sans code.</p>
-    <div class="btnrow"><a class="btn primary" href="/espace-club/">🔑 Espace club</a></div></div>
+    <div class="btnrow"><a class="btn primary" href="/espace-club/">🔑 Espace club du Comité</a></div></div>
     <form class="card form" id="orga-login"><p class="small muted" style="margin-bottom:10px">Vous avez reçu un code de tournoi ? Vous pouvez encore l'utiliser ici.</p>
     <div class="field"><label for="o-t">Tournoi</label><select id="o-t" required>${list.map(t => `<option value="${t.id}" ${near && near.id === t.id ? 'selected' : ''}>${esc(comp(t.competition).nom)} · Tournoi ${t.numero} · ${esc(fmtD(t.date, true, false))}</option>`).join('')}</select></div>
     <div class="field" style="margin-top:14px"><label for="o-code">Code du tournoi</label><input id="o-code" required autocomplete="off" placeholder="Communiqué par le Comité"></div>
@@ -1961,9 +1961,9 @@ Les poules ont été constituées en serpentin d'après le classement général 
 ${milieu.trim()}
 
 Pour le club recevant (${orga}) :
-En vous connectant à votre espace club (${ESPACE_CLUB}, avec votre n° de club et votre mot de passe), vous pouvez télécharger les feuilles de poule et de composition d'équipes.
+En vous connectant à votre espace club du Comité (${ESPACE_CLUB}, avec votre n° de club et votre mot de passe), vous pouvez télécharger les feuilles de poule et de composition d'équipes.
 Après le tournoi :
-${q4 ? '* Vous connecter à votre espace club pour saisir le classement\n' : ''}* Envoyer par mail (${MAIL_COMITE}) la fiche de composition des équipes
+${q4 ? '* Vous connecter à votre espace club du Comité pour saisir le classement\n' : ''}* Envoyer par mail (${MAIL_COMITE}) la fiche de composition des équipes
 ${q4 ? `
 Pour tous :
 Le classement sera mis à jour très rapidement grâce à ce nouveau système, et n'apparaîtra que sur la nouvelle page (${SITE_URL}#4x4), plus sur le serveur FF Volley.
@@ -1987,11 +1987,11 @@ async function mailCodeOrga(t, c) {
   const sujet = `${c.nom} – Tournoi ${t.numero} du ${fmtD(t.date, true, false)} : informations club recevant`;
   const corps = `Bonjour,\n\n`
     + `Vous recevez le tournoi ${t.numero} de ${c.nom}, le ${quand}${t.lieu ? ', ' + lieuTxt(t) : ''}. Merci pour votre accueil !\n\n`
-    + `Connectez-vous à votre espace club avec votre n° de club et votre mot de passe :\n${ESPACE_CLUB}\n\n`
+    + `Connectez-vous à votre espace club du Comité (site du Comité du Var) avec votre n° de club et votre mot de passe :\n${ESPACE_CLUB}\n\n`
     + `Dans la rubrique « Tournois que vous organisez », ce tournoi vous donne accès à :\n`
     + `- la liste des équipes inscrites et les contacts des clubs (inscriptions closes le jeudi précédant le tournoi à 12 h) ;\n`
     + `- les documents à imprimer pour le tournoi : feuille de composition des équipes, feuilles de poule (de 3 à 6 équipes) et règlement.\n\n`
-    + (c.famille === '4x4' ? `Après le tournoi, reconnectez-vous à votre espace club pour saisir le classement final et l'envoyer au Comité, qui le validera avant sa publication.\n\n` : '')
+    + (c.famille === '4x4' ? `Après le tournoi, reconnectez-vous à votre espace club du Comité pour saisir le classement final et l'envoyer au Comité, qui le validera avant sa publication.\n\n` : '')
     + `N'oubliez pas d'envoyer la feuille de composition des équipes, remplie, par mail au Comité : ${MAIL_COMITE}\n\n`
     + `Sportivement,\n\nClément ROBEAU\nComité du Var de Volley-Ball`;
   await gmailMisEnForme({ to, su: sujet, body: corps });
