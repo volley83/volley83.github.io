@@ -209,10 +209,7 @@ async function vueClub(msg) {
     ${ORGA ? `<div class="msg info">Vous êtes connecté avec l'<b>accès organisateur</b> du club : vous voyez seulement les tournois et les plateaux que le club organise (équipes inscrites, documents, saisie des classements et des résultats).</div>` : ''}
     ${!ORGA && !APERCU && CLUB.compte && !CLUB.compte.mdp_change_le ? `<div class="msg info">Vous utilisez le mot de passe envoyé par le Comité. Vous pouvez le remplacer par le vôtre en bas de cette page.</div>` : ''}
 
-    ${ORGA ? '' : `<section class="card" id="modifs">
-      <div class="ttl"><span class="ic" aria-hidden="true">📅</span><div><h2>Demandes de modification</h2><div class="small muted">Championnats jeunes M11 à M18 en tournoi : date, horaire ou gymnase</div></div></div>
-      <div id="modifs-in" class="muted">Chargement…</div>
-    </section>`}
+
 
     <section class="card">
       <div class="ttl"><span class="ic" aria-hidden="true">🏐</span><div><h2>Tournois que vous organisez</h2><div class="small muted">Compétitions OPEN 2x2 / 4x4 et M15 / M18 4x4 de la saison</div></div></div>
@@ -236,9 +233,18 @@ async function vueClub(msg) {
         : `<div class="row" style="margin-top:4px"><button class="btn ghost" data-orga="nouveau">Créer l'accès organisateur</button></div>`}</div>
     </section>`}
 
-    ${ORGA ? '' : `    <section class="card" id="factu">
-      <div class="ttl"><span class="ic" aria-hidden="true">🧾</span><div><h2>Facturation</h2><div class="small muted">Bordereaux de facturation du Comité et paiements enregistrés</div></div></div>
-      <div id="factu-in" class="muted">Chargement…</div>
+    ${ORGA ? '' : `<section class="card" id="modifs">
+      <div class="ttl"><span class="ic" aria-hidden="true">📅</span><div><h2>Demandes de modification</h2><div class="small muted">Championnats jeunes M11 à M18 en tournoi : date, horaire ou gymnase</div></div></div>
+      <div id="modifs-in" class="muted">Chargement…</div>
+    </section>`}
+
+    ${ORGA ? '' : `    
+
+
+
+    <section class="card">
+      <div class="ttl"><span class="ic" aria-hidden="true">📍</span><div><h2>Vos implantations</h2><div class="small muted">Jours, horaires et gymnases de vos matchs et tournois à domicile</div></div></div>
+      <div class="soon"><div><b>Saisie de vos implantations</b> <span class="badge b-new">Bientôt disponible</span><p class="small muted">À la création des calendriers, vous indiquerez ici l'horaire, le gymnase et le jour (samedi ou dimanche) de vos matchs à domicile, et vous pourrez proposer de recevoir des tournois jeunes. Plus besoin de mail ou de SMS.</p></div></div>
     </section>
 
     <section class="card" id="stg">
@@ -246,9 +252,9 @@ async function vueClub(msg) {
       <div id="stg-in" class="muted">Chargement…</div>
     </section>
 
-    <section class="card">
-      <div class="ttl"><span class="ic" aria-hidden="true">📍</span><div><h2>Vos implantations</h2><div class="small muted">Jours, horaires et gymnases de vos matchs et tournois à domicile</div></div></div>
-      <div class="soon"><div><b>Saisie de vos implantations</b> <span class="badge b-new">Bientôt disponible</span><p class="small muted">À la création des calendriers, vous indiquerez ici l'horaire, le gymnase et le jour (samedi ou dimanche) de vos matchs à domicile, et vous pourrez proposer de recevoir des tournois jeunes. Plus besoin de mail ou de SMS.</p></div></div>
+    <section class="card" id="factu">
+      <div class="ttl"><span class="ic" aria-hidden="true">🧾</span><div><h2>Facturation</h2><div class="small muted">Bordereaux de facturation du Comité et paiements enregistrés</div></div></div>
+      <div id="factu-in" class="muted">Chargement…</div>
     </section>
 
     <section class="card" style="max-width:560px" ${APERCU ? 'hidden' : ''}>
