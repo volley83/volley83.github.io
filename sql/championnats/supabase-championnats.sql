@@ -185,12 +185,22 @@ end $$;
 
 create or replace function chp_admin_save_tournoi(pwd text, t jsonb) returns bigint
 language plpgsql security definer set search_path = public as $$
-declare tid bigint := nullif(t->>'id','')::bigint;
+declare tid bigint := nullif(t->>'id','')::bigint; ancien int; nouveau int := nullif(t->>'numero','')::int; autre bigint;
 begin
   if not chp_is_admin(pwd) then raise exception 'Accès refusé'; end if;
   if tid is null then
-    insert into chp_tournois (competition, numero, date) values (t->>'competition', (t->>'numero')::int, (t->>'date')::date)
+    -- n° déjà pris (double clic sur « Ajouter ») : on prend le suivant libre
+    select greatest((t->>'numero')::int, coalesce(max(numero), 0) + 1) into nouveau from chp_tournois where competition = t->>'competition'
+      having exists (select 1 from chp_tournois where competition = t->>'competition' and numero = (t->>'numero')::int);
+    insert into chp_tournois (competition, numero, date) values (t->>'competition', coalesce(nouveau, (t->>'numero')::int), (t->>'date')::date)
     returning id into tid;
+    nouveau := null; t := t - 'numero';
+  end if;
+  -- Changement de n° vers un n° déjà pris : les deux tournois échangent leurs n°
+  select numero into ancien from chp_tournois where id = tid;
+  if nouveau is not null and nouveau <> ancien then
+    select id into autre from chp_tournois where competition = (select competition from chp_tournois where id = tid) and numero = nouveau and id <> tid;
+    if autre is not null then update chp_tournois set numero = -autre where id = autre; end if;
   end if;
   update chp_tournois set
     numero       = coalesce(nullif(t->>'numero','')::int, numero),
@@ -207,6 +217,7 @@ begin
     code_orga    = case when t ? 'code_orga' then nullif(upper(trim(t->>'code_orga')), '') else code_orga end,
     remarque     = case when t ? 'remarque' then nullif(trim(t->>'remarque'), '') else remarque end
   where id = tid;
+  if autre is not null then update chp_tournois set numero = ancien where id = autre; end if;
   return tid;
 end $$;
 

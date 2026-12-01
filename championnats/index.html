@@ -1427,7 +1427,7 @@ function adminTournois() {
     tr.querySelectorAll('[data-f]').forEach(el => el.onchange = async () => {
       const p = { [el.dataset.f]: el.value };
       if (el.dataset.f === 'date' && el.value) { p.date_limite = jeudiAvant(el.value); p.heure_limite = '12:00'; }   // clôture : le jeudi d'avant à 12 h
-      await put(id, p); if (['inscriptions', 'date_limite', 'date'].includes(el.dataset.f)) adminTournois();
+      await put(id, p); if (['inscriptions', 'date_limite', 'date', 'numero'].includes(el.dataset.f)) adminTournois();
     });
     const sg = tr.querySelector('[data-gym]'); if (sg) sg.onchange = async () => {
       if (sg.value === '__ancien') return;
