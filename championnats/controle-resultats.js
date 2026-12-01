@@ -37,7 +37,7 @@
       const v = cleVille(s.ville); if (v) (parVille[v] = parVille[v] || new Set()).add(c); });
     return lieu => {
       const k = cleGym(lieu), g = G[k] || {};
-      if (g.club) return { club: g.club, source: 'gymnase' };
+      if (g.club && !g.masque) return { club: g.club, source: 'gymnase' };
       if (parSalle[k]) return { club: parSalle[k], source: 'salle' };
       const v = cleVille((String(lieu).match(/\(([^)]*)\)/) || [])[1] || g.ville || '');
       const vs = v && Object.keys(parVille).filter(x => x === v || x.startsWith(v) || v.startsWith(x));

@@ -1379,7 +1379,7 @@ function adminClassements() {
 // ----- Calendrier et codes -----
 // Gymnase d'un tournoi : choisi dans la liste validée (Admin › Gymnases), pour qu'il soit toujours écrit pareil
 function selectGym(t) {
-  const gs = Object.entries(GYMS).map(([cle, g]) => ({ cle, ...g })).filter(g => g.nom)
+  const gs = Object.entries(GYMS).map(([cle, g]) => ({ cle, ...g })).filter(g => g.nom && !g.masque)
     .sort((a, b) => coll.compare(a.ville || '', b.ville || '') || coll.compare(a.nom, b.nom));
   const cur = t.lieu ? (gs.find(g => g.cle === cleGym(t.lieu)) || gs.find(g => normN(g.nom) === normN(t.lieu))) : null;
   const villes = [...new Set(gs.map(g => g.ville || 'Ville non renseignée'))];
@@ -1442,6 +1442,7 @@ function adminTournois() {
 }
 
 // ----- Onglet « Gymnases » : liste de référence (nom affiché, ville, adresse) -----
+let GY_MASQUES = false;
 async function adminGymnases() {
   $('a-body').innerHTML = '<div class="card muted">Chargement des gymnases…</div>';
   try { await loadFed(); } catch(e) {}
@@ -1456,10 +1457,12 @@ async function adminGymnases() {
   const clubFiche = k => { const f = SALLES_FFVB[k]; return f && f.clubs && f.clubs[0] ? f.clubs[0].replace(/\s*\((salle|repli)[^)]*\)\s*$/i, '').trim() : ''; };
   const propo = k => { const f = SALLES_FFVB[k]; return f ? { nom: lieuJoli(f.nom), ville: villeJolie(f.ville), adresse: f.adresse ? lieuJoli(f.adresse) + (f.cp ? ', ' + f.cp : '') : (f.cp || '') } : null; };
   const valide = k => !!(GYMS[k] && GYMS[k].adresse);
-  const cles = Object.keys(vus).sort((a, b) => valide(a) - valide(b) || a.localeCompare(b));
-  const aFaire = cles.filter(k => !valide(k)).length;
+  const masque = k => !!(GYMS[k] && GYMS[k].masque);   // doublon ou erreur « supprimé » de la liste
+  const nbMasques = Object.keys(vus).filter(masque).length;
+  const cles = Object.keys(vus).filter(k => GY_MASQUES || !masque(k)).sort((a, b) => masque(a) - masque(b) || valide(a) - valide(b) || a.localeCompare(b));
+  const aFaire = cles.filter(k => !valide(k) && !masque(k)).length;
   $('a-body').innerHTML = `<div class="card stack">
-    <div class="rank-head" style="margin:0"><h2>Gymnases</h2><span class="muted small">${cles.length} gymnases · ${aFaire} à valider</span></div>
+    <div class="rank-head" style="margin:0"><h2>Gymnases</h2><span class="muted small">${cles.length - (GY_MASQUES ? nbMasques : 0)} gymnases · ${aFaire} à valider${nbMasques ? ` · <button class="linkbtn" id="gy-msq">${GY_MASQUES ? 'cacher' : 'voir'} les ${nbMasques} supprimé(s)</button>` : ''}</span></div>
     ${Object.keys(SALLES_FFVB).length ? `<div class="msg" style="margin:0;background:#F6F8FC;color:var(--text)">💡 Les champs en <i>italique</i> sont repris des <b>fiches clubs FF Volley</b> (salle principale et salle de repli de chaque club, mises à jour chaque semaine). Vérifiez-les, corrigez si besoin, puis <b>Valider</b>. <button class="btn ghost sm" id="gy-all">✓ Valider toutes les propositions</button></div>` : ''}
     <p class="muted small" style="margin:0">Sur le site, le nom du gymnase est cliquable : adresse, « Itinéraire » et « Voir sur la carte ». Les matchs simples affichent le nom seul, les tournois le nom et la ville. Les gymnases à valider sont en haut. Chaque champ est enregistré dès que vous le quittez.</p>
     <div class="tablebox"><table class="adm"><thead><tr><th>Nom(s) sur le site FF Volley</th><th>Nom affiché</th><th>Ville</th><th>Adresse</th><th title="Club qui reçoit dans ce gymnase : sert à retrouver le club recevant d'un tournoi jeunes (contrôle des résultats)">Club du gymnase</th><th></th></tr></thead><tbody>
@@ -1469,7 +1472,7 @@ async function adminGymnases() {
       <td><input data-f="ville" value="${esc(v.ville || '')}" placeholder="Ville" style="${it}min-width:120px"></td>
       <td><input data-f="adresse" value="${esc(v.adresse || '')}" placeholder="N°, rue" style="${it}min-width:200px"></td>
       <td><input data-f="club" list="gy-clubs" value="${esc((g0 && g0.club) || clubFiche(k))}" placeholder="Club" style="${g0 && g0.club ? '' : 'font-style:italic;'}min-width:190px"></td>
-      <td style="white-space:nowrap">${g ? '<span class="ok small">✓ validé</span>' : '<button class="btn ok sm" data-ok>Valider</button>'} <button class="linkbtn gym" data-gym="${esc([...vus[k].bruts][0] || k)}">Tester</button></td></tr>`; }).join('')}
+      <td style="white-space:nowrap">${masque(k) ? '<span class="small muted">supprimé</span> <button class="linkbtn" data-msq="0">Rétablir</button>' : `${g ? '<span class="ok small">✓ validé</span>' : '<button class="btn ok sm" data-ok>Valider</button>'} <button class="linkbtn gym" data-gym="${esc([...vus[k].bruts][0] || k)}">Tester</button> <button class="linkbtn red" data-msq="1" title="Doublon ou erreur : retirer ce gymnase de la liste (il ne reviendra pas avec les fiches clubs)">Supprimer</button>`}</td></tr>`; }).join('')}
     </tbody></table></div>
     <datalist id="gy-clubs">${[...new Set([...(A && A.clubs || []).map(c => c.nom), ...Object.values(SALLES_FFVB).map(f => clubFiche(f.cle))].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'fr')).map(n => `<option value="${esc(n)}">`).join('')}</datalist>
     <p class="muted small" style="margin:0">« Club du gymnase » : club qui reçoit dans ce gymnase. Il sert au contrôle automatique des résultats pour retrouver le club recevant d'un tournoi jeunes (en <i>italique</i> : repris de la fiche club FF Volley, pas encore enregistré).</p></div>`;
@@ -1483,7 +1486,14 @@ async function adminGymnases() {
   $('a-body').querySelectorAll('tr[data-k]').forEach(tr => {
     tr.querySelectorAll('[data-f]').forEach(el => el.onchange = async () => { saveMark('wait', 'Enregistrement…'); try { const p = await valider(tr); saveMark('ok', '✓ ' + (p.nom || tr.dataset.k) + ' enregistré'); } catch(e) { saveMark('err', '⚠ ' + e.message); } });
     const b = tr.querySelector('[data-ok]'); if (b) b.onclick = () => tr.querySelector('[data-f]').onchange();
+    const m = tr.querySelector('[data-msq]'); if (m) m.onclick = async () => {
+      const k = tr.dataset.k, sup = m.dataset.msq === '1';
+      if (sup && !confirm('Supprimer « ' + (tr.querySelector('[data-f="nom"]').value || k) + ' » de la liste des gymnases ?\n(doublon ou erreur : il ne sera plus proposé dans les menus)')) return;
+      const p = { ...Object.fromEntries([...tr.querySelectorAll('[data-f]')].map(i => [i.dataset.f, i.value.trim()])), ...(GYMS[k] || {}), masque: sup };
+      try { await rpc('chp_admin_gymnase', { pwd: ADMIN_PWD, k, p }); saveMark('ok', sup ? '✓ Gymnase supprimé de la liste' : '✓ Gymnase rétabli'); adminGymnases(); } catch(e) { saveMark('err', '⚠ ' + e.message); }
+    };
   });
+  if ($('gy-msq')) $('gy-msq').onclick = () => { GY_MASQUES = !GY_MASQUES; adminGymnases(); };
   if ($('gy-all')) $('gy-all').onclick = async () => {
     const lignes = [...$('a-body').querySelectorAll('tr.nv')].filter(tr => SALLES_FFVB[tr.dataset.k]);
     if (!confirm(`Valider les ${lignes.length} gymnases proposés d'après les fiches clubs ?`)) return;

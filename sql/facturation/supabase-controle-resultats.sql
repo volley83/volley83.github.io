@@ -21,18 +21,20 @@ alter table fac_signalements add column if not exists mail_club_a text;
 alter table fac_signalements add column if not exists resultat_le timestamptz; -- le résultat est apparu sur le site FF Volley après le signalement
 -- Gymnases (Championnats › Admin › Gymnases) : club du gymnase, pour retrouver le club recevant d'un tournoi
 alter table chp_gymnases add column if not exists club text not null default '';
+alter table chp_gymnases add column if not exists masque boolean not null default false;   -- doublon ou erreur supprimé de la liste
 create or replace function chp_gymnases_public() returns jsonb
 language sql stable security definer set search_path = public as $$
-  select coalesce(jsonb_object_agg(cle, jsonb_build_object('nom', nom, 'ville', ville, 'adresse', adresse, 'club', club)), '{}'::jsonb) from chp_gymnases;
+  select coalesce(jsonb_object_agg(cle, jsonb_build_object('nom', nom, 'ville', ville, 'adresse', adresse, 'club', club, 'masque', masque)), '{}'::jsonb) from chp_gymnases;
 $$;
 create or replace function chp_admin_gymnase(pwd text, k text, p jsonb) returns void
 language plpgsql security definer set search_path = public as $$
 begin
   if not chp_is_admin(pwd) then raise exception 'Accès refusé'; end if;
   if p is null then delete from chp_gymnases where cle = k; return; end if;
-  insert into chp_gymnases (cle, nom, ville, adresse, club) values (k, coalesce(p->>'nom', ''), coalesce(p->>'ville', ''), coalesce(p->>'adresse', ''), coalesce(p->>'club', ''))
+  insert into chp_gymnases (cle, nom, ville, adresse, club, masque) values (k, coalesce(p->>'nom', ''), coalesce(p->>'ville', ''), coalesce(p->>'adresse', ''), coalesce(p->>'club', ''), coalesce((p->>'masque')::boolean, false))
   on conflict (cle) do update set nom = excluded.nom, ville = excluded.ville, adresse = excluded.adresse,
-    club = case when p ? 'club' then excluded.club else chp_gymnases.club end, updated_at = now();
+    club = case when p ? 'club' then excluded.club else chp_gymnases.club end,
+    masque = case when p ? 'masque' then excluded.masque else chp_gymnases.masque end, updated_at = now();
 end $$;
 
 create unique index if not exists fac_signalements_cle on fac_signalements(cle) where cle is not null;
