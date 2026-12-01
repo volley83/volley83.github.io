@@ -10,6 +10,7 @@
 -- =====================================================================
 
 alter table ecl_sessions add column if not exists apercu boolean not null default false;
+alter table ecl_sessions add column if not exists orga boolean not null default false;
 
 -- Une session d'aperçu existe aussi pour un club sans accès : la session se rattache au club, plus au compte
 alter table ecl_sessions drop constraint if exists ecl_sessions_club_fkey;
@@ -73,7 +74,7 @@ begin
   if h is null or h <> crypt(coalesce(p_ancien, ''), h) then raise exception 'Mot de passe actuel incorrect'; end if;
   if length(coalesce(p_nouveau, '')) < 8 then raise exception 'Le nouveau mot de passe doit faire au moins 8 caractères'; end if;
   update ecl_comptes set mdp_hash = crypt(p_nouveau, gen_salt('bf')), mdp_change_le = now() where club = c;
-  delete from ecl_sessions where club = c and jeton <> p_jeton;
+  delete from ecl_sessions where club = c and jeton <> p_jeton and not orga;   -- l'accès organisateur reste ouvert
 end $$;
 
 create or replace function mod_club_demander(p_jeton text, p jsonb) returns bigint

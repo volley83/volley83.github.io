@@ -21,6 +21,9 @@ create table if not exists ecl_comptes (
   envoye_le        timestamptz,               -- identifiants envoyés par mail
   derniere_connexion timestamptz
 );
+-- Accès organisateur : 2e mot de passe du club, qui n'ouvre que les tournois et plateaux qu'il organise
+alter table ecl_comptes add column if not exists mdp_orga_hash text;
+alter table ecl_comptes add column if not exists mdp_orga_cree_le timestamptz;
 
 create table if not exists ecl_sessions (
   jeton     text primary key,
@@ -30,6 +33,7 @@ create table if not exists ecl_sessions (
   apercu    boolean not null default false   -- session « Voir son espace » du Comité (lecture seule)
 );
 alter table ecl_sessions add column if not exists apercu boolean not null default false;
+alter table ecl_sessions add column if not exists orga boolean not null default false;   -- session « accès organisateur »
 
 create table if not exists ecl_essais (       -- tentatives de connexion (limite anti-robot)
   id      bigint generated always as identity primary key,
@@ -76,12 +80,24 @@ language sql stable as $$
 $$;
 
 -- Club de la session (erreur si la session n'existe plus)
-create or replace function ecl_club(p_jeton text) returns text
+-- Club de la session, toutes sessions (y compris « accès organisateur ») : seulement pour ecl_get
+create or replace function ecl_club_tout(p_jeton text) returns text
 language plpgsql security definer set search_path = public as $$
 declare c text;
 begin
   select club into c from ecl_sessions where jeton = p_jeton and expire_le > now();
   if c is null then raise exception 'Session expirée : reconnectez-vous'; end if;
+  return c;
+end $$;
+
+-- Club de la session : refusé pour l'accès organisateur (factures, demandes, stages, mot de passe…)
+create or replace function ecl_club(p_jeton text) returns text
+language plpgsql security definer set search_path = public as $$
+declare c text := ecl_club_tout(p_jeton);
+begin
+  if exists (select 1 from ecl_sessions where jeton = p_jeton and orga) then
+    raise exception 'Accès organisateur : réservé aux tournois que vous organisez';
+  end if;
   return c;
 end $$;
 
@@ -111,7 +127,7 @@ $$;
 -- Connexion : n° de club + mot de passe → jeton de session (90 jours)
 create or replace function ecl_login(p_numero text, p_mdp text) returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$
-declare f fac_clubs; k ecl_comptes; j text; n text := ecl_num(p_numero);
+declare f fac_clubs; k ecl_comptes; j text; n text := ecl_num(p_numero); o boolean := false;
 begin
   delete from ecl_essais where le < now() - interval '1 day';
   delete from ecl_sessions where expire_le < now();
@@ -121,16 +137,19 @@ begin
   end if;
   select * into f from fac_clubs where actif and ecl_num(numero) = n limit 1;
   if f.code is not null then select * into k from ecl_comptes where club = f.code; end if;
-  if f.code is null or k.mdp_hash is null or k.mdp_hash <> crypt(coalesce(p_mdp, ''), k.mdp_hash) then
+  if f.code is not null and (k.mdp_hash is null or k.mdp_hash <> crypt(coalesce(p_mdp, ''), k.mdp_hash))
+     and k.mdp_orga_hash is not null and k.mdp_orga_hash = crypt(coalesce(p_mdp, ''), k.mdp_orga_hash) then
+    o := true;   -- mot de passe « accès organisateur »
+  elsif f.code is null or k.mdp_hash is null or k.mdp_hash <> crypt(coalesce(p_mdp, ''), k.mdp_hash) then
     -- pas d'exception ici : elle annulerait l'enregistrement de l'essai raté (limite anti-robot)
     insert into ecl_essais (numero, ok) values (n, false);
     return jsonb_build_object('erreur', 'N° de club ou mot de passe incorrect');
   end if;
   insert into ecl_essais (numero, ok) values (n, true);
   j := encode(gen_random_bytes(24), 'hex');
-  insert into ecl_sessions (jeton, club, expire_le) values (j, f.code, now() + interval '90 days');
-  update ecl_comptes set derniere_connexion = now() where club = f.code;
-  return jsonb_build_object('jeton', j, 'club', f.code, 'nom', f.nom);
+  insert into ecl_sessions (jeton, club, expire_le, orga) values (j, f.code, now() + interval '90 days', o);
+  if not o then update ecl_comptes set derniere_connexion = now() where club = f.code; end if;
+  return jsonb_build_object('jeton', j, 'club', f.code, 'nom', f.nom, 'orga', o);
 end $$;
 
 create or replace function ecl_logout(p_jeton text) returns void
@@ -147,13 +166,32 @@ begin
   if h is null or h <> crypt(coalesce(p_ancien, ''), h) then raise exception 'Mot de passe actuel incorrect'; end if;
   if length(coalesce(p_nouveau, '')) < 8 then raise exception 'Le nouveau mot de passe doit faire au moins 8 caractères'; end if;
   update ecl_comptes set mdp_hash = crypt(p_nouveau, gen_salt('bf')), mdp_change_le = now() where club = c;
-  delete from ecl_sessions where club = c and jeton <> p_jeton;
+  delete from ecl_sessions where club = c and jeton <> p_jeton and not orga;   -- l'accès organisateur reste ouvert
+end $$;
+
+-- Accès organisateur, géré par le club : 'nouveau' (mot de passe renvoyé une seule fois en clair) ou 'supprimer'
+create or replace function ecl_orga_mdp(p_jeton text, p_action text) returns jsonb
+language plpgsql security definer set search_path = public, extensions as $$
+declare c text := ecl_club_ecrit(p_jeton); m text;
+begin
+  if p_action = 'nouveau' then
+    m := ecl_code(4) || '-' || ecl_code(4);
+    update ecl_comptes set mdp_orga_hash = crypt(m, gen_salt('bf')), mdp_orga_cree_le = now() where club = c;
+    delete from ecl_sessions where club = c and orga;
+    return jsonb_build_object('mdp', m);
+  elsif p_action = 'supprimer' then
+    update ecl_comptes set mdp_orga_hash = null, mdp_orga_cree_le = null where club = c;
+    delete from ecl_sessions where club = c and orga;
+    return '{}'::jsonb;
+  end if;
+  raise exception 'Action inconnue';
 end $$;
 
 -- Tout ce que voit le club connecté
 create or replace function ecl_get(p_jeton text) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare c text := ecl_club(p_jeton); f fac_clubs; d date := ecl_debut_saison(); r record; pit jsonb := '[]';
+declare c text := ecl_club_tout(p_jeton); f fac_clubs; d date := ecl_debut_saison(); r record; pit jsonb := '[]';
+        o boolean := exists (select 1 from ecl_sessions where jeton = p_jeton and orga);
 begin
   select * into f from fac_clubs where code = c;
 
@@ -182,10 +220,12 @@ begin
 
   return jsonb_build_object(
     'club', jsonb_build_object('code', f.code, 'nom', f.nom, 'numero', f.numero),
-    'compte', (select jsonb_build_object('mdp_change_le', k.mdp_change_le, 'mdp_cree_le', k.mdp_cree_le) from ecl_comptes k where k.club = c),
-    'fiche', (select jsonb_build_object('acces', k.acces, 'publiee', k.fiche is not null, 'en_attente', k.proposition is not null,
+    'orga', o,   -- accès organisateur : seulement les tournois et plateaux
+    'compte', case when not o then (select jsonb_build_object('mdp_change_le', k.mdp_change_le, 'mdp_cree_le', k.mdp_cree_le,
+                 'orga_cree_le', k.mdp_orga_cree_le) from ecl_comptes k where k.club = c) end,
+    'fiche', case when o then null else (select jsonb_build_object('acces', k.acces, 'publiee', k.fiche is not null, 'en_attente', k.proposition is not null,
                                         'publie_le', k.publie_le, 'propose_le', k.propose_le)
-                from clb_clubs k where k.code = c),
+                from clb_clubs k where k.code = c) end,
     'tournois', (select coalesce(jsonb_agg(jsonb_build_object(
                    'id', t.id, 'competition', t.competition, 'nom', p.nom, 'famille', p.famille, 'numero', t.numero,
                    'date', t.date, 'heure', t.heure, 'lieu', t.lieu, 'ville', t.ville, 'statut', t.statut,
@@ -239,7 +279,7 @@ begin
   if not ecl_is_admin(pwd) then raise exception 'Accès refusé'; end if;
   return (select coalesce(jsonb_agg(jsonb_build_object(
             'code', f.code, 'nom', f.nom, 'numero', f.numero, 'email', f.email,
-            'acces', k.mdp_hash is not null, 'mdp_cree_le', k.mdp_cree_le, 'mdp_change_le', k.mdp_change_le,
+            'acces', k.mdp_hash is not null, 'mdp_cree_le', k.mdp_cree_le, 'orga_cree_le', k.mdp_orga_cree_le, 'mdp_change_le', k.mdp_change_le,
             'envoye_le', k.envoye_le, 'derniere_connexion', k.derniere_connexion
           ) order by f.ordre, f.nom), '[]')
           from fac_clubs f left join ecl_comptes k on k.club = f.code
@@ -274,12 +314,13 @@ begin
 end $$;
 
 -- ---------- Droits ----------
-revoke execute on function ecl_is_admin(text), ecl_club(text), ecl_club_ecrit(text), ecl_code(int), ecl_pitchoun_du_club(text, text, fac_clubs)
+revoke execute on function ecl_is_admin(text), ecl_club(text), ecl_club_tout(text), ecl_club_ecrit(text), ecl_code(int), ecl_pitchoun_du_club(text, text, fac_clubs)
   from public, anon, authenticated;
 grant execute on function
   ecl_login(text, text),
   ecl_logout(text),
   ecl_mdp(text, text, text),
+  ecl_orga_mdp(text, text),
   ecl_get(text),
   ecl_factures(text, text),
   ecl_admin_get(text),

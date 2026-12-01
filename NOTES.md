@@ -315,3 +315,10 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
   - **OPEN et M15 · M18 4x4** (`chp_tournois`) : sans lieu ni club recevant → un seul « Mail à tous les clubs » (liste par compétition, phrase en rouge) ; club recevant connu mais gymnase ou horaire manquant → « Rappel au club » ;
   - **Pitchoun'** (`pitchoun_plateaux`, lu en REST) : même logique, mail séparé à tous les clubs ; organisateur connu → rappel à l'adresse du plateau.
 - Exempts ignorés ; adresses du Comité (volley83@gmail.com, clement.robeau@gmail.com) retirées des mails à tous les clubs. Chaque mail est modifiable puis ouvert dans Gmail (`gmailMisEnForme`). Les rappels ouverts sont notés dans `comite_rappels` (clé `impl:m:<code>`, `impl:j:<poule>|<journée>`, `impl:chp:<id>`, `impl:pit:<id>` ; `comite_rappel_envoye` accepte les clés `impl:` depuis la version du 01/12 de `supabase-comite.sql`) et affichés « ✓ rappel du … ».
+
+## Espace club du Comité : accès organisateur (01/12/2026)
+- 2e mot de passe par club (`ecl_comptes.mdp_orga_hash`, `mdp_orga_cree_le`), créé / changé / supprimé par le club lui-même (carte « Accès organisateur » en bas de son espace, `ecl_orga_mdp(jeton, 'nouveau'|'supprimer')`, mot de passe affiché une seule fois).
+- Connexion : même formulaire (n° de club + mot de passe). `ecl_login` reconnaît le mot de passe organisateur → session `ecl_sessions.orga = true`.
+- Une session organisateur ne passe que par `ecl_get` (via `ecl_club_tout`) : `orga: true`, pas de `compte` ni de `fiche` ; la page n'affiche que « Tournois que vous organisez » et « Plateaux Pitchoun' ». Toutes les autres fonctions passent par `ecl_club`, qui refuse les sessions organisateur (factures, demandes de modification, stages, mots de passe).
+- Le changement du mot de passe principal ne ferme pas les sessions organisateur ; un nouveau mot de passe créé par le Comité ferme tout. Badge « Accès organisateur depuis le … » dans l'onglet Comité › Accès des clubs.
+- SQL : relancer `sql/espace-club/supabase-espace-club.sql` (relançable).
