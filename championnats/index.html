@@ -1382,6 +1382,9 @@ function selectGym(t) {
   const gs = Object.entries(GYMS).map(([cle, g]) => ({ cle, ...g })).filter(g => g.nom && !g.masque)
     .sort((a, b) => coll.compare(a.ville || '', b.ville || '') || coll.compare(a.nom, b.nom));
   const cur = t.lieu ? (gs.find(g => g.cle === cleGym(t.lieu)) || gs.find(g => normN(g.nom) === normN(t.lieu))) : null;
+  // Deux écritures FF Volley du même gymnase (même nom affiché et même ville) : une seule entrée dans le menu
+  const kg = g => normN(g.nom) + '|' + normN(g.ville), vu = new Set(cur ? [kg(cur)] : []);
+  for (let i = 0; i < gs.length; i++) { const g = gs[i]; if (cur && g.cle === cur.cle) continue; if (vu.has(kg(g))) gs.splice(i--, 1); else vu.add(kg(g)); }
   const villes = [...new Set(gs.map(g => g.ville || 'Ville non renseignée'))];
   return `<select data-gym>
     <option value="">Lieu à confirmer</option>
