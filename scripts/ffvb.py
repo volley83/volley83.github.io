@@ -146,6 +146,11 @@ def poule(code, html):
                 if lieu and (len(lieu) < 4 or not re.search(r'[A-Za-zÀ-ÿ]{3}', lieu)):   # « F », « P », « 3 » : codes de forfait / pénalité, pas un gymnase
                     lieu = None
                 m.update({'lieu': lieu, 'arbitre': r[9] if len(r) > 9 and r[9] else None})
+                # Forfait / pénalité : la FF Volley n'affiche pas de score en sets, seulement des codes courts
+                # (« F », « P »…) et le total des points (« 075-000 »). On garde les cellules brutes pour les distinguer.
+                if m['arbitre'] and re.fullmatch(r'\d{3}-\d{3}', m['arbitre']):
+                    m['brut'] = [(x or '').strip() for x in r[6:11]]
+                    m['brut_cls'] = list(cls[6:11])
             if not journees:
                 journees.append({'titre': '', 'matchs': []})
             journees[-1]['matchs'].append(m)
