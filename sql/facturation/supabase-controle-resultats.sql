@@ -19,6 +19,22 @@ alter table fac_signalements add column if not exists infos jsonb;           -- 
 alter table fac_signalements add column if not exists mail_club_le timestamptz;
 alter table fac_signalements add column if not exists mail_club_a text;
 alter table fac_signalements add column if not exists resultat_le timestamptz; -- le résultat est apparu sur le site FF Volley après le signalement
+-- Gymnases (Championnats › Admin › Gymnases) : club du gymnase, pour retrouver le club recevant d'un tournoi
+alter table chp_gymnases add column if not exists club text not null default '';
+create or replace function chp_gymnases_public() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_object_agg(cle, jsonb_build_object('nom', nom, 'ville', ville, 'adresse', adresse, 'club', club)), '{}'::jsonb) from chp_gymnases;
+$$;
+create or replace function chp_admin_gymnase(pwd text, k text, p jsonb) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not chp_is_admin(pwd) then raise exception 'Accès refusé'; end if;
+  if p is null then delete from chp_gymnases where cle = k; return; end if;
+  insert into chp_gymnases (cle, nom, ville, adresse, club) values (k, coalesce(p->>'nom', ''), coalesce(p->>'ville', ''), coalesce(p->>'adresse', ''), coalesce(p->>'club', ''))
+  on conflict (cle) do update set nom = excluded.nom, ville = excluded.ville, adresse = excluded.adresse,
+    club = case when p ? 'club' then excluded.club else chp_gymnases.club end, updated_at = now();
+end $$;
+
 create unique index if not exists fac_signalements_cle on fac_signalements(cle) where cle is not null;
 
 -- Club d'une équipe FF Volley (« SUD SAINTE-BAUME VOLLEY CLUB 2 » → 2SBVC) : début du nom le plus long parmi
@@ -34,7 +50,8 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- Appelé par la page (Espace Comité, Facturation) avec la liste des contrôles :
--- p = {manquants: [{cle, saison, date_match, match, equipe, nature, commentaire, infos}], regles: [cle…]}
+-- p = {manquants: [{cle, saison, date_match, match, club, equipe, nature, commentaire, infos}], regles: [cle…]}
+-- club : club recevant déduit du gymnase (tournois jeunes) ; à défaut, club de l'équipe « equipe »
 create or replace function fac_controle_resultats(pwd text, p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare x jsonb; a fac_articles; n int := 0; r int := 0;
@@ -45,7 +62,7 @@ begin
     if not exists (select 1 from fac_signalements where cle = x->>'cle') then
       insert into fac_signalements (saison, auteur, date_match, match, club, article_id, nature, commentaire, cle, infos)
       values (x->>'saison', 'Contrôle automatique des résultats', (x->>'date_match')::date, left(x->>'match', 80),
-              fac_club_equipe(x->>'equipe'), a.id, coalesce(x->>'nature', 'Résultat non saisi'), x->>'commentaire', x->>'cle', x->'infos');
+              coalesce(fac_club_equipe(x->>'club'), fac_club_equipe(x->>'equipe')), a.id, coalesce(x->>'nature', 'Résultat non saisi'), x->>'commentaire', x->>'cle', x->'infos');
       n := n + 1;
     end if;
   end loop;

@@ -488,10 +488,11 @@ create table if not exists chp_gymnases (
   updated_at timestamptz not null default now()
 );
 alter table chp_gymnases enable row level security;
+alter table chp_gymnases add column if not exists club text not null default '';   -- club du gymnase (club recevant des tournois)
 
 create or replace function chp_gymnases_public() returns jsonb
 language sql stable security definer set search_path = public as $$
-  select coalesce(jsonb_object_agg(cle, jsonb_build_object('nom', nom, 'ville', ville, 'adresse', adresse)), '{}'::jsonb) from chp_gymnases;
+  select coalesce(jsonb_object_agg(cle, jsonb_build_object('nom', nom, 'ville', ville, 'adresse', adresse, 'club', club)), '{}'::jsonb) from chp_gymnases;
 $$;
 
 create or replace function chp_admin_gymnase(pwd text, k text, p jsonb) returns void
@@ -499,8 +500,9 @@ language plpgsql security definer set search_path = public as $$
 begin
   if not chp_is_admin(pwd) then raise exception 'Accès refusé'; end if;
   if p is null then delete from chp_gymnases where cle = k; return; end if;
-  insert into chp_gymnases (cle, nom, ville, adresse) values (k, coalesce(p->>'nom', ''), coalesce(p->>'ville', ''), coalesce(p->>'adresse', ''))
-  on conflict (cle) do update set nom = excluded.nom, ville = excluded.ville, adresse = excluded.adresse, updated_at = now();
+  insert into chp_gymnases (cle, nom, ville, adresse, club) values (k, coalesce(p->>'nom', ''), coalesce(p->>'ville', ''), coalesce(p->>'adresse', ''), coalesce(p->>'club', ''))
+  on conflict (cle) do update set nom = excluded.nom, ville = excluded.ville, adresse = excluded.adresse,
+    club = case when p ? 'club' then excluded.club else chp_gymnases.club end, updated_at = now();
 end $$;
 
 grant execute on function chp_gymnases_public() to anon, authenticated;
