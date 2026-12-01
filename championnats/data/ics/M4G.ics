@@ -76,10 +76,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261112T213000
 DTEND;TZID=Europe/Paris:20261112T233000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Sud Sainte-Baume Volley Club 2 – Volley
-  Pradétan Gardéen 1
+  Pradétan Gardéen 1 (3-2)
 LOCATION:Compexe Sportif du Beausset
-DESCRIPTION:Poule M4G – classement et résultats : https://volley83.fr/
- championnats/#championnats/competlib/M4G
+DESCRIPTION:Résultat : 3-2 (22:25\, 25:21\, 22:25\, 25:19\, 15:7)\nPoule
+  M4G – classement et résultats : https://volley83.fr/championnats/#ch
+ ampionnats/competlib/M4G
 END:VEVENT
 BEGIN:VEVENT
 UID:M4G006@volley83.github.io
