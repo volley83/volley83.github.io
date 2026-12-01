@@ -41,6 +41,13 @@ create table if not exists frm_formations (
   facture_le       timestamptz,
   created_at       timestamptz not null default now()
 );
+-- « Formation en cours · inscriptions closes » (demande du 01/12/2026) ; à l'ajout de la colonne, DRE 1, DRE 2 et arbitre 2026-2027 passent en cours
+do $$ begin
+  if not exists (select 1 from information_schema.columns where table_name = 'frm_formations' and column_name = 'en_cours') then
+    alter table frm_formations add column en_cours boolean not null default false;
+    update frm_formations set en_cours = true, ouvert = false where saison = '2026-2027' and type in ('dre1', 'dre2', 'arbitre');
+  end if;
+end $$;
 
 create table if not exists frm_inscriptions (
   id              bigint generated always as identity primary key,
@@ -213,7 +220,8 @@ begin
     date_debut = nullif(p->>'date_debut', '')::date, date_limite = nullif(p->>'date_limite', '')::date,
     prix = coalesce(nullif(replace(p->>'prix', ',', '.'), '')::numeric, 0), places = nullif(p->>'places', '')::int, min_inscrits = nullif(p->>'min_inscrits', '')::int,
     helloasso_url = nullif(trim(p->>'helloasso_url'), ''), presentation_url = nullif(trim(p->>'presentation_url'), ''),
-    ouvert = coalesce((p->>'ouvert')::boolean, true), visible = coalesce((p->>'visible')::boolean, true)
+    ouvert = coalesce((p->>'ouvert')::boolean, true), visible = coalesce((p->>'visible')::boolean, true),
+    en_cours = coalesce((p->>'en_cours')::boolean, en_cours)
   where id = fid;
   return fid;
 end $$;
@@ -352,6 +360,8 @@ select * from (values
    '{}'::text[], null::date, 40, null::int, true)
 ) v(saison, type, titre, description, dates, jours_choix, date_debut, prix, min_inscrits, ouvert)
 where not exists (select 1 from frm_formations);
+update frm_formations set en_cours = true, ouvert = false
+ where saison = '2026-2027' and type in ('dre1', 'dre2', 'arbitre') and created_at > now() - interval '1 minute';   -- 1re installation
 update frm_formations set session = 'Session 2 – janvier' where type = 'marqueur' and session is null and titre like '%2e session%';
 
 -- ---------- Droits ----------

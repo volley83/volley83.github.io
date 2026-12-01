@@ -158,7 +158,7 @@ function carte(f) {
       ${f.date_limite ? `<span>Inscriptions</span><span>jusqu'au ${esc(fmtD(f.date_limite))}</span>` : ''}
       ${f.places ? `<span>Places</span><span>${f.places}</span>` : ''}</div>
     ${f.min_inscrits ? `<div class="small muted">S'il y a moins de ${f.min_inscrits} inscrits, la formation ne pourra pas démarrer.</div>` : ''}
-    <div class="row">${clos ? `<span class="badge b-no">${f.date_debut && f.date_debut <= auj() ? 'Formation en cours · inscriptions closes' : 'Inscriptions closes'}</span>` : complet ? '<span class="badge b-bad">Complet</span>' : `<button class="btn primary" data-ins="${f.id}">S'inscrire</button>`}
+    <div class="row">${clos ? `<span class="badge b-no">${f.en_cours || (f.date_debut && f.date_debut <= auj()) ? 'Formation en cours · inscriptions closes' : 'Inscriptions closes'}</span>` : complet ? '<span class="badge b-bad">Complet</span>' : `<button class="btn primary" data-ins="${f.id}">S'inscrire</button>`}
       ${f.presentation_url ? `<a class="btn ghost" href="${esc(f.presentation_url)}" target="_blank" rel="noopener">📄 Présentation (PDF)</a>` : ''}</div>
     <div id="fi-${f.id}"></div></div>`;
 }
@@ -304,7 +304,7 @@ function vueComite(msg) {
       ${parTheme.map(([t, l]) => `<div><div class="lab" style="margin:6px 0">${t}</div>${l.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Saison</th><th>Formation</th><th>Début</th><th>Inscriptions</th><th>Inscrits</th><th>Prix</th><th></th></tr></thead><tbody>
         ${l.map(f => { const li = insDe(f.id).filter(i => !i.annule), np = li.filter(i => !i.prise_en_charge && !i.paye).length, af = li.filter(i => i.prise_en_charge && !i.facture).length;
           return `<tr><td>${esc(f.saison)}</td><td><b>${esc(f.titre)}</b><div class="small muted">${esc(TYPES[f.type].nom)}${f.visible ? '' : ' · masquée'}</div></td><td>${esc(fmtC(f.date_debut))}</td>
-          <td>${f.ouvert && !(f.date_limite && auj() > f.date_limite) ? `<span class="badge b-ok">ouvertes</span>${f.date_limite ? ` <span class="small muted">→ ${esc(fmtC(f.date_limite))}</span>` : ''}` : '<span class="badge b-no">closes</span>'}</td>
+          <td>${f.ouvert && !(f.date_limite && auj() > f.date_limite) ? `<span class="badge b-ok">ouvertes</span>${f.date_limite ? ` <span class="small muted">→ ${esc(fmtC(f.date_limite))}</span>` : ''}` : (f.en_cours ? '<span class="badge b-no">en cours</span>' : '<span class="badge b-no">closes</span>')}</td>
           <td><b>${li.length}</b>${f.places ? ' / ' + f.places : ''}${np ? ` <span class="badge b-new">${np} à payer</span>` : ''}${af ? ` <span class="badge b-new">${af} à facturer</span>` : ''}</td><td>${euro(f.prix)}</td>
           <td><button class="btn ${SEL === f.id ? 'primary' : 'ghost'} sm" data-sel="${f.id}">Inscrits</button></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="small muted">Aucune formation.</p>'}</div>`).join('')}
       <div id="f-form"></div></section>
@@ -389,7 +389,7 @@ function formFormation(f) {
       <div class="field"><label for="ff-min">Minimum pour démarrer (facultatif)</label><input id="ff-min" type="number" min="1" value="${esc(f.min_inscrits || '')}"></div></div>
     <div class="field"><label for="ff-ha">Lien de paiement HelloAsso (stagiaires qui règlent eux-mêmes)</label><input id="ff-ha" type="url" value="${esc(f.helloasso_url || '')}" placeholder="https://www.helloasso.com/…"></div>
     <div class="field"><label for="ff-pdf">Lien du PDF de présentation (facultatif, par exemple un document de la rubrique Documents)</label><input id="ff-pdf" type="url" value="${esc(f.presentation_url || '')}"></div>
-    <div class="row"><label class="chk"><input type="checkbox" id="ff-ouv" ${f.ouvert !== false ? 'checked' : ''}> Inscriptions ouvertes</label><label class="chk"><input type="checkbox" id="ff-vis" ${f.visible !== false ? 'checked' : ''}> Visible sur la page publique</label></div>
+    <div class="row"><label class="chk"><input type="checkbox" id="ff-ouv" ${f.ouvert !== false ? 'checked' : ''}> Inscriptions ouvertes</label><label class="chk"><input type="checkbox" id="ff-vis" ${f.visible !== false ? 'checked' : ''}> Visible sur la page publique</label><label class="chk"><input type="checkbox" id="ff-enc" ${f.en_cours ? 'checked' : ''}> Formation en cours</label></div>
     <div class="msg err" id="ff-e" hidden></div>
     <div class="row"><button class="btn primary">Enregistrer</button><button class="btn ghost" type="button" id="ff-x">Fermer</button>${f.id ? '<button class="btn red" type="button" id="ff-del">Supprimer</button>' : ''}</div></form>`;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -398,7 +398,7 @@ function formFormation(f) {
   $('ff').onsubmit = async ev => { ev.preventDefault();
     const p = { id: f.id, type: $('ff-type').value, saison: $('ff-sai').value.trim(), session: $('ff-ses').value, titre: $('ff-tit').value, description: $('ff-desc').value, dates: $('ff-dates').value,
       jours_choix: lignes($('ff-jours').value), date_debut: $('ff-deb').value, date_limite: $('ff-lim').value, prix: $('ff-prix').value, places: $('ff-pl').value, min_inscrits: $('ff-min').value,
-      helloasso_url: $('ff-ha').value, presentation_url: $('ff-pdf').value, ouvert: $('ff-ouv').checked, visible: $('ff-vis').checked };
+      helloasso_url: $('ff-ha').value, presentation_url: $('ff-pdf').value, ouvert: $('ff-ouv').checked && !$('ff-enc').checked, visible: $('ff-vis').checked, en_cours: $('ff-enc').checked };
     try { const id = await rpc('frm_admin_formation', { pwd: PWD, p }); SEL = id; recharger('Formation enregistrée.'); } catch (e) { $('ff-e').textContent = e.message; $('ff-e').hidden = false; } };
 }
 
