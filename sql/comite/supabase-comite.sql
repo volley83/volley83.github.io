@@ -17,7 +17,8 @@ begin
   if not exists (select 1 from private_config where key = 'admin_password' and value = pwd) then
     raise exception 'Accès refusé';
   end if;
-  insert into comite_rappels (cle) select distinct c from unnest(p_cles) c where c ~ '^(chp|pit):[0-9]+$'
+  insert into comite_rappels (cle) select distinct c from unnest(p_cles) c
+   where c ~ '^(chp|pit):[0-9]+$' or (c like 'impl:%' and length(c) <= 100)   -- impl: rappels « implantation manquante » (Championnats › Implantations)
   on conflict (cle) do update set envoye_le = now(), nb = comite_rappels.nb + 1;
   return comite_rappels_lire(pwd, p_cles);
 end $$;

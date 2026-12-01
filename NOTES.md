@@ -305,3 +305,11 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - Club : `fac_club_equipe()` (début du nom le plus long : nom Facturation, nom Championnats, autres noms, sigle). Article « RÉSULTAT NON SAISI » (25 €) proposé.
 - Carte du signalement (RIS › Signalements à vérifier) : bloc 🤖 (rencontre, lieu, club recevant), **« Mail au club recevant… »** (texte modifiable, `fac_admin_sig_mail` → file `mail_file`, signature Commission Sportive, adresses `fac_clubs.email`, date et adresses notées), badge **« Résultat saisi depuis »** quand le résultat apparaît ensuite (`resultat_le`) → rejeter (mis en conformité) ou appliquer « Résultat communiqué hors délai ». Valider = pénalité au RIS, Rejeter = annulé.
 - Idée non faite : lancer le contrôle par le robot GitHub (il faudrait une clé secrète) ; aujourd'hui il tourne quand Clément ouvre l'Espace Comité ou la Facturation.
+
+## Championnats › Admin › Implantations (01/12/2026)
+- Contrôle lancé à la main (bouton « Lancer le contrôle »), rien d'automatique. Rencontres et tournois **à venir** sans implantation :
+  - **matchs simples** (`ffvb.json`, Compet'Lib et Seniors, et journées jeunes qui ne sont pas des « Tournoi ») sans gymnase ou sans horaire → regroupés par club recevant (`clubTrouve(dom)`), « Rappel au club » (À : `fac_clubs.email`) ;
+  - **tournois des championnats jeunes** (`ffvb.json`, journées « Tournoi … ») sans gymnase ou sans horaire → « Mail aux clubs de la poule » (Cci : clubs des équipes de la poule) ;
+  - **OPEN et M15 · M18 4x4** (`chp_tournois`) : sans lieu ni club recevant → un seul « Mail à tous les clubs » (liste par compétition, phrase en rouge) ; club recevant connu mais gymnase ou horaire manquant → « Rappel au club » ;
+  - **Pitchoun'** (`pitchoun_plateaux`, lu en REST) : même logique, mail séparé à tous les clubs ; organisateur connu → rappel à l'adresse du plateau.
+- Exempts ignorés ; adresses du Comité (volley83@gmail.com, clement.robeau@gmail.com) retirées des mails à tous les clubs. Chaque mail est modifiable puis ouvert dans Gmail (`gmailMisEnForme`). Les rappels ouverts sont notés dans `comite_rappels` (clé `impl:m:<code>`, `impl:j:<poule>|<journée>`, `impl:chp:<id>`, `impl:pit:<id>` ; `comite_rappel_envoye` accepte les clés `impl:` depuis la version du 01/12 de `supabase-comite.sql`) et affichés « ✓ rappel du … ».

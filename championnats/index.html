@@ -1201,7 +1201,7 @@ async function renderAdmin(tab) {
   if (!ADMIN_PWD) { location.hash = '4x4'; return; }
   if (tab) ATAB = tab;
   if (!A) await loadAdmin();
-  const aTitre = { inscriptions: 'Inscriptions', rappel: 'Rappel week-end', mails: 'Mails aux clubs', formules: 'Formules sportives', gymnases: 'Gymnases', participations: 'Participations', classements: 'Classements', tournois: 'Calendrier et codes', clubs: 'Clubs', coupe: 'Coupe de France' };
+  const aTitre = { inscriptions: 'Inscriptions', rappel: 'Rappel week-end', mails: 'Mails aux clubs', implantations: 'Implantations', formules: 'Formules sportives', gymnases: 'Gymnases', participations: 'Participations', classements: 'Classements', tournois: 'Calendrier et codes', clubs: 'Clubs', coupe: 'Coupe de France' };
   const aValider = A.tournois.filter(t => t.statut === 'saisi').length;
   $('app').innerHTML = `
   <div class="hero"><div class="wrap"><div class="k">Espace Comité</div><h1>Gestion des championnats</h1></div></div>
@@ -1210,7 +1210,7 @@ async function renderAdmin(tab) {
       <span><span id="a-save" class="save"></span> <button class="linkbtn" onclick="ADMIN_PWD='';A=null;try{sessionStorage.removeItem('chp_admin')}catch(e){};location.hash='4x4'">Se déconnecter</button></span></div>
     <div id="a-body"></div>
   </main>`;
-  ({ inscriptions: adminInscriptions, rappel: adminRappel, mails: adminMails, formules: adminFormules, gymnases: adminGymnases, participations: adminParticipations, classements: adminClassements, tournois: adminTournois, clubs: adminClubs, coupe: adminCoupe })[ATAB]();
+  ({ inscriptions: adminInscriptions, rappel: adminRappel, mails: adminMails, implantations: adminImplantations, formules: adminFormules, gymnases: adminGymnases, participations: adminParticipations, classements: adminClassements, tournois: adminTournois, clubs: adminClubs, coupe: adminCoupe })[ATAB]();
 }
 const tSel = (list, cur, id = 'a-t') => `<select id="${id}" style="max-width:560px">${A.competitions.map(c => { const l = list.filter(t => t.competition === c.code); return l.length ? `<optgroup label="${esc(c.nom)}">${l.map(t => `<option value="${t.id}" ${t.id === cur ? 'selected' : ''}>${esc(c.nom)} · ${tNom(t)} · ${esc(fmtShort(t.date))}${t.ville ? ' · ' + esc(t.ville) : ''}${t.statut === 'saisi' ? ' · À VALIDER' : ''}</option>`).join('')}</optgroup>` : ''; }).join('')}</select>`;
 
@@ -1688,6 +1688,193 @@ async function adminMails() {
     if (!$('mp-su').value.trim()) { saveMark('err', '⚠ Indiquez un objet'); $('mp-su').focus(); return; }
     gmailMisEnForme({ bcc: tous().join(','), su: $('mp-su').value, body: $('mp-body').value });
   };
+}
+
+// ----- Implantations manquantes : contrôle lancé à la main (demande de Clément du 01/12/2026) -----
+// Rencontres et tournois à venir sans gymnase ou sans horaire, avec les mails de rappel :
+//  - matchs simples (Compet'Lib, Seniors, FF Volley) → au club recevant (équipe à domicile) ;
+//  - tournois des championnats jeunes (FF Volley) → aux clubs de la poule ;
+//  - OPEN et M15 · M18 4x4 (Comité) sans club recevant → un mail à tous les clubs ;
+//  - plateaux Pitchoun' sans club organisateur → un mail séparé à tous les clubs.
+// Les rappels ouverts dans Gmail sont notés (comite_rappels, cle « impl:… »).
+let IMPL = null, IMPL_ENVOIS = {};
+const SIGNATURE_MAIL = `Sportivement,
+
+Clément ROBEAU
+Comité du Var de Volley-Ball`;
+const exemptN = n => !n || /^\s*x{3,}\s*$/i.test(n);
+const ADR_COMITE = ['volley83@gmail.com', 'clement.robeau@gmail.com'];   // pas de rappel au Comité lui-même
+const sansComite = l => l.filter(m => !ADR_COMITE.includes(m));
+const dateMail = d => capMots(fmtD(d, true, true));
+const hDe = h => h ? hMail(h) : '';
+async function plateauxPitchoun() {
+  const r = await fetch(SUPABASE_URL + '/rest/v1/pitchoun_plateaux?select=id,code,date,heure,lieu,ville,organisateur,email&order=date', { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } });
+  if (!r.ok) throw new Error('plateaux Pitchoun\' indisponibles');
+  return await r.json();
+}
+async function controleImplantations() {
+  FED = null; await loadFed(); await loadAdmin();
+  if (MAILS_CLUBS === null || !Object.keys(MAILS_CLUBS || {}).length) { try { MAILS_CLUBS = await rpc('chp_admin_mails', { pwd: ADMIN_PWD }) || {}; } catch(e) { MAILS_CLUBS = {}; } }
+  const auj = today(), R = { matchs: {}, sansClub: [], tournois: [], comite: [], pitchoun: [], pitErr: '' };
+  FED.categories.forEach(c => c.poules.forEach(p => p.journees.forEach(j => {
+    const ms = (j.matchs || []).filter(m => m.date && m.date >= auj && !exemptN(m.dom) && !exemptN(m.ext));
+    if (!ms.length) return;
+    if (c.groupe === 'jeunes' && /^TOURNOI/i.test(j.titre)) {
+      const sansLieu = ms.every(m => !m.lieu), sansHeure = ms.every(m => !m.heure);
+      if (!sansLieu && !sansHeure) return;
+      const date = ms.map(m => m.date).sort()[0], clubs = {};
+      equipesPoule(p).forEach(n => { const k = clubTrouve(n); if (k) clubs[k.code] = k; });
+      R.tournois.push({ cle: 'impl:j:' + p.code + '|' + j.titre, cat: joli(c.titre), poule: p.code, titre: j.titre, date, lieu: (ms.find(m => m.lieu) || {}).lieu || '',
+        heure: ms.map(m => m.heure).filter(Boolean).sort()[0] || '', sansLieu, sansHeure, clubs: Object.values(clubs).sort((a, b) => coll.compare(a.nom, b.nom)) });
+    } else {
+      ms.filter(m => !m.lieu || !m.heure).forEach(m => {
+        const x = { cle: 'impl:m:' + m.code, cat: joli(c.titre), m }, k = clubTrouve(m.dom);
+        if (!k) { R.sansClub.push(x); return; }
+        (R.matchs[k.code] = R.matchs[k.code] || { k, liste: [] }).liste.push(x);
+      });
+    }
+  })));
+  A.tournois.filter(t => t.date >= auj && t.statut !== 'annule' && ['4x4', 'open'].includes(aComp(t.competition).famille) && (t.organisateur ? !t.lieu || !t.heure : !t.lieu))
+    .sort((a, b) => a.date.localeCompare(b.date) || A.competitions.findIndex(c => c.code === a.competition) - A.competitions.findIndex(c => c.code === b.competition))
+    .forEach(t => R.comite.push({ cle: 'impl:chp:' + t.id, t, nom: aComp(t.competition).nom || t.competition }));
+  try { R.pitchoun = (await plateauxPitchoun()).filter(p => p.date && p.date >= auj && (p.organisateur ? !p.lieu || !p.heure : !p.lieu)).map(p => ({ cle: 'impl:pit:' + p.id, p })); }
+  catch(e) { R.pitErr = e.message; }
+  R.le = new Date();
+  IMPL = R;
+  const cles = [...Object.values(R.matchs).flatMap(x => x.liste.map(y => y.cle)), ...R.tournois.map(x => x.cle), ...R.comite.map(x => x.cle), ...R.pitchoun.map(x => x.cle)];
+  try { IMPL_ENVOIS = cles.length ? await rpc('comite_rappels_lire', { pwd: ADMIN_PWD, p_cles: cles }) || {} : {}; } catch(e) { IMPL_ENVOIS = {}; }
+}
+const manqueTxt = (lieu, heure) => [!lieu && 'gymnase', !heure && 'horaire'].filter(Boolean).join(' et ');
+const envoiTag = cles => { const l = cles.map(k => IMPL_ENVOIS[k]).filter(Boolean).map(e => e.le).sort().pop(); return l ? ` <span class="badge b-ok" title="Rappel ouvert dans Gmail">✓ rappel du ${esc(new Date(l).toLocaleDateString('fr-FR'))}</span>` : ''; };
+function mailMatchsClub(x) {
+  const n = x.liste.length;
+  return { to: mailsDe(x.k.code).join(','), cles: x.liste.map(y => y.cle),
+    su: `Implantation manquante – ${n > 1 ? n + ' rencontres' : 'rencontre ' + x.liste[0].m.code} à domicile`,
+    body: `Bonjour,
+
+Sauf erreur de notre part, l'implantation n'est pas renseignée pour ${n > 1 ? 'vos rencontres suivantes, que vous recevez' : 'la rencontre suivante, que vous recevez'} :
+${x.liste.map(y => `* ${y.cat} – ${y.m.code} – ${dateMail(y.m.date)}${y.m.heure ? ' à ' + hDe(y.m.heure) : ''} : ${equipeFed(y.m.dom)} – ${equipeFed(y.m.ext)} (${manqueTxt(y.m.lieu, y.m.heure)} manquant${!y.m.lieu && !y.m.heure ? 's' : ''})`).join('\n')}
+
+Merci de nous communiquer au plus vite ${[x.liste.some(y => !y.m.lieu) && 'le gymnase', x.liste.some(y => !y.m.heure) && "l'horaire"].filter(Boolean).join(' et ')}, afin de mettre le calendrier à jour.
+
+${SIGNATURE_MAIL}` };
+}
+function mailTournoiPoule(x) {
+  return { bcc: [...new Set(x.clubs.flatMap(k => mailsDe(k.code)))].join(','), cles: [x.cle],
+    su: `${x.cat} – ${x.titre} du ${fmtD(x.date, false)} : tournoi sans implantation`,
+    body: `Bonjour à tous,
+
+Le tournoi suivant est actuellement sans implantation :
+* ${x.cat} – ${x.titre} (poule ${x.poule}) – ${dateMail(x.date)}${x.heure ? ' à ' + hDe(x.heure) : ''}${x.lieu ? ' – ' + lieuJoli(x.lieu) : ''}
+
+!!Merci de nous proposer vos implantations (gymnase et horaire) afin de recevoir ce tournoi.!!
+
+${SIGNATURE_MAIL}` };
+}
+function mailComite(l) {
+  const par = {}, rang = x => A.competitions.findIndex(c => c.code === x.t.competition);
+  [...l].sort((a, b) => rang(a) - rang(b) || a.t.date.localeCompare(b.t.date)).forEach(x => (par[x.nom] = par[x.nom] || []).push(x));
+  return { bcc: sansComite(adressesSaison()).join(','), cles: l.map(x => x.cle),
+    su: 'Tournois sans implantation – OPEN et M15 · M18 4x4',
+    body: `Bonjour à tous,
+
+Les tournois suivants sont actuellement sans implantation :
+${Object.entries(par).map(([nom, xs]) => `\n**${/^OPEN/i.test(nom) || /4x4/i.test(nom) ? nom : 'OPEN ' + nom}**\n` + xs.map(x => `* ${tNom(x.t)} – ${dateMail(x.t.date)}${x.t.heure ? ' à ' + hDe(x.t.heure) : ''}${x.t.ville ? ' à ' + x.t.ville : ''}`).join('\n')).join('\n')}
+
+!!Merci de nous proposer vos implantations afin de recevoir ces tournois.!!
+
+${SIGNATURE_MAIL}` };
+}
+function mailPitchoun(l) {
+  return { bcc: sansComite([...new Set(Object.values(MAILS_CLUBS || {}).flatMap(m => String(m).split(/[,;\s]+/)).map(m => m.trim().toLowerCase()).filter(m => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)))]).join(','), cles: l.map(x => x.cle),
+    su: "Pitchoun' Volley – plateaux sans implantation",
+    body: `Bonjour à tous,
+
+Les plateaux Pitchoun' Volley suivants sont actuellement sans implantation :
+${l.map(x => `* ${dateMail(x.p.date)}${x.p.heure ? ' à ' + hDe(x.p.heure) : ''}${x.p.ville ? ' à ' + x.p.ville : ''}`).join('\n')}
+
+!!Merci de nous proposer vos implantations afin de recevoir un plateau.!!
+
+Le calendrier des plateaux : https://volley83.fr/pitchounvolley/
+
+${SIGNATURE_MAIL}` };
+}
+function mailOrga(x, to, quoi) {
+  return { to, cles: [x.cle], su: `Implantation manquante – ${quoi}`,
+    body: `Bonjour,
+
+Vous recevez le ${quoi}. Il manque encore ${[!x.lieu && 'le gymnase', !x.heure && "l'horaire"].filter(Boolean).join(' et ')} dans le calendrier.
+
+Merci de ${!x.lieu && !x.heure ? 'nous les' : 'nous le'} communiquer au plus vite, afin de mettre le calendrier à jour.
+
+${SIGNATURE_MAIL}` };
+}
+let IMPL_MAILS = {};
+function implEditeur(id) {
+  const m = IMPL_MAILS[id]; if (!m) return;
+  $('im-ed').innerHTML = `<div class="card stack">
+    <div class="rank-head" style="margin:0"><h2>Mail de rappel</h2><button class="linkbtn" id="im-x">Fermer</button></div>
+    ${m.to !== undefined ? `<div class="field"><label for="im-to">Destinataire(s)</label><input id="im-to" value="${esc(m.to || '')}" placeholder="adresse du club (absente de la Facturation : à compléter)"></div>` : ''}
+    ${m.bcc !== undefined ? `<div class="field"><label for="im-bcc">Destinataires en Cci (${(m.bcc ? m.bcc.split(',') : []).length} adresses, fiches clubs de la Facturation)</label><textarea id="im-bcc" style="min-height:56px;font-size:12.5px">${esc(m.bcc || '')}</textarea></div>` : ''}
+    <div class="field"><label for="im-su">Objet</label><input id="im-su" value="${esc(m.su)}"></div>
+    <div class="field"><label for="im-body">Message <span class="muted" style="font-weight:500">(**gras**, !!rouge!! ; la signature Gmail est retirée après « Sportivement, »)</span></label>
+      <textarea id="im-body" style="min-height:300px;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.45">${esc(m.body)}</textarea></div>
+    <div class="btnrow" style="margin:0"><button class="btn primary" id="im-go">✉ Ouvrir dans Gmail</button></div>
+  </div>`;
+  $('im-ed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $('im-x').onclick = () => { $('im-ed').innerHTML = ''; };
+  $('im-go').onclick = () => {
+    const to = $('im-to') ? $('im-to').value.trim() : '', bcc = $('im-bcc') ? $('im-bcc').value.trim() : '';
+    if (!to && !bcc) { saveMark('err', '⚠ Aucun destinataire'); return; }
+    gmailMisEnForme({ to, bcc, su: $('im-su').value, body: $('im-body').value });
+    rpc('comite_rappel_envoye', { pwd: ADMIN_PWD, p_cles: m.cles }).then(r => { Object.assign(IMPL_ENVOIS, r || {}); }).catch(e => console.warn('Rappel non noté :', e.message));
+  };
+}
+async function adminImplantations() {
+  const R = IMPL;
+  const intro = `<div class="card stack">
+    <div class="rank-head" style="margin:0"><h2>Implantations manquantes</h2>${R ? `<span class="muted small">contrôle du ${esc(R.le.toLocaleString('fr-FR', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }))}</span>` : ''}</div>
+    <p class="muted small" style="margin:0">Rencontres et tournois <b>à venir</b> sans gymnase ou sans horaire : calendrier FF Volley (robot, toutes les 2 heures), tournois OPEN et M15 · M18 4x4 du Comité, plateaux Pitchoun'. Chaque bouton prépare un mail de rappel, modifiable avant de l'ouvrir dans Gmail. Les matchs contre un exempt sont ignorés.</p>
+    <div><button class="btn primary" id="im-run">🔍 ${R ? 'Relancer le contrôle' : 'Lancer le contrôle'}</button></div></div>`;
+  if (!R) { $('a-body').innerHTML = intro; $('im-run').onclick = lancer; return; }
+  IMPL_MAILS = {};
+  let n = 0; const id = m => { const k = 'm' + (++n); IMPL_MAILS[k] = m; return k; };
+  const bt = (m, txt) => `<button class="btn ghost sm" data-im="${id(m)}">✉ ${txt}</button>`;
+  const clubsM = Object.values(R.matchs).sort((a, b) => coll.compare(a.k.nom, b.k.nom));
+  const nbM = clubsM.reduce((s, x) => s + x.liste.length, 0) + R.sansClub.length;
+  const ligneM = y => `<div class="small">${esc(y.cat)} · <b>${esc(y.m.code)}</b> · ${esc(fmtD(y.m.date, true))}${y.m.heure ? ' à ' + esc(hDe(y.m.heure)) : ''} · ${esc(equipeFed(y.m.dom))} – ${esc(equipeFed(y.m.ext))} <span style="color:#A3231D">(${esc(manqueTxt(y.m.lieu, y.m.heure))} manquant)</span>${envoiTag([y.cle])}</div>`;
+  const vide = t => `<p class="muted small" style="margin:0">✓ ${t}</p>`;
+  const sec1 = `<div class="card stack"><div class="rank-head" style="margin:0"><h2>Matchs simples</h2><span class="muted small">${nbM} rencontre(s) · rappel au club recevant</span></div>
+    ${clubsM.map(x => `<div class="stack" style="gap:4px;padding:8px 0;border-top:1px solid var(--line)">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${esc(x.k.nom)}</b>${mailsDe(x.k.code).length ? '' : ' <span class="small" style="color:#A3231D;font-weight:700">pas d\'adresse dans la Facturation</span>'} ${bt(mailMatchsClub(x), 'Rappel au club')}</div>
+      ${x.liste.map(ligneM).join('')}</div>`).join('')}
+    ${R.sansClub.length ? `<div class="stack" style="gap:4px;padding:8px 0;border-top:1px solid var(--line)"><b style="color:#8A5A00">Équipe à domicile non reliée à un club (onglet Clubs)</b>${R.sansClub.map(ligneM).join('')}</div>` : ''}
+    ${nbM ? '' : vide('Toutes les rencontres à venir ont un gymnase et un horaire.')}</div>`;
+  const sec2 = `<div class="card stack"><div class="rank-head" style="margin:0"><h2>Tournois des championnats jeunes</h2><span class="muted small">${R.tournois.length} tournoi(s) · mail aux clubs de la poule</span></div>
+    ${R.tournois.map(x => `<div class="stack" style="gap:4px;padding:8px 0;border-top:1px solid var(--line)">
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>${esc(x.cat)} – ${esc(x.titre)}</b><span class="muted small">poule ${esc(x.poule)} · ${esc(fmtD(x.date, true))}${x.heure ? ' à ' + esc(hDe(x.heure)) : ''}${x.lieu ? ' · ' + esc(lieuJoli(x.lieu)) : ''}</span> <span class="small" style="color:#A3231D">(${esc(manqueTxt(!x.sansLieu, !x.sansHeure))} manquant)</span>${envoiTag([x.cle])} ${bt(mailTournoiPoule(x), 'Mail aux clubs de la poule')}</div>
+      <div class="small muted">${x.clubs.map(k => esc(k.nom)).join(' · ') || 'Aucun club reconnu dans la poule'}</div></div>`).join('')}
+    ${R.tournois.length ? '' : vide('Tous les tournois jeunes à venir ont un gymnase et un horaire.')}</div>`;
+  const sansOrgaC = R.comite.filter(x => !x.t.organisateur), avecOrgaC = R.comite.filter(x => x.t.organisateur);
+  const sec3 = `<div class="card stack"><div class="rank-head" style="margin:0"><h2>OPEN et M15 · M18 4x4</h2><span class="muted small">${sansOrgaC.length} sans implantation (ni gymnase ni club recevant) · mail à tous les clubs</span></div>
+    ${sansOrgaC.length ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${bt(mailComite(sansOrgaC), 'Mail à tous les clubs')}${envoiTag(sansOrgaC.map(x => x.cle))}</div>
+      ${sansOrgaC.map(x => `<div class="small">${esc(x.nom)} · <b>${esc(tNom(x.t))}</b> · ${esc(fmtD(x.t.date, true))}${x.t.ville ? ' · ' + esc(x.t.ville) : ''}${envoiTag([x.cle])}</div>`).join('')}` : vide('Tous les tournois à venir ont une implantation.')}
+    ${avecOrgaC.length ? `<b class="lbl" style="margin-top:6px">Club recevant connu, gymnase ou horaire manquant</b>${avecOrgaC.map(x => { const to = mailsDe(x.t.organisateur).join(','), quoi = `tournoi ${/^OPEN/i.test(x.nom) || /4x4/i.test(x.nom) ? x.nom : 'OPEN ' + x.nom} – ${tNom(x.t)} du ${fmtD(x.t.date, true)}`;
+      return `<div class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${esc(x.nom)} · <b>${esc(tNom(x.t))}</b> · ${esc(fmtD(x.t.date, true))} · ${esc(clubNom(x.t.organisateur))} <span style="color:#A3231D">(${esc(manqueTxt(x.t.lieu, x.t.heure))} manquant)</span>${envoiTag([x.cle])} ${bt(mailOrga({ cle: x.cle, lieu: x.t.lieu, heure: x.t.heure }, to, quoi), 'Rappel au club')}</div>`; }).join('')}` : ''}</div>`;
+  const sansOrgaP = R.pitchoun.filter(x => !x.p.organisateur), avecOrgaP = R.pitchoun.filter(x => x.p.organisateur);
+  const sec4 = `<div class="card stack"><div class="rank-head" style="margin:0"><h2>Pitchoun' Volley</h2><span class="muted small">${sansOrgaP.length} plateau(x) sans implantation · mail séparé à tous les clubs</span></div>
+    ${R.pitErr ? `<div class="msg warn" style="margin:0">${esc(R.pitErr)}</div>` : ''}
+    ${sansOrgaP.length ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${bt(mailPitchoun(sansOrgaP), 'Mail à tous les clubs')}${envoiTag(sansOrgaP.map(x => x.cle))}</div>
+      ${sansOrgaP.map(x => `<div class="small"><b>${esc(x.p.code)}</b> · ${esc(fmtD(x.p.date, true))}${x.p.ville ? ' · ' + esc(x.p.ville) : ''}${envoiTag([x.cle])}</div>`).join('')}` : (R.pitErr ? '' : vide('Tous les plateaux à venir ont une implantation.'))}
+    ${avecOrgaP.length ? `<b class="lbl" style="margin-top:6px">Organisateur connu, gymnase ou horaire manquant</b>${avecOrgaP.map(x => `<div class="small" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${esc(x.p.code)}</b> · ${esc(fmtD(x.p.date, true))} · ${esc(x.p.organisateur)} <span style="color:#A3231D">(${esc(manqueTxt(x.p.lieu, x.p.heure))} manquant)</span>${envoiTag([x.cle])} ${bt(mailOrga({ cle: x.cle, lieu: x.p.lieu, heure: x.p.heure }, x.p.email || '', `plateau Pitchoun' Volley du ${fmtD(x.p.date, true)}`), 'Rappel à l\'organisateur')}</div>`).join('')}` : ''}</div>`;
+  $('a-body').innerHTML = `<div class="stack">${intro}${sec1}${sec2}${sec3}${sec4}<div id="im-ed"></div></div>`;
+  $('im-run').onclick = lancer;
+  $('a-body').querySelectorAll('[data-im]').forEach(b => b.onclick = () => implEditeur(b.dataset.im));
+  async function lancer() {
+    $('im-run').disabled = true; $('im-run').textContent = 'Contrôle en cours…';
+    try { await controleImplantations(); saveMark('ok', '✓ Contrôle terminé'); } catch(e) { saveMark('err', '⚠ ' + e.message); }
+    if (ATAB === 'implantations') adminImplantations();
+  }
 }
 
 // Modèle du mail « formule sportive » envoyé aux inscrits
