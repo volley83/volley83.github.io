@@ -8,6 +8,7 @@
 <title>Espace club du Comité – Comité du Var de Volley-Ball</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="/facturation/facture-commun.js"></script>
+<script src="/formations/en-ligne.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -81,6 +82,7 @@
   .dm { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
   .dm.hot { border-color: #E7C65A; background: #FFFCF0; }
   .dm .t { font-weight: 700; color: var(--navy); }
+  .sx { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px 24px; align-items: start; }
   .dm .chg { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 14px; }
   .dm .chg span:nth-child(odd) { color: var(--muted); font-weight: 600; }
   .dm .rep { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -211,6 +213,8 @@ async function vueClub(msg) {
 
 
 
+    ${ORGA ? '' : '<div id="frm-encart" hidden></div>'}
+
     <section class="card">
       <div class="ttl"><span class="ic" aria-hidden="true">🏐</span><div><h2>Tournois que vous organisez</h2><div class="small muted">Compétitions OPEN 2x2 / 4x4 et M15 / M18 4x4 de la saison</div></div></div>
       ${tournois.length ? `<div>${tournois.filter(aVenir).concat(tournois.filter(t => !aVenir(t)).reverse()).map(ligneT).join('')}</div>`
@@ -252,6 +256,8 @@ async function vueClub(msg) {
       <div id="stg-in" class="muted">Chargement…</div>
     </section>
 
+    ${ORGA ? '' : '<div id="frm-club" hidden></div>'}
+
     <section class="card" id="factu">
       <div class="ttl"><span class="ic" aria-hidden="true">🧾</span><div><h2>Facturation</h2><div class="small muted">Bordereaux de facturation du Comité et paiements enregistrés</div></div></div>
       <div id="factu-in" class="muted">Chargement…</div>
@@ -291,6 +297,7 @@ async function vueClub(msg) {
   chargeFactures();
   chargeModifs();
   chargeStages();
+  if (!ORGA) { chargeFormations(APERCU); chargeFormationsClub(APERCU); }
   document.querySelectorAll('[data-orga]').forEach(b => b.onclick = async () => {
     const a = b.dataset.orga;
     if (a === 'supprimer' && !confirm('Supprimer l\'accès organisateur ? Les personnes connectées avec ce mot de passe seront déconnectées.')) return;
@@ -514,13 +521,67 @@ async function chargeStages() {
       <div class="row" style="justify-content:space-between"><span class="t">${esc(s.titre)}</span><span class="badge ${s.termine ? 'b-no' : 'b-new'}">${s.termine ? 'Terminé' : typeNom(s)}</span></div>
       <div class="small muted">${esc(fmtLong(s.date_debut))}${s.date_fin && s.date_fin !== s.date_debut ? ' au ' + esc(fmtLong(s.date_fin)) : ''}${s.lieu ? ' · ' + esc(s.lieu) : ''}${!s.termine && s.date_limite && !s.inscription ? ' · réponse des familles avant le ' + esc(fmtLong(s.date_limite, false)) : ''}</div>
       ${sr ? `<div class="msg warn small">${pl(sr, 'licencié(e) sans réponse', 'licencié(e)s sans réponse')} : pensez à relancer les familles.</div>` : ''}
-      <table class="tbl"><tbody>${es.map(x => { const [k, t] = etat(s, x); return `<tr><td data-l="Licencié(e)"><b>${esc(x.prenom)} ${esc(x.nom)}</b></td><td data-l="${s.inscription ? 'Inscription' : 'Réponse'}" class="r"><span class="badge ${k}">${t}</span></td></tr>`; }).join('')}</tbody></table>
+      ${listeEnfants(s, es)}
       ${s.termine ? (s.points_url ? `<div class="row"><a class="btn ghost sm" href="${esc(s.points_url)}" target="_blank" rel="noopener">📄 Points travaillés pendant le stage</a></div>` : '<div class="small muted">Le document des points travaillés sera mis en ligne prochainement.</div>') : ''}
     </div>`; };
+  // filles et garçons en deux colonnes (moins long pour les clubs qui ont beaucoup de licenciés en stage)
+  const tableEnfants = (s, es) => `<table class="tbl"><tbody>${es.map(x => { const [k, t] = etat(s, x); return `<tr><td data-l="Licencié(e)"><b>${esc(x.prenom)} ${esc(x.nom)}</b></td><td data-l="${s.inscription ? 'Inscription' : 'Réponse'}" class="r"><span class="badge ${k}">${t}</span></td></tr>`; }).join('')}</tbody></table>`;
+  const listeEnfants = (s, es) => {
+    const g = [['F', 'Filles'], ['M', 'Garçons'], ['?', 'Non précisé']].map(([c, n]) => [n, es.filter(x => (x.sexe || '?') === c)]).filter(([, l]) => l.length);
+    if (g.length < 2) return tableEnfants(s, es);
+    return `<div class="sx">${g.map(([n, l]) => `<div><div class="small" style="font-weight:700;color:var(--navy)">${n} (${l.length})</div>${tableEnfants(s, l)}</div>`).join('')}</div>`;
+  };
   const venir = L.filter(s => !s.termine), finis = L.filter(s => s.termine);
   box.innerHTML = `${venir.map(bloc).join('')}
     ${finis.length ? `<details ${venir.length ? '' : 'open'}><summary class="small" style="cursor:pointer;font-weight:700">Stages terminés de la saison (${finis.length})</summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">${finis.map(bloc).join('')}</div></details>` : ''}
     <p class="small muted">Seuls vos licencié(e)s sont affiché(e)s, avec leur réponse à la convocation (ou leur inscription). Les coordonnées et les paiements restent entre les familles et le Comité. Un licencié manquant ou rattaché au mauvais club : écrivez au Comité, <a href="mailto:${MAIL_COMITE}">${MAIL_COMITE}</a>.</p>`;
+}
+
+/* ---------- Formations : encart pendant la période d'inscription (formations/en-ligne.js règle la mise en ligne) ---------- */
+async function chargeFormations(apercu) {
+  const box = $('frm-encart'); if (!box || !(window.FRM_EN_LIGNE || apercu)) return;
+  let fs = [];
+  try { fs = ((await rpc('frm_public')) || {}).formations || []; } catch (e) { return; }
+  const t0 = auj();
+  fs = fs.filter(f => f.visible !== false && f.ouvert && !f.en_cours && (!f.date_limite || f.date_limite >= t0))
+         .sort((a, b) => String(a.date_limite || '9999').localeCompare(String(b.date_limite || '9999')));
+  if (!fs.length || !$('frm-encart')) return;
+  box.hidden = false;
+  box.innerHTML = `<section class="card" style="border:2px solid var(--accent)">
+    <div class="ttl"><span class="ic" aria-hidden="true">📚</span><div><h2>Formations : inscriptions ouvertes</h2><div class="small muted">Entraîneurs et officiels (arbitres, marqueurs)</div></div></div>
+    ${window.FRM_EN_LIGNE ? '' : '<div class="msg warn small">Aperçu Comité : la rubrique Formations n\'est pas encore en ligne, les clubs ne voient pas cet encart.</div>'}
+    <div>${fs.map(f => `<div class="ev">
+      <div class="d" style="background:var(--warn-bg);color:var(--warn)">${f.date_limite ? `<span>jusqu'au</span><b>${dt(f.date_limite).getDate()}</b><span>${dt(f.date_limite).toLocaleDateString('fr-FR', { month: 'short' })}</span>` : '<span>ouvert</span>'}</div>
+      <div><div class="small" style="font-weight:700;color:var(--warn);text-transform:uppercase;letter-spacing:.5px">${f.date_limite ? 'Inscription jusqu\'au ' + esc(fmtLong(f.date_limite)) : 'Inscriptions ouvertes'}</div>
+        <div class="n">${esc(f.titre)}${f.session ? ' · ' + esc(f.session) : ''}</div>
+        ${f.dates ? `<div class="small muted">${esc(String(f.dates).split('\n')[0])}${String(f.dates).includes('\n') ? '…' : ''}</div>` : ''}
+        ${Number(f.prix) ? `<div class="small muted">${esc(String(Number(f.prix)).replace('.', ','))} € par stagiaire</div>` : ''}</div>
+      <div class="act"><a class="btn primary sm" href="/formations/#inscription/${f.id}">S'inscrire</a></div>
+    </div>`).join('')}</div>
+    <p class="small muted">Un responsable peut inscrire plusieurs stagiaires du club en une seule fois. <a href="/formations/">Toutes les formations</a></p>
+  </section>`;
+}
+
+/* ---------- Licenciés du club inscrits aux formations (et mode de paiement) ---------- */
+async function chargeFormationsClub(apercu) {
+  const box = $('frm-club'); if (!box || !(window.FRM_EN_LIGNE || apercu)) return;
+  let L;
+  try { L = await rpc('ecl_formations', { p_jeton: JETON.get() }); } catch (e) { return; }   // script pas encore lancé : rien
+  if (!$('frm-club')) return;
+  box.hidden = false;
+  box.innerHTML = `<section class="card">
+    <div class="ttl"><span class="ic" aria-hidden="true">📚</span><div><h2>Vos licenciés en formation</h2><div class="small muted">Inscrits aux formations du Comité cette saison, par le club ou par eux-mêmes</div></div></div>
+    ${window.FRM_EN_LIGNE ? '' : '<div class="msg warn small">Aperçu Comité : la rubrique Formations n\'est pas encore en ligne, les clubs ne voient pas cette carte.</div>'}
+    ${L.length ? L.map(f => { const ins = f.inscrits || [], pc = ins.filter(i => i.prise_en_charge).length;
+      return `<div class="dm">
+        <div class="row" style="justify-content:space-between"><span class="t">${esc(f.titre)}${f.session ? ' · ' + esc(f.session) : ''}</span><span class="badge b-no">${pl(ins.length, 'inscrit')}</span></div>
+        ${f.dates ? `<div class="small muted">${esc(String(f.dates).split('\n')[0])}${String(f.dates).includes('\n') ? '…' : ''}</div>` : ''}
+        <table class="tbl"><tbody>${ins.map(i => `<tr><td data-l="Stagiaire"><b>${esc(i.prenom)} ${esc(i.nom)}</b><div class="small muted">inscrit(e) le ${esc(fmtJ(i.inscrit_le))}</div></td>
+          <td data-l="Paiement" class="r">${i.prise_en_charge ? `<span class="badge b-new">Facturé au club</span>${i.facture ? '<div class="small muted">ajouté à votre bordereau</div>' : ''}` : '<span class="badge b-no">Payé par le stagiaire</span>'}</td></tr>`).join('')}</tbody></table>
+        ${pc ? `<div class="small muted">${pl(pc, 'stagiaire facturé', 'stagiaires facturés')} au club, sur un prochain bordereau.</div>` : ''}
+      </div>`; }).join('') : '<p class="muted">Aucun licencié de votre club n\'est inscrit à une formation du Comité cette saison.</p>'}
+    <p class="small muted">« Facturé au club » : la formation a été déclarée prise en charge par le club lors de l'inscription. Une erreur ? Écrivez à <a href="mailto:${MAIL_COMITE}">${MAIL_COMITE}</a>.</p>
+  </section>`;
 }
 
 /* ---------- Facturation du club (calcul et PDF : /facturation/facture-commun.js, communs avec le Comité) ---------- */

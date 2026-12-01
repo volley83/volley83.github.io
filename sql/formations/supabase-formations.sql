@@ -195,7 +195,7 @@ begin
   return jsonb_build_object(
     'formations', (select coalesce(jsonb_agg(frm_formation_json(f, true) order by f.saison desc, f.date_debut nulls last, f.id), '[]') from frm_formations f),
     'inscriptions', (select coalesce(jsonb_agg(to_jsonb(i) order by i.created_at), '[]') from frm_inscriptions i),
-    'clubs', (select coalesce(jsonb_agg(jsonb_build_object('code', code, 'nom', nom) order by nom), '[]') from fac_clubs where actif),
+    'clubs', (select coalesce(jsonb_agg(jsonb_build_object('code', code, 'nom', nom, 'email', email) order by nom), '[]') from fac_clubs where actif),
     'resp_mdp', exists (select 1 from private_config where key = 'frm_responsable'));
 end $$;
 
@@ -363,6 +363,30 @@ where not exists (select 1 from frm_formations);
 update frm_formations set en_cours = true, ouvert = false
  where saison = '2026-2027' and type in ('dre1', 'dre2', 'arbitre') and created_at > now() - interval '1 minute';   -- 1re installation
 update frm_formations set session = 'Session 2 – janvier' where type = 'marqueur' and session is null and titre like '%2e session%';
+
+-- ---------- Espace club ----------
+-- Licenciés du club inscrits aux formations de la saison (y compris ceux qui se sont inscrits eux-mêmes),
+-- avec le mode de paiement : facturé au club (pris en charge) ou payé par le stagiaire. Ni coordonnées ni paiements.
+-- Nécessite l'espace club (ecl_club) : sans lui, la fonction n'est pas créée.
+do $do$ begin
+  if to_regprocedure('ecl_club(text)') is null then return; end if;
+  execute $f$
+  create or replace function ecl_formations(p_jeton text) returns jsonb
+  language plpgsql security definer set search_path = public as $b$
+  declare c text := ecl_club(p_jeton); s text := extract(year from ecl_debut_saison())::int || '-' || (extract(year from ecl_debut_saison())::int + 1);
+  begin
+    return (select coalesce(jsonb_agg(x order by x->>'date_debut' nulls last, x->>'id'), '[]') from (
+      select jsonb_build_object('id', f.id, 'titre', f.titre, 'session', f.session, 'type', f.type, 'dates', f.dates,
+               'date_debut', f.date_debut, 'en_cours', f.en_cours,
+               'inscrits', (select jsonb_agg(jsonb_build_object('nom', i.nom, 'prenom', i.prenom, 'prise_en_charge', i.prise_en_charge,
+                              'facture', i.facture is not null, 'inscrit_le', i.created_at) order by i.nom, i.prenom)
+                              from frm_inscriptions i where i.formation_id = f.id and i.club_code = c and not i.annule)) as x
+        from frm_formations f
+       where f.saison = s and exists (select 1 from frm_inscriptions i where i.formation_id = f.id and i.club_code = c and not i.annule)) t);
+  end $b$;
+  $f$;
+  execute 'grant execute on function ecl_formations(text) to anon';
+end $do$;
 
 -- ---------- Droits ----------
 revoke execute on function frm_is_admin(text), frm_is_resp(text) from public, anon, authenticated;

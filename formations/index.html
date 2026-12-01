@@ -80,6 +80,7 @@
 <main class="wrap" id="app"></main>
 <footer><div class="wrap"><span>Comité du Var de Volley-Ball · <a href="mailto:contact@volley83.fr">contact@volley83.fr</a></span><span><a href="#responsable">Accès responsable</a> · <a href="#comite">Accès Comité</a></span></div></footer>
 
+<script src="/formations/en-ligne.js"></script>
 <script src="xlsx.full.min.js" defer></script>  <!-- SheetJS 0.18.5 (Apache 2.0), copie locale pour l'export Excel -->
 <script>
 /* =====================================================================
@@ -89,7 +90,7 @@
    #responsable : consultation des inscrits des formations d'officiels (arbitre, marqueur).
    Base : sql/formations/supabase-formations.sql
    ===================================================================== */
-const EN_LIGNE = false;   // false : page publique visible seulement avec la connexion Comité (aperçu)
+const EN_LIGNE = !!window.FRM_EN_LIGNE;   // réglé dans formations/en-ligne.js (commun avec l'espace club)
 const SUPABASE_URL = 'https://nssdhgpvkdbgdewsnlgl.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_GeMMc45mQbDOq-ZkU5vXZw_lYJe9KXf';
 const MAIL_COMITE = 'contact@volley83.fr';
@@ -319,6 +320,7 @@ function vueComite(msg) {
   app.onclick = async ev => {
     const b = ev.target.closest('[data-sel]'); if (b) { SEL = +b.dataset.sel; FILTRE = 'tous'; vueComite(); $('ins').scrollIntoView({ behavior: 'smooth' }); return; }
     if (ev.target.closest('#f-edit')) { formFormation(sel); return; }
+    if (ev.target.closest('#x-mail')) { mailInfo(sel); return; }
     if (ev.target.closest('#x-xls')) { exporterExcel(sel, listeFiltree(sel).filter(i => !i.annule)); return; }
     if (ev.target.closest('#x-fac')) { facturer(sel); return; }
     const fl = ev.target.closest('[data-filtre]'); if (fl) { FILTRE = fl.dataset.filtre; vueComite(); $('ins').scrollIntoView(); return; }
@@ -343,7 +345,7 @@ function blocInscrits(f) {
   const tout = colsUtiles(colonnes(f.type, false), l, f).filter(c => c[0] !== 'Commentaire'), deb = ['J / D', 'NOM, Prénom', 'Nom du club'];
   const C1 = deb.map(n => tout.find(c => c[0] === n)).filter(Boolean), C2 = tout.filter(c => !deb.includes(c[0])), C = C1;
   return `<section class="card" id="ins"><div class="row" style="justify-content:space-between"><div><h2>${esc(f.titre)}</h2><div class="small muted">${esc(TYPES[f.type].nom)} · ${esc(f.saison)} · ${pl(actifs.length, 'inscrit')}${tous.length > actifs.length ? ` (+ ${tous.length - actifs.length} annulé${tous.length - actifs.length > 1 ? 's' : ''})` : ''}${f.min_inscrits && actifs.length < f.min_inscrits ? ` · <b style="color:var(--bad)">minimum ${f.min_inscrits} pour démarrer</b>` : ''}</div></div>
-      <div class="row"><button class="btn ghost sm" id="f-edit">✎ Modifier la formation</button><button class="btn ghost sm" id="x-xls">⬇ Fichier Excel</button><button class="btn primary sm" id="x-fac" ${af ? '' : 'disabled'}>Facturer la formation${af ? ` (${af})` : ''}</button></div></div>
+      <div class="row"><button class="btn ghost sm" id="f-edit">✎ Modifier la formation</button><button class="btn ghost sm" id="x-xls">⬇ Fichier Excel</button><button class="btn ghost sm" id="x-mail" title="Brouillon Gmail aux clubs du Var (en copie cachée) avec la présentation et le lien d'inscription">✉ Mail d'info aux clubs</button><button class="btn primary sm" id="x-fac" ${af ? '' : 'disabled'}>Facturer la formation${af ? ` (${af})` : ''}</button></div></div>
     <div class="tabsC"><button data-filtre="tous" class="${FILTRE === 'tous' ? 'on' : ''}">Tous (${tous.length})</button><button data-filtre="apayer" class="${FILTRE === 'apayer' ? 'on' : ''}">À payer sur HelloAsso (${np})</button><button data-filtre="afacturer" class="${FILTRE === 'afacturer' ? 'on' : ''}">Club à facturer (${af})</button></div>
     ${f.facture_le ? `<div class="small muted">Dernière facturation le ${esc(fmtC(f.facture_le))}. Les inscrits ajoutés depuis peuvent être facturés avec le même bouton (jamais deux fois la même personne).</div>` : ''}
     ${l.length ? `<div class="tw"><table class="tbl"><thead><tr>${C.map(c => `<th>${esc(c[0].split('\n')[0].replace('Formation prise en charge par le club', 'Pris en charge'))}</th>`).join('')}
@@ -440,6 +442,32 @@ async function route() {
   if (h.startsWith('#inscription/') && PUB) { formInscription(+h.split('/')[1]); return; }
   vuePublique();
 }
+/* ---------- Mail d'information aux clubs (brouillon Gmail, clubs du Var en copie cachée) ---------- */
+function mailInfo(f) {
+  const dest = [...new Set((ADM.clubs || []).flatMap(c => String(c.email || '').split(/[,;\s]+/)).map(e => e.trim().toLowerCase()).filter(e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)))];
+  const lien = 'https://volley83.fr/formations/#inscription/' + f.id;
+  const desc = String(f.description || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => l.startsWith('*') ? '- ' + l.replace(/^\*\s*/, '') : l).join('\n');
+  const lim = f.date_limite ? new Date(f.date_limite + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const prix = Number(f.prix || 0);
+  const corps = `Madame la Présidente, Monsieur le Président,
+
+Le Comité du Var de Volley-Ball organise la ${f.titre}${f.session ? ' (' + f.session + ')' : ''}.
+
+${desc ? desc + '\n\n' : ''}${f.dates ? 'Dates :\n' + f.dates + '\n\n' : ''}${prix ? `Tarif : ${String(prix).replace('.', ',')} € par stagiaire${f.places ? ` (${f.places} places)` : ''}.\n\n` : ''}Inscriptions en ligne${lim ? ' jusqu\'au ' + lim : ''} :
+${lien}
+
+Lors de l'inscription, vous indiquez si la formation est prise en charge par le club (elle sera alors ajoutée à votre prochain bordereau) ou payée par le stagiaire (lien de paiement HelloAsso fourni en fin d'inscription). Un responsable peut inscrire plusieurs stagiaires en une seule fois.
+${f.type === 'arbitre' || f.type === 'marqueur' ? "\nN'oubliez pas de faire une licence Arbitre à vos stagiaires.\n" : ''}
+Le lien d'inscription est aussi dans votre espace club : https://volley83.fr/espace-club/
+
+Merci de relayer l'information auprès de vos licenciés.
+
+`;
+  if (!dest.length && !confirm('Aucune adresse de club trouvée (onglet Clubs de la Facturation). Ouvrir quand même le brouillon ?')) return;
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL_COMITE) + '&bcc=' + encodeURIComponent(dest.join(',')) +
+    '&su=' + encodeURIComponent((f.titre + (f.session ? ' – ' + f.session : '')) + ' : inscriptions ouvertes') + '&body=' + encodeURIComponent(corps), '_blank');
+}
+
 window.addEventListener('hashchange', route);
 route();
 </script>
