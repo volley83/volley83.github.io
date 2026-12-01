@@ -24,10 +24,12 @@ create table if not exists ecl_comptes (
 
 create table if not exists ecl_sessions (
   jeton     text primary key,
-  club      text not null references ecl_comptes(club) on update cascade on delete cascade,
+  club      text not null references fac_clubs(code) on update cascade on delete cascade,
   cree_le   timestamptz not null default now(),
-  expire_le timestamptz not null
+  expire_le timestamptz not null,
+  apercu    boolean not null default false   -- session « Voir son espace » du Comité (lecture seule)
 );
+alter table ecl_sessions add column if not exists apercu boolean not null default false;
 
 create table if not exists ecl_essais (       -- tentatives de connexion (limite anti-robot)
   id      bigint generated always as identity primary key,
@@ -83,6 +85,17 @@ begin
   return c;
 end $$;
 
+-- Club de la session, pour une action qui écrit : refusée en aperçu Comité (voir supabase-apercu.sql)
+create or replace function ecl_club_ecrit(p_jeton text) returns text
+language plpgsql security definer set search_path = public as $$
+declare c text := ecl_club(p_jeton);
+begin
+  if exists (select 1 from ecl_sessions where jeton = p_jeton and apercu) then
+    raise exception 'Aperçu Comité : lecture seule, rien n''est envoyé au nom du club';
+  end if;
+  return c;
+end $$;
+
 -- Ce plateau Pitchoun' est-il organisé par ce club ? (nom, autres noms ou adresse mail)
 create or replace function ecl_pitchoun_du_club(p_org text, p_email text, f fac_clubs) returns boolean
 language sql stable as $$
@@ -128,7 +141,7 @@ $$;
 -- Changement du mot de passe par le club (les autres sessions sont fermées)
 create or replace function ecl_mdp(p_jeton text, p_ancien text, p_nouveau text) returns void
 language plpgsql security definer set search_path = public, extensions as $$
-declare c text := ecl_club(p_jeton); h text;
+declare c text := ecl_club_ecrit(p_jeton); h text;
 begin
   select mdp_hash into h from ecl_comptes where club = c;
   if h is null or h <> crypt(coalesce(p_ancien, ''), h) then raise exception 'Mot de passe actuel incorrect'; end if;
@@ -247,12 +260,13 @@ begin
     m := ecl_code(4) || '-' || ecl_code(4);
     insert into ecl_comptes (club, mdp_hash, mdp_cree_le) values (p_club, crypt(m, gen_salt('bf')), now())
     on conflict (club) do update set mdp_hash = excluded.mdp_hash, mdp_cree_le = now(), mdp_change_le = null;
-    delete from ecl_sessions where club = p_club;
+    delete from ecl_sessions where club = p_club and not apercu;
     return jsonb_build_object('mdp', m);
   elsif p_action = 'envoye' then
     update ecl_comptes set envoye_le = now() where club = p_club;
   elsif p_action = 'supprimer' then
     delete from ecl_comptes where club = p_club;
+    delete from ecl_sessions where club = p_club and not apercu;
   else
     raise exception 'Action inconnue';
   end if;
@@ -260,7 +274,7 @@ begin
 end $$;
 
 -- ---------- Droits ----------
-revoke execute on function ecl_is_admin(text), ecl_club(text), ecl_code(int), ecl_pitchoun_du_club(text, text, fac_clubs)
+revoke execute on function ecl_is_admin(text), ecl_club(text), ecl_club_ecrit(text), ecl_code(int), ecl_pitchoun_du_club(text, text, fac_clubs)
   from public, anon, authenticated;
 grant execute on function
   ecl_login(text, text),

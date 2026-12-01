@@ -125,8 +125,15 @@ const urlEspace = () => location.origin + '/espace-club/';
 const JETON = {
   get() { try { return sessionStorage.getItem('ecl_jeton') || localStorage.getItem('ecl_jeton') || ''; } catch (e) { return ''; } },
   set(j, garder) { try { sessionStorage.setItem('ecl_jeton', j); if (garder) localStorage.setItem('ecl_jeton', j); else localStorage.removeItem('ecl_jeton'); } catch (e) {} },
-  off() { try { sessionStorage.removeItem('ecl_jeton'); localStorage.removeItem('ecl_jeton'); } catch (e) {} }
+  off() { try { if (!JETON.apercu()) localStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); } catch (e) {} },
+  // Aperçu Comité (« 👁 Voir son espace ») : session de 2 h en lecture seule, gardée le temps de l'onglet seulement
+  apercu() { try { return sessionStorage.getItem('ecl_apercu') || ''; } catch (e) { return ''; } }
 };
+async function quitterApercu() {
+  try { await rpc('ecl_logout', { p_jeton: sessionStorage.getItem('ecl_jeton') }); } catch (e) {}
+  try { sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); } catch (e) {}
+  location.hash = '#comite';
+}
 
 /* =====================================================================
    1. CONNEXION DU CLUB
@@ -159,7 +166,9 @@ let CLUB = null;
 async function vueClub(msg) {
   const j = JETON.get(); if (!j) return vueConnexion();
   try { CLUB = await rpc('ecl_get', { p_jeton: j }); }
-  catch (e) { JETON.off(); return vueConnexion(/session/i.test(e.message) ? 'Votre session a expiré : reconnectez-vous.' : e.message); }
+  catch (e) { if (JETON.apercu()) { alert('L\'aperçu a expiré (2 heures) : relancez « 👁 Voir son espace ».'); return quitterApercu(); }
+    JETON.off(); return vueConnexion(/session/i.test(e.message) ? 'Votre session a expiré : reconnectez-vous.' : e.message); }
+  const APERCU = !!JETON.apercu();
   const t0 = auj();
   const tournois = CLUB.tournois || [], plateaux = CLUB.plateaux || [];
   const aVenir = x => x.date >= t0;
@@ -193,9 +202,10 @@ async function vueClub(msg) {
 
   $('app').innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end">
       <div><div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:1px">Espace club du Comité</div><h1>${esc(CLUB.club.nom)}</h1><div class="small muted" style="margin-top:4px">N° de club ${esc(CLUB.club.numero || '')}</div></div>
-      <button class="linkbtn" id="out">Se déconnecter</button></div>
+      <button class="linkbtn" id="out">${APERCU ? '← Revenir à l\'Espace Comité' : 'Se déconnecter'}</button></div>
+    ${APERCU ? `<div class="msg warn"><b>👁 Aperçu Comité</b> : vous voyez l'espace tel que ${esc(CLUB.club.nom)} le voit, en lecture seule. Rien ne peut être envoyé au nom du club (demande, réponse, mot de passe). Le club n'est pas déconnecté et sa date de dernière connexion ne change pas.</div>` : ''}
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
-    ${CLUB.compte && !CLUB.compte.mdp_change_le ? `<div class="msg info">Vous utilisez le mot de passe envoyé par le Comité. Vous pouvez le remplacer par le vôtre en bas de cette page.</div>` : ''}
+    ${!APERCU && CLUB.compte && !CLUB.compte.mdp_change_le ? `<div class="msg info">Vous utilisez le mot de passe envoyé par le Comité. Vous pouvez le remplacer par le vôtre en bas de cette page.</div>` : ''}
 
     <section class="card" id="modifs">
       <div class="ttl"><span class="ic" aria-hidden="true">📅</span><div><h2>Demandes de modification</h2><div class="small muted">Championnats jeunes M11 à M18 en tournoi : date, horaire ou gymnase</div></div></div>
@@ -233,7 +243,7 @@ async function vueClub(msg) {
       <div id="stg-in" class="muted">Chargement…</div>
     </section>
 
-    <section class="card" style="max-width:560px">
+    <section class="card" style="max-width:560px" ${APERCU ? 'hidden' : ''}>
       <div class="ttl"><span class="ic" aria-hidden="true">🔑</span><div><h2>Mot de passe</h2></div></div>
       <form id="fm-mdp" style="display:flex;flex-direction:column;gap:12px">
         <div class="field"><label for="m-old">Mot de passe actuel</label><input id="m-old" type="password" autocomplete="current-password" required></div>
@@ -245,7 +255,7 @@ async function vueClub(msg) {
       </form>
     </section>`;
 
-  $('out').onclick = async () => { try { await rpc('ecl_logout', { p_jeton: JETON.get() }); } catch (e) {} JETON.off(); vueConnexion(); };
+  $('out').onclick = APERCU ? quitterApercu : async () => { try { await rpc('ecl_logout', { p_jeton: JETON.get() }); } catch (e) {} JETON.off(); vueConnexion(); };
   $('app').onclick = ev => {
     const bt = ev.target.closest('[data-t]'), bp = ev.target.closest('[data-p]');
     if (bt) { const t = tournois.find(x => String(x.id) === bt.dataset.t); if (!t) return;
@@ -561,13 +571,20 @@ function vueComite(msg, nouveau) {
           <div class="small muted">${c.email ? esc(c.email) : 'Pas de mail connu'}${c.envoye_le ? ' · identifiants envoyés le ' + esc(fmtJ(c.envoye_le)) : ''}${c.derniere_connexion ? ' · dernière connexion le ' + esc(fmtJ(c.derniere_connexion)) : c.acces ? ' · jamais connecté' : ''}</div>
           ${c.numero ? '' : '<div class="small" style="color:var(--bad)">N° de club manquant : à ajouter dans l\'onglet Clubs de la Facturation.</div>'}</div>
         <div class="row">
+          <button class="btn ghost sm" data-a="voir" data-c="${esc(c.code)}" title="Ouvre l'espace de ce club en lecture seule, sans toucher à son mot de passe">👁 Voir son espace</button>
           <button class="btn ${c.acces ? 'ghost' : 'primary'} sm" data-a="nouveau" data-c="${esc(c.code)}" ${c.numero ? '' : 'disabled'}>${c.acces ? 'Nouveau mot de passe' : 'Créer l\'accès et envoyer'}</button>
           ${c.acces ? `<button class="btn red sm" data-a="supprimer" data-c="${esc(c.code)}">Couper l'accès</button>` : ''}
         </div></div>`).join('') || '<div class="muted">Aucun club actif dans la Facturation.</div>'}</div>`;
-  $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); } catch (e) {} location.hash = ''; route(); };
+  $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); if (JETON.apercu()) { sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); } } catch (e) {} location.hash = ''; route(); };
   $('rows').onclick = async ev => {
     const b = ev.target.closest('[data-a]'); if (!b) return;
     const c = ADM.find(x => x.code === b.dataset.c); if (!c) return;
+    if (b.dataset.a === 'voir') {
+      try { const r = await rpc('ecl_admin_voir', { pwd: PWD, p_club: c.code });
+        sessionStorage.setItem('ecl_jeton', r.jeton); sessionStorage.setItem('ecl_apercu', c.nom); location.hash = ''; window.scrollTo(0, 0); }
+      catch (e) { alert(/ecl_admin_voir/.test(e.message) ? 'Lancez d\'abord le script sql/espace-club/supabase-apercu.sql dans Supabase.' : e.message); }
+      return;
+    }
     if (b.dataset.a === 'nouveau') {
       if (c.acces && !confirm('Créer un nouveau mot de passe pour ' + c.nom + ' ? L\'ancien ne marchera plus' + (c.mdp_change_le ? ' (y compris celui choisi par le club)' : '') + '.')) return;
       const w = window.open('', '_blank');   // ouverte tout de suite, sinon le navigateur bloque la fenêtre
@@ -610,7 +627,7 @@ Vous pourrez remplacer ce mot de passe par le vôtre une fois connecté. Il est 
 
 /* ---------- Accès Comité : demandes de modification ---------- */
 const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
-const lierSortie = () => { $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); } catch (e) {} location.hash = ''; route(); }; };
+const lierSortie = () => { $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); if (JETON.apercu()) { sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); } } catch (e) {} location.hash = ''; route(); }; };
 let MODA = null;
 async function vueDemandesComite(msg) {
   $('app').innerHTML = ongletsComite('demandes') + '<div class="muted">Chargement…</div>'; lierSortie();

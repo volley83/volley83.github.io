@@ -288,12 +288,12 @@ end $$;
 create or replace function mod_club_demander(p_jeton text, p jsonb) returns bigint
 language plpgsql security definer set search_path = public as $$
 begin
-  return mod_creer(ecl_club(p_jeton), p);
+  return mod_creer(ecl_club_ecrit(p_jeton), p);
 end $$;
 
 create or replace function mod_club_repondre(p_jeton text, p_id bigint, p_reponse text, p_commentaire text) returns void
 language plpgsql security definer set search_path = public as $$
-declare c text := ecl_club(p_jeton); d mod_demandes; avant text;
+declare c text := ecl_club_ecrit(p_jeton); d mod_demandes; avant text;
 begin
   perform mod_echeances();
   select * into d from mod_demandes where id = p_id;
@@ -317,7 +317,7 @@ end $$;
 
 create or replace function mod_club_annuler(p_jeton text, p_id bigint) returns void
 language plpgsql security definer set search_path = public as $$
-declare c text := ecl_club(p_jeton); d mod_demandes;
+declare c text := ecl_club_ecrit(p_jeton); d mod_demandes;
 begin
   select * into d from mod_demandes where id = p_id;
   if d.id is null or d.demandeur <> c then raise exception 'Demande inconnue'; end if;
