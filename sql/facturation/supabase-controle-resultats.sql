@@ -1,0 +1,77 @@
+-- =====================================================================
+--  Contrôle automatique de la saisie des résultats (01/12/2026)
+--  Le contrôle lit les résultats FF Volley récupérés par le robot (championnats/data/ffvb.json)
+--  à chaque ouverture de l'Espace Comité et de la Facturation, et crée un signalement
+--  « à vérifier » dans le RIS quand un résultat manque après le délai :
+--   - championnats jeunes (tournois) : lundi 18 h qui suit le tournoi ;
+--   - Compet'Lib : 48 h après la date et l'heure de la rencontre.
+--  Dans le RIS, Clément peut ensuite envoyer un mail au club recevant (file des mails
+--  automatiques), puis valider (pénalité au RIS) ou rejeter (mis en conformité, rencontre
+--  non jouée…). Si le résultat apparaît ensuite sur le site FF Volley, le signalement
+--  l'indique (« résultat saisi depuis »).
+--
+--  À lancer dans Supabase › SQL Editor (coller tout › Run), après les scripts facturation,
+--  espace club et demandes de modification (file des mails). Relançable sans risque.
+-- =====================================================================
+
+alter table fac_signalements add column if not exists cle text;              -- « res:<code> » : signalement du contrôle automatique (jamais recréé)
+alter table fac_signalements add column if not exists infos jsonb;           -- rencontre / tournoi : libellé, date, heure, lieu, équipes, matchs sans résultat
+alter table fac_signalements add column if not exists mail_club_le timestamptz;
+alter table fac_signalements add column if not exists mail_club_a text;
+alter table fac_signalements add column if not exists resultat_le timestamptz; -- le résultat est apparu sur le site FF Volley après le signalement
+create unique index if not exists fac_signalements_cle on fac_signalements(cle) where cle is not null;
+
+-- Club d'une équipe FF Volley (« SUD SAINTE-BAUME VOLLEY CLUB 2 » → 2SBVC) : début du nom le plus long parmi
+-- les noms des clubs (Facturation, Championnats), leurs autres noms et leur sigle
+create or replace function fac_club_equipe(t text) returns text
+language sql stable security definer set search_path = public as $$
+  select code from (
+    select f.code, ecl_norm(x) k from fac_clubs f,
+      unnest(array[f.nom, f.code] || string_to_array(coalesce(f.alias, ''), ',') || coalesce((select array_agg(c.nom) from chp_clubs c where c.code = f.code), '{}')) x
+     where length(ecl_norm(x)) >= 3) n
+   where ecl_norm(t) like n.k || '%'
+   order by length(n.k) desc limit 1;
+$$;
+
+-- Appelé par la page (Espace Comité, Facturation) avec la liste des contrôles :
+-- p = {manquants: [{cle, saison, date_match, match, equipe, nature, commentaire, infos}], regles: [cle…]}
+create or replace function fac_controle_resultats(pwd text, p jsonb) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare x jsonb; a fac_articles; n int := 0; r int := 0;
+begin
+  if not fac_is_admin(pwd) then raise exception 'Accès refusé'; end if;
+  select * into a from fac_articles where designation ~* 'RÉSULTAT NON SAISI' and coalesce(actif, true) order by id desc limit 1;
+  for x in select * from jsonb_array_elements(coalesce(p->'manquants', '[]')) loop
+    if not exists (select 1 from fac_signalements where cle = x->>'cle') then
+      insert into fac_signalements (saison, auteur, date_match, match, club, article_id, nature, commentaire, cle, infos)
+      values (x->>'saison', 'Contrôle automatique des résultats', (x->>'date_match')::date, left(x->>'match', 80),
+              fac_club_equipe(x->>'equipe'), a.id, coalesce(x->>'nature', 'Résultat non saisi'), x->>'commentaire', x->>'cle', x->'infos');
+      n := n + 1;
+    end if;
+  end loop;
+  -- résultat apparu depuis : on le note (le signalement reste à vérifier : hors délai ou mise en conformité)
+  update fac_signalements set resultat_le = now()
+   where cle in (select jsonb_array_elements_text(coalesce(p->'regles', '[]'))) and resultat_le is null;
+  get diagnostics r = row_count;
+  return jsonb_build_object('nouveaux', n, 'regles', r);
+end $$;
+
+-- Mail au club recevant (file des mails automatiques, envoyé par le Gmail du Comité)
+create or replace function fac_admin_sig_mail(pwd text, p_id bigint, p_sujet text, p_texte text) returns text
+language plpgsql security definer set search_path = public as $$
+declare g fac_signalements; a text;
+begin
+  if not fac_is_admin(pwd) then raise exception 'Accès refusé'; end if;
+  select * into g from fac_signalements where id = p_id;
+  if g.id is null then raise exception 'Signalement inconnu'; end if;
+  select string_agg(distinct lower(trim(e)), ',') into a from fac_clubs f, unnest(string_to_array(coalesce(f.email, ''), ',')) e
+   where f.code = g.club and trim(e) like '%@%';
+  if a is null then raise exception 'Pas d''adresse mail pour le club % (Facturation › Clubs)', coalesce(g.club, '?'); end if;
+  if to_regprocedure('mail_ajouter(text,text,text,text)') is null then raise exception 'La file des mails automatiques n''est pas installée'; end if;
+  perform mail_ajouter(a, null, p_sujet, p_texte);
+  update fac_signalements set mail_club_le = now(), mail_club_a = a where id = p_id;
+  return a;
+end $$;
+
+revoke execute on function fac_club_equipe(text) from public, anon, authenticated;
+grant execute on function fac_controle_resultats(text, jsonb), fac_admin_sig_mail(text, bigint, text, text) to anon;

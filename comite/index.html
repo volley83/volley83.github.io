@@ -6,6 +6,7 @@
 <title>Espace Comité – Comité du Var de Volley-Ball</title>
 <meta name="robots" content="noindex, nofollow">
 <script src="/comite/session.js"></script>
+<script src="/championnats/controle-resultats.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -191,6 +192,8 @@ function vueLogin(msg) {
 
 let RESUME = null, SANS_SQL = false;
 async function verifier(pwd) {
+  // contrôle automatique des résultats FF Volley → signalements « à vérifier » du RIS (sans effet si le script SQL n'est pas lancé)
+  try { if (window.controleResultats) await controleResultats(rpc, pwd); } catch (e) {}
   try { RESUME = await rpc('comite_resume', { pwd }); SANS_SQL = false; return true; }
   catch (e) {
     if (/refus/i.test(e.message)) return false;
