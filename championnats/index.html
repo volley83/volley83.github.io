@@ -1377,6 +1377,18 @@ function adminClassements() {
 }
 
 // ----- Calendrier et codes -----
+// Gymnase d'un tournoi : choisi dans la liste validée (Admin › Gymnases), pour qu'il soit toujours écrit pareil
+function selectGym(t) {
+  const gs = Object.entries(GYMS).map(([cle, g]) => ({ cle, ...g })).filter(g => g.nom)
+    .sort((a, b) => coll.compare(a.ville || '', b.ville || '') || coll.compare(a.nom, b.nom));
+  const cur = t.lieu ? (gs.find(g => g.cle === cleGym(t.lieu)) || gs.find(g => normN(g.nom) === normN(t.lieu))) : null;
+  const villes = [...new Set(gs.map(g => g.ville || 'Ville non renseignée'))];
+  return `<select data-gym>
+    <option value="">Lieu à confirmer</option>
+    ${t.lieu && !cur ? `<option value="__ancien" selected>⚠ ${esc(t.lieu)} (pas dans la liste)</option>` : ''}
+    ${villes.map(v => `<optgroup label="${esc(v)}">${gs.filter(g => (g.ville || 'Ville non renseignée') === v).map(g => `<option value="${esc(g.cle)}" ${cur && cur.cle === g.cle ? 'selected' : ''}>${esc(g.nom)}</option>`).join('')}</optgroup>`).join('')}
+  </select>`;
+}
 function adminTournois() {
   if (!ACOMP) ACOMP = A.competitions[0].code;
   const c = aComp(ACOMP), ts = A.tournois.filter(t => t.competition === ACOMP).sort((a, b) => a.numero - b.numero);
@@ -1388,7 +1400,7 @@ function adminTournois() {
         <label class="tf" style="width:64px"><span>N°</span><input data-f="numero" type="number" value="${t.numero}"></label>
         <label class="tf" style="width:150px"><span>Date</span><input data-f="date" type="date" value="${esc(t.date)}"></label>
         <label class="tf" style="width:78px"><span>Heure</span><input data-f="heure" value="${esc(t.heure || '')}" placeholder="13:30"></label>
-        <label class="tf grow"><span>Gymnase</span><input data-f="lieu" value="${esc(t.lieu || '')}"></label>
+        <label class="tf grow"><span>Gymnase <a href="#admin/gymnases" class="muted" style="font-weight:500;text-transform:none;letter-spacing:0" title="Un gymnase manque ? Ajoutez-le dans l'onglet Gymnases">liste des gymnases</a></span>${selectGym(t)}</label>
         <label class="tf" style="width:140px"><span>Ville</span><input data-f="ville" value="${esc(t.ville || '')}"></label>
         <label class="tf" style="width:230px"><span>Club recevant</span><select data-f="organisateur"><option value="">—</option>${A.clubs.map(k => `<option value="${esc(k.code)}" ${t.organisateur === k.code ? 'selected' : ''}>${esc(k.nom)}</option>`).join('')}</select></label>
       </div>
@@ -1411,6 +1423,16 @@ function adminTournois() {
       if (el.dataset.f === 'date' && el.value) { p.date_limite = jeudiAvant(el.value); p.heure_limite = '12:00'; }   // clôture : le jeudi d'avant à 12 h
       await put(id, p); if (['inscriptions', 'date_limite', 'date'].includes(el.dataset.f)) adminTournois();
     });
+    const sg = tr.querySelector('[data-gym]'); if (sg) sg.onchange = async () => {
+      if (sg.value === '__ancien') return;
+      const g = GYMS[sg.value], p = g ? { lieu: g.nom, ville: g.ville || '' } : { lieu: '', ville: '' };
+      const t = ts.find(x => x.id === id);
+      if (g && g.club && t && !t.organisateur) {   // club du gymnase connu : proposé comme club recevant
+        const k = A.clubs.find(c => normN(c.nom) === normN(g.club) || normN(c.code) === normN(g.club));
+        if (k) p.organisateur = k.code;
+      }
+      await put(id, p); adminTournois();
+    };
     const an = tr.querySelector('[data-annule]'); if (an) an.onchange = async () => { await put(id, { statut: an.checked ? 'annule' : 'ouvert' }); adminTournois(); };
     const g = tr.querySelector('[data-gen]'); if (g) g.onclick = async () => { const inp = tr.querySelector('[data-f="code_orga"]'); inp.value = ACOMP + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().replace(/[O0I1L]/g, 'X'); await put(id, { code_orga: inp.value }); adminTournois(); };
     const ml = tr.querySelector('[data-mail]'); if (ml) ml.onclick = () => mailCodeOrga(ts.find(x => x.id === id), c);
