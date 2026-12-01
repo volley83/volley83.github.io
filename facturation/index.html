@@ -821,7 +821,7 @@ function renderReglages() {
     <div class="field"><label>Phrase des tarifs (dernier « Vu » des courriers)</label><input id="r-ct" value="${esc(reglage('courrier_tarifs', ''))}"></div>
     <div class="field"><label>Signataires (une ligne par signataire : titre|nom)</label><textarea id="r-cs" rows="2">${esc(reglage('courrier_signataires', ''))}</textarea></div>
     <div class="field"><label>Objet du mail (champ {match})</label><input id="r-cmo" value="${esc(reglage('courrier_mail_objet', ''))}"></div>
-    <div class="field"><label>Texte du mail (champs {civilite}, {match})</label><textarea id="r-cmm" rows="7">${esc(reglage('courrier_mail_modele', ''))}</textarea></div>
+    <div class="field"><label>Texte du mail (champs {civilite}, {match}) · la signature « La Commission Sportive » est ajoutée à la fin</label><textarea id="r-cmm" rows="7">${esc(reglage('courrier_mail_modele', ''))}</textarea></div>
     <div class="btnrow"><button class="btn primary" id="r-ok9">Enregistrer</button></div></div>
   <div class="card stack"><h3>Mail des mémoires (remboursements)</h3>
     <p class="small muted">Champs : <span class="code">{numero}</span>, <span class="code">{date}</span>, <span class="code">{montant}</span>, <span class="code">{client}</span> (bénéficiaire), <span class="code">{objet}</span>.</p>
@@ -1049,6 +1049,7 @@ function renderRis(r) {
     <div class="ttl"><div><h2>Relevé des Infractions Sportives n° ${r.numero}</h2><p class="muted">${its.length} infraction${its.length > 1 ? 's' : ''} · ${euros(its.reduce((x, i) => x + num(i.montant), 0))}${afact.length ? ` · <b>${afact.length} à facturer</b>` : ''}${its.filter(i => !num(i.montant) && !i.sans_sanction).length ? ` · <b style="color:var(--bad)">${its.filter(i => !num(i.montant) && !i.sans_sanction).length} sans montant</b>` : ''}</p></div>
       <div class="btnrow"><button class="btn ghost" onclick="pdfRis(${r.id})" ${its.length ? '' : 'disabled'}>⬇ PDF du RIS</button>
         <button class="btn ghost" onclick="publierRisBouton(${r.id}, this)" ${its.length ? '' : 'disabled'} title="Publie (ou remplace) le PDF de ce RIS dans la rubrique Documents du site">📄 Publier dans Documents</button>
+        <button class="btn ghost" onclick="mailRisClubs(${r.id})" ${its.length ? '' : 'disabled'} title="Télécharge le PDF et prépare le mail à tous les clubs (signature La Commission Sportive)">✉ Mail aux clubs</button>
         <button class="btn primary" onclick="genererRis(${r.id})" ${its.length ? '' : 'disabled'}>✓ Générer le RIS et facturer</button>
         <button class="btn danger" onclick="supprRis(${r.id})">Supprimer</button></div></div>
     <div class="grid g3"><div class="field"><label>Arrêté au</label><input type="date" value="${esc(r.date)}" onchange="majRis(${r.id},{date:this.value})"></div>
@@ -1149,6 +1150,16 @@ async function logoFF() {
   if (LOGO_FF !== null) return LOGO_FF;
   try { const bl = await (await fetch('logo-ffvolley.jpg')).blob(); LOGO_FF = await new Promise(res => { const f = new FileReader(); f.onload = () => res(f.result); f.readAsDataURL(bl); }); } catch(e) { LOGO_FF = ''; }
   return LOGO_FF;
+}
+// Envoi du RIS à tous les clubs : PDF téléchargé (à joindre) + brouillon Gmail en copie cachée
+async function mailRisClubs(id) {
+  const r = risDe(id); if (!r) return;
+  await pdfRis(id);
+  const adr = [...new Set(clubsVisibles().flatMap(c => [c.email]).flatMap(x => String(x || '').split(/[,;\s]+/)).map(x => x.trim()).filter(x => x.includes('@')))];
+  const su = `Relevé des Infractions Sportives n° ${r.numero} – saison ${SAISON.replace('-', '/')}`;
+  const corps = `Bonjour à tous,\n\nVeuillez trouver ci-joint le Relevé des Infractions Sportives n° ${r.numero}, arrêté au ${fmtD(r.date)}. Il est aussi consultable dans la rubrique Documents du site : https://volley83.fr/documents/\n\n${reglage('ris_mention', '') || RIS_MENTION_DEF}\n\n${SIG_CS}`;
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&bcc=' + encodeURIComponent(adr.join(',')) + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(corps), '_blank');
+  toast('✓ PDF téléchargé : pensez à le joindre au mail');
 }
 async function pdfRis(id, sansTelecharger) {
   if (!window.jspdf) { alert('Le module PDF n\'a pas pu se charger. Vérifiez votre connexion et réessayez.'); return; }
@@ -1845,12 +1856,15 @@ async function pdfCourrier(id) {
   pied();
   doc.save(`Courrier-${c.dest.map(d => d.code).filter(Boolean).join('-')}-${slug(c.match || 'match')}.pdf`);
 }
+// Signature des mails du RIS (courriers aux clubs et envoi du RIS) : la Commission Sportive
+const SIG_CS = 'Sportivement,\n\nComité du Var de Volley-Ball\nLa Commission Sportive';
+const avecSigCS = t => /Commission Sportive\s*$/.test(String(t || '').trim()) ? String(t).trim() : String(t || '').trim() + '\n\n' + SIG_CS;
 async function mailCourrier(id) {
   await pdfCourrier(id);
   const c = CR, ds = c.dest.filter(d => d.code).map(d => club(d.code) || {}), to = ds.map(x => x.email || '').filter(Boolean).join(', ');
   const civs = [...new Set(c.dest.filter(d => d.code).map(d => d.civ))], vars = { match: c.match || '', civilite: (civs.join(', ') || CIVS[0]).replace(/^./, x => x.toUpperCase()) };
   const rep = t => String(t || '').replace(/\{(\w+)\}/g, (m, k) => vars[k] != null ? vars[k] : m);
-  window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(rep(reglage('courrier_mail_objet', 'Match {match}'))) + '&body=' + encodeURIComponent(rep(reglage('courrier_mail_modele', ''))), '_blank');
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(to) + '&su=' + encodeURIComponent(rep(reglage('courrier_mail_objet', 'Match {match}'))) + '&body=' + encodeURIComponent(avecSigCS(rep(reglage('courrier_mail_modele', '')))), '_blank');
   toast(to ? '✓ PDF téléchargé : pensez à le joindre au mail' : 'Pas de mail enregistré pour ce club (onglet Clubs)', to ? 'ok' : 'err');
 }
 
