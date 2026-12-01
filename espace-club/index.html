@@ -262,10 +262,10 @@ async function vueClub(msg) {
       </form>
     </section>
 
-    <section class="card" style="max-width:560px" ${APERCU ? 'hidden' : ''}>
+    <section class="card" style="max-width:560px">
       <div class="ttl"><span class="ic" aria-hidden="true">🗝️</span><div><h2>Accès organisateur</h2><div class="small muted">Un 2e mot de passe, à donner au responsable de vos tournois</div></div></div>
       <p class="small muted" style="margin:0">Avec votre n° de club et ce mot de passe, la personne voit <b>seulement</b> les tournois OPEN, M15 / M18 4x4 et les plateaux Pitchoun' que vous organisez : équipes inscrites, documents à imprimer, saisie des classements et des résultats. Pas de factures, de fiche du club, de demandes de modification ni de suivi des stages.</p>
-      <div id="orga-in">${CLUB.compte && CLUB.compte.orga_cree_le
+      <div id="orga-in">${APERCU ? `<div class="row" style="gap:8px">${CLUB.compte && CLUB.compte.orga_cree_le ? `<span class="badge b-ok">Actif depuis le ${esc(fmtJ(CLUB.compte.orga_cree_le))}</span>` : '<span class="badge b-no">Pas encore créé par le club</span>'}<span class="small muted">Aperçu Comité : le club crée lui-même ce mot de passe.</span></div>` : CLUB.compte && CLUB.compte.orga_cree_le
         ? `<div class="row" style="gap:8px"><span class="badge b-ok">Actif depuis le ${esc(fmtJ(CLUB.compte.orga_cree_le))}</span></div>
            <div class="row" style="margin-top:10px"><button class="btn ghost sm" data-orga="nouveau">Changer le mot de passe organisateur</button><button class="btn ghost sm" data-orga="supprimer">Supprimer l'accès organisateur</button></div>`
         : `<div class="row" style="margin-top:4px"><button class="btn ghost" data-orga="nouveau">Créer l'accès organisateur</button></div>`}</div>
