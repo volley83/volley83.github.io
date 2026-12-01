@@ -699,13 +699,16 @@ function blocResultats(j, ms) {
     // Forfait : la FF Volley ne donne pas de score en sets, seulement le total des points (« 075-000 » : forfait de l'équipe qui reçoit 0)
     const joue = m.sd != null, ff = !joue && /^\d{3}-\d{3}$/.test(String(m.arbitre || '')) ? (/^0+-/.test(m.arbitre) ? 'dom' : 'ext') : '';
     const w = joue ? (m.sd > m.se ? 'dom' : m.se > m.sd ? 'ext' : '') : ff ? (ff === 'dom' ? 'ext' : 'dom') : '';
+    // Forfait (« F ») ou pénalité (« P ») donnés par la FF Volley à la place du score de l'équipe sanctionnée
+    const sa = m.sanction, saL = sa ? (sa.type === 'forfait' ? 'F' : 'P') : '', saT = sa ? (sa.type === 'forfait' ? 'Forfait' : 'Pénalité') : '';
+    const scoreDe = c => sa && (sa.equipe === c || sa.equipe === 'les_deux') ? saL : (c === 'dom' ? m.sd : m.se);
     const det = dec.includes(m) ? [esc(cap(fmtD(m.date, true, false))), m.heure ? esc(fmtH(m.heure)) : '', m.lieu ? gymHTML(m.lieu, false) : ''].filter(Boolean).join(' · ') + ' (match ' + sensDecale(j, m) + ')' : detailMatch(m, inf);
     return `<div class="rm ${estMien(m.dom) || estMien(m.ext) ? 'mine' : ''}">
       <span class="rm-code">${esc(m.code)}</span>
       <span class="rm-dom ${w === 'dom' ? 'win' : ''}">${esc(equipeFed(m.dom))}</span>
-      <span class="rm-score">${joue ? `<b class="${w === 'dom' ? 'w' : ''}">${m.sd}</b><i>–</i><b class="${w === 'ext' ? 'w' : ''}">${m.se}</b>` : `<i>${ff ? 'forfait' : [m.dom, m.ext].some(x => equipeFed(x) === 'Exempt') ? 'exempt' : 'non joué'}</i>`}</span>
+      <span class="rm-score">${joue ? `<b class="${w === 'dom' ? 'w' : ''}" ${sa ? `title="${saT}"` : ''}>${scoreDe('dom')}</b><i>–</i><b class="${w === 'ext' ? 'w' : ''}" ${sa ? `title="${saT}"` : ''}>${scoreDe('ext')}</b>` : `<i>${ff ? 'forfait / pénalité' : [m.dom, m.ext].some(x => equipeFed(x) === 'Exempt') ? 'exempt' : 'non joué'}</i>`}</span>
       <span class="rm-ext ${w === 'ext' ? 'win' : ''}">${esc(equipeFed(m.ext))}</span>
-      <span class="rm-sets">${joue ? esc((m.sets || '').replace(/:/g, '-')) : ff ? 'Forfait ' + esc(equipeFed(ff === 'dom' ? m.dom : m.ext)) : ''}${det ? (joue || ff ? ' · ' : '') + det : ''}</span>
+      <span class="rm-sets">${sa ? saT + ' ' + (sa.equipe === 'les_deux' ? 'des deux équipes' : esc(equipeFed(sa.equipe === 'dom' ? m.dom : m.ext))) : joue ? esc((m.sets || '').replace(/:/g, '-')) : ff ? 'Forfait ou pénalité ' + esc(equipeFed(ff === 'dom' ? m.dom : m.ext)) : ''}${det ? (joue || ff ? ' · ' : '') + det : ''}</span>
     </div>`; }).join('')}${noteDecales(j, true)}</div>`;
 }
 // À venir : colonne de droite, compacte

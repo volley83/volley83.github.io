@@ -136,9 +136,18 @@ def poule(code, html):
         elif len(r) == 1 and re.match(r'^(Tournoi|Journée|Journee|Tour|Plateau)\b', r[0]):
             journees.append({'titre': r[0], 'matchs': []})
         elif len(r) >= 9 and re.fullmatch(code + r'\d+', r[0]):
-            joue = len(r) > 7 and re.fullmatch(r'\d+', r[6] or '') and re.fullmatch(r'\d+', r[7] or '')
+            # Score : un nombre de sets, ou « F » (forfait) / « P » (pénalité) à la place du score de l'équipe sanctionnée
+            sc = lambda x: re.fullmatch(r'\d+|[FP]', (x or '').strip())
+            joue = len(r) > 7 and sc(r[6]) and sc(r[7]) and not (r[6].strip() in 'FP' and r[7].strip() in 'FP' and len(r) > 8 and not r[8])
             m = {'code': r[0], 'date': date_iso(r[1]), 'heure': r[2] or None, 'dom': r[3], 'ext': r[5]}
-            if joue:
+            if joue and (r[6].strip() in ('F', 'P') or r[7].strip() in ('F', 'P')):
+                lettre = r[6].strip() if r[6].strip() in ('F', 'P') else r[7].strip()
+                cote = 'les_deux' if r[6].strip() in ('F', 'P') and r[7].strip() in ('F', 'P') else 'dom' if r[6].strip() in ('F', 'P') else 'ext'
+                m.update({'sd': 0 if r[6].strip() in ('F', 'P') else int(r[6]), 'se': 0 if r[7].strip() in ('F', 'P') else int(r[7]),
+                          'sets': r[8] if len(r) > 8 else '', 'points': r[9] if len(r) > 9 else '',
+                          'arbitre': r[10] if len(r) > 10 and r[10] else None,
+                          'sanction': {'type': 'forfait' if lettre == 'F' else 'penalite', 'equipe': cote}})
+            elif joue:
                 m.update({'sd': int(r[6]), 'se': int(r[7]), 'sets': r[8] if len(r) > 8 else '', 'points': r[9] if len(r) > 9 else '',
                           'arbitre': r[10] if len(r) > 10 and r[10] else None})
             else:
@@ -146,11 +155,9 @@ def poule(code, html):
                 if lieu and (len(lieu) < 4 or not re.search(r'[A-Za-zÀ-ÿ]{3}', lieu)):   # « F », « P », « 3 » : codes de forfait / pénalité, pas un gymnase
                     lieu = None
                 m.update({'lieu': lieu, 'arbitre': r[9] if len(r) > 9 and r[9] else None})
-                # Forfait / pénalité : la FF Volley n'affiche pas de score en sets, seulement des codes courts
-                # (« F », « P »…) et le total des points (« 075-000 »). On garde les cellules brutes pour les distinguer.
+                # Cas non reconnu avec un total de points (« 075-000 ») : cellules brutes gardées pour analyse
                 if m['arbitre'] and re.fullmatch(r'\d{3}-\d{3}', m['arbitre']):
                     m['brut'] = [(x or '').strip() for x in r[6:11]]
-                    m['brut_cls'] = list(cls[6:11])
             if not journees:
                 journees.append({'titre': '', 'matchs': []})
             journees[-1]['matchs'].append(m)
