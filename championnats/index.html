@@ -1384,7 +1384,8 @@ function adminClassements() {
 function selectGym(t) {
   const gs = Object.entries(GYMS).map(([cle, g]) => ({ cle, ...g })).filter(g => g.nom && !g.masque)
     .sort((a, b) => coll.compare(a.ville || '', b.ville || '') || coll.compare(a.nom, b.nom));
-  const cur = t.lieu ? (gs.find(g => g.cle === cleGym(t.lieu)) || gs.find(g => normN(g.nom) === normN(t.lieu))) : null;
+  const cur = t.lieu ? (gs.find(g => g.cle === cleGym(t.lieu)) || gs.find(g => normN(g.cle) === normN(cleGym(t.lieu)))
+    || gs.find(g => normN(g.nom) === normN(t.lieu) && (!t.ville || !g.ville || normN(g.ville) === normN(t.ville)))) : null;
   // Deux écritures FF Volley du même gymnase (même nom affiché et même ville) : une seule entrée dans le menu
   const kg = g => normN(g.nom) + '|' + normN(g.ville), vu = new Set(cur ? [kg(cur)] : []);
   for (let i = 0; i < gs.length; i++) { const g = gs[i]; if (cur && g.cle === cur.cle) continue; if (vu.has(kg(g))) gs.splice(i--, 1); else vu.add(kg(g)); }
@@ -1395,7 +1396,13 @@ function selectGym(t) {
     ${villes.map(v => `<optgroup label="${esc(v)}">${gs.filter(g => (g.ville || 'Ville non renseignée') === v).map(g => `<option value="${esc(g.cle)}" ${cur && cur.cle === g.cle ? 'selected' : ''}>${esc(g.nom)}</option>`).join('')}</optgroup>`).join('')}
   </select>`;
 }
+let GYMS_OK = false;
 function adminTournois() {
+  if (!GYMS_OK) {   // liste des gymnases pas encore chargée (arrivée directe sur l'onglet) : on la charge d'abord
+    GYMS_OK = true;
+    rpc('chp_gymnases_public').then(g => { GYMS = g || {}; }).catch(() => {}).finally(() => { if (ATAB === 'tournois') adminTournois(); });
+    $('a-body').innerHTML = '<div class="card muted">Chargement des gymnases…</div>'; return;
+  }
   if (!ACOMP) ACOMP = A.competitions[0].code;
   const c = aComp(ACOMP), ts = A.tournois.filter(t => t.competition === ACOMP).sort((a, b) => a.numero - b.numero);
   $('a-body').innerHTML = `<div class="stack">
