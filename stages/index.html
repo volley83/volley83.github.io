@@ -1356,9 +1356,13 @@ function previewImport() {
     if (c.length < 3) {
       // Ligne tapée à la main (espaces) : NOM [NOM…] Prénom ANNÉE [Club…] [mail]
       const t = l.split(/\s+/), iy = t.findIndex(x => /^(\d{4}|\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})$/.test(x));
-      if (iy >= 3) {   // NOM Prénom Club… Année mail
+      if (iy >= 3) {   // NOM [NOM…] Prénom Club… Année mail
         const after = t.slice(iy + 1), im = after.findIndex(x => x.includes('@'));
-        c = [t[0], t[1], t.slice(2, iy).join(' '), t[iy], im >= 0 ? after[im] : ''];
+        // Nom composé : tous les mots en MAJUSCULES du début (« FERNANDEZ INNES Benjamin FVV ») ; le prénom est le mot suivant
+        const maj = x => /\p{L}/u.test(x) && x === x.toUpperCase() && x !== x.toLowerCase();
+        let n = 0; while (n < iy && maj(t[n])) n++;
+        if (n < 1 || n > iy - 2) n = 1;   // pas de majuscules, ou tout en majuscules : 1er mot = nom, 2e = prénom
+        c = [t.slice(0, n).join(' '), t[n], t.slice(n + 1, iy).join(' '), t[iy], im >= 0 ? after[im] : ''];
       }
     }
     // Ordre attendu : Nom, Prénom, Club, Année, Mail (l'ancien ordre Nom, Prénom, Année, Club reste accepté)
