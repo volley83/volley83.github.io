@@ -35,9 +35,16 @@
     const parSalle = {}, parVille = {};
     S.forEach(s => { const c = nomClub((s.clubs || [])[0]); if (!c) return; parSalle[s.cle] = parSalle[s.cle] || c;
       const v = cleVille(s.ville); if (v) (parVille[v] = parVille[v] || new Set()).add(c); });
-    return lieu => {
+    // equipes : équipes du tournoi → si plusieurs clubs partagent le gymnase, on garde celui qui a une équipe dans le tournoi
+    const nN = x => sansAcc(x).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    return (lieu, equipes) => {
       const k = cleGym(lieu), g = G[k] || {};
-      if (g.club && !g.masque) return { club: g.club, source: 'gymnase' };
+      const cl = g.masque ? [] : String(g.club || '').split(/\s*[,;]\s*/).filter(Boolean);
+      if (cl.length === 1) return { club: cl[0], source: 'gymnase' };
+      if (cl.length > 1) {   // gymnase partagé (« Club A, Club B » dans l'onglet Gymnases)
+        const ici = cl.filter(c => (equipes || []).some(e => nN(e).startsWith(nN(c))));
+        return ici.length === 1 ? { club: ici[0], source: 'gymnase' } : { club: (ici[0] || cl[0]), source: 'gymnase_partage' };
+      }
       if (parSalle[k]) return { club: parSalle[k], source: 'salle' };
       const v = cleVille((String(lieu).match(/\(([^)]*)\)/) || [])[1] || g.ville || '');
       const vs = v && Object.keys(parVille).filter(x => x === v || x.startsWith(v) || v.startsWith(x));
@@ -62,7 +69,7 @@
         if (maintenant < lundi18h(date)) return;
         const prem = [...ms].sort((a, b) => (a.date + (a.heure || '') + a.code).localeCompare(b.date + (b.heure || '') + b.code))[0];
         const lieu = (ms.find(m => m.lieu) || {}).lieu || '', heure = ms.filter(m => m.date === date).map(m => m.heure).filter(Boolean).sort()[0] || '';
-        const rc = (lieu && clubDuLieu(lieu)) || { club: prem.dom, source: 'match' };
+        const rc = (lieu && clubDuLieu(lieu, [...new Set(ms.flatMap(m => [m.dom, m.ext]))])) || { club: prem.dom, source: 'match' };
         manquants.push({ cle, saison, date_match: date, match: p.code + ' – ' + j.titre, club: rc.club, equipe: prem.dom,
           nature: 'Résultat non saisi', commentaire: `Tournoi ${capT(c.titre)} (${p.titre}) du ${jour(date)} : ${sans.length} match(s) sans résultat sur ${ms.length} au lundi 18 h (${sans.map(m => m.code).join(', ')}).`,
           infos: { type: 'tournoi', libelle: `tournoi ${capT(c.titre)} – ${j.titre} (poule ${p.code})`, date, heure, lieu, recevant: rc.club, recevant_source: rc.source, sans: sans.map(m => m.code), total: ms.length } });

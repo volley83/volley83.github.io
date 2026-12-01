@@ -1430,7 +1430,7 @@ function adminTournois() {
       if (sg.value === '__ancien') return;
       const g = GYMS[sg.value], p = g ? { lieu: g.nom, ville: g.ville || '' } : { lieu: '', ville: '' };
       const t = ts.find(x => x.id === id);
-      if (g && g.club && t && !t.organisateur) {   // club du gymnase connu : proposé comme club recevant
+      if (g && g.club && !/[,;]/.test(g.club) && t && !t.organisateur) {   // un seul club du gymnase : proposé comme club recevant
         const k = A.clubs.find(c => normN(c.nom) === normN(g.club) || normN(c.code) === normN(g.club));
         if (k) p.organisateur = k.code;
       }
@@ -1482,7 +1482,7 @@ async function adminGymnases() {
       <td style="white-space:nowrap">${masque(k) ? '<span class="small muted">supprimé</span> <button class="linkbtn" data-msq="0">Rétablir</button>' : `${g ? '<span class="ok small">✓ validé</span>' : '<button class="btn ok sm" data-ok>Valider</button>'} <button class="linkbtn gym" data-gym="${esc([...vus[k].bruts][0] || k)}">Tester</button> <button class="linkbtn red" data-msq="1" title="Doublon ou erreur : retirer ce gymnase de la liste (il ne reviendra pas avec les fiches clubs)">Supprimer</button>`}</td></tr>`; }).join('')}
     </tbody></table></div>
     <datalist id="gy-clubs">${[...new Map([...(A && A.clubs || []).map(c => c.nom), ...Object.values(SALLES_FFVB).map(f => clubFiche(f.cle)), ...Object.values(GYMS).map(g => joliClub(g.club))].filter(Boolean).map(n => [normN(n), n])).values()].sort((a, b) => a.localeCompare(b, 'fr')).map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-    <p class="muted small" style="margin:0">« Club du gymnase » : club qui reçoit dans ce gymnase. Il sert au contrôle automatique des résultats pour retrouver le club recevant d'un tournoi jeunes (en <i>italique</i> : repris de la fiche club FF Volley, pas encore enregistré).</p></div>`;
+    <p class="muted small" style="margin:0">« Club du gymnase » : club qui reçoit dans ce gymnase. Gymnase partagé : mettez les clubs séparés par une virgule (ex. « Six-Fours Beach Volley, Volley Club Méditerranée ») ; pour un tournoi, le contrôle garde celui qui a une équipe dans le tournoi. Il sert au contrôle automatique des résultats pour retrouver le club recevant d'un tournoi jeunes (en <i>italique</i> : repris de la fiche club FF Volley, pas encore enregistré).</p></div>`;
   const valider = async tr => {
     const k = tr.dataset.k, p = Object.fromEntries([...tr.querySelectorAll('[data-f]')].map(i => [i.dataset.f, i.value.trim()]));
     await rpc('chp_admin_gymnase', { pwd: ADMIN_PWD, k, p }); GYMS[k] = p;
