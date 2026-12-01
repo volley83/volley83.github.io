@@ -1391,7 +1391,7 @@ function selectGym(t) {
   const villes = [...new Set(gs.map(g => g.ville || 'Ville non renseignée'))];
   return `<select data-gym>
     <option value="">Lieu à confirmer</option>
-    ${t.lieu && !cur ? `<option value="__ancien" selected>⚠ ${esc(t.lieu)} (pas dans la liste)</option>` : ''}
+    ${t.lieu && !cur ? `<option value="__ancien" selected>⚠ ${esc(t.lieu)} (${GYMS[cleGym(t.lieu)] && GYMS[cleGym(t.lieu)].masque ? 'gymnase supprimé de la liste' : 'pas encore validé dans l\'onglet Gymnases'})</option>` : ''}
     ${villes.map(v => `<optgroup label="${esc(v)}">${gs.filter(g => (g.ville || 'Ville non renseignée') === v).map(g => `<option value="${esc(g.cle)}" ${cur && cur.cle === g.cle ? 'selected' : ''}>${esc(g.nom)}</option>`).join('')}</optgroup>`).join('')}
   </select>`;
 }
