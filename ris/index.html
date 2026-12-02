@@ -140,7 +140,7 @@ function ligneInf(v) {
   const majCal = () => { const nat = d.querySelector('[data-k=nat]').value, cal = estCalendrier(nat), au = cal && autreCalendrier(nat);
     d.querySelector('[data-z=nbq]').hidden = !besoinNbq(nat);
     d.querySelector('[data-z=det]').hidden = cal; d.querySelector('[data-z=cal]').hidden = !cal;
-    d.querySelector('[data-z=aussi]').hidden = !au || !!EDIT; if (au) d.querySelector('[data-z=aussi-nom]').textContent = intitule(au.designation); };
+    d.querySelector('[data-z=aussi]').hidden = !au || !!EDIT; if (au) d.querySelector('[data-z=aussi-nom]').textContent = intitule(au.designation); majDateMax(); };
   if (prec) d.querySelector('[data-k=club]').value = prec.value;
   if (v) {   // modification : formulaire pré-rempli
     const sel = d.querySelector('[data-k=nat]'), ok = x => [...sel.options].some(o => o.value === x);
@@ -158,7 +158,10 @@ function ligneInf(v) {
   d.querySelector('.x').onclick = () => { if (document.querySelectorAll('.inf').length > 1) { d.remove(); numeroter(); } };
   $('infs').appendChild(d); majCal(); numeroter(); return d;
 }
-function numeroter() { const l = document.querySelectorAll('.inf'); l.forEach((d, k) => { d.querySelector('.num').textContent = 'Infraction ' + (k + 1); d.querySelector('.x').hidden = l.length < 2; }); }
+// Date du match dans le futur : permise seulement si toutes les infractions sont des demandes de report / modification au calendrier
+const toutCalendrier = () => { const l = [...document.querySelectorAll('.inf [data-k=nat]')]; return l.length > 0 && l.every(s => estCalendrier(s.value)); };
+function majDateMax() { const f = $('f-date'); if (!f) return; if (toutCalendrier()) f.removeAttribute('max'); else f.max = today(); }
+function numeroter() { majDateMax(); const l = document.querySelectorAll('.inf'); l.forEach((d, k) => { d.querySelector('.num').textContent = 'Infraction ' + (k + 1); d.querySelector('.x').hidden = l.length < 2; }); }
 function render(okMsg) {
   $('who').innerHTML = `${esc(D.nom)}<br><button class="linkbtn" onclick="logout()">Se déconnecter</button>`;
   const etat = g => g.statut === 'integre' ? '<span class="badge b-ok">Pris en compte</span>' : g.statut === 'rejete' ? '<span class="badge b-no">Non retenu</span>' : '<span class="badge b-new">En attente de validation</span>';
@@ -193,6 +196,7 @@ function render(okMsg) {
     const err = m => { $('f-err').textContent = m; $('f-err').hidden = false; };
     const date_match = $('f-date').value, match = $('f-match').value.trim(), rows = [...document.querySelectorAll('.inf')];
     if (!date_match) return err('Indiquez la date du match.');
+    if (date_match > today() && !toutCalendrier()) return err('La date du match ne peut pas être dans le futur, sauf pour une demande de report ou de modification au calendrier.');
     if (!match) return err('Indiquez le n° du match ou du tournoi.');
     const ps = [];
     for (const [k, d] of rows.entries()) {
