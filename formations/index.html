@@ -305,9 +305,9 @@ function vueComite(msg) {
       ${parTheme.map(([t, l]) => `<div><div class="lab" style="margin:6px 0">${t}</div>${l.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Saison</th><th>Formation</th><th>Début</th><th>Inscriptions</th><th>Inscrits</th><th>Prix</th><th></th></tr></thead><tbody>
         ${l.map(f => { const li = insDe(f.id).filter(i => !i.annule), np = li.filter(i => !i.prise_en_charge && !i.paye).length, af = li.filter(i => i.prise_en_charge && !i.facture).length;
           return `<tr><td>${esc(f.saison)}</td><td><b>${esc(f.titre)}</b><div class="small muted">${esc(TYPES[f.type].nom)}${f.visible ? '' : ' · masquée'}</div></td><td>${esc(fmtC(f.date_debut))}</td>
-          <td>${f.ouvert && !(f.date_limite && auj() > f.date_limite) ? `<span class="badge b-ok">ouvertes</span>${f.date_limite ? ` <span class="small muted">→ ${esc(fmtC(f.date_limite))}</span>` : ''}` : (f.en_cours ? '<span class="badge b-no">en cours</span>' : '<span class="badge b-no">closes</span>')}</td>
+          <td>${f.ouvert && !(f.date_limite && auj() > f.date_limite) ? `<span class="badge b-ok">ouvertes</span>${f.date_limite ? ` <span class="small muted">→ ${esc(fmtC(f.date_limite))}</span>` : ''}` : (f.en_cours ? '<span class="badge b-no">closes</span><div class="small muted">formation en cours</div>' : '<span class="badge b-no">closes</span>')}</td>
           <td><b>${li.length}</b>${f.places ? ' / ' + f.places : ''}${np ? ` <span class="badge b-new">${np} à payer</span>` : ''}${af ? ` <span class="badge b-new">${af} à facturer</span>` : ''}</td><td>${euro(f.prix)}</td>
-          <td><button class="btn ${SEL === f.id ? 'primary' : 'ghost'} sm" data-sel="${f.id}">Inscrits</button></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="small muted">Aucune formation.</p>'}</div>`).join('')}
+          <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn ghost sm" data-modif="${f.id}" title="Dates, date limite, inscriptions ouvertes ou closes, tarif, lien HelloAsso…">✎ Modifier</button><button class="btn ${SEL === f.id ? 'primary' : 'ghost'} sm" data-sel="${f.id}">Inscrits</button></div></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="small muted">Aucune formation.</p>'}</div>`).join('')}
       <div id="f-form"></div></section>
     ${sel ? blocInscrits(sel) : ''}
     <section class="card"><h2>Accès responsable</h2><p class="small muted">Pour le responsable des formations d'officiels (arbitres et marqueurs) : il voit, en consultation seulement, la liste des inscrits au fur et à mesure (tout ce que les stagiaires ont rempli), à l'adresse <a href="#responsable">volley83.fr/formations/#responsable</a>. Rien d'autre : pas de modification, pas d'export, pas de paiement ni de facturation.</p>
@@ -320,6 +320,7 @@ function vueComite(msg) {
   app.onclick = async ev => {
     const b = ev.target.closest('[data-sel]'); if (b) { SEL = +b.dataset.sel; FILTRE = 'tous'; vueComite(); $('ins').scrollIntoView({ behavior: 'smooth' }); return; }
     if (ev.target.closest('#f-edit')) { formFormation(sel); return; }
+    const mo = ev.target.closest('[data-modif]'); if (mo) { const f = (ADM.formations || []).find(x => x.id === +mo.dataset.modif); if (f) { formFormation(f); $('f-form').scrollIntoView({ behavior: 'smooth' }); } return; }
     if (ev.target.closest('#x-mail')) { mailInfo(sel); return; }
     if (ev.target.closest('#x-xls')) { exporterExcel(sel, listeFiltree(sel).filter(i => !i.annule)); return; }
     if (ev.target.closest('#x-fac')) { facturer(sel); return; }
