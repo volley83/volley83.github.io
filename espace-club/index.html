@@ -540,13 +540,13 @@ async function chargeStages() {
 }
 
 /* ---------- Bandeau « Tournois du week-end » : inscriptions et dates limites (demande du 03/12/2026) ----------
-   Week-end qui arrive (samedi et dimanche suivants ; le samedi ou le dimanche : le week-end d'après).
+   Week-end qui arrive ; le samedi et le dimanche, le week-end en cours. On passe au week-end suivant le lundi matin.
    Tournois OPEN / M15 · M18 4x4 (chp_public) et plateaux Pitchoun' (table pitchoun_plateaux, lecture publique). */
 async function chargeWeekend() {
   const box = $('we-bandeau'); if (!box) return;
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const t = new Date(); t.setHours(12, 0, 0, 0);
-  const sam = new Date(t); sam.setDate(t.getDate() + (((6 - t.getDay() + 7) % 7) || 7));
+  const sam = new Date(t); sam.setDate(t.getDate() + (t.getDay() === 0 ? -1 : 6 - t.getDay()));   // le dimanche : le week-end en cours ; on passe au suivant le lundi
   const dim = new Date(sam); dim.setDate(sam.getDate() + 1);
   const d1 = iso(sam), d2 = iso(dim);
   const jour = s => new Date(s + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
