@@ -332,3 +332,6 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 
 ## Formations : mise en ligne (03/12/2026)
 - `formations/en-ligne.js` : `FRM_EN_LIGNE = true` (page publique, encart « Inscriptions ouvertes » et carte formations de l'espace club visibles par tous). `noindex` retiré, tuile de l'accueil reliée, libellé « (pas encore en ligne) » retiré de l'Espace Comité.
+
+## Espace club : bandeau « Tournois de ce week-end » (03/12/2026)
+- En haut de l'espace club (`chargeWeekend`), bien visible (bordure jaune) : tournois OPEN / M15 · M18 4x4 (`chp_public`) et plateaux Pitchoun' (`pitchoun_plateaux`) du week-end qui arrive (samedi + dimanche suivants ; le samedi ou le dimanche : le week-end d'après). Pour chacun : date, heure, lieu, nb d'équipes inscrites, « ⏰ Date limite : … » + bouton S'inscrire si les inscriptions sont ouvertes, sinon « Inscriptions closes ». Masqué s'il n'y a rien ce week-end.
