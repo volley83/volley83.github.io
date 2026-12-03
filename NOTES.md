@@ -163,7 +163,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - **À venir** : automatique. Stages (`stg_public_stages`) et tournois OPEN / M15-M18 4x4 (`chp_public`, regroupés par date et par famille, hors annulés), plus le petit tableau manuel `AGENDA` en haut du script pour ce qui n'existe nulle part ailleurs (dates du TIP). 6 lignes au plus ; ce qui tombe entièrement sur le week-end en cours n'y est pas répété (déjà dans « Ce week-end ») ; le premier rendez-vous à venir, week-end compris, alimente « Prochain rendez-vous ». Plateaux Pitchoun' Volley lus directement dans la table `pitchoun_plateaux` (lecture publique), dans « À venir » comme dans « Ce week-end ». **Formations** : à relier de la même façon quand la rubrique existera (demande de Clément du 13/11).
 - **Ce week-end** (`chargeWeekend`) : samedi et dimanche de la semaine en cours. Matchs FFVB lus dans `championnats/data/ffvb.json`, résumés par catégorie et par jour (nombre de matchs, première heure, « résultats en ligne » quand tout est joué), sans les matchs contre un exempt (équipe « xxxxx », sans horaire, datés du samedi) ; tournois OPEN et M15/M18 4x4 lus par `chp_public` (hors annulés). Stages du Comité lus par `stg_public_stages` : affichés en tête de chaque jour du week-end qu'ils couvrent (un stage en semaine n'y figure pas). Sans rien ce week-end : « Pas de match… Prochain rendez-vous : <date> ». Si rien n'est lisible, le texte par défaut reste.
 - Robot Facebook : une clé refusée fait échouer l'exécution (croix rouge + mail GitHub), les anciennes actualités restent affichées.
-- Cartes Formations, Bénévoles : « Bientôt disponible » (pages à construire). Documents et Clubs sont reliés depuis la bascule. Pas de lien public vers `facturation/` ni `frais/`.
+- Carte Formations → /formations/ (en ligne depuis le 03/12/2026) ; carte Bénévoles → /frais/. Documents et Clubs sont reliés depuis la bascule. Pas de lien public vers `facturation/` ni `frais/`.
 - Pied de page : adresse, 06 13 30 34 25, contact@volley83.fr, itinéraire Google Maps (fiche du Comité), Facebook ×2, Instagram `comite_var_volley`.
 
 ## Signalement d'infractions — `ris/index.html` (mise à jour 13/11)
@@ -328,3 +328,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - Une session organisateur ne passe que par `ecl_get` (via `ecl_club_tout`) : `orga: true`, pas de `compte` ni de `fiche` ; la page n'affiche que « Tournois que vous organisez » et « Plateaux Pitchoun' ». Toutes les autres fonctions passent par `ecl_club`, qui refuse les sessions organisateur (factures, demandes de modification, stages, mots de passe).
 - Le changement du mot de passe principal ne ferme pas les sessions organisateur ; un nouveau mot de passe créé par le Comité ferme tout. Badge « Accès organisateur depuis le … » dans l'onglet Comité › Accès des clubs.
 - SQL : relancer `sql/espace-club/supabase-espace-club.sql` (relançable).
+
+
+## Formations : mise en ligne (03/12/2026)
+- `formations/en-ligne.js` : `FRM_EN_LIGNE = true` (page publique, encart « Inscriptions ouvertes » et carte formations de l'espace club visibles par tous). `noindex` retiré, tuile de l'accueil reliée, libellé « (pas encore en ligne) » retiré de l'Espace Comité.
