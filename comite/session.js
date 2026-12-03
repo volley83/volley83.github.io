@@ -53,6 +53,8 @@
     a.setAttribute('style', 'position:fixed;left:12px;bottom:12px;z-index:9999;background:#0B2149;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;' +
       'padding:9px 13px;border-radius:999px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25);border:2px solid #F6C21B;opacity:.92');
     document.body.appendChild(a);
+    // Laisse de la place sous le bas de page pour que le bouton ne cache aucun lien (ex. « Accès responsable »)
+    document.body.style.paddingBottom = 'max(' + (getComputedStyle(document.body).paddingBottom || '0px') + ', 64px)';
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bouton); else setTimeout(bouton, 0);
 
