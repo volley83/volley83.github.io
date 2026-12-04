@@ -551,29 +551,33 @@ async function chargeWeekend() {
   const d1 = iso(sam), d2 = iso(dim);
   const jour = s => new Date(s + 'T12:00:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
   const hh = h => h ? ' à ' + String(h).slice(0, 5).replace(':', ' h ').replace(' h 00', ' h') : '';
-  let L = [];
+  let L = [], M = { tournois: {}, plateaux: {} };
+  try { M = await rpc('ecl_weekend', { p_jeton: JETON.get(), p_du: d1, p_au: d2 }) || M; } catch (e) { M = null; }   // inscriptions du club
   try {
     const P = await rpc('chp_public');
     const comp = c => (P.competitions || []).find(x => x.code === c) || {};
     (P.tournois || []).filter(x => x.date >= d1 && x.date <= d2 && x.statut !== 'annule').forEach(x => {
       const c = comp(x.competition);
       L.push({ date: x.date, heure: x.heure, nom: (c.nom || x.competition) + ' – tournoi n° ' + x.numero, lieu: [x.lieu, x.ville].filter(Boolean).join(', '),
-        lim: x.date_limite, hlim: x.heure_limite, ouvert: !!x.ouvert, nb: x.nb_inscrits, lien: '/championnats/#inscription/' + x.id });
+        lim: x.date_limite, hlim: x.heure_limite, ouvert: !!x.ouvert, nb: x.nb_inscrits, lien: '/championnats/#inscription/' + x.id,
+        moi: M ? (M.tournois || {})[x.id] || 0 : null, unite: ['équipe', 'équipes'] });
     });
   } catch (e) {}
   try {
     const r = await fetch(SUPABASE_URL + '/rest/v1/pitchoun_plateaux?select=id,date,heure,lieu,ville,date_limite,statut&date=gte.' + d1 + '&date=lte.' + d2, { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } });
     if (r.ok) (await r.json()).filter(p => (p.statut || 'ouvert') !== 'annule').forEach(p => L.push({ date: p.date, heure: p.heure, nom: "Plateau Pitchoun' Volley", lieu: [p.lieu, p.ville].filter(Boolean).join(', '),
-      lim: p.date_limite, hlim: '', ouvert: (p.statut || 'ouvert') === 'ouvert' && !!p.date_limite && p.date_limite >= auj(), lien: '/pitchounvolley/#inscription/' + p.id }));
+      lim: p.date_limite, hlim: '', ouvert: (p.statut || 'ouvert') === 'ouvert' && !!p.date_limite && p.date_limite >= auj(), lien: '/pitchounvolley/#inscription/' + p.id,
+      moi: M ? (M.plateaux || {})[p.id] || 0 : null, unite: ['enfant', 'enfants'] }));
   } catch (e) {}
   if (!L.length) { box.innerHTML = ''; return; }
   L.sort((a, b) => (a.date + (a.heure || '')).localeCompare(b.date + (b.heure || '')));
   box.innerHTML = `<section class="card" style="border:2px solid var(--accent);background:#FFF9E3">
     <div class="ttl"><span class="ic" aria-hidden="true">📣</span><div><h2>Tournois de ce week-end : pensez aux inscriptions</h2><div class="small muted">${esc(jour(d1))} et ${esc(jour(d2))}</div></div></div>
     <div class="stack" style="gap:10px">${L.map(x => `<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px">
-      <div><b>${esc(x.nom)}</b><div class="small muted">${esc(jour(x.date))}${esc(hh(x.heure))}${x.lieu ? ' · ' + esc(x.lieu) : ''}${x.nb ? ' · ' + x.nb + ' équipe' + (x.nb > 1 ? 's' : '') + ' inscrite' + (x.nb > 1 ? 's' : '') : ''}</div></div>
+      <div><b>${esc(x.nom)}</b><div class="small muted">${esc(jour(x.date))}${esc(hh(x.heure))}${x.lieu ? ' · ' + esc(x.lieu) : ''}${x.nb ? ' · ' + x.nb + ' équipe' + (x.nb > 1 ? 's' : '') + ' inscrite' + (x.nb > 1 ? 's' : '') + ' au total' : ''}</div>
+        ${x.moi === null ? '' : `<div style="margin-top:6px;font-weight:700;color:${x.moi ? 'var(--ok)' : 'var(--bad)'}">${x.moi ? '✓ Votre club : ' + x.moi + ' ' + x.unite[x.moi > 1 ? 1 : 0] + ' inscrit' + (x.unite[0] === 'équipe' ? 'e' : '') + (x.moi > 1 ? 's' : '') : '✗ Votre club : aucun' + (x.unite[0] === 'équipe' ? 'e équipe inscrite' : ' enfant inscrit')}</div>`}</div>
       <div class="row" style="gap:10px;align-items:center">${x.ouvert
-        ? `<span class="badge b-new" style="font-size:13.5px">⏰ Date limite : ${esc(jour(x.lim))}${esc(hh(x.hlim))}</span><a class="btn primary sm" href="${x.lien}">S'inscrire</a>`
+        ? `<span class="badge b-new" style="font-size:13.5px">⏰ Date limite : ${esc(jour(x.lim))}${esc(hh(x.hlim))}</span><a class="btn primary sm" href="${x.lien}">${x.moi ? 'Inscrire d\'autres ' + x.unite[1] : 'S\'inscrire'}</a>`
         : `<span class="badge b-no">Inscriptions closes</span>`}</div></div>`).join('')}</div>
   </section>`;
 }
