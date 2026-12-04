@@ -556,7 +556,7 @@ async function loadPublic() {
               if (!grp.length) return '';
               const n = st => grp.filter(c => (c.reponse || 'attente') === st).length;
               return `<div class="conv-grp"><div class="conv-h">${lbl} · ${grp.length} <small>(${n('present')} présence${n('present') > 1 ? 's' : ''} confirmée${n('present') > 1 ? 's' : ''}, ${n('absent')} absent${n('absent') > 1 ? 's' : ''}, ${n('attente')} en attente)</small></div>
-                <div class="convoques">${grp.map(c => `<div class="cv-${c.reponse || 'attente'}"><i class="dot ${c.reponse || 'attente'}"></i>${esc(c.prenom)} ${esc(c.nom)}${c.club ? ` <small>· ${esc(c.club)}</small>` : ''}</div>`).join('')}</div>
+                <div class="convoques">${grp.map(c => `<div class="cv-${c.reponse || 'attente'}"><i class="dot ${c.reponse || 'attente'}"></i>${esc(c.prenom)} ${esc(c.nom)}${c.club ? ` <small>· ${esc(c.club)}</small>` : ''}${typeof NR !== 'undefined' && NR.has(c.id) ? ' <small>· pas de réponse</small>' : ''}</div>`).join('')}</div>
                 ${att.filter(c => (c.sexe || '?') === g).length ? `<div class="conv-h wait">Liste d'attente · ${att.filter(c => (c.sexe || '?') === g).length} <small>(convocation au fur et à mesure des places libérées)</small></div>
                 <ol class="convoques wait">${att.filter(c => (c.sexe || '?') === g).map(c => `<li>${esc(c.prenom)} ${esc(c.nom)}${c.club ? ` <small>· ${esc(c.club)}</small>` : ''}</li>`).join('')}</ol>` : ''}</div>`;
             }).join('') : '<div class="muted">La liste sera publiée avec l\'envoi des convocations.</div>'}</details>` : '<span></span>'}
@@ -989,8 +989,11 @@ $('admin-form').addEventListener('submit', async ev => {
 });
 function adminLogout() { ADMIN_PWD = ''; try { sessionStorage.removeItem('stg_admin'); } catch(e) {} location.hash = 'stages'; route(); }
 
+// Convocations marquées « Pas de réponse (hors délai) » : ne viennent pas, mais ne sont pas des absences excusées
+let NR = new Set();
 async function loadAdmin() {
   ADMIN = await rpc('stg_admin_get', { pwd: ADMIN_PWD });
+  try { NR = new Set(await rpc('stg_admin_non_reponses', { pwd: ADMIN_PWD }) || []); } catch (e) { NR = new Set(); }
   ADMIN.stages.sort((a, b) => String(a.date_debut).localeCompare(String(b.date_debut)));   // ordre chronologique
   if (CUR !== 'new' && !ADMIN.stages.find(s => s.id === CUR)) {
     const next = ADMIN.stages.find(s => (s.date_fin || s.date_debut) >= today());           // le prochain stage à venir
@@ -1094,8 +1097,8 @@ function rowAdmin(c, s) {
       ${c.tel_parent ? `<div class="small">📞 <a href="tel:${esc(c.tel_parent.replace(/\s/g, ''))}">${esc(c.tel_parent)}</a></div>` : ''}
       ${c.commentaire ? `<div class="small muted">« ${esc(c.commentaire)} »</div>` : ''}</td>
     <td><span class="code">${esc(c.code)}</span></td>
-    <td><select aria-label="Réponse" class="rep rep-${c.reponse}" onchange="upd(${c.id},{reponse:this.value})">
-      ${[['attente','Sans réponse'],['present','Présent'],['absent','Absent']].map(([v, l]) => `<option value="${v}" ${c.reponse === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <td><select aria-label="Réponse" class="rep rep-${NR.has(c.id) ? 'attente' : c.reponse}" onchange="repChange(${c.id}, this.value)">
+      ${[['attente','Sans réponse'],['present','Présent'],['absent','Absent'],['nr','Pas de réponse (hors délai)']].map(([v, l]) => `<option value="${v}" ${(NR.has(c.id) ? 'nr' : c.reponse) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
       ${c.reponse_le ? `<div class="small muted">le ${fmtShort(String(c.reponse_le).slice(0,10))}</div>` : ''}
       ${(c.rappels || []).length ? `<div class="small" style="color:var(--bad);font-weight:600">${c.rappels.length > 1 ? c.rappels.length + ' rappels' : 'Rappel'} : ${c.rappels.map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</div>` : ''}</td>
     <td class="${docs.length && docs.every(d => (c.docs_recus || []).includes(d)) ? 'cell-ok' : (c.docs_recus || []).some(d => docs.includes(d)) ? 'cell-part' : ''}">${docs.map((d, i) => `<label class="chk"><input type="checkbox" ${(c.docs_recus || []).includes(d) ? 'checked' : ''} onchange="toggleDoc(${c.id},${i},this.checked)">${esc(d)}</label>`).join('') || '<span class="muted small">—</span>'}</td>
@@ -1118,6 +1121,17 @@ function infosInsc(c, s) {
   return `<div class="small">${jours ? `<b>${esc(jours)}</b> · ` : ''}${euros(duConv(c, s))}${c.niveau ? ' · ' + esc(c.niveau.split(' :')[0]) : ''}</div>
     <div class="small muted">${c.naissance ? 'Né(e) le ' + fmtShort(c.naissance) : ''}${c.licence ? ' · Licence ' + esc(c.licence) : ''}${c.source === 'inscription' && c.inscrit_le ? ' · inscrit(e) le ' + fmtShort(String(c.inscrit_le).slice(0, 10)) : ''}</div>
     ${c.fiche_origine ? `<div class="small" style="color:var(--ok)">Fiche déjà fournie : ${esc(c.fiche_origine)}</div>` : ''}`;
+}
+async function repChange(cid, v) {
+  try {
+    if (v === 'nr') {
+      await rpc('stg_admin_non_reponse', { pwd: ADMIN_PWD, cid, p_val: true });
+      NR.add(cid); const c = ADMIN.convocations.find(x => x.id === cid); if (c) c.reponse = 'absent';
+      return renderAdmin();
+    }
+    if (NR.has(cid)) { await rpc('stg_admin_non_reponse', { pwd: ADMIN_PWD, cid, p_val: false }); NR.delete(cid); }
+  } catch (e) { alert('Enregistrement impossible : ' + e.message + (/stg_admin_non_reponse/.test(e.message) ? ' (script supabase-non-reponse.sql à lancer)' : '')); return loadAdmin(); }
+  upd(cid, { reponse: v });
 }
 async function upd(cid, patch) {
   try {
@@ -1452,14 +1466,14 @@ async function docListe(sid, fmt, mode) {
         g.fillStyle = LINE; g.fillRect(x, y + (r + 1) * rh - 1, CW, 1);
         if (!c) return;
         const cy = y + r * rh + rh / 2;
-        const abs = PRES && c.reponse === 'absent', nr = PRES && c.reponse === 'attente';
+        const pnr = PRES && NR.has(c.id), abs = PRES && c.reponse === 'absent' && !pnr, nr = PRES && (c.reponse === 'attente' || pnr);
         if (abs) { g.fillStyle = '#FDECEC'; g.fillRect(x, y + r * rh, CW, rh - 1); }
         const cN = abs ? '#B42318' : nr ? '#8A94A6' : NAVY, cP = abs ? '#B42318' : nr ? '#8A94A6' : '#1B2433', cC = abs ? '#B42318' : MUTED;
         let nx = x + 14;
         if (ranked) { txt(String(i + 1), nx + 12, cy, `800 ${fs * 0.85}px ${BODY}`, WAIT, 'center'); nx += 34; }
         txt(String(c.nom).toUpperCase(), nx, cy, `600 ${fs}px ${BODY}`, cN, 'left', cols[1] - (nx - x) - 8);
         txt(c.prenom, x + cols[1] + 14, cy, `${nr ? 'italic ' : ''}400 ${fs}px ${BODY}`, cP, 'left', cols[2] - cols[1] - 20);
-        txt(abs ? 'ABSENT' + e.toUpperCase() : c.club || '', x + (cols[2] + cols[3]) / 2, cy, `${abs ? 800 : 600} ${fs * (abs ? 0.72 : 0.9)}px ${BODY}`, cC, 'center', cols[3] - cols[2] - 10);
+        txt(abs ? 'ABSENT' + e.toUpperCase() : pnr ? 'PAS DE RÉPONSE' : c.club || '', x + (cols[2] + cols[3]) / 2, cy, `${abs ? 800 : 600} ${fs * (abs ? 0.72 : 0.9)}px ${BODY}`, cC, 'center', cols[3] - cols[2] - 10);
         if (abs) { g.font = `600 ${fs}px ${BODY}`; const w = Math.min(g.measureText(String(c.nom).toUpperCase()).width, cols[1] - (nx - x) - 8); g.fillStyle = '#B42318'; g.fillRect(nx, cy, w, 2); }
       });
     }
@@ -1476,7 +1490,7 @@ async function docListe(sid, fmt, mode) {
   // Notes
   y += 44;
   if (PRES) {
-    const nA = conv.filter(c => c.reponse === 'absent').length, nR = conv.filter(c => c.reponse === 'attente').length, nP = conv.length - nA - nR;
+    const nA = conv.filter(c => c.reponse === 'absent' && !NR.has(c.id)).length, nR = conv.filter(c => c.reponse === 'attente' || NR.has(c.id)).length, nP = conv.length - nA - nR;
     txt(`${nP} présent${e}${nP > 1 ? 's' : ''}  ·  ${nA} absent${e}${nA > 1 ? 's' : ''} (en rouge, convocation déclinée)${nR ? `  ·  ${nR} sans réponse (en gris)` : ''}`, W / 2, y, `700 22px ${BODY}`, NAVY, 'center', W - 140);
     y += 46;
   }

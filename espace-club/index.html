@@ -516,7 +516,7 @@ async function chargeStages() {
   const typeNom = s => s.type === 'beach' ? 'Beach-volley' : s.type === 'ete' ? 'Stage d\'été' : 'Centre Départemental';
   const etat = (s, x) => x.statut === 'attente' ? ['b-no', 'Liste d\'attente' + (x.rang ? ' n° ' + x.rang : '')]
     : s.inscription ? ['b-ok', 'Inscrit(e)']
-    : x.reponse === 'present' ? ['b-ok', 'Présent(e)'] : x.reponse === 'absent' ? ['b-bad', 'Absent(e)'] : ['b-new', 'Sans réponse'];
+    : x.reponse === 'present' ? ['b-ok', 'Présent(e)'] : x.non_reponse ? ['b-no', 'Pas de réponse'] : x.reponse === 'absent' ? ['b-bad', 'Absent(e)'] : ['b-new', 'Sans réponse'];
   const bloc = s => {
     const es = s.enfants || [], sr = !s.inscription && !s.termine ? es.filter(x => x.statut !== 'attente' && x.reponse === 'attente').length : 0;
     return `<div class="dm">

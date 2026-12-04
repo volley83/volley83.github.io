@@ -44,6 +44,7 @@ language sql stable security definer set search_path = public as $$
 $$;
 
 -- ---------- Club ----------
+alter table stg_convocations add column if not exists non_reponse boolean not null default false;   -- pas de réponse dans les délais (≠ absent excusé)
 create or replace function ecl_stages(p_jeton text) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare c text := ecl_club(p_jeton);
@@ -54,7 +55,7 @@ begin
       'date_debut', s.date_debut, 'date_fin', s.date_fin, 'lieu', s.lieu, 'date_limite', s.date_limite,
       'termine', coalesce(s.date_fin, s.date_debut) < current_date,
       'points_url', case when coalesce(s.date_fin, s.date_debut) < current_date then s.points_url end,
-      'enfants', (select jsonb_agg(jsonb_build_object('nom', e.nom, 'prenom', e.prenom, 'sexe', e.sexe, 'statut', v.statut, 'reponse', v.reponse,
+      'enfants', (select jsonb_agg(jsonb_build_object('nom', e.nom, 'prenom', e.prenom, 'sexe', e.sexe, 'statut', v.statut, 'reponse', v.reponse, 'non_reponse', coalesce(v.non_reponse, false),
                                                       'rang', v.rang_attente, 'jours', v.jours)
                                    order by v.statut, v.rang_attente, e.nom, e.prenom)
                     from stg_convocations v join stg_enfants e on e.id = v.enfant_id
