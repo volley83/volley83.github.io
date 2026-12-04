@@ -1021,7 +1021,7 @@ function insLines() {
 function insTotal() { const n = INS.lignes.reduce((s, l) => s + (+l.nb || 0), 0); if ($('ins-total')) $('ins-total').textContent = `Total : ${n} équipe${n > 1 ? 's' : ''}`; }
 async function submitInscription(ev) {
   ev.preventDefault();
-  const err = m => { $('ins-err').textContent = m; $('ins-err').hidden = false; $('ins-err').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+  const err = m => { $('ins-err').className = 'msg err'; $('ins-err').textContent = m; $('ins-err').hidden = false; $('ins-err').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
   $('ins-err').hidden = true;
   const t = D.tournois.find(x => String(x.id) === String(INS.tid));
   if (!t) return err('Choisissez le tournoi.');
@@ -1037,7 +1037,24 @@ async function submitInscription(ev) {
     lignes = INS.lignes.map(l => ({ niveau: l.niveau, sexe: l.sexe, nb: +l.nb }));
   } else lignes = [{ nb: INS.nb }];
   store.set('chp_contact', { club, ...contact });
-  const btn = $('ins-ok'); btn.disabled = true; btn.textContent = 'Envoi…';
+  const btn = $('ins-ok');
+  // Le club a déjà des équipes inscrites à ce tournoi (peut-être par quelqu'un d'autre) : on demande confirmation
+  const cle = t.id + '|' + club.toLowerCase();
+  if (INS.confirme !== cle) {
+    let dj = null; try { dj = await rpc('chp_deja_inscrit', { p_tournoi: t.id, p_club: club }); } catch (e) {}
+    if (dj && dj.nb > 0) {
+      INS.confirme = cle;
+      const nAj = lignes.reduce((s, l) => s + (+l.nb || 0), 0);
+      $('ins-err').className = 'msg warn';
+      $('ins-err').innerHTML = `<b>⚠ ${esc(clubNom(club))} a déjà ${dj.nb} équipe${dj.nb > 1 ? 's' : ''} inscrite${dj.nb > 1 ? 's' : ''} à ce tournoi :</b>
+        <ul style="margin:6px 0 6px 18px">${(dj.lignes || []).map(l => `<li>${l.nb} équipe${l.nb > 1 ? 's' : ''}${l.niveau ? ' ' + esc(l.niveau) : ''}${l.sexe ? ' ' + esc(String(l.sexe).toLowerCase()) : ''}${l.par ? ' · inscrite' + (l.nb > 1 ? 's' : '') + ' par ' + esc(l.par) : ''}${l.le ? ' le ' + esc(new Date(l.le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })) : ''}</li>`).join('')}</ul>
+        Vérifiez avec votre club qu'il ne s'agit pas d'un doublon. Pour ajouter quand même ${nAj > 1 ? 'ces ' + nAj + ' équipes supplémentaires' : 'cette équipe supplémentaire'}, cliquez à nouveau sur le bouton.`;
+      $('ins-err').hidden = false; $('ins-err').scrollIntoView({ block: 'center', behavior: 'smooth' });
+      btn.textContent = `Confirmer l'ajout de ${nAj} équipe${nAj > 1 ? 's' : ''} supplémentaire${nAj > 1 ? 's' : ''}`;
+      return;
+    }
+  }
+  btn.disabled = true; btn.textContent = 'Envoi…';
   try {
     const n = await rpc('chp_inscrire', { p_tournoi: t.id, p_club: club, p_contact: contact, p_lignes: lignes, p_commentaire: $('ins-com').value, p_piege: $('ins-site').value });
     loadPublic().catch(() => {});

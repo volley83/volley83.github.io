@@ -338,3 +338,6 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 
 ## Stages : « Pas de réponse (hors délai) » (04/12/2026)
 - 4e choix dans la colonne Réponse de l'admin des stages : l'enfant n'a pas répondu à la date limite. Il ne vient pas (`reponse = 'absent'`) mais `stg_convocations.non_reponse = true` : affiché « Pas de réponse » (gris) dans l'espace club du Comité et sur l'image des présences, compté avec les « sans réponse ». Toute autre réponse efface la mention (trigger `stg_non_reponse_raz`). Fonctions `stg_admin_non_reponse(pwd, cid, val)`, `stg_admin_non_reponses(pwd)`. Script `sql/stages/supabase-non-reponse.sql` (redéfinit aussi `ecl_stages`).
+
+## Inscriptions OPEN / 4x4 : alerte doublon (04/12/2026)
+- À la validation d'une inscription, `chp_deja_inscrit(tournoi, club)` : si le club a déjà des équipes inscrites à ce tournoi, encadré orange (nombre, détail niveau / filles-garçons, prénom de la personne qui a inscrit, date) et le bouton devient « Confirmer l'ajout de N équipe(s) supplémentaire(s) » ; 2e clic = inscription. Script `sql/championnats/supabase-championnats-doublons.sql` (aussi dans supabase-championnats.sql).
