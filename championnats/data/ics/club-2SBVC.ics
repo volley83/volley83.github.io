@@ -279,10 +279,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T170000
 DTEND;TZID=Europe/Paris:20261205T190000
 SUMMARY:SENIORS F · Sud Sainte-Baume Volley Club – Volley Pradétan Ga
- rdéen
+ rdéen (0-0)
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DFB
+DESCRIPTION:Résultat : 0-0 ()\nPoule DFB – classement et résultats : 
+ https://volley83.fr/championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB017@volley83.github.io

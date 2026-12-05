@@ -213,20 +213,22 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Volley Pradétan Gardée
- n 2
+ n 2 (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFA
+DESCRIPTION:Résultat : 2-0 (25:15\, 25:9)\nPoule BFA – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA011@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
-SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Volley-Ball Ollioulais
+SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Volley-Ball Ollioulais (
+ 1-2)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFA
+DESCRIPTION:Résultat : 1-2 (25:17\, 20:25\, 10:15)\nPoule BFA – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA012@volley83.github.io
@@ -234,10 +236,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe – Volley Prad
- étan Gardéen 1
+ étan Gardéen 1 (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFA
+DESCRIPTION:Résultat : 2-0 (25:15\, 25:11)\nPoule BFA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA001@volley83.github.io
@@ -432,10 +434,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M18 F · Volley Pradétan Gardéen – Sainte-Maxime Cogolin Voll
- ey
+ ey (0-2)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule CFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFB
+DESCRIPTION:Résultat : 0-2 (15:25\, 16:25)\nPoule CFB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFB
 END:VEVENT
 BEGIN:VEVENT
 UID:CFB012@volley83.github.io
@@ -443,10 +445,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M18 F · Draguignan Union Club Var VB – Volley Pradétan Gardé
- en
+ en (2-0)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule CFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFB
+DESCRIPTION:Résultat : 2-0 (25:13\, 25:12)\nPoule CFB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA002@volley83.github.io
@@ -520,9 +522,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 M · Volley Pradétan Gardéen – Volley Club Méditerranée
+  (0-2)
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMA
+DESCRIPTION:Résultat : 0-2 (10:25\, 17:25)\nPoule CMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA020@volley83.github.io
@@ -530,10 +533,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 M · Volley Club Hyères / Pierrefeu La Londe – Volley Prad
- étan Gardéen
+ étan Gardéen (2-0)
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMA
+DESCRIPTION:Résultat : 2-0 (25:18\, 25:20)\nPoule CMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA002@volley83.github.io
@@ -1099,10 +1102,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T170000
 DTEND;TZID=Europe/Paris:20261205T190000
 SUMMARY:SENIORS F · Sud Sainte-Baume Volley Club – Volley Pradétan Ga
- rdéen
+ rdéen (0-0)
 LOCATION:Gymnase du College le Vigneret
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DFB
+DESCRIPTION:Résultat : 0-0 ()\nPoule DFB – classement et résultats : 
+ https://volley83.fr/championnats/#championnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB018@volley83.github.io

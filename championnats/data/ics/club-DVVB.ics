@@ -411,20 +411,21 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Draguignan Union Club
-  Var VB 2
+  Var VB 2 (2-0)
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BFC – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFC
+DESCRIPTION:Résultat : 2-0 (25:11\, 26:24)\nPoule BFC – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BFC009@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
-SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Vidauban Volley-Ball
+SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Vidauban Volley-Ball 
+ (0-2)
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BFC – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFC
+DESCRIPTION:Résultat : 0-2 (18:25\, 23:25)\nPoule BFC – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFC
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB001@volley83.github.io
@@ -686,10 +687,11 @@ UID:CFB009@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
-SUMMARY:M18 F · Fréjus Var Volley – Draguignan Union Club Var VB
+SUMMARY:M18 F · Fréjus Var Volley – Draguignan Union Club Var VB (1-2)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule CFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFB
+DESCRIPTION:Résultat : 1-2 (25:16\, 14:25\, 11:15)\nPoule CFB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CFB
 END:VEVENT
 BEGIN:VEVENT
 UID:CFB012@volley83.github.io
@@ -697,10 +699,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M18 F · Draguignan Union Club Var VB – Volley Pradétan Gardé
- en
+ en (2-0)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule CFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFB
+DESCRIPTION:Résultat : 2-0 (25:13\, 25:12)\nPoule CFB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB002@volley83.github.io

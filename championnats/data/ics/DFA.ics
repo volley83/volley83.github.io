@@ -192,10 +192,11 @@ UID:DFA015@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T180000
 DTEND;TZID=Europe/Paris:20261205T200000
-SUMMARY:SENIORS F · Le Luc Volley-Ball – Volley-Ball Ollioulais
+SUMMARY:SENIORS F · Le Luc Volley-Ball – Volley-Ball Ollioulais (0-3)
 LOCATION:Pierre Gaudin
-DESCRIPTION:Poule DFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DFA
+DESCRIPTION:Résultat : 0-3 (14:25\, 13:25\, 13:25)\nPoule DFA – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA016@volley83.github.io

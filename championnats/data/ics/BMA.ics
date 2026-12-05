@@ -107,10 +107,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Vidauban 
- Volley-Ball
+ Volley-Ball (0-2)
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BMA
+DESCRIPTION:Résultat : 0-2 (18:25\, 19:25)\nPoule BMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA009@volley83.github.io
@@ -118,9 +118,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 M · Vidauban Volley-Ball – Volley Club Hyères / Pierrefeu
-  La Londe 1
+  La Londe 1 (1-2)
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BMA
+DESCRIPTION:Résultat : 1-2 (15:25\, 26:24\, 5:15)\nPoule BMA – classem
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/BMA
 END:VEVENT
 END:VCALENDAR

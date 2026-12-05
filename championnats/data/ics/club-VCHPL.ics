@@ -270,10 +270,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 F · Volley-Ball Ollioulais – Volley Club Hyères / Pierref
- eu La Londe
+ eu La Londe (0-2)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFA
+DESCRIPTION:Résultat : 0-2 (9:25\, 10:25)\nPoule BFA – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA012@volley83.github.io
@@ -281,10 +281,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe – Volley Prad
- étan Gardéen 1
+ étan Gardéen 1 (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFA
+DESCRIPTION:Résultat : 2-0 (25:15\, 25:11)\nPoule BFA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA001@volley83.github.io
@@ -369,10 +369,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Vidauban 
- Volley-Ball
+ Volley-Ball (0-2)
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BMA
+DESCRIPTION:Résultat : 0-2 (18:25\, 19:25)\nPoule BMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA009@volley83.github.io
@@ -380,10 +380,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 M · Vidauban Volley-Ball – Volley Club Hyères / Pierrefeu
-  La Londe 1
+  La Londe 1 (1-2)
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BMA
+DESCRIPTION:Résultat : 1-2 (15:25\, 26:24\, 5:15)\nPoule BMA – classem
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA003@volley83.github.io
@@ -457,10 +458,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Volley Club Méditerranée 1 – Volley Club Hyères / P
- ierrefeu La Londe
+ ierrefeu La Londe (2-0)
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFA
+DESCRIPTION:Résultat : 2-0 (25:23\, 25:20)\nPoule CFA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA019@volley83.github.io
@@ -468,10 +469,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Volley Club Méditerranée 2 – Volley Club Hyères / P
- ierrefeu La Londe
+ ierrefeu La Londe (1-2)
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFA
+DESCRIPTION:Résultat : 1-2 (25:18\, 16:25\, 6:15)\nPoule CFA – classem
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA001@volley83.github.io
@@ -545,10 +547,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 M · Volley Club Hyères / Pierrefeu La Londe – Union Athl
- étique Valettoise
+ étique Valettoise (2-1)
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMA
+DESCRIPTION:Résultat : 2-1 (25:21\, 23:25\, 15:13)\nPoule CMA – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA020@volley83.github.io
@@ -556,10 +559,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 M · Volley Club Hyères / Pierrefeu La Londe – Volley Prad
- étan Gardéen
+ étan Gardéen (2-0)
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMA
+DESCRIPTION:Résultat : 2-0 (25:18\, 25:20)\nPoule CMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:M4B001@volley83.github.io

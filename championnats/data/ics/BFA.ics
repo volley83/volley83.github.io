@@ -115,10 +115,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 F · Volley-Ball Ollioulais – Volley Club Hyères / Pierref
- eu La Londe
+ eu La Londe (0-2)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFA
+DESCRIPTION:Résultat : 0-2 (9:25\, 10:25)\nPoule BFA – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA010@volley83.github.io
@@ -126,20 +126,22 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Volley Pradétan Gardée
- n 2
+ n 2 (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFA
+DESCRIPTION:Résultat : 2-0 (25:15\, 25:9)\nPoule BFA – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA011@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
-SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Volley-Ball Ollioulais
+SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Volley-Ball Ollioulais (
+ 1-2)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFA
+DESCRIPTION:Résultat : 1-2 (25:17\, 20:25\, 10:15)\nPoule BFA – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/BFA
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA012@volley83.github.io
@@ -147,9 +149,9 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T130000
 DTEND;TZID=Europe/Paris:20261205T150000
 SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe – Volley Prad
- étan Gardéen 1
+ étan Gardéen 1 (2-0)
 LOCATION:Gymnase Costebelle (Hyeres)
-DESCRIPTION:Poule BFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFA
+DESCRIPTION:Résultat : 2-0 (25:15\, 25:11)\nPoule BFA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFA
 END:VEVENT
 END:VCALENDAR

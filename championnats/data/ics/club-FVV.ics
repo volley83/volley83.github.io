@@ -300,10 +300,10 @@ UID:BMB007@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T123000
 DTEND;TZID=Europe/Paris:20261205T143000
-SUMMARY:M13 M · Fréjus Var Volley 2 – Fréjus Var Volley 1
+SUMMARY:M13 M · Fréjus Var Volley 2 – Fréjus Var Volley 1 (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule BMB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BMB
+DESCRIPTION:Résultat : 0-2 (9:25\, 13:25)\nPoule BMB – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB008@volley83.github.io
@@ -509,10 +509,11 @@ UID:CFB009@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
-SUMMARY:M18 F · Fréjus Var Volley – Draguignan Union Club Var VB
+SUMMARY:M18 F · Fréjus Var Volley – Draguignan Union Club Var VB (1-2)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule CFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFB
+DESCRIPTION:Résultat : 1-2 (25:16\, 14:25\, 11:15)\nPoule CFB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CFB
 END:VEVENT
 BEGIN:VEVENT
 UID:CFB011@volley83.github.io
@@ -600,10 +601,10 @@ UID:CMB019@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
-SUMMARY:M18 M · Fréjus Var Volley – Sainte-Maxime Cogolin Volley
+SUMMARY:M18 M · Fréjus Var Volley – Sainte-Maxime Cogolin Volley (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMB
+DESCRIPTION:Résultat : 0-2 (18:25\, 19:25)\nPoule CMB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB001@volley83.github.io
@@ -632,10 +633,12 @@ UID:DFB008@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T150000
 DTEND;TZID=Europe/Paris:20261205T170000
-SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Vidauban Volley-Ball
+SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Vidauban Volley-Ball (3
+ -0)
 LOCATION:Halle St Croix
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DFB
+DESCRIPTION:Résultat : 3-0 (25:21\, 25:16\, 25:15)\nPoule DFB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB011@volley83.github.io

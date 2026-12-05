@@ -95,20 +95,22 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Union Athlétique Valettoise – Volley Club Méditerran
- ée 2
+ ée 2 (2-0)
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFA
+DESCRIPTION:Résultat : 2-0 (25:14\, 25:13)\nPoule CFA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA020@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
-SUMMARY:M18 F · Union Athlétique Valettoise – Volley-Ball Ollioulais
+SUMMARY:M18 F · Union Athlétique Valettoise – Volley-Ball Ollioulais 
+ (2-1)
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFA
+DESCRIPTION:Résultat : 2-1 (25:23\, 21:25\, 15:8)\nPoule CFA – classem
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA002@volley83.github.io
@@ -180,20 +182,22 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 M · Volley Club Hyères / Pierrefeu La Londe – Union Athl
- étique Valettoise
+ étique Valettoise (2-1)
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMA
+DESCRIPTION:Résultat : 2-1 (25:21\, 23:25\, 15:13)\nPoule CMA – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:CMA019@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
-SUMMARY:M18 M · Union Athlétique Valettoise – Volley-Ball Ollioulais
+SUMMARY:M18 M · Union Athlétique Valettoise – Volley-Ball Ollioulais 
+ (0-2)
 LOCATION:Les Lices (Toulon)
-DESCRIPTION:Poule CMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMA
+DESCRIPTION:Résultat : 0-2 (21:25\, 24:26)\nPoule CMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
 UID:M4A002@volley83.github.io

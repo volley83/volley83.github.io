@@ -112,10 +112,11 @@ UID:CFB009@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
-SUMMARY:M18 F · Fréjus Var Volley – Draguignan Union Club Var VB
+SUMMARY:M18 F · Fréjus Var Volley – Draguignan Union Club Var VB (1-2)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule CFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFB
+DESCRIPTION:Résultat : 1-2 (25:16\, 14:25\, 11:15)\nPoule CFB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CFB
 END:VEVENT
 BEGIN:VEVENT
 UID:CFB010@volley83.github.io
@@ -123,10 +124,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M18 F · Volley Pradétan Gardéen – Sainte-Maxime Cogolin Voll
- ey
+ ey (0-2)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule CFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFB
+DESCRIPTION:Résultat : 0-2 (15:25\, 16:25)\nPoule CFB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFB
 END:VEVENT
 BEGIN:VEVENT
 UID:CFB011@volley83.github.io
@@ -144,9 +145,9 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M18 F · Draguignan Union Club Var VB – Volley Pradétan Gardé
- en
+ en (2-0)
 LOCATION:Jacques Troin (La Garde)
-DESCRIPTION:Poule CFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFB
+DESCRIPTION:Résultat : 2-0 (25:13\, 25:12)\nPoule CFB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFB
 END:VEVENT
 END:VCALENDAR

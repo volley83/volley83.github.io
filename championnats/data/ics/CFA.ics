@@ -194,10 +194,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Union Athlétique Valettoise – Volley Club Méditerran
- ée 2
+ ée 2 (2-0)
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFA
+DESCRIPTION:Résultat : 2-0 (25:14\, 25:13)\nPoule CFA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA017@volley83.github.io
@@ -205,20 +205,21 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Volley Club Méditerranée 1 – Volley Club Hyères / P
- ierrefeu La Londe
+ ierrefeu La Londe (2-0)
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFA
+DESCRIPTION:Résultat : 2-0 (25:23\, 25:20)\nPoule CFA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA018@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
-SUMMARY:M18 F · Volley-Ball Ollioulais – Volley Club Méditerranée 1
+SUMMARY:M18 F · Volley-Ball Ollioulais – Volley Club Méditerranée 1 
+ (0-2)
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFA
+DESCRIPTION:Résultat : 0-2 (23:25\, 22:25)\nPoule CFA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA019@volley83.github.io
@@ -226,19 +227,22 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
 SUMMARY:M18 F · Volley Club Méditerranée 2 – Volley Club Hyères / P
- ierrefeu La Londe
+ ierrefeu La Londe (1-2)
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFA
+DESCRIPTION:Résultat : 1-2 (25:18\, 16:25\, 6:15)\nPoule CFA – classem
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/CFA
 END:VEVENT
 BEGIN:VEVENT
 UID:CFA020@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T140000
 DTEND;TZID=Europe/Paris:20261205T160000
-SUMMARY:M18 F · Union Athlétique Valettoise – Volley-Ball Ollioulais
+SUMMARY:M18 F · Union Athlétique Valettoise – Volley-Ball Ollioulais 
+ (2-1)
 LOCATION:Gymnase Santoni (La Valette)
-DESCRIPTION:Poule CFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CFA
+DESCRIPTION:Résultat : 2-1 (25:23\, 21:25\, 15:8)\nPoule CFA – classem
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/CFA
 END:VEVENT
 END:VCALENDAR
