@@ -184,30 +184,31 @@ UID:CMB016@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
-SUMMARY:M18 M · Vidauban Volley-Ball – Fréjus Var Volley
+SUMMARY:M18 M · Vidauban Volley-Ball – Fréjus Var Volley (2-0)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMB
+DESCRIPTION:Résultat : 2-0 (26:24\, 25:13)\nPoule CMB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB017@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
-SUMMARY:M18 M · Le Luc Volley-Ball – Sainte-Maxime Cogolin Volley
+SUMMARY:M18 M · Le Luc Volley-Ball – Sainte-Maxime Cogolin Volley (2-1)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMB
+DESCRIPTION:Résultat : 2-1 (17:25\, 28:26\, 15:12)\nPoule CMB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/jeun
+ es/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB018@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
-SUMMARY:M18 M · Draguignan Union Club Var VB – Le Luc Volley-Ball
+SUMMARY:M18 M · Draguignan Union Club Var VB – Le Luc Volley-Ball (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMB
+DESCRIPTION:Résultat : 0-2 (24:26\, 16:25)\nPoule CMB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/CMB
 END:VEVENT
 BEGIN:VEVENT
 UID:CMB019@volley83.github.io
@@ -224,9 +225,11 @@ UID:CMB020@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T120000
 DTEND;TZID=Europe/Paris:20261205T140000
-SUMMARY:M18 M · Vidauban Volley-Ball – Draguignan Union Club Var VB
+SUMMARY:M18 M · Vidauban Volley-Ball – Draguignan Union Club Var VB (2
+ -1)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule CMB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/CMB
+DESCRIPTION:Résultat : 2-1 (25:10\, 20:25\, 15:8)\nPoule CMB – classem
+ ent et résultats : https://volley83.fr/championnats/#championnats/jeune
+ s/CMB
 END:VEVENT
 END:VCALENDAR

@@ -96,10 +96,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T133000
 DTEND;TZID=Europe/Paris:20261205T153000
 SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Cl
- ub Hyères / Pierrefeu La Londe 2
+ ub Hyères / Pierrefeu La Londe 2 (2-0)
 LOCATION:College P.E Victor (Vidauban)
-DESCRIPTION:Poule BMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BMA
+DESCRIPTION:Résultat : 2-0 (25:17\, 25:15)\nPoule BMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BMA
 END:VEVENT
 BEGIN:VEVENT
 UID:BMA008@volley83.github.io
