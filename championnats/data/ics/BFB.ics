@@ -112,10 +112,10 @@ UID:BFB009@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261206T100000
 DTEND;TZID=Europe/Paris:20261206T120000
-SUMMARY:M13 F · Fréjus Var Volley 2 – Fréjus Var Volley 1
+SUMMARY:M13 F · Fréjus Var Volley 2 – Fréjus Var Volley 1 (0-2)
 LOCATION:Salle Sainte-Croix (Frejus)
-DESCRIPTION:Poule BFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFB
+DESCRIPTION:Résultat : 0-2 (21:25\, 17:25)\nPoule BFB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFB
 END:VEVENT
 BEGIN:VEVENT
 UID:BFB010@volley83.github.io
@@ -123,29 +123,31 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261206T100000
 DTEND;TZID=Europe/Paris:20261206T120000
 SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Sainte-Maxime Cogolin
-  Volley 2
+  Volley 2 (2-0)
 LOCATION:Salle Sainte-Croix (Frejus)
-DESCRIPTION:Poule BFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFB
+DESCRIPTION:Résultat : 2-0 (25:15\, 25:11)\nPoule BFB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFB
 END:VEVENT
 BEGIN:VEVENT
 UID:BFB011@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261206T100000
 DTEND;TZID=Europe/Paris:20261206T120000
-SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 2 – Fréjus Var Volley 2
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 2 – Fréjus Var Volley 2 
+ (0-2)
 LOCATION:Salle Sainte-Croix (Frejus)
-DESCRIPTION:Poule BFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFB
+DESCRIPTION:Résultat : 0-2 (17:25\, 16:25)\nPoule BFB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFB
 END:VEVENT
 BEGIN:VEVENT
 UID:BFB012@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261206T100000
 DTEND;TZID=Europe/Paris:20261206T120000
-SUMMARY:M13 F · Fréjus Var Volley 1 – Sainte-Maxime Cogolin Volley 1
+SUMMARY:M13 F · Fréjus Var Volley 1 – Sainte-Maxime Cogolin Volley 1 
+ (0-2)
 LOCATION:Salle Sainte-Croix (Frejus)
-DESCRIPTION:Poule BFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/BFB
+DESCRIPTION:Résultat : 0-2 (14:25\, 13:25)\nPoule BFB – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/BFB
 END:VEVENT
 END:VCALENDAR

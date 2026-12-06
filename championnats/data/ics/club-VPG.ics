@@ -1233,10 +1233,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261206T100000
 DTEND;TZID=Europe/Paris:20261206T120000
 SUMMARY:SENIORS M · Volley Club Méditerranée 2 – Volley Pradétan Ga
- rdéen 1
+ rdéen 1 (2-3)
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DMA
+DESCRIPTION:Résultat : 2-3 (12:25\, 25:23\, 26:24\, 23:25\, 12:15)\nPoul
+ e DMA – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA022@volley83.github.io
