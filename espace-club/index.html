@@ -48,6 +48,7 @@
   .linkbtn { background: none; border: 0; color: var(--blue); font-weight: 600; cursor: pointer; font-family: inherit; font-size: 14px; text-decoration: underline; padding: 0; min-height: 32px; }
   .badge { display: inline-flex; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .b-new { background: var(--warn-bg); color: var(--warn); } .b-ok { background: var(--ok-bg); color: var(--ok); } .b-no { background: #EEF1F5; color: #3F4B63; } .b-bad { background: var(--bad-bg); color: var(--bad); }
+  .b-wait { background: #E9EFFA; color: #1E3F7A; } .b-late { background: #F3E8FF; color: #6B21A8; }   /* stages : en attente de réponse / délai dépassé */
   .chk { display: flex; gap: 9px; align-items: center; font-weight: 500; font-size: 14px; cursor: pointer; }
   .chk input { width: 18px; height: 18px; flex: 0 0 18px; }
   .ev { display: grid; grid-template-columns: 92px 1fr auto; gap: 6px 16px; align-items: center; border-top: 1px solid #EDF0F5; padding-top: 12px; }
@@ -516,13 +517,18 @@ async function chargeStages() {
   const typeNom = s => s.type === 'beach' ? 'Beach-volley' : s.type === 'ete' ? 'Stage d\'été' : 'Centre Départemental';
   const etat = (s, x) => x.statut === 'attente' ? ['b-no', 'Liste d\'attente' + (x.rang ? ' n° ' + x.rang : '')]
     : s.inscription ? ['b-ok', 'Inscrit(e)']
-    : x.reponse === 'present' ? ['b-ok', 'Présent(e)'] : x.non_reponse ? ['b-no', 'Pas de réponse'] : x.reponse === 'absent' ? ['b-bad', 'Absent(e)'] : ['b-new', 'Sans réponse'];
+    : x.reponse === 'present' ? ['b-ok', 'Présent(e)']
+    : x.non_reponse || (x.reponse !== 'absent' && s.date_limite && s.date_limite < auj()) ? ['b-late', 'Délai dépassé · sans réponse']
+    : x.reponse === 'absent' ? ['b-bad', 'Absent(e)'] : ['b-wait', 'En attente de réponse'];
+  const delaiPasse = s => !!s.date_limite && s.date_limite < auj();
   const bloc = s => {
     const es = s.enfants || [], sr = !s.inscription && !s.termine ? es.filter(x => x.statut !== 'attente' && x.reponse === 'attente').length : 0;
     return `<div class="dm">
       <div class="row" style="justify-content:space-between"><span class="t">${esc(s.titre)}</span><span class="badge ${s.termine ? 'b-no' : 'b-new'}">${s.termine ? 'Terminé' : typeNom(s)}</span></div>
       <div class="small muted">${esc(fmtLong(s.date_debut))}${s.date_fin && s.date_fin !== s.date_debut ? ' au ' + esc(fmtLong(s.date_fin)) : ''}${s.lieu ? ' · ' + esc(s.lieu) : ''}${!s.termine && s.date_limite && !s.inscription ? ' · réponse des familles avant le ' + esc(fmtLong(s.date_limite, false)) : ''}</div>
-      ${sr ? `<div class="msg warn small">${pl(sr, 'licencié(e) sans réponse', 'licencié(e)s sans réponse')} : pensez à relancer les familles.</div>` : ''}
+      ${sr ? (delaiPasse(s)
+        ? `<div class="msg small" style="background:#F3E8FF;color:#6B21A8">${pl(sr, 'licencié(e) n\'a pas répondu', 'licencié(e)s n\'ont pas répondu')} avant la date limite.</div>`
+        : `<div class="msg warn small">${pl(sr, 'licencié(e) en attente de réponse', 'licencié(e)s en attente de réponse')} : pensez à relancer les familles avant la date limite.</div>`) : ''}
       ${listeEnfants(s, es)}
       ${s.termine ? (s.points_url ? `<div class="row"><a class="btn ghost sm" href="${esc(s.points_url)}" target="_blank" rel="noopener">📄 Points travaillés pendant le stage</a></div>` : '<div class="small muted">Le document des points travaillés sera mis en ligne prochainement.</div>') : ''}
     </div>`; };
