@@ -376,6 +376,6 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 
 ### TIP — https://volley83.github.io/tip/ (dépôt `volley83/tip`)
 - Une page `index.html` + `i18n.js` (FR, EN, IT, ES, PT, `?lang=`). Bloc « ÉDITION À VENIR » en haut du script (édition, dates, année de naissance, prix, dates limites, hébergements, lien HelloAsso, PDF du dossier) ; réglages admin dans la table `site_settings` (inscriptions / candidatures ouvertes, ouverture automatique des inscriptions des clubs).
-- Onglets : Présentation, Inscriptions, Candidature sélection (mode inscriptions) ; Accueil, Tour 1 et Tour 2 masculin/féminin, Phases finales, Classement général, Équipe (mode tournoi) ; Palmarès (toujours). Scores dans la table `scores`, candidatures dans `candidatures`, palmarès dans `archives` (`archive_classement`). Script d'installation : `supabase-installation.sql` (dans le dépôt tip, pas dans celui-ci).
+- Onglets : Présentation, Inscriptions, Candidature sélection (mode inscriptions) ; Accueil, Tour 1 et Tour 2 masculin/féminin, Phases finales, Classement général, Équipe (mode tournoi) ; Palmarès (toujours). Scores dans la table `scores`, candidatures dans `candidatures`, palmarès dans `archives` (`archive_classement`). Script d'installation : `sql/tip/supabase-installation.sql` (version d'origine ; des mises à jour ultérieures ont pu être lancées directement dans Supabase).
 - À faire avant mai 2027 : voir « À faire / idées » (affichage par terrain, passage phase 1 → 2, verrouillage des scores, palmarès manquants).
 
