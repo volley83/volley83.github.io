@@ -10,10 +10,14 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - **Données** : Supabase, projet `nssdhgpvkdbgdewsnlgl`. Ce projet est partagé avec le TIP.
   - Clé publique : `sb_publishable_…`, déjà présente dans les pages.
   - RLS activée sur toutes les tables. Le site ne lit **jamais** les tables directement : il appelle uniquement des fonctions `security definer` via `/rest/v1/rpc/<fonction>`.
-  - Le mot de passe admin (« accès complet ») est dans la table `private_config` (clé `admin_password`). Il est commun au TIP, aux stages et aux championnats, et ne figure dans aucun fichier du dépôt.
+  - Le mot de passe admin (« accès complet ») est dans la table `private_config` (clé `admin_password`). Il est commun à **toutes** les parties (TIP, stages, championnats, facturation, documents, clubs, Pitchoun', Espace Comité), et ne figure dans aucun fichier du dépôt.
+    - Pour le retrouver ou le changer : Supabase › Table Editor › `private_config` › ligne `admin_password` (colonne `value`). Le changement vaut tout de suite partout.
+    - Pitchoun' : son compte Supabase Auth (adresse dans `private_config` › `pitchoun_auth_email`) reçoit automatiquement le nouveau mot de passe grâce au trigger `pitchoun_sync_auth_pwd` (script `pitchounvolley/sql/acces-comite.sql`, 20/11/2026). Connexion Pitchoun' sans adresse mail, via la RPC `pitchoun_login_email(pwd)`.
+    - La page des vérificateurs `ris/` n'utilise **pas** ce mot de passe mais leurs codes personnels (gérés dans Facturation › RIS › « Personnes habilitées »). Le champ affiche en majuscules, mais la casse n'a pas d'importance.
   - Clément lance lui-même les scripts SQL : Supabase › SQL Editor › coller › Run. Tous les scripts sont prévus pour être relancés sans risque.
 - **Style commun** : bleu marine `#0B2149`, jaune `#F6C21B`, polices Barlow Condensed (titres) et Inter (texte). Tutoiement avec Clément ; le site s'adresse aux familles et aux clubs en vouvoyant.
 - **Commits** : auteur `volley83 <volley83@users.noreply.github.com>`. Push direct sur `main`.
+- **Méthode de travail** : une conversation Claude par partie du site ; pour reprendre, commencer par « Reprends le site volley83 à partir du dépôt GitHub volley83/volley83.github.io et de NOTES.md ». Éviter que deux conversations modifient la même page en même temps. Un fichier (script SQL…) n'apparaît dans le panneau de droite de l'application que si Claude l'envoie dans la conversation.
 - **Autres dépôts** :
   - `volley83/tip` : TIP, https://volley83.github.io/tip/ (`volley83/tip2026` ne contient plus qu'une redirection vers cette adresse)
   - `volley83/pitchounvolley` : Pitchoun' Volley. Onglets publics : Classement, Calendrier & inscriptions, Les niveaux de jeu (fiche de chaque couleur), **Règlement** (séparé des niveaux le 30/11 : terrain et matchs, niveau de départ, changer de couleur, Plateau Final ; niveau de départ reformulé : Blanc pour tous, seules exceptions M11 → Jaune et M13 → Bleu au choix de l'éducateur), Historique.
