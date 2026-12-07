@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script src="/comite/session.js?v=20261203"></script>
+<script src="/comite/session.js?v=20261207"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formations – Comité du Var de Volley-Ball</title>
@@ -309,13 +309,11 @@ function vueComite(msg) {
           <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn ghost sm" data-modif="${f.id}" title="Dates, date limite, inscriptions ouvertes ou closes, tarif, lien HelloAsso…">✎ Modifier</button><button class="btn ${SEL === f.id ? 'primary' : 'ghost'} sm" data-sel="${f.id}">Inscrits</button></div></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="small muted">Aucune formation.</p>'}</div>`).join('')}
       <div id="f-form"></div></section>
     ${sel ? blocInscrits(sel) : ''}
-    <section class="card"><h2>Accès responsable</h2><p class="small muted">Pour le responsable des formations d'officiels (arbitres et marqueurs) : il voit, en consultation seulement, la liste des inscrits au fur et à mesure (tout ce que les stagiaires ont rempli), à l'adresse <a href="#responsable">volley83.fr/formations/#responsable</a>. Rien d'autre : pas de modification, pas d'export, pas de paiement ni de facturation.</p>
-      <p class="small">${ADM.resp_mdp ? '<span class="badge b-ok">Mot de passe défini</span>' : '<span class="badge b-no">Pas encore de mot de passe</span>'}</p>
-      <div class="row"><input id="r-mdp" type="text" placeholder="Nouveau mot de passe (6 caractères au moins)" style="max-width:320px" autocomplete="off"><button class="btn ghost sm" id="r-ok">Enregistrer</button>${ADM.resp_mdp ? '<button class="linkbtn" id="r-del">Supprimer l\'accès</button>' : ''}</div></section>`;
+    <section class="card"><h2>Accès responsable</h2><p class="small muted">Pour le responsable des formations d'officiels (arbitres et marqueurs) : il voit, en consultation seulement, la liste des inscrits au fur et à mesure (tout ce que les stagiaires ont rempli). Rien d'autre : pas de modification, pas d'export, pas de paiement ni de facturation.</p>
+      <p class="small">Depuis le 7 décembre 2026, c'est un <b>accès personnel</b> (adresse mail et mot de passe choisi par la personne) : il se crée dans Espace Comité › Accès personnels, avec la case « Responsable des formations d'officiels ».</p>
+      <div class="row"><a class="btn ghost sm" href="/acces/#comite">Gérer les accès personnels</a></div></section>`;
   $('out').onclick = () => { PWD = ''; store.set('frm_admin', ''); location.hash = ''; route(); };
   $('f-new').onclick = () => formFormation({ saison: saisonCourante(), type: 'marqueur', ouvert: true, visible: true, jours_choix: [] });
-  $('r-ok').onclick = async () => { try { await rpc('frm_admin_resp_mdp', { pwd: PWD, p_mdp: $('r-mdp').value }); recharger('Mot de passe du responsable enregistré : transmets-le lui avec l\'adresse volley83.fr/formations/#responsable.'); } catch (e) { alert(e.message); } };
-  if ($('r-del')) $('r-del').onclick = async () => { if (!confirm('Supprimer l\'accès responsable ?')) return; try { await rpc('frm_admin_resp_mdp', { pwd: PWD, p_mdp: '' }); recharger('Accès responsable supprimé.'); } catch (e) { alert(e.message); } };
   app.onclick = async ev => {
     const b = ev.target.closest('[data-sel]'); if (b) { SEL = +b.dataset.sel; FILTRE = 'tous'; vueComite(); $('ins').scrollIntoView({ behavior: 'smooth' }); return; }
     if (ev.target.closest('#f-edit')) { formFormation(sel); return; }
@@ -408,19 +406,21 @@ function formFormation(f) {
    RESPONSABLE (formations d'officiels, consultation seulement)
    ===================================================================== */
 let RESP = null;
+const accSession = () => { try { return JSON.parse(sessionStorage.getItem('v83_acces') || localStorage.getItem('v83_acces') || 'null'); } catch (e) { return null; } };
 async function entrerResp(p) { RESP = await rpc('frm_resp_get', { p_mdp: p }); vueResp(); }
 function vueResp() {
   const app = $('app'); app.onclick = null; app.onchange = null;
   const fs = RESP.formations || [];
-  app.innerHTML = `<div class="row" style="justify-content:space-between"><h1>Formations des officiels · inscrits</h1><div class="row"><button class="btn ghost sm" id="rs-maj">↻ Actualiser</button><button class="linkbtn" id="rs-out">Se déconnecter</button></div></div>
+  app.innerHTML = `<div class="row" style="justify-content:space-between"><h1>Formations des officiels · inscrits</h1><div class="row"><button class="btn ghost sm" id="rs-maj">↻ Actualiser</button><a class="small" href="/acces/#espace">Mon accès</a><button class="linkbtn" id="rs-out">Se déconnecter</button></div></div>
     <p class="small muted">Consultation des inscrits aux formations d'arbitre et de marqueur, mise à jour à chaque actualisation. Pour toute modification, contacte le Comité (${MAIL_COMITE}).</p>
     ${fs.length ? fs.map(f => { const l = (RESP.inscriptions || []).filter(i => i.formation_id === f.id), C = colsUtiles(colonnes(f.type, false), l, f);
       return `<section class="card"><h2>${esc(f.titre)}</h2><div class="small muted">${esc(TYPES[f.type].nom)}${f.dates ? ' · ' + esc(lignes(f.dates).join(' · ')) : ''} · <b>${pl(l.length, 'inscrit')}</b>${f.date_limite ? ' · inscriptions jusqu\'au ' + esc(fmtD(f.date_limite)) : ''}</div>
         ${l.length ? `<div class="tw"><table class="tbl"><thead><tr>${C.map(c => `<th>${esc(c[0].split('\n')[0].replace('Formation prise en charge par le club', 'Pris en charge'))}</th>`).join('')}</tr></thead><tbody>
           ${l.map(i => `<tr>${C.map(c => `<td>${celluleTexte(c[1](i, f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '<p class="muted">Aucun inscrit pour le moment.</p>'}</section>`; }).join('')
       : '<div class="card"><p class="muted">Aucune formation d\'officiels pour le moment.</p></div>'}`;
-  $('rs-out').onclick = () => { store.set('frm_resp', ''); RESP = null; location.hash = ''; route(); };
-  $('rs-maj').onclick = async () => { try { await entrerResp(store.get('frm_resp')); } catch (e) { alert(e.message); } };
+  $('rs-out').onclick = async () => { const a = accSession(); if (a) { try { await rpc('acc_logout', { p_jeton: a.jeton }); } catch (e) {} }
+    try { sessionStorage.removeItem('v83_acces'); localStorage.removeItem('v83_acces'); } catch (e) {} RESP = null; location.hash = ''; route(); };
+  $('rs-maj').onclick = async () => { try { await entrerResp(accSession().jeton); } catch (e) { alert(e.message); } };
 }
 
 /* =====================================================================
@@ -434,10 +434,12 @@ async function route() {
     if (mem) { try { return await entrerComite(mem); } catch (e) { store.set('frm_admin', ''); } }
     return vueLogin('Formations · Accès Comité', 'frm_admin', 'Mot de passe du Comité.', entrerComite);
   }
-  if (h === '#responsable') {
-    const mem = store.get('frm_resp');
-    if (mem) { try { return await entrerResp(mem); } catch (e) { store.set('frm_resp', ''); } }
-    return vueLogin('Accès responsable', 'frm_resp', 'Responsable des formations d\'officiels : consultation des inscrits. Mot de passe transmis par le Comité.', entrerResp);
+  if (h === '#responsable') {   // accès personnel (page /acces/, rôle « Responsable des formations d'officiels »)
+    const a = accSession(); let err = '';
+    if (a) { try { return await entrerResp(a.jeton); } catch (e) { err = /incorrect/i.test(e.message) ? 'Votre accès personnel ne comprend pas les formations d\'officiels. Contactez le Comité.' : e.message; } }
+    $('app').innerHTML = `<div class="card" style="max-width:520px"><h1>Accès responsable</h1><p class="small muted">Responsable des formations d'officiels : consultation des inscrits, avec votre accès personnel (adresse mail et mot de passe).</p>
+      ${err ? `<div class="msg err">${esc(err)}</div>` : ''}<div class="row"><a class="btn primary" href="/acces/?suite=${encodeURIComponent('/formations/#responsable')}">Se connecter</a><a href="#" class="small">Retour aux formations</a></div></div>`;
+    return;
   }
   if (h.startsWith('#inscription/') && PUB) { formInscription(+h.split('/')[1]); return; }
   vuePublique();

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<script src="/comite/session.js?v=20261207"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accès personnel – Comité du Var de Volley-Ball</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #0B2149; --blue: #1E4FA3; --accent: #F6C21B; --bg: #F4F6FA; --line: #E2E7F0; --text: #14203A; --muted: #56627A;
+    --ok: #11672F; --ok-bg: #E7F6EC; --warn: #8A5A00; --warn-bg: #FFF4D6; --bad: #A3231D; --bad-bg: #FCE9E8; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+  a { color: var(--blue); } a:hover { color: var(--navy); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; width: 100%; }
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+  .head img { height: 48px; display: block; }
+  .head .t { flex: 1 1 auto; min-width: 0; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; font-size: 28px; text-transform: uppercase; letter-spacing: .5px; color: var(--navy); line-height: 1; }
+  .head .back { font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; min-height: 44px; }
+  main.wrap { flex: 1; padding-top: 26px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 18px; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; color: var(--navy); letter-spacing: .5px; font-weight: 800; }
+  h1 { font-size: 36px; line-height: 1; } h2 { font-size: 24px; line-height: 1.1; } h3 { font-size: 19px; }
+  .muted { color: var(--muted); } .small { font-size: 13px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .card.narrow { max-width: 480px; }
+  .card .ttl { display: flex; align-items: center; gap: 12px; }
+  .card .ttl .ic { flex: none; width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 20px; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  label, .lab { font-size: 14px; font-weight: 700; }
+  input, select { font-family: inherit; font-size: 16px; color: var(--text); background: #fff; border: 1px solid #C9D2E2; border-radius: 10px; padding: 10px 12px; width: 100%; outline: none; }
+  input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,79,163,.15); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: 10px; border: 1px solid transparent; font-weight: 700; font-size: 15px; font-family: inherit; cursor: pointer; text-decoration: none; }
+  .btn.primary { background: var(--navy); color: #fff; } .btn.primary:hover { color: #fff; background: #13306A; }
+  .btn.ghost { background: #fff; border-color: #C9D2E2; color: var(--text); } .btn.ghost:hover { border-color: var(--navy); }
+  .btn.red { background: #fff; border-color: #E5B5B2; color: var(--bad); }
+  .btn.sm { min-height: 36px; padding: 0 12px; font-size: 13px; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .msg { border-radius: 10px; padding: 12px 14px; }
+  .msg.ok { background: var(--ok-bg); color: var(--ok); } .msg.err { background: var(--bad-bg); color: var(--bad); } .msg.info { background: #E9EFFA; color: var(--navy); } .msg.warn { background: var(--warn-bg); color: var(--warn); }
+  .linkbtn { background: none; border: 0; color: var(--blue); font-weight: 600; cursor: pointer; font-family: inherit; font-size: 14px; text-decoration: underline; padding: 0; min-height: 32px; }
+  .linkbtn.red { color: var(--bad); }
+  .badge { display: inline-flex; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .b-new { background: var(--warn-bg); color: var(--warn); } .b-ok { background: var(--ok-bg); color: var(--ok); } .b-no { background: #EEF1F5; color: #3F4B63; } .b-bad { background: var(--bad-bg); color: var(--bad); } .b-role { background: #E9EFFA; color: var(--navy); }
+  .chk { display: flex; gap: 9px; align-items: center; font-weight: 500; font-size: 14px; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; flex: 0 0 18px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+  .tile { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .tile .n { font-weight: 800; color: var(--navy); font-size: 17px; }
+  .tile.soon { border-style: dashed; background: #FAFBFD; }
+  .pers { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; border-top: 1px solid #EDF0F5; padding-top: 12px; }
+  .pers:first-of-type { border-top: 0; padding-top: 0; }
+  .pers.off { opacity: .6; }
+  .pers .nm { font-weight: 700; color: var(--navy); }
+  .pers .act { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  @media (max-width: 760px) { .pers { grid-template-columns: 1fr; } .pers .act { justify-content: flex-start; } .head .t { font-size: 22px; } h1 { font-size: 30px; } }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+  .club { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .club > b { color: var(--navy); }
+  footer { border-top: 1px solid var(--line); background: #fff; }
+  footer .wrap { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <a href="/" aria-label="Accueil du Comité"><img src="/accueil/logo-comite-var.jpg" alt=""></a>
+  <div class="t">Accès personnel</div>
+  <a class="back" href="/">← Accueil</a>
+</div></header>
+<main class="wrap" id="app"><div class="muted">Chargement…</div></main>
+<footer><div class="wrap"><span>Comité du Var de Volley-Ball · <a href="mailto:contact@volley83.fr">contact@volley83.fr</a></span><a href="#comite">Accès Comité</a></div></footer>
+
+<script>
+/* =====================================================================
+   Accès personnels — https://volley83.fr/acces/   (sql/acces/supabase-acces.sql)
+   #connexion (défaut) · #oubli · #activer/<lien> · #reinit/<lien> · #espace · #comite
+   ?suite=/chemin/ : page où revenir après la connexion (ex. /formations/#responsable, /ris/, /espace-club/)
+   Session de la personne : clé « v83_acces » = {jeton, nom} (sessionStorage, ou localStorage si « Rester connecté »),
+   lue aussi par /formations/, /ris/ et /espace-club/.
+   ===================================================================== */
+const SUPABASE_URL = 'https://nssdhgpvkdbgdewsnlgl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_GeMMc45mQbDOq-ZkU5vXZw_lYJe9KXf';
+const MAIL_COMITE = 'contact@volley83.fr';
+const $ = id => document.getElementById(id);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function rpc(fn, args) {
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) });
+  const txt = await res.text();
+  if (!res.ok) { let m = txt; try { m = JSON.parse(txt).message || txt; } catch(e) {} throw new Error(m); }
+  return txt ? JSON.parse(txt) : null;
+}
+const fmtJ = s => s ? new Date(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const fmtJH = s => s ? new Date(s).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+const suite = () => { const s = new URLSearchParams(location.search).get('suite') || ''; return /^\/[a-z0-9\-\/#]*$/i.test(s) ? s : ''; };
+
+// Rôles : libellé, page et texte de la tuile
+const ROLES = {
+  frm_officiels: { ic: '🎓', titre: 'Formations d\'officiels', txt: 'Inscrits aux formations d\'arbitre et de marqueur, en consultation.', url: '/formations/#responsable', bouton: 'Voir les inscrits' },
+  ris: { ic: '📋', titre: 'Signaler une infraction', txt: 'Infractions sportives relevées (feuilles de match, licences, absences…), vérifiées par le Comité avant le RIS.', url: '/ris/', bouton: 'Signaler une infraction' },
+  verif_open: { ic: '✅', titre: 'Vérification des licenciés OPEN', txt: 'OPEN 2x2 / 4x4 et M15 · M18 4x4 : contrôle des licences d\'après les feuilles de composition.', soon: true }
+};
+
+/* ---------- Session ---------- */
+const SESSION = {
+  get() { try { return JSON.parse(sessionStorage.getItem('v83_acces') || localStorage.getItem('v83_acces') || 'null'); } catch (e) { return null; } },
+  set(o, garder) { try { const v = JSON.stringify(o); sessionStorage.setItem('v83_acces', v); if (garder) localStorage.setItem('v83_acces', v); else localStorage.removeItem('v83_acces'); } catch (e) {} },
+  off() { try { sessionStorage.removeItem('v83_acces'); localStorage.removeItem('v83_acces'); } catch (e) {} }
+};
+let MOI = null;
+
+/* =====================================================================
+   CONNEXION, MOT DE PASSE OUBLIÉ, ACTIVATION
+   ===================================================================== */
+function vueConnexion(err, info) {
+  $('app').innerHTML = `<div><h1>Accès personnel</h1><p class="muted" style="margin-top:6px;max-width:680px">Pour les personnes qui ont un accès nominatif au site du Comité du Var : entraîneurs des clubs, vérificateurs, responsables de formation. Les clubs se connectent, eux, avec leur n° de club dans l'<a href="/espace-club/">espace club du Comité</a>.</p></div>
+    <form class="card narrow" id="lg">
+      <div class="field"><label for="em">Adresse mail</label><input id="em" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password" required></div>
+      <label class="chk"><input type="checkbox" id="garder"> Rester connecté sur cet appareil</label>
+      ${info ? `<div class="msg info">${esc(info)}</div>` : ''}
+      ${err ? `<div class="msg err">${esc(err)}</div>` : ''}
+      <div class="row"><button class="btn primary" type="submit" id="go">Se connecter</button><a href="#oubli">Mot de passe oublié ?</a></div>
+      <p class="small muted">Pas encore de mot de passe ? Utilisez le lien reçu par mail. S'il a expiré, « Mot de passe oublié » vous en envoie un nouveau.</p>
+    </form>`;
+  $('em').focus();
+  $('lg').onsubmit = async ev => {
+    ev.preventDefault(); $('go').disabled = true;
+    try {
+      const r = await rpc('acc_login', { p_email: $('em').value, p_mdp: $('mdp').value });
+      if (r.erreur) return vueConnexion(r.erreur);
+      entrer(r, $('garder').checked);
+    } catch (e) { vueConnexion('Connexion impossible : ' + e.message); }
+  };
+}
+async function entrer(r, garder) {
+  SESSION.set({ jeton: r.jeton, nom: r.nom }, garder); MOI = r;
+  const s = suite();
+  if (s === '/espace-club/' && (r.clubs || []).length === 1) return ouvrirClub(r.clubs[0].code);
+  if (s && s !== '/espace-club/') { location.href = s; return; }
+  location.hash = '#espace'; if (location.search) history.replaceState(null, '', location.pathname + '#espace'); route();
+}
+function vueOubli(msg) {
+  $('app').innerHTML = `<form class="card narrow" id="ob"><h2>Mot de passe oublié</h2>
+    <p class="muted">Indiquez votre adresse mail : vous recevrez un lien (valable 24 heures) pour choisir un nouveau mot de passe. Il sert aussi si votre lien d'activation a expiré.</p>
+    <div class="field"><label for="ob-m">Adresse mail</label><input id="ob-m" type="email" autocomplete="username" required></div>
+    <div id="ob-r">${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}</div>
+    <div class="row"><button class="btn primary" type="submit">Recevoir un lien</button><a href="#connexion">Retour à la connexion</a></div></form>`;
+  $('ob-m').focus();
+  $('ob').onsubmit = async ev => { ev.preventDefault();
+    try { const r = await rpc('acc_oubli', { p_email: $('ob-m').value }); $('ob-r').innerHTML = `<div class="msg ok">${esc(r.message)}</div>`; }
+    catch (e) { $('ob-r').innerHTML = `<div class="msg err">${esc(e.message)}</div>`; } };
+}
+async function vueLien(lien, type) {
+  let i; try { i = await rpc('acc_lien_info', { p_lien: lien }); } catch (e) { i = { erreur: e.message }; }
+  if (i.erreur) { $('app').innerHTML = `<div class="card narrow"><h2>Lien non valable</h2><div class="msg err">${esc(i.erreur)}</div><div class="row"><a class="btn ghost" href="#oubli">Recevoir un nouveau lien</a><a href="#connexion">Se connecter</a></div></div>`; return; }
+  const act = i.type === 'activation';
+  $('app').innerHTML = `<form class="card narrow" id="df"><h2>${act ? 'Activer votre accès' : 'Nouveau mot de passe'}</h2>
+    <p>Bonjour <b>${esc(i.nom)}</b>. ${act ? 'Choisissez le mot de passe de votre accès personnel.' : 'Choisissez votre nouveau mot de passe.'}</p>
+    <div class="field"><label>Adresse mail (votre identifiant)</label><input value="${esc(i.email)}" disabled autocomplete="username"></div>
+    <div class="field"><label for="n1">Mot de passe (8 caractères au moins)</label><input id="n1" type="password" autocomplete="new-password" minlength="8" required></div>
+    <div class="field"><label for="n2">Mot de passe, une deuxième fois</label><input id="n2" type="password" autocomplete="new-password" minlength="8" required></div>
+    <label class="chk"><input type="checkbox" id="garder"> Rester connecté sur cet appareil</label>
+    <div class="msg err" id="df-err" hidden></div>
+    <div class="row"><button class="btn primary" type="submit">${act ? 'Activer mon accès' : 'Enregistrer'}</button></div></form>`;
+  $('n1').focus();
+  $('df').onsubmit = async ev => { ev.preventDefault(); const e = $('df-err'); e.hidden = true;
+    if ($('n1').value !== $('n2').value) { e.textContent = 'Les deux mots de passe ne sont pas identiques.'; e.hidden = false; return; }
+    try { const r = await rpc('acc_definir_mdp', { p_lien: lien, p_mdp: $('n1').value }); history.replaceState(null, '', location.pathname + '#espace'); entrer(r, $('garder').checked); }
+    catch (x) { e.textContent = x.message; e.hidden = false; } };
+}
+
+/* =====================================================================
+   ESPACE DE LA PERSONNE
+   ===================================================================== */
+async function ouvrirClub(code) {
+  const s = SESSION.get(); if (!s) return vueConnexion();
+  try {
+    const r = await rpc('acc_ecl_entrer', { p_jeton: s.jeton, p_club: code });
+    try { sessionStorage.setItem('ecl_jeton', r.jeton); sessionStorage.setItem('ecl_entraineur', code); sessionStorage.removeItem('ecl_apercu'); } catch (e) {}
+    location.href = '/espace-club/';
+  } catch (e) { alert(e.message); }
+}
+async function vueEspace(msg) {
+  const s = SESSION.get(); if (!s) return vueConnexion();
+  try { MOI = await rpc('acc_moi', { p_jeton: s.jeton }); }
+  catch (e) { SESSION.off(); return vueConnexion(/session/i.test(e.message) ? 'Votre session a expiré : reconnectez-vous.' : e.message); }
+  const roles = MOI.roles || [], clubs = MOI.clubs || [];
+  const tuiles = [
+    ...clubs.map(c => `<div class="tile"><div class="row" style="gap:10px"><span style="font-size:24px">🏐</span><div class="n">Espace club du Comité</div></div>
+      <div><b>${esc(c.nom)}</b> <span class="badge b-role">Entraîneur</span></div>
+      <p class="small muted">Suivi des licenciés du club en stage, points travaillés, tournois du week-end et inscription de vos équipes.</p>
+      <div><button class="btn primary" data-club="${esc(c.code)}">Ouvrir l'espace du club</button></div></div>`),
+    ...roles.map(r => { const R = ROLES[r.code] || { ic: '•', titre: r.libelle, txt: '' };
+      return `<div class="tile ${R.soon ? 'soon' : ''}"><div class="row" style="gap:10px"><span style="font-size:24px">${R.ic}</span><div class="n">${esc(R.titre)}</div></div>
+        <p class="small muted">${esc(R.txt)}</p>
+        <div>${R.soon ? '<span class="badge b-new">En construction</span>' : `<a class="btn primary" href="${R.url}">${esc(R.bouton)}</a>`}</div></div>`; })
+  ];
+  $('app').innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div><div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:1px">Accès personnel</div><h1>${esc(MOI.nom)}</h1><div class="small muted" style="margin-top:4px">${esc(MOI.email)}</div></div>
+      <button class="linkbtn" id="out">Se déconnecter</button></div>
+    ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    ${tuiles.length ? `<div class="tiles">${tuiles.join('')}</div>` : '<div class="msg info">Aucun accès n\'est ouvert pour le moment sur votre compte.</div>'}
+    <form class="card narrow" id="fm"><div class="ttl"><span class="ic" aria-hidden="true">🔑</span><div><h2>Mot de passe</h2></div></div>
+      <div class="field"><label for="m0">Mot de passe actuel</label><input id="m0" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="m1">Nouveau mot de passe (8 caractères au moins)</label><input id="m1" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label for="m2">Nouveau mot de passe, une deuxième fois</label><input id="m2" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="msg err" id="m-err" hidden></div>
+      <div class="row"><button class="btn ghost" type="submit">Changer le mot de passe</button></div></form>`;
+  $('out').onclick = async () => { try { await rpc('acc_logout', { p_jeton: s.jeton }); } catch (e) {} SESSION.off(); location.hash = '#connexion'; };
+  document.querySelectorAll('[data-club]').forEach(b => b.onclick = () => ouvrirClub(b.dataset.club));
+  $('fm').onsubmit = async ev => { ev.preventDefault(); const e = $('m-err'); e.hidden = true;
+    if ($('m1').value !== $('m2').value) { e.textContent = 'Les deux nouveaux mots de passe ne sont pas identiques.'; e.hidden = false; return; }
+    try { await rpc('acc_mdp', { p_jeton: s.jeton, p_ancien: $('m0').value, p_nouveau: $('m1').value }); vueEspace('Mot de passe changé.'); window.scrollTo(0, 0); }
+    catch (x) { e.textContent = x.message; e.hidden = false; } };
+}
+
+/* =====================================================================
+   ESPACE COMITÉ › ACCÈS PERSONNELS (mot de passe du Comité)
+   ===================================================================== */
+let PWD = '', ADM = null, EDIT = null;
+function vueLoginComite(err) {
+  $('app').innerHTML = `<form class="card narrow" id="lc"><h2>Accès Comité</h2>
+    <div class="field"><label for="pw">Mot de passe du Comité</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    ${err ? `<div class="msg err">${esc(err)}</div>` : ''}<div class="row"><button class="btn primary" type="submit">Entrer</button></div></form>`;
+  $('pw').focus(); $('lc').onsubmit = ev => { ev.preventDefault(); entrerComite($('pw').value); };
+}
+async function entrerComite(pwd, msg) {
+  try { ADM = await rpc('acc_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('acc_admin', pwd); } catch (e) {} vueComite(msg); }
+  catch (e) { try { sessionStorage.removeItem('acc_admin'); } catch (x) {} vueLoginComite(/refus/i.test(e.message) ? 'Mot de passe incorrect.' : e.message); }
+}
+const recharger = msg => entrerComite(PWD, msg);
+const libRole = c => (ADM.roles.find(r => r.code === c) || { libelle: c }).libelle;
+const etat = p => !p.actif ? '<span class="badge b-bad">Accès coupé</span>'
+  : p.active_le ? `<span class="badge b-ok">Activé le ${esc(fmtJ(p.active_le))}</span>`
+  : p.lien_valable ? `<span class="badge b-new">Lien envoyé le ${esc(fmtJ(p.lien_envoye_le))}, pas encore activé</span>`
+  : p.lien_envoye_le ? `<span class="badge b-bad">Lien expiré (envoyé le ${esc(fmtJ(p.lien_envoye_le))})</span>` : '<span class="badge b-no">Lien pas encore envoyé</span>';
+function vueComite(msg) {
+  const P = ADM.personnes || [];
+  const comite = P.filter(p => (p.roles || []).length), entr = P.filter(p => (p.clubs || []).length);
+  const aEnvoyer = role => comite.filter(p => p.actif && !p.active_le && !p.lien_valable && (!role || p.roles.includes(role)));
+  const nRis = aEnvoyer('ris').length, nTous = aEnvoyer().length;
+  // entraîneurs regroupés par club
+  const parClub = {};
+  entr.forEach(p => p.clubs.forEach(c => (parClub[c.code] = parClub[c.code] || { nom: c.nom, l: [] }).l.push({ ...p, ajoute_le: c.ajoute_le })));
+  const clubs = Object.entries(parClub).sort((a, b) => a[1].nom.localeCompare(b[1].nom, 'fr'));
+  const formPers = p => `<form class="card" id="fp" style="background:#FAFBFD">
+      <h3>${p ? 'Modifier l\'accès de ' + esc(p.nom) : 'Créer un accès'}</h3>
+      <div class="grid3"><div class="field"><label for="fp-n">Prénom NOM</label><input id="fp-n" value="${esc(p ? p.nom : '')}" required></div>
+        <div class="field"><label for="fp-m">Adresse mail</label><input id="fp-m" type="email" value="${esc(p ? p.email : '')}" required></div></div>
+      <div class="field"><span class="lab">Accès</span>${ADM.roles.map(r => `<label class="chk"><input type="checkbox" name="role" value="${r.code}" ${p && p.roles.includes(r.code) ? 'checked' : ''}> ${esc(r.libelle)}${r.code === 'verif_open' ? ' <span class="badge b-new">en construction</span>' : ''}</label>`).join('')}</div>
+      <div class="msg err" id="fp-err" hidden></div>
+      <div class="row"><button class="btn primary" type="submit">${p ? 'Enregistrer' : 'Créer et envoyer le lien'}</button>${p ? '<button class="btn ghost" type="button" id="fp-x">Annuler</button>' : ''}</div>
+      <p class="small muted">${p ? 'Un accès ajouté à une personne déjà activée lui est signalé par un mail d\'information.' : 'La personne reçoit un mail avec un lien (valable 7 jours) pour choisir son mot de passe. Aucun mot de passe n\'est écrit dans le mail.'}</p></form>`;
+  const lignePers = p => `<div class="pers ${p.actif ? '' : 'off'}">
+      <div><div class="nm">${esc(p.nom)}</div><div class="small muted">${esc(p.email)}</div>
+        <div class="row" style="gap:6px;margin-top:4px">${p.roles.map(r => `<span class="badge b-role">${esc(libRole(r))}</span>`).join('')}${(p.clubs || []).map(c => `<span class="badge b-role">Entraîneur · ${esc(c.code)}</span>`).join('')}</div>
+        <div class="row" style="gap:6px;margin-top:4px">${etat(p)}${p.derniere_connexion ? `<span class="small muted">Dernière connexion : ${esc(fmtJH(p.derniere_connexion))}</span>` : ''}</div></div>
+      <div class="act"><button class="btn ghost sm" data-a="modifier" data-id="${p.id}">Modifier</button>
+        ${p.actif ? `<button class="btn ghost sm" data-a="envoyer" data-id="${p.id}">${p.active_le ? 'Lien nouveau mot de passe' : p.lien_envoye_le ? 'Renvoyer le lien' : 'Envoyer le lien'}</button>` : ''}
+        <button class="btn ghost sm" data-a="actif" data-id="${p.id}">${p.actif ? 'Couper l\'accès' : 'Rétablir l\'accès'}</button>
+        <button class="btn red sm" data-a="supprimer" data-id="${p.id}">Supprimer</button></div></div>`;
+  $('app').innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div><div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:1px">Espace Comité</div><h1>Accès personnels</h1></div>
+      <div class="row"><a href="/comite/">← Espace Comité</a><button class="linkbtn" id="out">Se déconnecter</button></div></div>
+    ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    <p class="muted" style="max-width:820px">Chaque personne a son propre accès : son adresse mail et un mot de passe qu'elle choisit grâce à un lien reçu par mail. Elle se connecte sur <a href="/acces/">volley83.fr/acces</a>. Les clubs, eux, gardent leur n° de club et leur mot de passe.</p>
+    ${nRis ? `<div class="msg warn row" style="justify-content:space-between"><span><b>${nRis} vérificateur${nRis > 1 ? 's' : ''} RIS</b> n'${nRis > 1 ? 'ont' : 'a'} pas encore reçu le lien de son nouvel accès. Leur ancien code marche jusqu'au 31 décembre 2026.</span><button class="btn primary sm" id="g-ris">Envoyer le lien à ${nRis > 1 ? 'tous les ' + nRis : 'ce vérificateur'}</button></div>`
+      : nTous ? `<div class="msg warn row" style="justify-content:space-between"><span>${nTous} accès pas encore envoyé${nTous > 1 ? 's' : ''}.</span><button class="btn primary sm" id="g-tous">Envoyer le lien à ${nTous > 1 ? 'tous' : 'cette personne'}</button></div>` : ''}
+
+    <section class="card"><div class="ttl"><span class="ic" aria-hidden="true">👤</span><div><h2>Accès donnés par le Comité</h2><div class="small muted">Responsable des formations d'officiels, vérificateurs RIS, vérificateurs des licenciés OPEN</div></div></div>
+      <div id="fp-zone">${EDIT ? '' : formPers(null)}</div>
+      ${comite.length ? `<div>${comite.map(p => EDIT && EDIT === p.id ? `<div class="pers" style="grid-template-columns:1fr">${formPers(p)}</div>` : lignePers(p)).join('')}</div>` : '<p class="muted">Aucun accès pour le moment.</p>'}
+    </section>
+
+    ${ADM.saisisseurs.length ? `<section class="card"><div class="ttl"><span class="ic" aria-hidden="true">📋</span><div><h2>Anciens codes RIS sans adresse mail</h2><div class="small muted">Ces personnes signalent encore avec leur code, valable jusqu'au 31 décembre 2026. Indiquez leur adresse pour créer leur accès personnel : leurs signalements déjà envoyés restent rattachés à leur nom.</div></div></div>
+      ${ADM.saisisseurs.map(s => `<div class="pers"><div><div class="nm">${esc(s.nom)}</div><input type="email" placeholder="adresse mail" data-sm="${s.id}" value="${esc(s.email || '')}" style="max-width:340px;margin-top:6px"></div>
+        <div class="act"><button class="btn primary sm" data-s="${s.id}">Créer l'accès et envoyer le lien</button></div></div>`).join('')}</section>` : ''}
+
+    <section class="card"><div class="ttl"><span class="ic" aria-hidden="true">🏐</span><div><h2>Entraîneurs des clubs</h2><div class="small muted">Accès créés par les clubs dans leur espace club du Comité : suivi des licenciés en stage, tournois du week-end et inscriptions</div></div></div>
+      ${clubs.length ? `<div class="grid3" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))">${clubs.map(([code, c]) => `<div class="club"><b>${esc(c.nom)} <span class="small muted">(${esc(code)}) · ${c.l.length} entraîneur${c.l.length > 1 ? 's' : ''}</span></b>
+        ${c.l.map(p => `<div class="${p.actif ? '' : 'off'}" style="border-top:1px solid #EDF0F5;padding-top:8px"><div class="nm" style="font-weight:700">${esc(p.nom)}</div><div class="small muted">${esc(p.email)}</div>
+          <div class="row" style="gap:6px;margin-top:4px">${etat(p)}${p.derniere_connexion ? `<span class="small muted">Vu le ${esc(fmtJH(p.derniere_connexion))}</span>` : ''}</div>
+          <div class="row" style="gap:12px;margin-top:4px"><button class="linkbtn red" data-rc="${p.id}" data-club="${esc(code)}">Retirer de ce club</button><button class="linkbtn" data-a="actif" data-id="${p.id}">${p.actif ? 'Couper tous ses accès' : 'Rétablir ses accès'}</button></div></div>`).join('')}</div>`).join('')}</div>`
+        : '<p class="muted">Aucun club n\'a encore créé d\'accès entraîneur.</p>'}
+    </section>`;
+
+  $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('acc_admin'); } catch (e) {} location.hash = '#connexion'; };
+  const lierForm = p => { const f = $('fp'); if (!f) return;
+    if ($('fp-x')) $('fp-x').onclick = () => { EDIT = null; vueComite(); };
+    f.onsubmit = async ev => { ev.preventDefault(); const e = $('fp-err'); e.hidden = true;
+      const roles = [...f.querySelectorAll('[name=role]:checked')].map(x => x.value);
+      if (!roles.length) { e.textContent = 'Cochez au moins un accès.'; e.hidden = false; return; }
+      try {
+        const r = await rpc('acc_admin_personne', { pwd: PWD, p: { id: p ? p.id : null, nom: $('fp-n').value, email: $('fp-m').value, roles } });
+        if (!p) await rpc('acc_admin_personne', { pwd: PWD, p: { id: r.id, action: 'envoyer' } });
+        EDIT = null; recharger(p ? 'Accès modifié.' : 'Accès créé : le lien d\'activation part dans les 5 minutes.');
+      } catch (x) { e.textContent = x.message; e.hidden = false; } };
+  };
+  lierForm(EDIT ? P.find(x => x.id === EDIT) : null);
+  if ($('g-ris')) $('g-ris').onclick = async () => { if (!confirm(`Envoyer le lien d'activation aux ${nRis} vérificateur(s) RIS ?`)) return;
+    try { const n = await rpc('acc_admin_envoyer_groupe', { pwd: PWD, p_role: 'ris' }); recharger(`${n} lien${n > 1 ? 's' : ''} d'activation en cours d'envoi (dans les 5 minutes).`); } catch (e) { alert(e.message); } };
+  if ($('g-tous')) $('g-tous').onclick = async () => { if (!confirm(`Envoyer le lien d'activation à ${nTous} personne(s) ?`)) return;
+    try { const n = await rpc('acc_admin_envoyer_groupe', { pwd: PWD, p_role: null }); recharger(`${n} lien${n > 1 ? 's' : ''} d'activation en cours d'envoi (dans les 5 minutes).`); } catch (e) { alert(e.message); } };
+  $('app').onclick = async ev => {
+    const b = ev.target.closest('[data-a]'), s = ev.target.closest('[data-s]'), rc = ev.target.closest('[data-rc]');
+    if (b) { const id = +b.dataset.id, p = P.find(x => x.id === id), a = b.dataset.a;
+      if (a === 'modifier') { EDIT = id; vueComite(); return; }
+      if (a === 'supprimer' && !confirm(`Supprimer l'accès de ${p.nom} ? Ses signalements déjà envoyés restent enregistrés.`)) return;
+      if (a === 'actif' && p.actif && !confirm(`Couper tous les accès de ${p.nom} ? La personne est déconnectée tout de suite.`)) return;
+      try { await rpc('acc_admin_personne', { pwd: PWD, p: { id, action: a, actif: !p.actif } });
+        recharger(a === 'envoyer' ? `Lien envoyé à ${p.email} (dans les 5 minutes).` : a === 'supprimer' ? 'Accès supprimé.' : p.actif ? 'Accès coupé.' : 'Accès rétabli.'); } catch (e) { alert(e.message); } }
+    if (s) { const sid = +s.dataset.s, sv = ADM.saisisseurs.find(x => x.id === sid), m = document.querySelector(`[data-sm="${sid}"]`).value.trim();
+      if (!m) return alert('Indiquez l\'adresse mail.');
+      try { const r = await rpc('acc_admin_personne', { pwd: PWD, p: { nom: sv.nom, email: m, roles: ['ris'], saisisseur_id: sid } });
+        await rpc('acc_admin_personne', { pwd: PWD, p: { id: r.id, action: 'envoyer' } }); recharger(`Accès créé pour ${sv.nom} : le lien part dans les 5 minutes.`); } catch (e) { alert(e.message); } }
+    if (rc) { const p = P.find(x => x.id === +rc.dataset.rc);
+      if (!confirm(`Retirer ${p.nom} des entraîneurs de ${rc.dataset.club} ?`)) return;
+      try { await rpc('acc_admin_personne', { pwd: PWD, p: { id: p.id, action: 'retirer_club', club: rc.dataset.club } }); recharger('Entraîneur retiré du club.'); } catch (e) { alert(e.message); } }
+  };
+}
+
+/* ---------- Aiguillage ---------- */
+function route() {
+  const h = location.hash;
+  if (h.startsWith('#activer/')) return vueLien(h.slice(9), 'activation');
+  if (h.startsWith('#reinit/')) return vueLien(h.slice(8), 'reinit');
+  if (h === '#oubli') return vueOubli();
+  if (h.startsWith('#comite')) { let m = ''; try { m = sessionStorage.getItem('acc_admin') || ''; } catch (e) {} return m ? entrerComite(m) : vueLoginComite(); }
+  const s = SESSION.get();
+  if (s) {
+    if (suite() && suite() !== '/espace-club/') { location.href = suite(); return; }
+    return vueEspace();
+  }
+  const info = suite() === '/espace-club/' ? 'Entraîneur : connectez-vous avec l\'adresse mail à laquelle votre club vous a ouvert l\'accès.'
+    : suite() ? 'Connectez-vous pour continuer.' : '';
+  return vueConnexion('', info);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

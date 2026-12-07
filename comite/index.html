@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Espace Comité – Comité du Var de Volley-Ball</title>
 <meta name="robots" content="noindex, nofollow">
-<script src="/comite/session.js?v=20261203"></script>
+<script src="/comite/session.js?v=20261207"></script>
 <script src="/championnats/controle-resultats.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -148,17 +148,18 @@ const GROUPES = [
     { ic: '⭐', nom: "Pitchoun' Volley", txt: 'Plateaux, joueurs, validation des résultats, rappels aux clubs', href: '../pitchounvolley/#admin' },
     { ic: '🏆', nom: 'Tournoi International (TIP)', txt: 'Réglages du site, candidatures, saisie des résultats, archives', href: '../tip/#admin' },
     { ic: '🎓', nom: 'Stages', txt: 'Centre Départemental, beach-volley, stages d’été : convocations, réponses, paiements, reçus', href: '../stages/#admin' },
-    { ic: '📚', nom: 'Formations', txt: 'Entraîneurs (DRE) et officiels : inscrits, Excel, paiements HelloAsso, facturation, accès responsable', href: '../formations/#comite' },
+    { ic: '📚', nom: 'Formations', txt: 'Entraîneurs (DRE) et officiels : inscrits, Excel, paiements HelloAsso, facturation', href: '../formations/#comite' },
   ] },
   { titre: 'Gestion', items: [
     { ic: '🧾', nom: 'Facturation', txt: 'Bordereaux des clubs, factures, paiements, reçus de dons', href: '../facturation/' },
-    { ic: '⚠️', nom: 'RIS – Infractions sportives', txt: 'Relevés, signalements des vérificateurs, personnes habilitées', href: '../facturation/#ris' },
+    { ic: '⚠️', nom: 'RIS – Infractions sportives', txt: 'Relevés, signalements des vérificateurs, courriers', href: '../facturation/#ris' },
     { ic: '🚗', nom: 'Frais de déplacement', txt: 'Notes de frais des bénévoles, intervenants et salariés', href: '../frais/' },
   ] },
   { titre: 'Site', items: [
     { ic: '📄', nom: 'Documents', txt: 'Ajouter, remplacer ou retirer les documents à télécharger', href: '../documents/#comite' },
     { ic: '🏠', nom: 'Clubs du Var', txt: 'Fiches des clubs : envoyer les liens, valider les fiches reçues', href: '../clubs/#comite' },
     { ic: '🔑', nom: 'Espace club du Comité', txt: 'Demandes de modification des tournois jeunes, accès des clubs (mots de passe)', href: '../espace-club/#comite/demandes' },
+    { ic: '👤', nom: 'Accès personnels', txt: 'Responsable des formations, vérificateurs RIS et OPEN, entraîneurs créés par les clubs', href: '../acces/#comite' },
     { ic: '🌐', nom: 'Accueil du site', txt: 'Voir la page d’accueil publique (actualités, à venir)', href: '../accueil/' },
   ] },
   { titre: 'Outils', ext: true, items: [
@@ -272,7 +273,7 @@ function vueBord() {
   ${blocAVenir(R)}
   ${GROUPES.map(g => `<h2 class="sec">${esc(g.titre)}</h2><div class="tiles">${g.items.map(i =>
     `<a class="tile ${g.ext ? 'ext' : ''}" href="${i.href}"${g.ext ? ' target="_blank" rel="noopener"' : ''}><span class="ic" aria-hidden="true">${i.ic}</span><span><b>${esc(i.nom)}${g.ext ? ' ↗' : ''}</b><span class="s">${esc(i.txt)}</span></span></a>`).join('')}</div>`).join('')}
-  <p class="small muted" style="margin-top:26px">La page des vérificateurs (<a href="../ris/">volley83.fr/ris</a>) fonctionne avec leurs codes personnels, pas avec le mot de passe du Comité. Les codes se gèrent dans Facturation › RIS.</p>`;
+  <p class="small muted" style="margin-top:26px">La page des vérificateurs (<a href="../ris/">volley83.fr/ris</a>) fonctionne avec leur accès personnel (adresse mail et mot de passe), pas avec le mot de passe du Comité. Les accès se gèrent dans « Accès personnels » ; les anciens codes marchent jusqu'au 31 décembre 2026.</p>`;
 }
 async function actualiser(btn) {
   btn.disabled = true;

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script src="/comite/session.js?v=20261203"></script>
+<script src="/comite/session.js?v=20261207"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -998,15 +998,13 @@ function brancherSignalements() {
 }
 async function sigRouvrir(id) { try { await rpc('fac_admin_signalement', { pwd: PWD, p_id: id, p: { action: 'rouvrir' } }); await load(); renderRisListe(); } catch(e) { fail(e); } }
 function sectionSaisisseurs() {
-  const ss = D.saisisseurs || [];
-  return `<details class="card help" ${ss.length ? '' : 'open'}><summary>👤 Personnes habilitées à signaler des infractions (${ss.filter(x => x.actif).length})</summary><div class="stack" style="margin-top:12px;color:var(--text)">
-    <p class="small muted">Chaque personne reçoit un code personnel pour la page <a href="${esc(SIG_URL)}" target="_blank" rel="noopener">${esc(SIG_URL)}</a>. Décochez « Actif » pour lui retirer l'accès.</p>
-    ${ss.length ? `<div class="tablebox"><table class="t"><thead><tr><th>Nom</th><th>Mail</th><th>Code</th><th class="c">Actif</th><th></th></tr></thead><tbody>${ss.map(x => `<tr data-sais="${x.id}" class="${x.actif ? '' : 'off'}">
-      <td><input data-k="nom" value="${esc(x.nom)}"></td><td><input data-k="email" value="${esc(x.email || '')}" placeholder="adresse mail"></td>
-      <td class="code" style="font-size:15px">${esc(x.code)}</td><td class="c"><input type="checkbox" data-k="actif" ${x.actif ? 'checked' : ''}></td>
-      <td class="nw"><button class="btn sm ghost" onclick="mailAcces(${x.id})">✉ Envoyer l'accès</button> <button class="x" onclick="supprSaisisseur(${x.id})">✕</button></td></tr>`).join('')}</tbody></table></div>` : ''}
-    <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end"><div class="field"><label>Nom</label><input id="ns-nom" placeholder="Prénom NOM"></div><div class="field"><label>Mail</label><input id="ns-mail" placeholder="adresse mail"></div>
-      <button class="btn primary" onclick="ajoutSaisisseur()">+ Ajouter</button></div></div></details>`;
+  const ss = (D.saisisseurs || []).filter(x => x.actif);
+  return `<details class="card help"><summary>👤 Personnes habilitées à signaler des infractions (${ss.length})</summary><div class="stack" style="margin-top:12px;color:var(--text)">
+    <p class="small">Depuis le 7 décembre 2026, chaque vérificateur a un <b>accès personnel</b> (adresse mail et mot de passe choisi par lui) pour la page <a href="${esc(SIG_URL)}" target="_blank" rel="noopener">${esc(SIG_URL)}</a>. Les accès se créent, s'envoient et se coupent dans <a href="/acces/#comite"><b>Espace Comité › Accès personnels</b></a>. Les anciens codes ci-dessous fonctionnent encore jusqu'au 31 décembre 2026.</p>
+    ${ss.length ? `<div class="tablebox"><table class="t"><thead><tr><th>Nom</th><th>Mail</th><th>Ancien code</th><th>Accès personnel</th></tr></thead><tbody>${ss.map(x => `<tr>
+      <td>${esc(x.nom)}</td><td>${esc(x.email || '')}</td><td class="code" style="font-size:15px">${/^P[0-9A-F]{12}$/.test(x.code) ? '—' : esc(x.code)}</td>
+      <td>${x.personne_id ? '<span class="badge b-ok">Oui</span>' : '<span class="badge b-warn">Pas encore : à créer dans Accès personnels</span>'}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <div><a class="btn primary" href="/acces/#comite">Gérer les accès personnels</a></div></div></details>`;
 }
 async function ajoutSaisisseur() {
   const nom = $('ns-nom').value.trim(); if (!nom) return alert('Indiquez le nom.');

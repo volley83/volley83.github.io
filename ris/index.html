@@ -79,23 +79,38 @@ const MARQUEUR = ['Marqueur non réglementairement licencié', 'Marqueur invalid
 let EDIT = null;   // signalement en cours de modification
 let CODE = '', D = null, GARDE = { date: '', match: '' };   // date volontairement vide : à saisir
 
+// Accès personnel (adresse mail + mot de passe, page /acces/) ; l'ancien code personnel est accepté jusqu'au 31/12/2026
+const FIN_CODES = new Date('2027-01-01T00:00:00+01:00');
+const ACC = { get() { try { return JSON.parse(sessionStorage.getItem('v83_acces') || localStorage.getItem('v83_acces') || 'null'); } catch(e) { return null; } },
+  off() { try { sessionStorage.removeItem('v83_acces'); localStorage.removeItem('v83_acces'); } catch(e) {} } };
+let PERSO = false;   // connecté avec l'accès personnel
 function renderLogin(err) {
   $('who').textContent = '';
-  $('app').innerHTML = `<form class="card" id="lg">
+  const codes = new Date() < FIN_CODES;
+  $('app').innerHTML = `<div class="card">
     <h2>Accès réservé</h2>
-    <p class="muted">Cette page permet aux personnes habilitées par le Comité du Var de signaler les infractions sportives relevées (feuilles de match, licences, absences…). Saisissez le code personnel qui vous a été transmis.</p>
+    <p class="muted">Cette page permet aux personnes habilitées par le Comité du Var de signaler les infractions sportives relevées (feuilles de match, licences, absences…).</p>
+    ${err ? `<div class="msg err">${esc(err)}</div>` : ''}
+    <a class="btn primary" href="/acces/?suite=/ris/">Se connecter avec mon accès personnel</a>
+    <p class="small muted">Adresse mail et mot de passe choisi grâce au lien reçu par mail. <a href="/acces/#oubli">Lien expiré ou mot de passe oublié ?</a></p></div>
+    ${codes ? `<form class="card" id="lg">
+    <h2>Ancien code personnel</h2>
+    <p class="small muted">Les codes personnels fonctionnent encore jusqu'au <b>31 décembre 2026</b>. Ensuite, seul l'accès personnel ci-dessus sera accepté.</p>
     <div class="field"><label for="code">Code d'accès</label><input id="code" autocomplete="off" autocapitalize="characters" required style="text-transform:uppercase;letter-spacing:2px;font-weight:700"></div>
     <label class="chk"><input type="checkbox" id="mem" checked> Se souvenir de moi sur cet appareil</label>
-    ${err ? `<div class="msg err">${esc(err)}</div>` : ''}
-    <button class="btn primary" type="submit">Entrer</button></form>`;
-  $('code').focus();
-  $('lg').onsubmit = async ev => { ev.preventDefault(); await login($('code').value.trim(), $('mem').checked); };
+    <button class="btn ghost" type="submit">Entrer avec le code</button></form>` : ''}`;
+  if ($('lg')) $('lg').onsubmit = async ev => { ev.preventDefault(); await login($('code').value.trim(), $('mem').checked); };
 }
-async function login(code, mem) {
-  try { D = await rpc('fac_signal_login', { p_code: code }); CODE = code; store.set('ris_code', mem ? code : null); if (location.search) history.replaceState(null, '', location.pathname); render(); }
-  catch(e) { store.set('ris_code', null); renderLogin(/code/i.test(e.message) ? 'Code incorrect.' : e.message); }
+async function login(code, mem, perso) {
+  try { D = await rpc('fac_signal_login', { p_code: code }); CODE = code; PERSO = !!perso; if (!perso) store.set('ris_code', mem ? code : null); if (location.search) history.replaceState(null, '', location.pathname); render(); }
+  catch(e) { if (!perso) store.set('ris_code', null);
+    renderLogin(perso ? (/code/i.test(e.message) ? 'Votre accès personnel ne comprend pas le signalement des infractions. Contactez le Comité : contact@volley83.fr.' : e.message)
+                      : /code/i.test(e.message) ? (new Date() < FIN_CODES ? 'Code incorrect.' : 'Les anciens codes ne sont plus acceptés depuis le 1er janvier 2027 : connectez-vous avec votre accès personnel.') : e.message); }
 }
-function logout() { store.set('ris_code', null); CODE = ''; D = null; renderLogin(); }
+async function logout() {
+  if (PERSO) { try { await rpc('acc_logout', { p_jeton: CODE }); } catch(e) {} ACC.off(); }
+  store.set('ris_code', null); CODE = ''; D = null; PERSO = false; renderLogin();
+}
 
 function optionsNature() {
   // engagements et implantations : facturés par le Comité, pas signalés (filtré aussi côté serveur)
@@ -163,9 +178,11 @@ const toutCalendrier = () => { const l = [...document.querySelectorAll('.inf [da
 function majDateMax() { const f = $('f-date'); if (!f) return; if (toutCalendrier()) f.removeAttribute('max'); else f.max = today(); }
 function numeroter() { majDateMax(); const l = document.querySelectorAll('.inf'); l.forEach((d, k) => { d.querySelector('.num').textContent = 'Infraction ' + (k + 1); d.querySelector('.x').hidden = l.length < 2; }); }
 function render(okMsg) {
-  $('who').innerHTML = `${esc(D.nom)}<br><button class="linkbtn" onclick="logout()">Se déconnecter</button>`;
+  $('who').innerHTML = `${esc(D.nom)}<br>${PERSO ? '<a class="linkbtn" href="/acces/#espace">Mon accès</a> · ' : ''}<button class="linkbtn" onclick="logout()">Se déconnecter</button>`;
+  const avert = !PERSO && new Date() < FIN_CODES ? `<div class="msg info">Vous utilisez votre ancien code personnel, valable jusqu'au 31 décembre 2026. Activez votre accès personnel avec le lien reçu par mail, puis <a href="/acces/?suite=/ris/">connectez-vous ici</a>.</div>` : '';
   const etat = g => g.statut === 'integre' ? '<span class="badge b-ok">Pris en compte</span>' : g.statut === 'rejete' ? '<span class="badge b-no">Non retenu</span>' : '<span class="badge b-new">En attente de validation</span>';
   $('app').innerHTML = `
+  ${avert}
   ${okMsg ? `<div class="msg ok">${esc(okMsg)}</div>` : ''}
   <form class="card" id="f">
     <h2>${EDIT ? 'Modifier le signalement' : 'Nouveau signalement'}</h2>
@@ -235,7 +252,8 @@ async function suppr(id) {
   if (!confirm('Supprimer ce signalement ?')) return;
   try { await rpc('fac_signal_supprimer', { p_code: CODE, p_id: id }); D = await rpc('fac_signal_login', { p_code: CODE }); render(); } catch(e) { alert(e.message); }
 }
-(async () => { const c = new URLSearchParams(location.search).get('code') || store.get('ris_code'); if (c) await login(c, true); else renderLogin(); })();
+(async () => { const a = ACC.get(); if (a && a.jeton) return login(a.jeton, false, true);
+  const c = new URLSearchParams(location.search).get('code') || store.get('ris_code'); if (c) await login(c, true); else renderLogin(); })();
 </script>
 </body>
 </html>

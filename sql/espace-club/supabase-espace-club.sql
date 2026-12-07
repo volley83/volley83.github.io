@@ -34,6 +34,9 @@ create table if not exists ecl_sessions (
 );
 alter table ecl_sessions add column if not exists apercu boolean not null default false;
 alter table ecl_sessions add column if not exists orga boolean not null default false;   -- session « accès organisateur »
+-- Session « accès entraîneur » (07/12/2026) : ouverte depuis l'accès personnel d'un entraîneur (acc_personnes.id) ;
+-- elle ne donne que le suivi des licenciés en stage et les tournois du week-end (voir sql/acces/supabase-acces.sql)
+alter table ecl_sessions add column if not exists entraineur bigint;
 
 create table if not exists ecl_essais (       -- tentatives de connexion (limite anti-robot)
   id      bigint generated always as identity primary key,
@@ -90,8 +93,22 @@ begin
   return c;
 end $$;
 
--- Club de la session : refusé pour l'accès organisateur (factures, demandes, stages, mot de passe…)
+-- Club de la session : refusé pour l'accès organisateur et l'accès entraîneur (factures, demandes, mot de passe…)
 create or replace function ecl_club(p_jeton text) returns text
+language plpgsql security definer set search_path = public as $$
+declare c text := ecl_club_tout(p_jeton);
+begin
+  if exists (select 1 from ecl_sessions where jeton = p_jeton and orga) then
+    raise exception 'Accès organisateur : réservé aux tournois que vous organisez';
+  end if;
+  if exists (select 1 from ecl_sessions where jeton = p_jeton and entraineur is not null) then
+    raise exception 'Accès entraîneur : réservé au suivi des licenciés en stage et aux tournois du week-end';
+  end if;
+  return c;
+end $$;
+
+-- Club de la session pour le suivi des licenciés en stage : club, aperçu Comité ou entraîneur (pas l'accès organisateur)
+create or replace function ecl_club_suivi(p_jeton text) returns text
 language plpgsql security definer set search_path = public as $$
 declare c text := ecl_club_tout(p_jeton);
 begin
@@ -166,7 +183,7 @@ begin
   if h is null or h <> crypt(coalesce(p_ancien, ''), h) then raise exception 'Mot de passe actuel incorrect'; end if;
   if length(coalesce(p_nouveau, '')) < 8 then raise exception 'Le nouveau mot de passe doit faire au moins 8 caractères'; end if;
   update ecl_comptes set mdp_hash = crypt(p_nouveau, gen_salt('bf')), mdp_change_le = now() where club = c;
-  delete from ecl_sessions where club = c and jeton <> p_jeton and not orga;   -- l'accès organisateur reste ouvert
+  delete from ecl_sessions where club = c and jeton <> p_jeton and not orga and entraineur is null;   -- accès organisateur et entraîneurs restent ouverts
 end $$;
 
 -- Accès organisateur, géré par le club : 'nouveau' (mot de passe renvoyé une seule fois en clair) ou 'supprimer'
@@ -192,8 +209,16 @@ create or replace function ecl_get(p_jeton text) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare c text := ecl_club_tout(p_jeton); f fac_clubs; d date := ecl_debut_saison(); r record; pit jsonb := '[]';
         o boolean := exists (select 1 from ecl_sessions where jeton = p_jeton and orga);
+        e bigint := (select entraineur from ecl_sessions where jeton = p_jeton); n text;
 begin
   select * into f from fac_clubs where code = c;
+
+  -- Accès entraîneur : ni tournois organisés (codes club recevant), ni compte, ni fiche
+  if e is not null then
+    if to_regclass('public.acc_personnes') is not null then execute 'select nom from acc_personnes where id = $1' into n using e; end if;
+    return jsonb_build_object('club', jsonb_build_object('code', f.code, 'nom', f.nom, 'numero', f.numero),
+                              'orga', false, 'entraineur', coalesce(n, 'Entraîneur'), 'tournois', '[]'::jsonb, 'plateaux', '[]'::jsonb);
+  end if;
 
   -- Tournois OPEN / M15-M18 4x4 de la saison : un code club recevant est créé s'il manque
   update chp_tournois t set code_orga = t.competition || '-' || ecl_code(4)
@@ -314,7 +339,7 @@ begin
 end $$;
 
 -- ---------- Droits ----------
-revoke execute on function ecl_is_admin(text), ecl_club(text), ecl_club_tout(text), ecl_club_ecrit(text), ecl_code(int), ecl_pitchoun_du_club(text, text, fac_clubs)
+revoke execute on function ecl_is_admin(text), ecl_club(text), ecl_club_tout(text), ecl_club_ecrit(text), ecl_club_suivi(text), ecl_code(int), ecl_pitchoun_du_club(text, text, fac_clubs)
   from public, anon, authenticated;
 grant execute on function
   ecl_login(text, text),

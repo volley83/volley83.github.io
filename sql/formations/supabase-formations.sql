@@ -94,10 +94,16 @@ create or replace function frm_is_admin(pwd text) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from private_config where key = 'admin_password' and value = pwd);
 $$;
+-- Responsable des formations d'officiels : accès personnel (rôle frm_officiels, sql/acces/supabase-acces.sql)
 create or replace function frm_is_resp(pwd text) returns boolean
-language sql stable security definer set search_path = public as $$
-  select coalesce(pwd, '') <> '' and exists (select 1 from private_config where key = 'frm_responsable' and value = pwd);
-$$;
+language plpgsql stable security definer set search_path = public as $$
+declare ok boolean := false;
+begin
+  if to_regprocedure('acc_a_role(text,text)') is not null then
+    execute 'select acc_a_role($1, ''frm_officiels'')' into ok using pwd;
+  end if;
+  return coalesce(ok, false);
+end $$;
 create or replace function frm_libelle(t text) returns text
 language sql immutable as $$
   select case t when 'dre1' then 'DRE 1 – Certificat d''Animateur Volley' when 'dre2' then 'DRE 2 – Module 2 « Accueil et formation des jeunes »'

@@ -586,10 +586,26 @@ begin
 end $$;
 
 -- ---------- Signalements (page /ris/ pour les personnes habilitées) ----------
+-- Accès personnel (rôle ris, sql/acces/supabase-acces.sql) ; ancien code personnel accepté jusqu'au 31/12/2026
 create or replace function fac_signal_qui(p_code text) returns fac_saisisseurs
-language sql stable security definer set search_path = public as $$
-  select * from fac_saisisseurs where actif and upper(code) = upper(trim(p_code));
-$$;
+language plpgsql stable security definer set search_path = public as $$
+declare u fac_saisisseurs; pid bigint;
+begin
+  if to_regclass('public.acc_sessions') is not null and length(coalesce(p_code, '')) > 20 then
+    execute 'select p.id from acc_sessions s join acc_personnes p on p.id = s.personne_id
+              where s.jeton = $1 and s.expire_le > now() and p.actif and p.mdp_hash is not null and ''ris'' = any(p.roles)'
+      into pid using p_code;
+    if pid is not null then
+      select * into u from fac_saisisseurs where actif and personne_id = pid order by id limit 1;
+      return u;
+    end if;
+    return null;
+  end if;
+  if now() < timestamptz '2027-01-01 00:00:00 Europe/Paris' then
+    select * into u from fac_saisisseurs where actif and upper(code) = upper(trim(p_code));
+  end if;
+  return u;
+end $$;
 
 create or replace function fac_signal_login(p_code text) returns jsonb
 language plpgsql stable security definer set search_path = public as $$

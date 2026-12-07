@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<script src="/comite/session.js?v=20261203"></script>
+<script src="/comite/session.js?v=20261207"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -134,7 +134,9 @@ const urlEspace = () => location.origin + '/espace-club/';
 const JETON = {
   get() { try { return sessionStorage.getItem('ecl_jeton') || localStorage.getItem('ecl_jeton') || ''; } catch (e) { return ''; } },
   set(j, garder) { try { sessionStorage.setItem('ecl_jeton', j); if (garder) localStorage.setItem('ecl_jeton', j); else localStorage.removeItem('ecl_jeton'); } catch (e) {} },
-  off() { try { if (!JETON.apercu()) localStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); } catch (e) {} },
+  off() { try { if (!JETON.apercu() && !JETON.entraineur()) localStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); sessionStorage.removeItem('ecl_entraineur'); } catch (e) {} },
+  // Accès entraîneur : session ouverte depuis l'accès personnel (/acces/), gardée le temps de l'onglet ; valeur = sigle du club
+  entraineur() { try { return sessionStorage.getItem('ecl_entraineur') || ''; } catch (e) { return ''; } },
   // Aperçu Comité (« 👁 Voir son espace ») : session de 2 h en lecture seule, gardée le temps de l'onglet seulement
   apercu() { try { return sessionStorage.getItem('ecl_apercu') || ''; } catch (e) { return ''; } }
 };
@@ -156,7 +158,10 @@ function vueConnexion(err) {
       ${err ? `<div class="msg err">${esc(err)}</div>` : ''}
       <div class="row"><button class="btn primary" type="submit" id="go">Se connecter</button></div>
       <p class="small muted">Le n° de club est votre n° d'affiliation FF Volley. Le mot de passe est celui du club, ou le mot de passe « accès organisateur » s'il vous a été transmis (tournois organisés par le club seulement). Mot de passe oublié ou pas encore reçu : écrivez au Comité, <a href="mailto:${MAIL_COMITE}?subject=${encodeURIComponent('Espace club : mot de passe')}">${MAIL_COMITE}</a>.</p>
-    </form>`;
+    </form>
+    <div class="card" style="max-width:460px"><div class="ttl"><span class="ic" aria-hidden="true">🧑‍🏫</span><div><h2>Vous êtes entraîneur ?</h2></div></div>
+      <p class="small muted" style="margin:0">Si votre club vous a ouvert un accès entraîneur, connectez-vous avec votre adresse mail et votre mot de passe personnel.</p>
+      <div class="row"><a class="btn ghost" href="/acces/?suite=/espace-club/">Connexion entraîneur</a></div></div>`;
   $('num').focus();
   $('lg').onsubmit = async ev => {
     ev.preventDefault(); $('go').disabled = true;
@@ -176,8 +181,11 @@ async function vueClub(msg) {
   const j = JETON.get(); if (!j) return vueConnexion();
   try { CLUB = await rpc('ecl_get', { p_jeton: j }); }
   catch (e) { if (JETON.apercu()) { alert('L\'aperçu a expiré (2 heures) : relancez « 👁 Voir son espace ».'); return quitterApercu(); }
-    JETON.off(); return vueConnexion(/session/i.test(e.message) ? 'Votre session a expiré : reconnectez-vous.' : e.message); }
+    const ent = JETON.entraineur(); JETON.off();
+    if (ent) return reEntrerEntraineur(ent);
+    return vueConnexion(/session/i.test(e.message) ? 'Votre session a expiré : reconnectez-vous.' : e.message); }
   const APERCU = !!JETON.apercu();
+  if (CLUB.entraineur) return vueEntraineur(msg);
   const ORGA = !!CLUB.orga;   // connexion avec le mot de passe « accès organisateur » : tournois et plateaux seulement
   const t0 = auj();
   const tournois = CLUB.tournois || [], plateaux = CLUB.plateaux || [];
@@ -264,6 +272,12 @@ async function vueClub(msg) {
       <div id="stg-in" class="muted">Chargement…</div>
     </section>
 
+    <section class="card" id="entr">
+      <div class="ttl"><span class="ic" aria-hidden="true">🧑‍🏫</span><div><h2>Vos entraîneurs</h2><div class="small muted">Un accès personnel pour chaque entraîneur du club</div></div></div>
+      <p class="small muted" style="margin:0">Chaque entraîneur se connecte avec <b>son adresse mail et son propre mot de passe</b> (il le choisit grâce au lien qu'il reçoit par mail). Il voit <b>seulement</b> le suivi des licenciés du club en stage, les points travaillés après chaque stage et les tournois du week-end, et peut inscrire vos équipes. Pas de factures, de demandes de modification, de fiche du club ni de mots de passe du club.</p>
+      <div id="entr-in" class="muted">Chargement…</div>
+    </section>
+
     ${ORGA ? '' : '<div id="frm-club" hidden></div>'}
 
     <section class="card" id="factu">
@@ -307,6 +321,7 @@ async function vueClub(msg) {
   chargeStages();
   if (IMPL_EN_LIGNE || APERCU) chargeImplantations();
   chargeWeekend();
+  chargeEntraineurs(APERCU);
   if (!ORGA) { chargeFormations(APERCU); chargeFormationsClub(APERCU); }
   document.querySelectorAll('[data-orga]').forEach(b => b.onclick = async () => {
     const a = b.dataset.orga;
@@ -326,6 +341,73 @@ async function vueClub(msg) {
     try { await rpc('ecl_mdp', { p_jeton: JETON.get(), p_ancien: $('m-old').value, p_nouveau: $('m-new').value }); vueClub('Mot de passe changé. Il sert désormais pour toutes les connexions du club.'); window.scrollTo(0, 0); }
     catch (x) { e.textContent = x.message; e.hidden = false; }
   };
+}
+
+/* =====================================================================
+   ACCÈS ENTRAÎNEUR (07/12/2026) : accès personnel créé par le club (sql/acces/supabase-acces.sql)
+   ===================================================================== */
+const ACC = { get() { try { return JSON.parse(sessionStorage.getItem('v83_acces') || localStorage.getItem('v83_acces') || 'null'); } catch (e) { return null; } } };
+// Session de l'espace club expirée ou fermée : on en rouvre une avec l'accès personnel, s'il est encore valable
+async function reEntrerEntraineur(club) {
+  const a = ACC.get();
+  if (a && a.jeton) {
+    try { const r = await rpc('acc_ecl_entrer', { p_jeton: a.jeton, p_club: club });
+      sessionStorage.setItem('ecl_jeton', r.jeton); sessionStorage.setItem('ecl_entraineur', club); return vueClub(); } catch (e) {}
+  }
+  location.href = '/acces/?suite=/espace-club/';
+}
+function vueEntraineur(msg) {
+  $('app').innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end">
+      <div><div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:1px">Espace club du Comité</div><h1>${esc(CLUB.club.nom)}</h1>
+        <div class="small muted" style="margin-top:4px"><span class="badge b-new">Accès entraîneur</span> ${esc(CLUB.entraineur)}</div></div>
+      <div class="row"><a href="/acces/#espace">Mon accès</a><button class="linkbtn" id="out">Se déconnecter</button></div></div>
+    ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    <div id="we-bandeau"></div>
+    <section class="card" id="stg">
+      <div class="ttl"><span class="ic" aria-hidden="true">🎓</span><div><h2>Suivi des licenciés du club en stage</h2><div class="small muted">Stages du Comité : Centre Départemental (convocations et réponses), beach-volley et stages d'été (inscriptions)</div></div></div>
+      <div id="stg-in" class="muted">Chargement…</div>
+    </section>
+    <section class="card">
+      <div class="ttl"><span class="ic" aria-hidden="true">🏐</span><div><h2>Tournois et inscriptions</h2><div class="small muted">Compétitions OPEN 2x2 / 4x4, M15 / M18 4x4 et Pitchoun' Volley</div></div></div>
+      <p class="small muted" style="margin:0">Calendriers, inscriptions de vos équipes, classements. Une alerte vous prévient si le club a déjà des équipes inscrites au même tournoi.</p>
+      <div class="row"><a class="btn ghost" href="/championnats/">Championnats et compétitions OPEN</a><a class="btn ghost" href="/pitchounvolley/">Pitchoun' Volley</a></div>
+    </section>`;
+  $('out').onclick = async () => { try { await rpc('ecl_logout', { p_jeton: JETON.get() }); } catch (e) {} JETON.off(); location.href = '/acces/#espace'; };
+  chargeStages();
+  chargeWeekend();
+}
+// Carte « Vos entraîneurs » de l'espace du club (lecture seule en aperçu Comité)
+async function chargeEntraineurs(apercu, msg) {
+  const box = $('entr-in'); if (!box) return;
+  let L;
+  try { L = await rpc('acc_club_entraineurs', { p_jeton: JETON.get() }); }
+  catch (e) { box.innerHTML = `<div class="msg err">Accès entraîneurs indisponible pour le moment : ${esc(/function|schema cache/i.test(e.message) ? 'bientôt en service.' : e.message)}</div>`; return; }
+  box.className = '';
+  const etat = p => !p.actif ? '<span class="badge b-bad">Accès coupé par le Comité</span>'
+    : p.active_le ? `<span class="badge b-ok">Activé le ${esc(fmtJ(p.active_le))}</span>`
+    : `<span class="badge b-new">Lien envoyé le ${esc(fmtJ(p.lien_envoye_le))}, pas encore activé</span>`;
+  box.innerHTML = `${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    ${L.length ? `<table class="tbl"><tbody>${L.map(p => `<tr><td data-l="Entraîneur"><b>${esc(p.nom)}</b><div class="small muted">${esc(p.email)}</div></td>
+      <td data-l="Accès">${etat(p)}${p.derniere_connexion ? `<div class="small muted">Dernière connexion : ${esc(fmtJ(p.derniere_connexion))}</div>` : ''}</td>
+      <td class="r">${apercu ? '' : `${!p.active_le && p.actif ? `<button class="btn ghost sm" data-en="renvoyer" data-id="${p.id}">Renvoyer le lien</button> ` : ''}<button class="btn red sm" data-en="retirer" data-id="${p.id}">Retirer l'accès</button>`}</td></tr>`).join('')}</tbody></table>`
+      : '<p class="muted">Aucun entraîneur n\'a d\'accès pour le moment.</p>'}
+    ${apercu ? '<p class="small muted">Aperçu Comité : le club ajoute lui-même ses entraîneurs.</p>' : `<form id="en-f" class="grid2" style="align-items:end">
+      <div class="field"><label for="en-n">Prénom NOM de l'entraîneur</label><input id="en-n" required></div>
+      <div class="field"><label for="en-m">Son adresse mail</label><input id="en-m" type="email" required></div>
+      <div><button class="btn primary" type="submit">Ajouter et envoyer le lien</button></div></form>
+      <div class="msg err" id="en-err" hidden></div>
+      <p class="small muted">L'entraîneur reçoit un mail avec un lien (valable 7 jours) pour choisir son mot de passe, puis se connecte sur <b>volley83.fr/acces</b>. Quand un entraîneur quitte le club, retirez son accès : les autres ne sont pas touchés.</p>`}`;
+  if (apercu) return;
+  $('en-f').onsubmit = async ev => { ev.preventDefault(); const e = $('en-err'); e.hidden = true;
+    try { const r = await rpc('acc_club_entraineur', { p_jeton: JETON.get(), p: { action: 'ajouter', nom: $('en-n').value, email: $('en-m').value } });
+      chargeEntraineurs(false, r.deja_active ? 'Accès ajouté : cette personne avait déjà un accès personnel, elle est prévenue par mail.' : 'Accès créé : le lien part par mail dans les 5 minutes.'); }
+    catch (x) { e.textContent = x.message; e.hidden = false; } };
+  box.querySelectorAll('[data-en]').forEach(b => b.onclick = async () => {
+    const p = L.find(x => x.id === +b.dataset.id), a = b.dataset.en;
+    if (a === 'retirer' && !confirm(`Retirer l'accès entraîneur de ${p.nom} ?`)) return;
+    try { await rpc('acc_club_entraineur', { p_jeton: JETON.get(), p: { action: a, id: p.id } });
+      chargeEntraineurs(false, a === 'retirer' ? `Accès de ${p.nom} retiré.` : `Nouveau lien envoyé à ${p.email} (dans les 5 minutes).`); }
+    catch (x) { alert(x.message); } });
 }
 
 /* =====================================================================

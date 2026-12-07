@@ -47,7 +47,7 @@ $$;
 alter table stg_convocations add column if not exists non_reponse boolean not null default false;   -- pas de réponse dans les délais (≠ absent excusé)
 create or replace function ecl_stages(p_jeton text) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare c text := ecl_club(p_jeton);
+declare c text := ecl_club_suivi(p_jeton);
 begin
   return (select coalesce(jsonb_agg(x order by x->>'date_debut' desc), '[]') from (
     select jsonb_build_object(
