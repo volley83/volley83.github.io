@@ -992,9 +992,13 @@ function adminLogout() { ADMIN_PWD = ''; try { sessionStorage.removeItem('stg_ad
 
 // Convocations marquées « Pas de réponse (hors délai) » : ne viennent pas, mais ne sont pas des absences excusées
 let NR = new Set();
+// Convoqués après la date limite (remplaçants) : pas encore « délai dépassé »
+let TARD = new Set();
+const delaiDepasse = (c, s) => !!s.date_limite && s.date_limite < today() && !TARD.has(c.id);
 async function loadAdmin() {
   ADMIN = await rpc('stg_admin_get', { pwd: ADMIN_PWD });
   try { NR = new Set(await rpc('stg_admin_non_reponses', { pwd: ADMIN_PWD }) || []); } catch (e) { NR = new Set(); }
+  try { TARD = new Set(await rpc('stg_admin_convoques_tard', { pwd: ADMIN_PWD }) || []); } catch (e) { TARD = new Set(); }
   ADMIN.stages.sort((a, b) => String(a.date_debut).localeCompare(String(b.date_debut)));   // ordre chronologique
   if (CUR !== 'new' && !ADMIN.stages.find(s => s.id === CUR)) {
     const next = ADMIN.stages.find(s => (s.date_fin || s.date_debut) >= today());           // le prochain stage à venir
@@ -1098,9 +1102,10 @@ function rowAdmin(c, s) {
       ${c.tel_parent ? `<div class="small">📞 <a href="tel:${esc(c.tel_parent.replace(/\s/g, ''))}">${esc(c.tel_parent)}</a></div>` : ''}
       ${c.commentaire ? `<div class="small muted">« ${esc(c.commentaire)} »</div>` : ''}</td>
     <td><span class="code">${esc(c.code)}</span></td>
-    <td><select aria-label="Réponse" class="rep rep-${NR.has(c.id) || (c.reponse === 'attente' && s.date_limite && s.date_limite < today()) ? 'late' : c.reponse}" onchange="repChange(${c.id}, this.value)">
-      ${[['attente', s.date_limite && s.date_limite < today() ? 'Sans réponse (délai dépassé)' : 'En attente de réponse'],['present','Présent'],['absent','Absent'],['nr','Délai dépassé · ne vient pas']].map(([v, l]) => `<option value="${v}" ${(NR.has(c.id) ? 'nr' : c.reponse) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    <td><select aria-label="Réponse" class="rep rep-${NR.has(c.id) || (c.reponse === 'attente' && delaiDepasse(c, s)) ? 'late' : c.reponse}" onchange="repChange(${c.id}, this.value)">
+      ${[['attente', delaiDepasse(c, s) ? 'Sans réponse (délai dépassé)' : 'En attente de réponse'],['present','Présent'],['absent','Absent'],['nr','Délai dépassé · ne vient pas']].map(([v, l]) => `<option value="${v}" ${(NR.has(c.id) ? 'nr' : c.reponse) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
       ${c.reponse_le ? `<div class="small muted">le ${fmtShort(String(c.reponse_le).slice(0,10))}</div>` : ''}
+      ${TARD.has(c.id) ? '<div class="small" style="color:#1E3F7A;font-weight:600">Convoqué(e) après la date limite</div>' : ''}
       ${(c.rappels || []).length ? `<div class="small" style="color:var(--bad);font-weight:600">${c.rappels.length > 1 ? c.rappels.length + ' rappels' : 'Rappel'} : ${c.rappels.map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</div>` : ''}</td>
     <td class="${docs.length && docs.every(d => (c.docs_recus || []).includes(d)) ? 'cell-ok' : (c.docs_recus || []).some(d => docs.includes(d)) ? 'cell-part' : ''}">${docs.map((d, i) => `<label class="chk"><input type="checkbox" ${(c.docs_recus || []).includes(d) ? 'checked' : ''} onchange="toggleDoc(${c.id},${i},this.checked)">${esc(d)}</label>`).join('') || '<span class="muted small">—</span>'}</td>
     <td class="${c.paye ? 'cell-ok' : ''}"><div class="pay">
@@ -1562,12 +1567,12 @@ function exportFamilles(sid) {
 function exportSuivi(sid) {
   const s = ADMIN.stages.find(x => x.id === sid), docs = s.documents || [];
   const list = convoques(sid);
-  const lab = { attente: s.date_limite && s.date_limite < today() ? 'Délai dépassé, sans réponse' : 'En attente de réponse', present: 'Présent', absent: 'Absent' };
+  const lab = { attente: 'En attente de réponse', present: 'Présent', absent: 'Absent' };
   const ins = !!s.inscription, liste = ins ? list.concat(ADMIN.convocations.filter(c => c.stage_id === sid && enAttente(c)).sort((a, b) => a.rang_attente - b.rang_attente)) : list;
   csvDownload(`Suivi-${slug(s.titre)}.csv`, ['Nom', 'Prénom', 'Fille/Garçon', 'Club', ...(ins ? ['Statut', 'Date de naissance', 'Licence', 'Niveau', 'Journées', 'À payer', 'Validée', 'Mail parent'] : []), 'Réponse', 'Téléphone parent', 'Commentaire'].concat(docs).concat(['Payé', 'Mode', 'Date paiement', 'Montant', 'N° reçu']),
     liste.map(c => [c.nom, c.prenom, c.sexe === 'F' ? 'Fille' : c.sexe === 'M' ? 'Garçon' : '', c.club,
       ...(ins ? [enAttente(c) ? 'Liste d\'attente ' + c.rang_attente : 'Inscrit', c.naissance ? fmtShort(c.naissance) : '', c.licence, c.niveau, (c.jours || s.jours || []).map(fmtShort).join(' + '), String(duConv(c, s)).replace('.', ','), valideConv(c, s) ? 'Oui' : 'Non', c.email_parent] : []),
-      NR.has(c.id) ? 'Délai dépassé, ne vient pas' : lab[c.reponse], c.tel_parent, c.commentaire].concat(docs.map(d => (c.docs_recus || []).includes(d) ? 'Reçu' : 'Manquant'))
+      NR.has(c.id) ? 'Délai dépassé, ne vient pas' : c.reponse === 'attente' && delaiDepasse(c, s) ? 'Délai dépassé, sans réponse' : lab[c.reponse], c.tel_parent, c.commentaire].concat(docs.map(d => (c.docs_recus || []).includes(d) ? 'Reçu' : 'Manquant'))
       .concat([c.paye ? 'Oui' : 'Non', c.paiement_mode, c.paiement_date ? fmtShort(c.paiement_date) : '', c.paye ? String(c.montant != null ? c.montant : duConv(c, s)).replace('.', ',') : '', c.recu_num])));
 }
 
