@@ -159,9 +159,9 @@ function vueConnexion(err) {
       <div class="row"><button class="btn primary" type="submit" id="go">Se connecter</button></div>
       <p class="small muted">Le n° de club est votre n° d'affiliation FF Volley. Le mot de passe est celui du club, ou le mot de passe « accès organisateur » s'il vous a été transmis (tournois organisés par le club seulement). Mot de passe oublié ou pas encore reçu : écrivez au Comité, <a href="mailto:${MAIL_COMITE}?subject=${encodeURIComponent('Espace club : mot de passe')}">${MAIL_COMITE}</a>.</p>
     </form>
-    <div class="card" style="max-width:460px"><div class="ttl"><span class="ic" aria-hidden="true">🧑‍🏫</span><div><h2>Vous êtes entraîneur ?</h2></div></div>
+    ${entrOuvert() ? `<div class="card" style="max-width:460px"><div class="ttl"><span class="ic" aria-hidden="true">🧑‍🏫</span><div><h2>Vous êtes entraîneur ?</h2></div></div>
       <p class="small muted" style="margin:0">Si votre club vous a ouvert un accès entraîneur, connectez-vous avec votre adresse mail et votre mot de passe personnel.</p>
-      <div class="row"><a class="btn ghost" href="/acces/?suite=/espace-club/">Connexion entraîneur</a></div></div>`;
+      <div class="row"><a class="btn ghost" href="/acces/?suite=/espace-club/">Connexion entraîneur</a></div></div>` : ''}`;
   $('num').focus();
   $('lg').onsubmit = async ev => {
     ev.preventDefault(); $('go').disabled = true;
@@ -379,6 +379,12 @@ function vueEntraineur(msg) {
 // Carte « Vos entraîneurs » de l'espace du club (lecture seule en aperçu Comité)
 async function chargeEntraineurs(apercu, msg) {
   const box = $('entr-in'); if (!box) return;
+  if (!entrOuvert()) {
+    if (!apercuComite()) {   // clubs : carte « Bientôt disponible » jusqu'à la mise en ligne
+      box.className = ''; box.innerHTML = `<div class="soon"><div><b>Accès entraîneur</b> <span class="badge b-new">Bientôt disponible</span><p class="small muted">Vous pourrez ouvrir à chacun de vos entraîneurs un accès personnel : suivi des licenciés du club en stage, points travaillés, tournois du week-end et inscriptions. Ouverture le ${esc(fmtLong(ENTRAINEURS_DES))}.</p></div></div>`;
+      return; }
+    box.insertAdjacentHTML('beforebegin', `<div class="msg warn small">Aperçu Comité : cette rubrique sera visible par les clubs à partir du ${esc(fmtLong(ENTRAINEURS_DES))}.</div>`);
+  }
   let L;
   try { L = await rpc('acc_club_entraineurs', { p_jeton: JETON.get() }); }
   catch (e) { box.innerHTML = `<div class="msg err">Accès entraîneurs indisponible pour le moment : ${esc(/function|schema cache/i.test(e.message) ? 'bientôt en service.' : e.message)}</div>`; return; }
@@ -588,6 +594,9 @@ async function chargeModifs(msg) {
 // pour ne pas annoncer deux nouveautés le même jour). Avant : visible seulement avec la connexion Comité (aperçu).
 const SUIVI_STAGES_DES = '2026-12-07';
 const suiviOuvert = () => auj() >= SUIVI_STAGES_DES;
+// Accès entraîneur : ouverture aux clubs le jeudi 10/12/2026 (mail d'annonce le même jour) ; avant, aperçu pour la connexion Comité
+const ENTRAINEURS_DES = '2026-12-10';
+const entrOuvert = () => auj() >= ENTRAINEURS_DES;
 const apercuComite = () => { try { return !!(sessionStorage.getItem('ecl_admin') || sessionStorage.getItem('v83_admin') || localStorage.getItem('v83_admin')); } catch (e) { return false; } };
 /* ---------- Suivi des licenciés du club en stage (stages du Comité) : nom, prénom, réponse — jamais de coordonnées ni de paiement ---------- */
 async function chargeStages() {
