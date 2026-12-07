@@ -15,7 +15,7 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 - **Style commun** : bleu marine `#0B2149`, jaune `#F6C21B`, polices Barlow Condensed (titres) et Inter (texte). Tutoiement avec Clément ; le site s'adresse aux familles et aux clubs en vouvoyant.
 - **Commits** : auteur `volley83 <volley83@users.noreply.github.com>`. Push direct sur `main`.
 - **Autres dépôts** :
-  - `volley83/tip2026` : TIP, https://volley83.github.io/tip/
+  - `volley83/tip` : TIP, https://volley83.github.io/tip/ (`volley83/tip2026` ne contient plus qu'une redirection vers cette adresse)
   - `volley83/pitchounvolley` : Pitchoun' Volley. Onglets publics : Classement, Calendrier & inscriptions, Les niveaux de jeu (fiche de chaque couleur), **Règlement** (séparé des niveaux le 30/11 : terrain et matchs, niveau de départ, changer de couleur, Plateau Final ; niveau de départ reformulé : Blanc pour tous, seules exceptions M11 → Jaune et M13 → Bleu au choix de l'éducateur), Historique.
 - **But final** : tout regrouper sous www.volley83.fr (Sportsregions aujourd'hui) en fin de saison 2026-2027, avec transfert du domaine.
 
@@ -341,3 +341,41 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 
 ## Inscriptions OPEN / 4x4 : alerte doublon (04/12/2026)
 - À la validation d'une inscription, `chp_deja_inscrit(tournoi, club)` : si le club a déjà des équipes inscrites à ce tournoi, encadré orange (nombre, détail niveau / filles-garçons, prénom de la personne qui a inscrit, date) et le bouton devient « Confirmer l'ajout de N équipe(s) supplémentaire(s) » ; 2e clic = inscription. Script `sql/championnats/supabase-championnats-doublons.sql` (aussi dans supabase-championnats.sql).
+
+## Compléments — conversation d'origine (stages, championnats, TIP), effacée le 07/12/2026
+
+Points décidés ou appris dans la toute première conversation, qui ne figuraient pas plus haut.
+
+### Supabase et méthode de travail
+- URL du projet : `https://nssdhgpvkdbgdewsnlgl.supabase.co` ; clé publique `sb_publishable_GeMMc45mQbDOq-ZkU5vXZw_lYJe9KXf` (publique par nature, déjà dans les pages).
+- Tests faits par Claude avant chaque mise en ligne : un Postgres 16 local dans lequel on lance les scripts SQL (avec un rôle `anon` et une table `private_config` de test), et Playwright (Chromium) qui ouvre la page en interceptant les appels `…supabase.co/rest/v1/rpc/<fonction>` : chaque appel est rejoué sur la fonction SQL locale sous le rôle `anon`. On vérifie aussi l'affichage téléphone (390 px, aucun débordement horizontal). Polices locales via `@fontsource` (barlow-condensed, inter).
+- Les scripts d'import contenant des données d'enfants ou de parents sont donnés à Clément en pièce jointe, jamais commités.
+
+### Stages
+- Documents vierges hébergés dans `stages/docs/` : fiche-de-renseignements-et-autorisation-parentale.pdf, fiche-sanitaire-de-liaison.pdf, code-de-vie.pdf, convocation-noel-2026.pdf. Ils sont reliés par `documents_liens` (format « Nom | lien » dans le formulaire du stage) et proposés dans l'espace parents (« ⬇ Document vierge ») tant que le document n'est pas reçu.
+- Convocation PDF : `convocation_url` (filles) et `convocation_url_m` (garçons) ; encart « La convocation officielle du stage » dans l'espace parents et lien dans le mail du code.
+- Mail du code (« ✉ Envoyer le code ») : texte rédigé par Clément ; frères et sœurs à la même adresse regroupés ; lien de convocation ; phrase « le reçu sera disponible à l'issue du stage » ; phrase sur les dates des autres stages et le covoiturage. Envoi groupé avec Mailmeteor (50 mails / jour, envoi programmable).
+- Import : collage depuis Excel, colonne mail n'importe où (colonnes masquées possibles), choix « convoqués » ou « liste d'attente ». Garçons 2026-2027 : 31 enfants importés en octobre.
+- Liste d'attente CDE ordonnée (▲▼) puis « ✓ Convoquer » qui ouvre le mail du code (version « remplacement »).
+- Exports : liste des convoqués en PDF et en image (PNG) dessinée en canvas ; « Liste des présents » avec les absents en rouge.
+- Modes de paiement : … et « Autre (sans reçu) » (aucun reçu possible). Reçu uniquement une fois le stage passé (`stg_recu_numero` renvoie null avant).
+- **Beach-volley** : 1er stage les 2 et 3 janvier 2027, Complexe Sportif Christophe Dominici à Solliès-Pont, 9h30-16h, M15-M18, 50 € par jour (repas du midi et tee-shirt inclus, un seul jour possible), 16 places par jour avec liste d'attente, ouvert à tous (licenciés ou non). Seul document : la fiche de renseignements (stage sans hébergement). Paiement HelloAsso (…/paiements/stage-de-decembre) ou virement (IBAN du Comité dans `paiement_infos`). Contact affiché : Commission Beach-Volley, Lucie ROBEAU, comitebeachvolley83@gmail.com, 07 68 36 48 92.
+  - Formulaire : journées, nom, prénom, date de naissance, fille/garçon, club (vide = non licencié), n° de licence (facultatif), niveau beach (Débutant / Initié / Confirmé / Compétiteur), mail et téléphone des parents, commentaire, case « je suis le parent ».
+  - Fin d'inscription : code affiché en gros avec nom et année, boutons « Accéder à mon espace parents » (connexion directe) et « Copier les identifiants ». Pas de mail automatique (il faudrait une fonction edge + Brevo/Resend).
+  - `stg_fiches_connues` : 18 jeunes du stage beach d'octobre 2026 dont la fiche a été reçue (script hors dépôt `supabase-beach-fiches-octobre.sql`) ; non repris : Caroline Desti, Raphael Cadet Gueugnot, Ilhan Chaieb (absents), Simon Zelmire (jeudi seulement, sans fiche).
+
+### Championnats
+- Robot FFVB : ffvbbeach.org n'est pas joignable depuis l'environnement de Claude (proxy), d'où GitHub Actions. Pages en latin-1, tableaux lus avec HTMLParser. Déclenchement manuel : Actions › ffvb › Run workflow (ou `gh api -X POST repos/volley83/volley83.github.io/actions/workflows/ffvb.yml/dispatches -f ref=main`). Commit seulement si les données changent (agendas .ics déterministes, DTSTAMP fixe). La branche `ffvb-raw` (sonde de départ) peut être supprimée.
+- Agendas : un .ics par poule, par club et par compétition OPEN ; bouton « Ajouter à l'agenda » : abonnement webcal, Google Agenda (`calendar.google.com/calendar/render?cid=webcal%3A%2F%2F…`) ou téléchargement.
+- Classements : colonnes Coef. sets et Coef. points ; barème rappelé sous chaque poule (tournois et rencontres 5/3/2/1/0 ; Compet'Lib 5/3/2/0/−2) ; médailles seulement pour les phases finales (titre contenant 2EME, FINALE…) ; équipes `mis_en_avant` par la FFVB (classe `lienquestion_pt`) en gras.
+- Résultats et « À venir » groupés par tournoi (en-tête date + lieu, date non répétée, n° de match discret) ; seuls les 2 premiers « À venir » ouverts. « Suivre un club » mémorisé dans le navigateur (`chp_monclub`).
+- Règlements : PDF dans `championnats/docs/` (RPE M11, M13, M15, M18, Accession et M21, Compet'Lib 4x4, M15 4x4, M18 4x4, OPEN 2x2 et 4x4). Pas de phrase « pas de classement » en M11.
+- Coupe de France : calendrier des tours par catégorie (M11 1 tour, M13 9, M15 9, M18 10, M21 8) et liens ffvolley.org (artid 1303 à 1307), bouton « Tirages et résultats sur le site FFvolley ».
+- OPEN M15/M18 4x4 : égalité au classement départagée par le nombre de 1res, puis 2es, puis 3es places. Saison 2026-2027 : le M18 masculin du 10 octobre n'a pas été joué (annulé).
+- Communication de lancement (octobre 2026) : mail aux clubs et publication Facebook avec visuel 1080×1350 « Un nouveau site arrive ! » (version « Prochainement » pour stages et championnats).
+
+### TIP — https://volley83.github.io/tip/ (dépôt `volley83/tip`)
+- Une page `index.html` + `i18n.js` (FR, EN, IT, ES, PT, `?lang=`). Bloc « ÉDITION À VENIR » en haut du script (édition, dates, année de naissance, prix, dates limites, hébergements, lien HelloAsso, PDF du dossier) ; réglages admin dans la table `site_settings` (inscriptions / candidatures ouvertes, ouverture automatique des inscriptions des clubs).
+- Onglets : Présentation, Inscriptions, Candidature sélection (mode inscriptions) ; Accueil, Tour 1 et Tour 2 masculin/féminin, Phases finales, Classement général, Équipe (mode tournoi) ; Palmarès (toujours). Scores dans la table `scores`, candidatures dans `candidatures`, palmarès dans `archives` (`archive_classement`). Script d'installation : `supabase-installation.sql` (dans le dépôt tip, pas dans celui-ci).
+- À faire avant mai 2027 : voir « À faire / idées » (affichage par terrain, passage phase 1 → 2, verrouillage des scores, palmarès manquants).
+
