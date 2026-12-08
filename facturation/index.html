@@ -1679,12 +1679,15 @@ const Q_ART123 = "Vu l’article 12.3 du RGES : « L’arbitre constate la prés
 const Q_ART18 = "Vu l’article 18 du RGES : « Une équipe est dite incomplète quand elle ne présente pas à l’heure fixée par le règlement particulier de l’épreuve, le nombre minimum de joueurs imposé par la forme de jeu de l’épreuve. »";
 const Q_ART193 = "Vu l’article 19.3 du RGES, selon lequel le premier arbitre procède au tirage au sort trente (30) minutes avant le début de la rencontre, et toute personne inscrite et non présente à H-30 est rayée de la composition d’équipe de la feuille de match ;";
 const Q_ART281_INC = "Vu l’article 28.1 du RGES : « Quel que soit le décompte de ses joueurs, une équipe perd la rencontre par FORFAIT dans les cas suivants : […] Lorsqu’elle est incomplète à l’heure prévue par le règlement particulier de l’épreuve (RPE) »";
+const Q_ART281_SUSP = "Vu l’article 28.1 du RGES : « Quel que soit le décompte de ses joueurs, une équipe perd la rencontre par FORFAIT dans les cas suivants : […] Lorsqu’elle a fait participer à la rencontre un licencié suspendu » ; l’article précisant que constitue une participation toute présence ou implication, directe ou indirecte, du licencié suspendu, et que le GSA encourt en outre une amende administrative ;";
+const Q_RGLIGA_SUSP = "Vu le Règlement Général des Licences et des GSA (RGLIGA), selon lequel la suspension de licence « a pour conséquence de suspendre tous les droits attachés à la licence », et son article 2 I, qui prévoit que la licence peut être suspendue ou retirée dans les conditions prévues par les Statuts et Règlements de la FFvolley ;";
 const Q_FORFAIT = "Vu l’article 12.3 du RGES, « si une ou les deux équipes opposées sont absentes ou incomplètes à l’heure fixée par la règlementation de l’épreuve, le forfait est proposé à la Commission Sportive référente de l’épreuve contre la ou les équipes absentes ou incomplètes ».";
 // Modèles : champs utiles + considérants (« Vu … ») et décisions proposés
 const MODELES = {
   report:    { t: 'Joueur non qualifié – rencontre reportée (art. 9-7)', champs: ['joueurs', 'dho', 'init', 'nbq', 'rpe', 'perte', 'points'] },
   licence:   { t: 'Joueur non licencié ou licence non valide (art. 28)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
   nonvalidee: { t: 'Licence non validée administrativement (art. 19.2 RGES)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
+  suspendue: { t: 'Licencié suspendu par la Fédération (art. 28.1 RGES)', champs: ['joueurs', 'motif', 'rpe', 'perte', 'points'] },
   validation: { t: 'Licence à DHO suspendue – défaut de validation sous 30 jours (art. 11 RGLIGA)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
   surclassement: { t: 'Surclassement absent ou incorrect', champs: ['joueurs', 'motif', 'article', 'nbq', 'rpe', 'perte', 'points'] },
   mutes:     { t: 'Mutés en surnombre (art. 2 du RPE)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
@@ -1699,6 +1702,7 @@ const CH = { joueurs: ['Joueur(s) / licencié(s) concerné(s)', 'Ex. : la joueus
 const ARTICLE_SURCL = 'Vu l’article 10 du RGES relatif aux catégories d’âges et au surclassement des joueurs, et le tableau récapitulatif des catégories d’âges et surclassements de la saison (annexe 1 du RGES) ;';
 const MOTIF_DEF = { licence: 'ce joueur n’a aucune licence dans le club pour la saison en cours', mutes: 'ces joueuses ont une licence avec « Mutation Régionale »',
   nonvalidee: 'la licence de ce joueur n’avait pas été validée administrativement à la date de la rencontre (validation le …)',
+  suspendue: 'la licence de ce licencié faisait l’objet, à la date de la rencontre, d’une suspension prononcée par la Fédération (décision du … , suspension du … au …)',
   validation: 'ce licencié avait sa DHO suspendue à la date de la rencontre, faute de validation administrative et financière de sa licence dans les 30 jours suivant sa saisie',
   surclassement: 'ce joueur / cette joueuse, né(e) en …, de catégorie …, ne dispose pas du surclassement requis pour participer à une rencontre de cette catégorie',
   categorie: 'ce joueur fait partie de la catégorie A et n’est pas qualifié pour la rencontre de l’équipe 2', officiel: 'ce licencié a une DHO postérieure à la rencontre',
@@ -1713,6 +1717,7 @@ function modeleDe(it) {
   if (/absente|forfait/.test(t)) return 'forfait';
   if (/surclass/.test(t)) return 'surclassement';
   if (/non valide|validee? administ/.test(t)) return 'nonvalidee';
+  if (/disciplin|sanction|(joueur|joueuse|licencie|licence) suspendue? par|suspendue? par la f|(joueur|joueuse|licencie)e? suspendue?/.test(t) && !/dho|30 jours|validation/.test(t)) return 'suspendue';
   if (/validation|dho|suspendu/.test(t)) return 'validation';
   if (/licenci|licence/.test(t)) return 'licence';
   return 'libre';
@@ -1736,6 +1741,7 @@ function texteCourrier(c) {
       'Vu l’article 19.2 du RGES : « En l’absence de validation administrative, la licence ne peut pas être inscrite sur le collectif ni sur la feuille de match. Seules les licences figurant sur ce collectif validé peuvent être autorisées à jouer. »',
       'Vu l’article 7B du RGLIGA, qui fixe la Date d’Homologation Officielle (DHO) comme la date à partir de laquelle le licencié, après validation administrative, est autorisé à participer aux compétitions ;',
       Q_ART28, ...fin],
+    suspendue: [feuille, `Vu que ${f.motif || '…'} ;`, Q_RGLIGA_SUSP, Q_ART281_SUSP, ...(f.rpe ? [`Vu le ${f.rpe} pour les barèmes et Classements`] : []), reglage('courrier_tarifs', '')],
     validation: [feuille, `Vu que ${f.motif || '…'} ;`,
       'Vu l’article 11 du Règlement Général des Licences et des GSA (RGLIGA), qui impose la validation administrative et financière de la licence dans un délai de 30 jours calendaires suivant sa saisie, faute de quoi la suspension de la DHO est automatiquement prononcée ;',
       'Vu l’article 7B du RGLIGA, qui fixe la Date d’Homologation Officielle (DHO) comme la date à partir de laquelle le licencié, après validation administrative, est autorisé à participer aux compétitions ;',
@@ -1761,7 +1767,7 @@ function texteCourrier(c) {
 function courrierInitial(it) {
   const g = (D.signalements || []).find(x => String(x.id) === String(it.signalement_id)), modele = modeleDe(it);
   const c = { modele, date: today(), match: it.match || (g && g.match) || '', date_match: it.date_match || (g && g.date_match) || '', dest: [{ code: it.club, civ: civDe(it.club), montant: num(it.montant) }],
-    f: { joueurs: it.detail || (g && g.details) || '', motif: MOTIF_DEF[modele] || '', article: ARTICLE_SURCL, nbq_n: it.nb_qualifies != null ? String(it.nb_qualifies) : g && g.nb_qualifies != null ? String(g.nb_qualifies) : '', genre: it.nb_genre || (g && g.nb_genre) || 'm', rpe: /compet.?lib/i.test(it.intitule || '') ? 'RPE COMPETLIB 4x4 Mixte' : 'RPE Senior Accession', perte: ['forfait', 'incomplete'].includes(modele) ? 'forfait' : 'penalite' } };
+    f: { joueurs: it.detail || (g && g.details) || '', motif: MOTIF_DEF[modele] || '', article: ARTICLE_SURCL, nbq_n: it.nb_qualifies != null ? String(it.nb_qualifies) : g && g.nb_qualifies != null ? String(g.nb_qualifies) : '', genre: it.nb_genre || (g && g.nb_genre) || 'm', rpe: /compet.?lib/i.test(it.intitule || '') ? 'RPE COMPETLIB 4x4 Mixte' : 'RPE Senior Accession', perte: ['forfait', 'incomplete', 'suspendue'].includes(modele) ? 'forfait' : 'penalite' } };
   c.f.points = pointsDef(c.f);
   return Object.assign(c, texteCourrier(c), { edite: false });
 }
@@ -1807,7 +1813,7 @@ function renderCourrier(it) {
   </div>`);
   CR_OK = '';
   window.majCR = redessiner => { if (!CR.edite) Object.assign(CR, texteCourrier(CR)); if (redessiner) { const sv = { ...CR }; it._tmp = sv; renderCourrierDepuis(it, sv); } else { $('cr-vu').value = CR.vu; $('cr-dec').value = CR.dec; } };
-  $('cr-mod').onchange = e => { CR.modele = e.target.value; CR.f.motif = MOTIF_DEF[CR.modele] || CR.f.motif; if (!CR.f.article) CR.f.article = ARTICLE_SURCL; if (CR.modele === 'forfait' || CR.modele === 'incomplete') CR.f.perte = 'forfait'; CR.f.points = pointsDef(CR.f); CR.edite = false; majCR(true); };
+  $('cr-mod').onchange = e => { CR.modele = e.target.value; CR.f.motif = MOTIF_DEF[CR.modele] || CR.f.motif; if (!CR.f.article) CR.f.article = ARTICLE_SURCL; if (['forfait', 'incomplete', 'suspendue'].includes(CR.modele)) CR.f.perte = 'forfait'; CR.f.points = pointsDef(CR.f); CR.edite = false; majCR(true); };
   $('cr-date').onchange = e => CR.date = e.target.value;
   $('cr-match').oninput = e => { CR.match = e.target.value.trim(); majCR(); };
   $('cr-dm').onchange = e => { CR.date_match = e.target.value; majCR(); };
