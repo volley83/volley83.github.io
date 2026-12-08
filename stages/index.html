@@ -798,8 +798,8 @@ function renderChild() {
   if (PARENT.limites === undefined) {
     PARENT.limites = {}; PARENT.modes = PARENT.modes || {};
     const id = { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code };
-    Promise.all([rpc('stg_parent_limites', id).catch(() => ({})), rpc('stg_parent_modes', id).catch(() => ({}))])
-      .then(([l, m]) => { PARENT.limites = l || {}; PARENT.modes = m || {}; if (!$('child-view').hidden) renderChild(); });
+    Promise.all([rpc('stg_parent_limites', id).catch(() => ({})), rpc('stg_parent_modes', id).catch(() => ({})), rpc('stg_parent_versements', id).catch(() => ({}))])
+      .then(([l, m, v]) => { PARENT.limites = l || {}; PARENT.modes = m || {}; PARENT.vers = v || {}; if (!$('child-view').hidden) renderChild(); });
   }
   $('login-form').hidden = true;
   const v = $('child-view'); v.hidden = false;
@@ -829,7 +829,8 @@ function renderConv(c) {
   const rep = c.reponse;
   const nbJ = c.jours ? c.jours.length : ((c.jours_stage || []).length || 1);
   const du = c.inscription ? Number(c.tarif || 0) * nbJ : Number(c.tarif || 0);
-  const paid = c.paye ? Number(c.montant != null ? c.montant : du) : 0;
+  const vers = (PARENT.vers || {})[c.stage_id] || [], recuV = vers.reduce((t, v) => t + Number(v.montant || 0), 0);   // versements (paiement en plusieurs fois)
+  const paid = c.paye ? Number(c.montant != null ? c.montant : du) : recuV;
   const valide = (docs.length && !manquants.length) || (Number(c.tarif) > 0 && paid >= Number(c.tarif));
   const contactMail = mailDe(c.contact) || 'contact@volley83.fr';
   const lim = (PARENT.limites || {})[c.stage_id] || c.date_limite;
@@ -888,7 +889,9 @@ function renderConv(c) {
              ? `<div class="btnrow"><button class="btn ok" id="recu-${c.stage_id}" onclick="downloadRecuParent(${c.stage_id})">⬇ Télécharger le reçu de paiement</button></div>`
              : '<p class="small muted" style="margin-top:6px">Le reçu sera disponible ici après le stage.</p>'}
            ${c.inscription && paid < du && !passe ? `<p class="msg info" style="margin-top:10px">Reste à régler : <b>${euros(du - paid)}</b></p>${c.paiement_infos ? `<div class="txt one dots" style="margin-top:10px">${richText(c.paiement_infos)}</div>` : ''}` : ''}`
-        : `${c.inscription ? `<p style="margin-bottom:10px">Montant : <b>${euros(du)}</b>${nbJ > 1 ? ` (${nbJ} jours × ${euros(c.tarif)})` : ''}.</p>` : ''}${c.paiement_infos ? `<div class="txt one dots">${richText(c.paiement_infos)}</div>` : (Number(c.tarif) ? `<p>Participation : <b>${euros(c.tarif)}</b>.</p>` : '')}
+        : `${recuV > 0 ? `<p><span class="status warn">Paiement partiel</span></p>
+             <p style="margin-top:8px">Reçu : <b>${euros(recuV)}</b> sur ${euros(du)} (${vers.map(v => `${euros(v.montant)}${v.mode ? ' par ' + esc(String(v.mode).toLowerCase()) : ''} le ${esc(fmtD(v.date))}`).join(', ')}).</p>
+             <p class="msg info" style="margin-top:8px">Reste à régler : <b>${euros(Math.max(0, du - recuV))}</b></p>` : ''}${c.inscription ? `<p style="margin-bottom:10px">Montant : <b>${euros(du)}</b>${nbJ > 1 ? ` (${nbJ} jours × ${euros(c.tarif)})` : ''}.</p>` : ''}${c.paiement_infos ? `<div class="txt one dots">${richText(c.paiement_infos)}</div>` : (Number(c.tarif) ? `<p>Participation : <b>${euros(c.tarif)}</b>.</p>` : '')}
            ${!passe && Number(c.inscription ? du : c.tarif) > 0 ? `<div style="margin-top:14px"><p style="font-weight:700;margin-bottom:8px">Comment prévoyez-vous de payer ?</p>
              <div class="modes-prevus">${PREVUS.map(([k, l]) => `<label class="chk"><input type="radio" name="mp-${c.stage_id}" value="${k}" ${(PARENT.modes || {})[c.stage_id] === k ? 'checked' : ''} onchange="saveModePrevu(${c.stage_id}, this.value)"> ${l}</label>`).join('')}</div>
              <div class="msg" id="mp-msg-${c.stage_id}" hidden style="margin-top:8px"></div></div>` : ''}
@@ -1026,6 +1029,8 @@ function adminLogout() { ADMIN_PWD = ''; try { sessionStorage.removeItem('stg_ad
 // Convocations marquées « Pas de réponse (hors délai) » : ne viennent pas, mais ne sont pas des absences excusées
 let NR = new Set();
 // Convoqués après la date limite (remplaçants) : pas encore « délai dépassé »
+let VERS = {};   // id de convocation → versements reçus [{date, mode, montant}]
+const recuVers = cid => (VERS[cid] || []).reduce((t, v) => t + Number(v.montant || 0), 0);
 let MP = {};   // id de convocation → {mode prévu par les parents, le, relances de paiement}
 let TARD = new Map();   // id de convocation → date limite personnelle (convocation + 7 jours)
 const limiteConv = (c, s) => TARD.get(c.id) || s.date_limite;
@@ -1034,6 +1039,7 @@ async function loadAdmin() {
   ADMIN = await rpc('stg_admin_get', { pwd: ADMIN_PWD });
   try { NR = new Set(await rpc('stg_admin_non_reponses', { pwd: ADMIN_PWD }) || []); } catch (e) { NR = new Set(); }
   try { MP = await rpc('stg_admin_modes_prevus', { pwd: ADMIN_PWD }) || {}; } catch (e) { MP = {}; }
+  try { VERS = await rpc('stg_admin_versements', { pwd: ADMIN_PWD }) || {}; } catch (e) { VERS = {}; }
   try { const t = await rpc('stg_admin_convoques_tard', { pwd: ADMIN_PWD }) || {}; TARD = Array.isArray(t) ? new Map(t.map(i => [i, null])) : new Map(Object.entries(t).map(([k, v]) => [+k, v])); } catch (e) { TARD = new Map(); }
   ADMIN.stages.sort((a, b) => String(a.date_debut).localeCompare(String(b.date_debut)));   // ordre chronologique
   if (CUR !== 'new' && !ADMIN.stages.find(s => s.id === CUR)) {
@@ -1148,6 +1154,7 @@ function rowAdmin(c, s) {
       <input type="checkbox" style="width:18px;height:18px;padding:0;accent-color:var(--ok)" ${c.paye ? 'checked' : ''} aria-label="Payé" onchange="togglePaye(${c.id},this.checked)"><b class="small">${c.paye ? 'Payé' : 'Non payé'}</b>
       ${!c.paye && MP[c.id] && prevu(MP[c.id].mode) ? `<span class="mp ${prevu(MP[c.id].mode)[3] ? 'mp-dist' : 'mp-place'}" title="Mode de paiement prévu par les parents${MP[c.id].le ? ', le ' + fmtShort(String(MP[c.id].le).slice(0, 10)) : ''}">Prévu : ${esc(prevu(MP[c.id].mode)[1])}</span>
         ${prevu(MP[c.id].mode)[3] && c.email_parent ? `<div style="grid-column:1/-1"><button class="linkbtn small red" onclick="mailRelancePaiement(${c.id})">⏰ Relancer le paiement</button>${(MP[c.id].relances || []).length ? ` <span class="small" style="color:var(--bad)">· relancé le ${MP[c.id].relances.map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</span>` : ''}</div>` : ''}` : ''}
+      ${blocVersements(c, s)}
       <span class="small muted">Mode</span><select aria-label="Mode de paiement" onchange="upd(${c.id},{paiement_mode:this.value})"><option value="">—</option>${MODES.map(m => `<option ${c.paiement_mode === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
       <span class="small muted">Date</span><input type="date" value="${esc(c.paiement_date || '')}" aria-label="Date du paiement" onchange="upd(${c.id},{paiement_date:this.value})">
       <span class="small muted">Montant</span><input type="number" step="0.01" min="0" value="${c.montant != null ? c.montant : ''}" placeholder="${duConv(c, s)}" aria-label="Montant" onchange="upd(${c.id},{montant:this.value})">
@@ -1202,6 +1209,39 @@ function toggleDoc(cid, i, on) {
   const set = new Set(c.docs_recus || []); const d = s.documents[i];
   on ? set.add(d) : set.delete(d);
   upd(cid, { docs_recus: [...set] });
+}
+// Paiement en plusieurs fois : liste des versements + ajout (le total atteint coche « Payé »)
+function blocVersements(c, s) {
+  const l = VERS[c.id] || [], tot = recuVers(c.id), du = duConv(c, s);
+  const liste = l.map((v, i) => `<div class="small">${fmtShort(v.date)} · ${esc(v.mode || '—')} · <b>${euros(v.montant)}</b> <button class="linkbtn small red" title="Supprimer ce versement" onclick="supprVersement(${c.id},${i})">✕</button></div>`).join('');
+  if (c.paye) return l.length ? `<div style="grid-column:1/-1">${liste}</div>` : '';
+  return `<div style="grid-column:1/-1">
+    ${tot > 0 ? `<span class="mp" style="background:#FFF1DC;color:#8A5200">Paiement partiel : ${euros(tot)} sur ${euros(du)} · reste ${euros(Math.max(0, du - tot))}</span>${liste}` : ''}
+    <details class="small" style="margin-top:4px"><summary style="cursor:pointer;color:var(--blue);font-weight:700">＋ Noter un versement</summary>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center">
+        <input type="date" id="v-date-${c.id}" value="${today()}" style="width:140px">
+        <select id="v-mode-${c.id}">${MODES.filter(m => !/^autre/i.test(m)).map(m => `<option ${prevu((MP[c.id] || {}).mode) && prevu(MP[c.id].mode)[2] === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
+        <input type="number" id="v-mt-${c.id}" step="0.01" min="0" placeholder="${Math.max(0, du - tot)}" style="width:90px">
+        <button class="btn ok" style="padding:6px 12px;font-size:13px" onclick="addVersement(${c.id})">Ajouter</button></div></details></div>`;
+}
+async function addVersement(cid) {
+  const c = ADMIN.convocations.find(x => x.id === cid), s = ADMIN.stages.find(x => x.id === c.stage_id);
+  const mt = $('v-mt-' + cid).value || $('v-mt-' + cid).placeholder;
+  if (!(+mt > 0)) { alert('Indiquez le montant reçu.'); return; }
+  try {
+    VERS[cid] = await rpc('stg_admin_versement', { pwd: ADMIN_PWD, cid, p_v: { date: $('v-date-' + cid).value, mode: $('v-mode-' + cid).value, montant: mt } }) || [];
+  } catch (e) { alert('Enregistrement impossible : ' + e.message + (/stg_admin_versement/.test(e.message) ? ' (script supabase-versements.sql à lancer)' : '')); return; }
+  const tot = recuVers(cid), l = VERS[cid];
+  if (tot >= duConv(c, s) - 0.001) {   // montant atteint : payé (montant = total des versements)
+    const modes = [...new Set(l.map(v => v.mode).filter(Boolean))];
+    return upd(cid, { paye: true, montant: String(tot), paiement_mode: modes.join(' + '), paiement_date: l.map(v => v.date).sort().pop() });
+  }
+  renderAdmin();
+}
+async function supprVersement(cid, i) {
+  if (!confirm('Supprimer ce versement ?')) return;
+  try { VERS[cid] = await rpc('stg_admin_versement', { pwd: ADMIN_PWD, cid, p_v: null, p_suppr: i }) || []; renderAdmin(); }
+  catch (e) { alert('Suppression impossible : ' + e.message); }
 }
 function togglePaye(cid, on) {
   const c = ADMIN.convocations.find(x => x.id === cid), s = ADMIN.stages.find(x => x.id === c.stage_id);
@@ -1642,11 +1682,11 @@ function exportSuivi(sid) {
   const list = convoques(sid);
   const lab = { attente: 'En attente de réponse', present: 'Présent', absent: 'Absent' };
   const ins = !!s.inscription, liste = ins ? list.concat(ADMIN.convocations.filter(c => c.stage_id === sid && enAttente(c)).sort((a, b) => a.rang_attente - b.rang_attente)) : list;
-  csvDownload(`Suivi-${slug(s.titre)}.csv`, ['Nom', 'Prénom', 'Fille/Garçon', 'Club', ...(ins ? ['Statut', 'Date de naissance', 'Licence', 'Niveau', 'Journées', 'À payer', 'Validée', 'Mail parent'] : []), 'Réponse', 'Téléphone parent', 'Commentaire'].concat(docs).concat(['Paiement prévu', 'Payé', 'Mode', 'Date paiement', 'Montant', 'N° reçu']),
+  csvDownload(`Suivi-${slug(s.titre)}.csv`, ['Nom', 'Prénom', 'Fille/Garçon', 'Club', ...(ins ? ['Statut', 'Date de naissance', 'Licence', 'Niveau', 'Journées', 'À payer', 'Validée', 'Mail parent'] : []), 'Réponse', 'Téléphone parent', 'Commentaire'].concat(docs).concat(['Paiement prévu', 'Versements', 'Payé', 'Mode', 'Date paiement', 'Montant', 'N° reçu']),
     liste.map(c => [c.nom, c.prenom, c.sexe === 'F' ? 'Fille' : c.sexe === 'M' ? 'Garçon' : '', c.club,
       ...(ins ? [enAttente(c) ? 'Liste d\'attente ' + c.rang_attente : 'Inscrit', c.naissance ? fmtShort(c.naissance) : '', c.licence, c.niveau, (c.jours || s.jours || []).map(fmtShort).join(' + '), String(duConv(c, s)).replace('.', ','), valideConv(c, s) ? 'Oui' : 'Non', c.email_parent] : []),
       NR.has(c.id) ? 'Délai dépassé, ne vient pas' : c.reponse === 'attente' && delaiDepasse(c, s) ? 'Délai dépassé, sans réponse' : lab[c.reponse], c.tel_parent, c.commentaire].concat(docs.map(d => (c.docs_recus || []).includes(d) ? 'Reçu' : 'Manquant'))
-      .concat([prevu((MP[c.id] || {}).mode) ? prevu(MP[c.id].mode)[1] : '', c.paye ? 'Oui' : 'Non', c.paiement_mode, c.paiement_date ? fmtShort(c.paiement_date) : '', c.paye ? String(c.montant != null ? c.montant : duConv(c, s)).replace('.', ',') : '', c.recu_num])));
+      .concat([prevu((MP[c.id] || {}).mode) ? prevu(MP[c.id].mode)[1] : '', (VERS[c.id] || []).map(v => fmtShort(v.date) + ' ' + (v.mode || '') + ' ' + String(v.montant).replace('.', ',') + ' €').join(' ; '), c.paye ? 'Oui' : (recuVers(c.id) > 0 ? 'Partiel' : 'Non'), c.paiement_mode, c.paiement_date ? fmtShort(c.paiement_date) : '', c.paye ? String(c.montant != null ? c.montant : duConv(c, s)).replace('.', ',') : '', c.recu_num])));
 }
 
 // ======================== DÉMARRAGE ========================

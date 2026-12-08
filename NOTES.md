@@ -411,3 +411,8 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - Admin des stages, colonne Paiement : pastille « Prévu : … » bleue (à distance) ou orange (sur place) ; pour virement / HelloAsso, bouton « ⏰ Relancer le paiement » (brouillon Gmail, relances notées : `stg_admin_relance_paiement`). En cochant « Payé », le mode est prérempli d'après le mode prévu. Colonne « Paiement prévu » dans l'export du suivi.
 - Script `sql/stages/supabase-mode-paiement.sql` (colonnes `mode_prevu`, `mode_prevu_le`, `relances_paiement`).
 - Valable pour tous les stages, sur convocation (CDE) comme sur inscription (beach de janvier déjà en ligne, futurs stages beach et d'été) : même bloc Paiement de l'espace parents ; le mail de confirmation d'inscription invite à indiquer le mode de paiement. À garder pour les prochains stages beach / été.
+
+## Stages : paiement en plusieurs fois (08/12/2026)
+- Admin, colonne Paiement : « ＋ Noter un versement » (date, mode, montant ; mode prérempli d'après le mode prévu). Tant que le total < montant dû : pastille orange « Paiement partiel : X € sur Y € · reste Z € » + liste des versements (✕ pour supprimer). Total atteint → « Payé » coché automatiquement (montant = total, mode = modes des versements, date = dernier versement) ; reçu PDF comme avant.
+- Espace parents : « Paiement partiel », versements reçus et « Reste à régler ». Export du suivi : colonnes « Versements » et Payé = Oui / Partiel / Non.
+- `stg_convocations.versements` (jsonb), `stg_admin_versement(pwd, cid, v, suppr)`, `stg_admin_versements(pwd)`, `stg_parent_versements(...)`. Script `sql/stages/supabase-versements.sql`. Utile surtout pour le stage d'été (paiements en plusieurs fois).
