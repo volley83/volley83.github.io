@@ -1026,7 +1026,7 @@ async function nouveauRis() {
 }
 let RIS_SAISIE = { rubrique: 5, match: '', club: '', date: '' };
 // Saisie manuelle au RIS, sur le modèle de la page des vérificateurs : nombre de joueurs qualifiés (courrier) et dates des demandes au calendrier
-const MODELES_NBQ = ['report', 'licence', 'nonvalidee', 'suspendue', 'validation', 'surclassement', 'mutes', 'categorie', 'incomplete'];
+const MODELES_NBQ = ['report', 'licence', 'nonvalidee', 'suspendue', 'surclassement', 'mutes', 'categorie', 'incomplete'];
 const besoinNbqRis = intitule => !!String(intitule || '').trim() && MODELES_NBQ.includes(modeleDe({ intitule }));
 const RE_CAL_REPORT = /REPORT DE MATCH/i, RE_CAL_MODIF = /MODIFICATION AU CALENDRIER/i;
 const estCalRis = a => !!a && (RE_CAL_REPORT.test(a.designation) || RE_CAL_MODIF.test(a.designation));
@@ -1691,7 +1691,6 @@ const MODELES = {
   licence:   { t: 'Joueur non licencié ou licence non valide (art. 28)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
   nonvalidee: { t: 'Licence non validée administrativement (art. 19.2 RGES)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
   suspendue: { t: 'Licence suspendue ou annulée par la Fédération (art. 11, 12 F et 7 C RGLIGA)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
-  validation: { t: 'Licence à DHO suspendue – défaut de validation sous 30 jours (art. 11 RGLIGA)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
   surclassement: { t: 'Surclassement absent ou incorrect', champs: ['joueurs', 'motif', 'article', 'nbq', 'rpe', 'perte', 'points'] },
   mutes:     { t: 'Mutés en surnombre (art. 2 du RPE)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
   categorie: { t: 'Joueur de l’équipe 1 en équipe 2 (art. 9.13)', champs: ['joueurs', 'motif', 'nbq', 'rpe', 'perte', 'points'] },
@@ -1705,7 +1704,7 @@ const CH = { joueurs: ['Joueur(s) / licencié(s) concerné(s)', 'Ex. : la joueus
 const ARTICLE_SURCL = 'Vu l’article 10 du RGES relatif aux catégories d’âges et au surclassement des joueurs, et le tableau récapitulatif des catégories d’âges et surclassements de la saison (annexe 1 du RGES) ;';
 const MOTIF_DEF = { licence: 'ce joueur n’a aucune licence dans le club pour la saison en cours', mutes: 'ces joueuses ont une licence avec « Mutation Régionale »',
   nonvalidee: 'la licence de ce joueur n’avait pas été validée administrativement à la date de la rencontre (validation le …)',
-  suspendue: 'la licence de ce licencié était, à la date de la rencontre, suspendue (ou annulée) par la Fédération pour défaut de validation administrative (DHO suspendue depuis le …)',
+  suspendue: 'la licence de ce licencié, pourtant validée, a été suspendue par la Fédération (DHO invalidée le …), le nom ne correspondant pas et une licence mutation étant requise',
   validation: 'ce licencié avait sa DHO suspendue à la date de la rencontre, faute de validation administrative et financière de sa licence dans les 30 jours suivant sa saisie',
   surclassement: 'ce joueur / cette joueuse, né(e) en …, de catégorie …, ne dispose pas du surclassement requis pour participer à une rencontre de cette catégorie',
   categorie: 'ce joueur fait partie de la catégorie A et n’est pas qualifié pour la rencontre de l’équipe 2', officiel: 'ce licencié a une DHO postérieure à la rencontre',
@@ -1720,8 +1719,7 @@ function modeleDe(it) {
   if (/absente|forfait/.test(t)) return 'forfait';
   if (/surclass/.test(t)) return 'surclassement';
   if (/non valide|validee? administ/.test(t)) return 'nonvalidee';
-  if (/(suspendue?|annulee?|invalidee?) par la f|licence (suspendue|annulee|invalidee)/.test(t) && !/30 jours/.test(t)) return 'suspendue';
-  if (/validation|dho|suspendu/.test(t)) return 'validation';
+  if (/validation|dho|suspendu|annule|invalide/.test(t)) return 'suspendue';
   if (/licenci|licence/.test(t)) return 'licence';
   return 'libre';
 }
@@ -1777,6 +1775,7 @@ function courrierInitial(it) {
 let CR = null, CR_OK = '';
 function renderCourrier(it) {
   CR = JSON.parse(JSON.stringify(it.courrier || courrierInitial(it)));
+  if (CR.modele === 'validation') CR.modele = 'suspendue';   // ancien modèle fusionné
   const r = (D.ris || []).find(x => x.id === it.ris_id), clubs = D.clubs.filter(c => c.actif).sort((a, b) => coll.compare(a.code, b.code));
   const champ = k => { const [lab, ph] = CH[k], v = CR.f[k] || '';
     if (k === 'perte') return `<div class="field"><label>${lab}</label><select data-c="perte"><option value="penalite" ${v === 'penalite' ? 'selected' : ''}>Par pénalité (0/3)</option><option value="forfait" ${v === 'forfait' ? 'selected' : ''}>Par forfait (0/3)</option><option value="aucune" ${v === 'aucune' ? 'selected' : ''}>Pas de perte de la rencontre</option></select></div>`;
