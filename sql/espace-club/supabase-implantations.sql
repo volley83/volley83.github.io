@@ -123,6 +123,15 @@ begin
   return coalesce((select jsonb_agg(n) from unnest(p_noms) n where fac_club_equipe(n) = k.c), '[]');
 end $$;
 
+-- Plage horaire d'un jour pour une poule : catégorie d'âge d'après la lettre de la poule FF Volley
+-- (P = M11, B = M13, M = M15, C = M18) ; plages.cat.<catégorie> remplace les plages générales.
+-- Renvoie [début, fin], '[]' si ce jour n'est pas prévu pour la catégorie, null s'il n'y a pas de règle.
+create or replace function impl_cat(p_poule text) returns text language sql immutable as $$
+  select case when upper(p_poule) like 'M4%' then null else case upper(left(p_poule, 1)) when 'P' then 'M11' when 'B' then 'M13' when 'M' then 'M15' when 'C' then 'M18' end end $$;
+create or replace function impl_plage(p_plages jsonb, p_poule text, p_jour text) returns jsonb language sql immutable as $$
+  select case when p_plages -> 'cat' ? coalesce(impl_cat(p_poule), '-') then coalesce(p_plages -> 'cat' -> impl_cat(p_poule) -> p_jour, '[]'::jsonb)
+              else p_plages -> p_jour end $$;
+
 -- Club : saisir / modifier l'implantation d'un match à domicile
 create or replace function ecl_impl_saisir(p_jeton text, p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
@@ -143,9 +152,12 @@ begin
     raise exception 'Le jour doit être le samedi ou le dimanche du week-end prévu. Pour changer de week-end, faites une demande de modification dans votre espace fédéral.';
   end if;
   jn := case extract(isodow from j) when 6 then 'samedi' else 'dimanche' end;
-  pl := cp.plages -> jn;
+  pl := impl_plage(cp.plages, left(p->>'code_match', 3), jn);
   if h !~ '^\d{2}:\d{2}$' then raise exception 'Heure invalide'; end if;
-  if pl is not null and (h < pl->>0 or h > pl->>1) and not k.comite then
+  if pl = '[]'::jsonb and not k.comite then
+    raise exception 'Pas de rencontre le % dans cette catégorie : pour un autre jour, faites une demande de modification avec l''accord du club adverse.', jn;
+  end if;
+  if jsonb_array_length(coalesce(nullif(pl, '[]'::jsonb), '[0]')) = 2 and (h < pl->>0 or h > pl->>1) and not k.comite then
     raise exception 'Horaire hors de la plage autorisée le % (% – %) : faites une demande de dérogation dans votre espace fédéral.', jn, replace(pl->>0, ':', ' h '), replace(pl->>1, ':', ' h ');
   end if;
   if not exists (select 1 from chp_gymnases where cle = p->>'gymnase') then raise exception 'Gymnase inconnu'; end if;
@@ -224,10 +236,13 @@ begin
     raise exception 'Le jour doit être le samedi ou le dimanche du week-end prévu.';
   end if;
   jn := case extract(isodow from j) when 6 then 'samedi' else 'dimanche' end;
-  pl := cp.plages -> jn;
+  pl := impl_plage(cp.plages, p->>'poule', jn);
   if h !~ '^\d{2}:\d{2}$' then raise exception 'Heure invalide'; end if;
-  if pl is not null and (h < pl->>0 or h > pl->>1) and not k.comite then
-    raise exception 'Horaire hors de la plage prévue le % (% – %) : contactez le Comité.', jn, replace(pl->>0, ':', ' h '), replace(pl->>1, ':', ' h ');
+  if pl = '[]'::jsonb and not k.comite then
+    raise exception 'Pas de tournoi le % dans cette catégorie (règlement de l''épreuve). Un autre créneau demande l''accord écrit des autres clubs : faites une demande de modification une fois le tournoi implanté.', jn;
+  end if;
+  if jsonb_array_length(coalesce(nullif(pl, '[]'::jsonb), '[0]')) = 2 and (h < pl->>0 or h > pl->>1) and not k.comite then
+    raise exception 'Horaire hors de la plage prévue le % (% – %) : un autre horaire demande l''accord écrit des autres clubs (demande de modification une fois le tournoi implanté).', jn, replace(pl->>0, ':', ' h '), replace(pl->>1, ':', ' h ');
   end if;
   if not exists (select 1 from chp_gymnases where cle = p->>'gymnase') then raise exception 'Gymnase inconnu'; end if;
   insert into impl_propositions (campagne_id, cle, poule, titre, date_ffvb, club, jour, heure, gymnase, remarque, par_comite)

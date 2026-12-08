@@ -655,6 +655,15 @@ const weekend = d => { const x = dt(d), w = x.getDay(), sam = new Date(x); sam.s
 const heures = (a, b) => { const r = []; let [h, m] = a.split(':').map(Number); const [h2, m2] = b.split(':').map(Number); while (h * 60 + m <= h2 * 60 + m2) { r.push(String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0')); m += 15; if (m >= 60) { m -= 60; h++; } } return r; };
 const exemptE = n => !n || /^\s*x{3,}\s*$/i.test(n);
 const jLongE = d => dt(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+// Catégorie d'âge d'une poule FF Volley (P = M11, B = M13, M = M15, C = M18) et horaires des RPE du Comité (déc. 2026)
+const catPoule = p => /^M4/i.test(p || '') ? null : ({ P: 'M11', B: 'M13', M: 'M15', C: 'M18' })[String(p || '').charAt(0).toUpperCase()] || null;
+const PLAGES_RPE = { samedi: ['17:00', '21:00'], dimanche: ['10:00', '18:00'],
+  cat: { M11: { samedi: ['13:00', '17:00'] }, M13: { samedi: ['13:00', '17:00'], dimanche: ['09:00', '10:00'] },
+         M15: { samedi: ['13:00', '18:00'], dimanche: ['10:00', '16:00'] }, M18: { samedi: ['13:00', '18:00'], dimanche: ['10:00', '16:00'] } } };
+// Plages d'une poule pour une saisie : { samedi: [début, fin], dimanche: [...] } (jour absent = pas prévu)
+const plagesDe = (cp, poule) => { const pl = cp.plages || {}, c = catPoule(poule);
+  if (c && pl.cat && pl.cat[c]) return pl.cat[c];
+  const r = {}; ['samedi', 'dimanche'].forEach(j => { if (pl[j]) r[j] = pl[j]; }); return Object.keys(r).length ? r : { samedi: ['08:00', '22:00'], dimanche: ['08:00', '22:00'] }; };
 const plTexte = pl => Object.entries(pl || {}).map(([j, [a, b]]) => `${j} de ${a.replace(':', ' h ')} à ${b.replace(':', ' h ')}`).join(', ').replace(/ h 00/g, ' h').replace(/\b0(\d) h/g, '$1 h');
 let IMPL = null, FFVB = null, IMPL_ONG = null;
 async function chargeFfvb() { if (!FFVB) FFVB = await (await fetch('/championnats/data/ffvb.json', { cache: 'no-cache' })).json(); return FFVB; }
@@ -701,7 +710,7 @@ async function chargeImplantations(msg) {
   const ligne = o => `<div class="impl-l" data-impl="${esc(o.cle)}" data-camp="${o.camp || ''}" data-date="${esc(o.date)}" data-mode="${o.mode}" ${o.poule ? `data-poule="${esc(o.poule)}" data-titre="${esc(o.titre)}"` : ''}>
     <div class="impl-h"><span>${o.entete}</span><span class="small">${o.etat}</span></div>
     ${o.fige ? '' : `<div class="impl-f">
-      <label>Jour${o.jourFixe ? `<select data-k="jour" disabled><option value="${o.date}">${esc(jLongE(o.date))}</option></select>` : `<select data-k="jour">${weekend(o.date).map(d => `<option value="${d}" ${d === o.jour ? 'selected' : ''}>${esc(jLongE(d))}</option>`).join('')}</select>`}</label>
+      <label>Jour${o.jourFixe ? `<select data-k="jour" disabled><option value="${o.date}">${esc(jLongE(o.date))}</option></select>` : `<select data-k="jour">${weekend(o.date).filter((d, i) => !o.jours || o.jours.includes(i ? 'dimanche' : 'samedi') || d === o.jour).map(d => `<option value="${d}" ${d === o.jour ? 'selected' : ''}>${esc(jLongE(d))}</option>`).join('')}</select>`}</label>
       <label>Heure<select data-k="heure"><option value="">—</option>${[...new Set([...o.hs, ...(o.h && !o.hs.includes(o.h) ? [o.h] : [])])].map(v => `<option ${v === o.h ? 'selected' : ''}>${v}</option>`).join('')}${o.mode === 'tournoi' ? '<option value="__autre">Autre horaire…</option>' : ''}</select></label>
       <label class="g">Gymnase<select data-k="gymnase">${optGym(o.gsel)}</select></label>
       <label class="g">Remarque<input data-k="remarque" value="${esc(o.remarque || '')}" placeholder="Facultatif"></label>
@@ -715,24 +724,29 @@ async function chargeImplantations(msg) {
   // Onglets du menu
   const ongs = [];
   camps.forEach(cp => {
-    const pl = cp.plages || {}, depasse = cp.date_limite && cp.date_limite < auj(), hsJ = j => { const x = pl[j] || ['08:00', '22:00']; return heures(x[0], x[1]); };
-    const bandeau = `<div class="row" style="justify-content:space-between"><span class="small muted">Horaires autorisés : ${plTexte(pl)}.</span>${cp.date_limite ? `<span class="badge ${depasse ? 'b-bad' : 'b-new'}">${depasse ? 'Saisie close depuis le ' : 'À saisir avant le '}${esc(fmtLong(cp.date_limite, false))}</span>` : ''}</div>`;
+    const depasse = cp.date_limite && cp.date_limite < auj();
+    const hsJ = (poule, j) => { const x = plagesDe(cp, poule)[j]; return x ? heures(x[0], x[1]) : []; };
+    // jour par défaut : celui de la saisie s'il est prévu pour la catégorie, sinon l'autre
+    const jourDef = (poule, d) => { const [sam, dim] = weekend(d), P = plagesDe(cp, poule), j = cp.jour_defaut === 'dimanche' ? 'dimanche' : 'samedi'; return (P[j] ? j : (P.samedi ? 'samedi' : 'dimanche')) === 'dimanche' ? dim : sam; };
+    const cats = [...new Set((cp.poules || []).map(catPoule))];
+    const txtPl = cats.map(c => (c ? c + ' : ' : (cats.length > 1 ? 'autres : ' : '')) + plTexte(plagesDe(cp, c ? { M11: 'P', M13: 'B', M15: 'M', M18: 'C' }[c] : 'D'))).join(' · ');
+    const bandeau = `<div class="row" style="justify-content:space-between"><span class="small muted">Horaires du règlement : ${txtPl}.</span>${cp.date_limite ? `<span class="badge ${depasse ? 'b-bad' : 'b-new'}">${depasse ? 'Saisie close depuis le ' : 'À saisir avant le '}${esc(fmtLong(cp.date_limite, false))}</span>` : ''}</div>`;
     if (cp.type === 'tournois') {
       const ts = tournoisCampagne(cp).filter(t => t.date >= auj() && t.equipes.some(n => miens.includes(n)) && (!t.lieu || P[cp.id + '#' + t.cle]))
         .sort((a, b) => a.date.localeCompare(b.date) || a.poule.localeCompare(b.poule));
       const n = ts.filter(t => !P[cp.id + '#' + t.cle] && !ATT[cp.id + '#' + t.cle]).length;
       ongs.push({ k: 'c' + cp.id, t: cp.titre, n, offre: true, html: bandeau + `<p class="small muted" style="margin:6px 0">Tournois actuellement sans implantation dans les poules où vous avez une équipe. Proposez d'en recevoir un ou plusieurs : le Comité choisit si plusieurs clubs proposent le même. Pour un autre week-end, contactez le Comité.</p>`
         + (ts.map(t => { const x = P[cp.id + '#' + t.cle], att = ATT[cp.id + '#' + t.cle], [sam, dim] = weekend(t.date);
-            const jour = x ? x.jour : (cp.jour_defaut === 'dimanche' ? dim : sam), hs = hsJ(jour === dim ? 'dimanche' : 'samedi');
-            return ligne({ mode: 'tournoi', cle: t.cle, camp: cp.id, poule: t.poule, titre: t.titre, date: t.date, jour, hs, h: x ? x.heure : (hs.includes(t.heure) ? t.heure : ''),
+            const jour = x ? x.jour : jourDef(t.poule, t.date), hs = hsJ(t.poule, jour === dim ? 'dimanche' : 'samedi');
+            return ligne({ mode: 'tournoi', cle: t.cle, camp: cp.id, poule: t.poule, titre: t.titre, date: t.date, jour, hs, jours: Object.keys(plagesDe(cp, t.poule)), h: x ? x.heure : (hs.includes(t.heure) ? t.heure : ''),
               gsel: x ? x.gymnase : gymDefaut(''), remarque: x && x.remarque, fige: (x && x.statut !== 'proposee') || (!x && att),
               entete: `<b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · week-end du ${esc(fmtLong(sam, false))}`, etat: etatProp(x, att),
               btn: x ? 'Modifier' : 'Proposer', retirer: !!x }); }).join('') || '<p class="muted small">Aucun tournoi sans implantation dans vos poules.</p>') });
     } else {
       const mes = matchsCampagne(cp).filter(m => miens.includes(m.dom) && m.date >= auj()).sort((a, b) => a.date.localeCompare(b.date));
       ongs.push({ k: 'c' + cp.id, t: cp.titre, n: mes.filter(m => !S[m.code]).length, html: bandeau + `<p class="small muted" style="margin:6px 0">Vos matchs à domicile. Pour un autre horaire (dérogation) ou un autre week-end, faites une demande de modification dans votre espace fédéral.</p>`
-        + (mes.map(m => { const x = S[m.code] || {}, [sam, dim] = weekend(m.date), jour = x.jour || (cp.jour_defaut === 'dimanche' ? dim : sam), hs = hsJ(jour === dim ? 'dimanche' : 'samedi');
-            return ligne({ mode: 'match', cle: m.code, camp: cp.id, date: m.date, jour, hs, h: x.heure || (m.heure && hs.includes(m.heure) ? m.heure : ''), gsel: x.gymnase || gymDefaut(m.lieu), remarque: x.remarque,
+        + (mes.map(m => { const x = S[m.code] || {}, [sam, dim] = weekend(m.date), jour = x.jour || jourDef(m.poule, m.date), hs = hsJ(m.poule, jour === dim ? 'dimanche' : 'samedi');
+            return ligne({ mode: 'match', cle: m.code, camp: cp.id, date: m.date, jour, hs, poule: m.poule, titre: m.journee, jours: Object.keys(plagesDe(cp, m.poule)), h: x.heure || (m.heure && hs.includes(m.heure) ? m.heure : ''), gsel: x.gymnase || gymDefaut(m.lieu), remarque: x.remarque,
               entete: `<b>${esc(m.code)}</b> · ${esc(m.journee)} · ${esc(m.dom)} – ${esc(m.ext)}`,
               etat: x.reporte_le ? '<span style="color:var(--ok);font-weight:700">✓ Validé par le Comité (saisi au calendrier fédéral)</span>' : x.code_match ? `<span style="color:#1E3F7A;font-weight:700">⏳ Envoyé le ${esc(fmtJ(x.saisi_le))}${x.par_comite ? ' (par le Comité)' : ''} · en attente de validation</span>` : '<span style="color:var(--bad);font-weight:700">À saisir</span>',
               btn: x.code_match ? 'Modifier' : 'Enregistrer' }); }).join('') || '<p class="muted small">Aucun match à domicile pour votre club.</p>')
@@ -759,7 +773,7 @@ async function chargeImplantations(msg) {
     if (t.dataset.k === 'heure' && tr.querySelector('[data-z=autre]')) { tr.querySelector('[data-z=autre]').hidden = t.value !== '__autre'; if (t.value === '__autre') t.value = ''; }
     if (t.dataset.k === 'jour' && tr.dataset.camp) {   // plage horaire du jour choisi
       const cp = camps.find(c => String(c.id) === tr.dataset.camp), [sam] = weekend(tr.dataset.date);
-      const plJ = (cp.plages || {})[t.value === sam ? 'samedi' : 'dimanche'] || ['08:00', '22:00'], hs = heures(plJ[0], plJ[1]);
+      const plJ = plagesDe(cp, tr.dataset.poule || tr.dataset.impl.slice(0, 3))[t.value === sam ? 'samedi' : 'dimanche'], hs = plJ ? heures(plJ[0], plJ[1]) : [];
       const sh = tr.querySelector('[data-k=heure]'), cur = sh.value;
       sh.innerHTML = '<option value="">—</option>' + hs.map(v => `<option ${v === cur ? 'selected' : ''}>${v}</option>`).join('') + (tr.dataset.mode === 'tournoi' ? '<option value="__autre">Autre horaire…</option>' : '');
     }
@@ -1129,16 +1143,22 @@ async function vueImplComite(msg) {
   const PP = {}; (R.propositions || []).forEach(x => (PP[(x.campagne_id || 0) + '#' + x.cle] = PP[(x.campagne_id || 0) + '#' + x.cle] || []).push(x));
   const jC = d => d ? dt(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
   const camps = R.campagnes || [], TC = R.tournois_comite || [];
-  const formC = (c = {}) => { const tour = c.type === 'tournois', pl = c.plages || { samedi: ['17:00', '21:00'], dimanche: ['10:00', '18:00'] };
+  const formC = (c = {}) => { const tour = c.type === 'tournois', pl = c.plages || PLAGES_RPE, pc = pl.cat || PLAGES_RPE.cat;
+    const hcat = k => { const x = pc[k] || {}, v = (j, i) => esc((x[j] || [])[i] || ''); return `<tr><td><b>${k}</b></td>
+      <td><span style="display:flex;gap:4px;align-items:center"><input type="time" data-pc="${k}|samedi|0" value="${v('samedi', 0)}"> – <input type="time" data-pc="${k}|samedi|1" value="${v('samedi', 1)}"></span></td>
+      <td><span style="display:flex;gap:4px;align-items:center"><input type="time" data-pc="${k}|dimanche|0" value="${v('dimanche', 0)}"> – <input type="time" data-pc="${k}|dimanche|1" value="${v('dimanche', 1)}"></span></td></tr>`; };
     return `<div data-cform="${c.id || ''}" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;align-items:end">
       <label class="small">Type<select data-f="type"><option value="matchs" ${!tour ? 'selected' : ''}>Matchs aller-retour (seniors, Compet'Lib)</option><option value="tournois" ${tour ? 'selected' : ''}>Tournois jeunes (le club propose d'accueillir)</option></select></label>
       <label class="small">Titre<input data-f="titre" value="${esc(c.titre || '')}" placeholder="Senior Accession – phase 2"></label>
       <label class="small">Poules FF Volley (séparées par des virgules)<input data-f="poules" value="${esc((c.poules || []).join(', '))}" placeholder="DMA, DMB, DFA"></label>
       <label class="small">Date limite de saisie<input type="date" data-f="date_limite" value="${esc(c.date_limite || '')}"></label>
       <label class="small">Jour proposé par défaut<select data-f="jour_defaut"><option value="samedi" ${c.jour_defaut !== 'dimanche' ? 'selected' : ''}>Samedi</option><option value="dimanche" ${c.jour_defaut === 'dimanche' ? 'selected' : ''}>Dimanche</option></select></label>
-      <label class="small">Samedi : de / à<span style="display:flex;gap:4px"><input type="time" data-f="sa1" value="${esc(pl.samedi[0])}"><input type="time" data-f="sa2" value="${esc(pl.samedi[1])}"></span></label>
-      <label class="small">Dimanche : de / à<span style="display:flex;gap:4px"><input type="time" data-f="di1" value="${esc(pl.dimanche[0])}"><input type="time" data-f="di2" value="${esc(pl.dimanche[1])}"></span></label>
+      <label class="small">Seniors / autres – samedi : de / à<span style="display:flex;gap:4px"><input type="time" data-f="sa1" value="${esc(pl.samedi[0])}"><input type="time" data-f="sa2" value="${esc(pl.samedi[1])}"></span></label>
+      <label class="small">Seniors / autres – dimanche : de / à<span style="display:flex;gap:4px"><input type="time" data-f="di1" value="${esc(pl.dimanche[0])}"><input type="time" data-f="di2" value="${esc(pl.dimanche[1])}"></span></label>
       <label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-f="ouverte" ${c.ouverte !== false ? 'checked' : ''} style="width:auto"> Saisie ouverte aux clubs</label>
+      <details style="grid-column:1/-1"><summary class="small" style="cursor:pointer;font-weight:700">Horaires des catégories jeunes (RPE du Comité, d'après la lettre de la poule : P = M11, B = M13, M = M15, C = M18)</summary>
+        <table class="tbl" style="max-width:560px;margin-top:6px"><thead><tr><th>Catégorie</th><th>Samedi</th><th>Dimanche</th></tr></thead><tbody>${['M11', 'M13', 'M15', 'M18'].map(hcat).join('')}</tbody></table>
+        <p class="small muted">Laisser vide = pas de tournoi ce jour-là pour la catégorie.</p></details>
       <div class="row" style="gap:6px"><button class="btn primary sm" data-csave>${c.id ? 'Enregistrer' : 'Créer la saisie'}</button>${c.id ? '<button class="linkbtn" style="color:var(--bad)" data-csuppr>Supprimer</button>' : ''}</div></div>`; };
   // Propositions d'un tournoi, avec les boutons de décision
   const blocProps = (ps = []) => ps.length ? ps.map(x => `<div class="row" style="gap:8px;padding:6px 0;border-top:1px dashed #E3E7EE">
@@ -1190,8 +1210,6 @@ async function vueImplComite(msg) {
     ${ongs.find(o => o.k === IMPL_ADM_ONG).html}`;
   lierSortie();
   // Plages par défaut selon le type choisi (nouvelle saisie)
-  $('app').querySelectorAll('[data-cform=""] [data-f=type]').forEach(sel => sel.onchange = () => { const f = sel.closest('[data-cform]'), t = sel.value === 'tournois';
-    [['sa1', t ? '09:00' : '17:00'], ['sa2', t ? '18:00' : '21:00'], ['di1', t ? '09:00' : '10:00'], ['di2', t ? '17:00' : '18:00']].forEach(([k, v]) => f.querySelector(`[data-f=${k}]`).value = v); });
   $('app').onclick = async ev => {
     const og = ev.target.closest('[data-aong]'); if (og) { IMPL_ADM_ONG = og.dataset.aong; vueImplComite(); return; }
     const dc = ev.target.closest('[data-dec]');
@@ -1200,7 +1218,10 @@ async function vueImplComite(msg) {
     if (f && ev.target.closest('[data-csave]')) {
       const g = k => (f.querySelector(`[data-f="${k}"]`) || {});
       const p = { id: f.dataset.cform, type: g('type').value, titre: g('titre').value.trim(), poules: g('poules').value.split(/[,;\s]+/).filter(Boolean), date_limite: g('date_limite').value,
-        jour_defaut: g('jour_defaut').value, ouverte: g('ouverte').checked, plages: { samedi: [g('sa1').value, g('sa2').value], dimanche: [g('di1').value, g('di2').value] } };
+        jour_defaut: g('jour_defaut').value, ouverte: g('ouverte').checked, plages: { samedi: [g('sa1').value, g('sa2').value], dimanche: [g('di1').value, g('di2').value], cat: {} } };
+      f.querySelectorAll('[data-pc]').forEach(i => { const [k, j, n] = i.dataset.pc.split('|'); p.plages.cat[k] = p.plages.cat[k] || {};
+        if (i.value) (p.plages.cat[k][j] = p.plages.cat[k][j] || ['', ''])[n] = i.value; });
+      for (const k in p.plages.cat) for (const j in p.plages.cat[k]) if (!p.plages.cat[k][j][0] || !p.plages.cat[k][j][1]) return alert(`Horaires ${k} du ${j} : indiquez le début et la fin (ou laissez les deux vides).`);
       if (!p.titre || !p.poules.length) return alert('Indiquez un titre et au moins une poule.');
       try { const id = await rpc('impl_admin_campagne', { pwd: PWD, p }); IMPL_ADM_ONG = 'c' + id; vueImplComite('Saisie « ' + p.titre + ' » enregistrée.'); } catch (e) { alert(e.message); }
       return;
