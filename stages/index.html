@@ -245,6 +245,9 @@
   .suivi .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; letter-spacing: 1px; background: #F4F6FA; padding: 2px 6px; border-radius: 6px; }
   .chk { display: flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; margin-bottom: 4px; cursor: pointer; }
   .chk input { width: 18px; height: 18px; padding: 0; accent-color: var(--ok); }
+  .mp { grid-column: 1 / -1; justify-self: start; font-size: 12.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+  .mp-dist { background: #E9EFFA; color: #1E3F7A; } .mp-place { background: #FFF1DC; color: #8A5200; }   /* paiement prévu : à distance / sur place */
+  .modes-prevus { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 14px; }
   .pay { display: grid; grid-template-columns: auto 1fr; gap: 6px 8px; align-items: center; min-width: 230px; }
   .linkbtn { background: none; border: 0; color: var(--blue); font-weight: 600; cursor: pointer; font-family: inherit; font-size: 13px; padding: 4px 0; text-decoration: underline; }
   .linkbtn.red { color: var(--bad); }
@@ -410,6 +413,11 @@ const COMITE = {
   ville: 'Toulon',
 };
 const MODES = ['Chèque', 'Espèces', 'Virement', 'Carte bancaire / HelloAsso', 'Chèques vacances', 'Autre (sans reçu)', 'Autre : facturé au club'];
+// Mode de paiement prévu par les parents : [code, libellé, mode de paiement correspondant, à distance ?]
+const PREVUS = [['virement', 'Virement bancaire', 'Virement', true], ['helloasso', 'En ligne (HelloAsso)', 'Carte bancaire / HelloAsso', true],
+  ['cb', 'Carte bancaire sur place', 'Carte bancaire / HelloAsso', false], ['especes', 'Espèces sur place', 'Espèces', false],
+  ['cheque', 'Chèque sur place', 'Chèque', false], ['ancv', 'Chèques vacances (ANCV) sur place', 'Chèques vacances', false]];
+const prevu = k => PREVUS.find(x => x[0] === k);
 const sansRecu = m => /^autre/i.test(m || '');
 const DOCS_DEFAUT = ['Fiche de renseignements et autorisation parentale', 'Fiche sanitaire', 'Code de vie'];
 
@@ -788,9 +796,10 @@ function renderChild() {
   const d = PARENT.data;
   // Dates limites de réponse (personnelles pour un enfant convoqué après la date limite du stage)
   if (PARENT.limites === undefined) {
-    PARENT.limites = {};
-    rpc('stg_parent_limites', { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code })
-      .then(l => { PARENT.limites = l || {}; if (!$('child-view').hidden) renderChild(); }).catch(() => {});
+    PARENT.limites = {}; PARENT.modes = PARENT.modes || {};
+    const id = { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code };
+    Promise.all([rpc('stg_parent_limites', id).catch(() => ({})), rpc('stg_parent_modes', id).catch(() => ({}))])
+      .then(([l, m]) => { PARENT.limites = l || {}; PARENT.modes = m || {}; if (!$('child-view').hidden) renderChild(); });
   }
   $('login-form').hidden = true;
   const v = $('child-view'); v.hidden = false;
@@ -880,11 +889,23 @@ function renderConv(c) {
              : '<p class="small muted" style="margin-top:6px">Le reçu sera disponible ici après le stage.</p>'}
            ${c.inscription && paid < du && !passe ? `<p class="msg info" style="margin-top:10px">Reste à régler : <b>${euros(du - paid)}</b></p>${c.paiement_infos ? `<div class="txt one dots" style="margin-top:10px">${richText(c.paiement_infos)}</div>` : ''}` : ''}`
         : `${c.inscription ? `<p style="margin-bottom:10px">Montant : <b>${euros(du)}</b>${nbJ > 1 ? ` (${nbJ} jours × ${euros(c.tarif)})` : ''}.</p>` : ''}${c.paiement_infos ? `<div class="txt one dots">${richText(c.paiement_infos)}</div>` : (Number(c.tarif) ? `<p>Participation : <b>${euros(c.tarif)}</b>.</p>` : '')}
+           ${!passe && Number(c.inscription ? du : c.tarif) > 0 ? `<div style="margin-top:14px"><p style="font-weight:700;margin-bottom:8px">Comment prévoyez-vous de payer ?</p>
+             <div class="modes-prevus">${PREVUS.map(([k, l]) => `<label class="chk"><input type="radio" name="mp-${c.stage_id}" value="${k}" ${(PARENT.modes || {})[c.stage_id] === k ? 'checked' : ''} onchange="saveModePrevu(${c.stage_id}, this.value)"> ${l}</label>`).join('')}</div>
+             <div class="msg" id="mp-msg-${c.stage_id}" hidden style="margin-top:8px"></div></div>` : ''}
            <p class="small muted" style="margin-top:6px">Une fois le paiement enregistré par le Comité, le reçu sera disponible ici après le stage.</p>`}
     </div>
   </article>`;
 }
 
+async function saveModePrevu(sid, mode) {
+  const m = $('mp-msg-' + sid);
+  try {
+    const ok = await rpc('stg_parent_mode', { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code, p_stage: sid, p_mode: mode });
+    if (!ok) throw new Error('refus');
+    PARENT.modes = { ...(PARENT.modes || {}), [sid]: mode };
+    m.className = 'msg ok'; m.textContent = '✓ Merci, c\'est noté : ' + prevu(mode)[1].toLowerCase() + '.' + (mode === 'virement' ? ' Pensez à indiquer le nom de l\'enfant dans le libellé du virement.' : ''); m.hidden = false;
+  } catch (e) { m.className = 'msg err'; m.textContent = 'L\'enregistrement n\'a pas fonctionné. Réessayez dans quelques instants.'; m.hidden = false; }
+}
 function pick(sid, val) {
   $('rep-' + sid).value = val;
   const btns = document.querySelectorAll('#conv-' + sid + ' .choice button');
@@ -1005,12 +1026,14 @@ function adminLogout() { ADMIN_PWD = ''; try { sessionStorage.removeItem('stg_ad
 // Convocations marquées « Pas de réponse (hors délai) » : ne viennent pas, mais ne sont pas des absences excusées
 let NR = new Set();
 // Convoqués après la date limite (remplaçants) : pas encore « délai dépassé »
+let MP = {};   // id de convocation → {mode prévu par les parents, le, relances de paiement}
 let TARD = new Map();   // id de convocation → date limite personnelle (convocation + 7 jours)
 const limiteConv = (c, s) => TARD.get(c.id) || s.date_limite;
 const delaiDepasse = (c, s) => { const l = limiteConv(c, s); return !!l && l < today(); };
 async function loadAdmin() {
   ADMIN = await rpc('stg_admin_get', { pwd: ADMIN_PWD });
   try { NR = new Set(await rpc('stg_admin_non_reponses', { pwd: ADMIN_PWD }) || []); } catch (e) { NR = new Set(); }
+  try { MP = await rpc('stg_admin_modes_prevus', { pwd: ADMIN_PWD }) || {}; } catch (e) { MP = {}; }
   try { const t = await rpc('stg_admin_convoques_tard', { pwd: ADMIN_PWD }) || {}; TARD = Array.isArray(t) ? new Map(t.map(i => [i, null])) : new Map(Object.entries(t).map(([k, v]) => [+k, v])); } catch (e) { TARD = new Map(); }
   ADMIN.stages.sort((a, b) => String(a.date_debut).localeCompare(String(b.date_debut)));   // ordre chronologique
   if (CUR !== 'new' && !ADMIN.stages.find(s => s.id === CUR)) {
@@ -1123,6 +1146,8 @@ function rowAdmin(c, s) {
     <td class="${docs.length && docs.every(d => (c.docs_recus || []).includes(d)) ? 'cell-ok' : (c.docs_recus || []).some(d => docs.includes(d)) ? 'cell-part' : ''}">${docs.map((d, i) => `<label class="chk"><input type="checkbox" ${(c.docs_recus || []).includes(d) ? 'checked' : ''} onchange="toggleDoc(${c.id},${i},this.checked)">${esc(d)}</label>`).join('') || '<span class="muted small">—</span>'}</td>
     <td class="${c.paye ? 'cell-ok' : ''}"><div class="pay">
       <input type="checkbox" style="width:18px;height:18px;padding:0;accent-color:var(--ok)" ${c.paye ? 'checked' : ''} aria-label="Payé" onchange="togglePaye(${c.id},this.checked)"><b class="small">${c.paye ? 'Payé' : 'Non payé'}</b>
+      ${!c.paye && MP[c.id] && prevu(MP[c.id].mode) ? `<span class="mp ${prevu(MP[c.id].mode)[3] ? 'mp-dist' : 'mp-place'}" title="Mode de paiement prévu par les parents${MP[c.id].le ? ', le ' + fmtShort(String(MP[c.id].le).slice(0, 10)) : ''}">Prévu : ${esc(prevu(MP[c.id].mode)[1])}</span>
+        ${prevu(MP[c.id].mode)[3] && c.email_parent ? `<div style="grid-column:1/-1"><button class="linkbtn small red" onclick="mailRelancePaiement(${c.id})">⏰ Relancer le paiement</button>${(MP[c.id].relances || []).length ? ` <span class="small" style="color:var(--bad)">· relancé le ${MP[c.id].relances.map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</span>` : ''}</div>` : ''}` : ''}
       <span class="small muted">Mode</span><select aria-label="Mode de paiement" onchange="upd(${c.id},{paiement_mode:this.value})"><option value="">—</option>${MODES.map(m => `<option ${c.paiement_mode === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
       <span class="small muted">Date</span><input type="date" value="${esc(c.paiement_date || '')}" aria-label="Date du paiement" onchange="upd(${c.id},{paiement_date:this.value})">
       <span class="small muted">Montant</span><input type="number" step="0.01" min="0" value="${c.montant != null ? c.montant : ''}" placeholder="${duConv(c, s)}" aria-label="Montant" onchange="upd(${c.id},{montant:this.value})">
@@ -1183,6 +1208,7 @@ function togglePaye(cid, on) {
   const p = { paye: on };
   if (on && !c.paiement_date) p.paiement_date = today();
   if (on && c.montant == null) p.montant = String(duConv(c, s));
+  if (on && !c.paiement_mode && MP[cid] && prevu(MP[cid].mode)) p.paiement_mode = prevu(MP[cid].mode)[2];   // mode prévu par les parents, modifiable
   upd(cid, p);
 }
 async function setSexe(eid, v) {
@@ -1279,6 +1305,31 @@ async function mailRappel(cid) {
     enfants.forEach(x => { x.rappels = (r || {})[x.id] || x.rappels; });
     renderAdmin();
   } catch(e) { alert('Le brouillon est ouvert, mais la date du rappel n\'a pas pu être enregistrée (script SQL « supabase-rappels.sql » lancé dans Supabase ?) : ' + e.message); }
+}
+// Relance d'un paiement à distance annoncé (virement, HelloAsso) mais pas encore reçu
+async function mailRelancePaiement(cid) {
+  const c = ADMIN.convocations.find(x => x.id === cid), s = ADMIN.stages.find(x => x.id === c.stage_id), mp = prevu((MP[cid] || {}).mode);
+  if (!c.email_parent || !mp) return;
+  const mail = c.email_parent.trim().toLowerCase();
+  const fr = ADMIN.convocations.filter(x => x.stage_id === c.stage_id && !x.paye && (x.email_parent || '').trim().toLowerCase() === mail && (MP[x.id] || {}).mode === MP[cid].mode);
+  const enfants = fr.length ? fr : [c];
+  const prenoms = enfants.map(x => x.prenom).join(', ').replace(/, ([^,]*)$/, ' et $1');
+  const montant = enfants.reduce((t, x) => t + Number(x.montant != null ? x.montant : duConv(x, s)), 0);
+  const v = MP[cid].mode === 'virement';
+  const sujet = `Paiement – ${s.titre} – ${prenoms}`;
+  const corps = `Bonjour,\n\n`
+    + `Vous avez indiqué régler la participation de ${prenoms} au ${s.titre} (${fmtDates(s.date_debut, s.date_fin)}) ${v ? 'par virement' : 'en ligne sur HelloAsso'}. `
+    + `Sauf erreur de notre part, nous n'avons pas encore reçu ce paiement (${euros(montant)}).\n\n`
+    + (s.paiement_infos ? `Pour rappel, les modalités de paiement :\n${String(s.paiement_infos).replace(/\*\*|__/g, '')}\n\n` : '')
+    + (v ? `Merci d'indiquer le nom de l'enfant dans le libellé du virement.\n\n` : '')
+    + `Vous pouvez aussi changer de mode de paiement sur l'espace parents :\n${SITE_URL}#parents\n\n`
+    + `Si le paiement a été fait entre-temps, merci de ne pas tenir compte de ce message.\n`;
+  window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email_parent.trim())}&su=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, '_blank', 'noopener');
+  try {
+    const r = await rpc('stg_admin_relance_paiement', { pwd: ADMIN_PWD, cids: enfants.map(x => x.id) }) || {};
+    enfants.forEach(x => { MP[x.id] = { ...(MP[x.id] || {}), relances: r[x.id] || [] }; });
+    renderAdmin();
+  } catch (e) { alert('Le brouillon est ouvert, mais la relance n\'a pas pu être notée (script supabase-mode-paiement.sql lancé ?) : ' + e.message); }
 }
 function mailInscription(c, s, remplacement) {
   const j = s.par_jour && (s.jours || []).length > 1 ? (c.jours || s.jours).map(jourCourt).join(' et ') : fmtDates(s.date_debut, s.date_fin);
@@ -1591,11 +1642,11 @@ function exportSuivi(sid) {
   const list = convoques(sid);
   const lab = { attente: 'En attente de réponse', present: 'Présent', absent: 'Absent' };
   const ins = !!s.inscription, liste = ins ? list.concat(ADMIN.convocations.filter(c => c.stage_id === sid && enAttente(c)).sort((a, b) => a.rang_attente - b.rang_attente)) : list;
-  csvDownload(`Suivi-${slug(s.titre)}.csv`, ['Nom', 'Prénom', 'Fille/Garçon', 'Club', ...(ins ? ['Statut', 'Date de naissance', 'Licence', 'Niveau', 'Journées', 'À payer', 'Validée', 'Mail parent'] : []), 'Réponse', 'Téléphone parent', 'Commentaire'].concat(docs).concat(['Payé', 'Mode', 'Date paiement', 'Montant', 'N° reçu']),
+  csvDownload(`Suivi-${slug(s.titre)}.csv`, ['Nom', 'Prénom', 'Fille/Garçon', 'Club', ...(ins ? ['Statut', 'Date de naissance', 'Licence', 'Niveau', 'Journées', 'À payer', 'Validée', 'Mail parent'] : []), 'Réponse', 'Téléphone parent', 'Commentaire'].concat(docs).concat(['Paiement prévu', 'Payé', 'Mode', 'Date paiement', 'Montant', 'N° reçu']),
     liste.map(c => [c.nom, c.prenom, c.sexe === 'F' ? 'Fille' : c.sexe === 'M' ? 'Garçon' : '', c.club,
       ...(ins ? [enAttente(c) ? 'Liste d\'attente ' + c.rang_attente : 'Inscrit', c.naissance ? fmtShort(c.naissance) : '', c.licence, c.niveau, (c.jours || s.jours || []).map(fmtShort).join(' + '), String(duConv(c, s)).replace('.', ','), valideConv(c, s) ? 'Oui' : 'Non', c.email_parent] : []),
       NR.has(c.id) ? 'Délai dépassé, ne vient pas' : c.reponse === 'attente' && delaiDepasse(c, s) ? 'Délai dépassé, sans réponse' : lab[c.reponse], c.tel_parent, c.commentaire].concat(docs.map(d => (c.docs_recus || []).includes(d) ? 'Reçu' : 'Manquant'))
-      .concat([c.paye ? 'Oui' : 'Non', c.paiement_mode, c.paiement_date ? fmtShort(c.paiement_date) : '', c.paye ? String(c.montant != null ? c.montant : duConv(c, s)).replace('.', ',') : '', c.recu_num])));
+      .concat([prevu((MP[c.id] || {}).mode) ? prevu(MP[c.id].mode)[1] : '', c.paye ? 'Oui' : 'Non', c.paiement_mode, c.paiement_date ? fmtShort(c.paiement_date) : '', c.paye ? String(c.montant != null ? c.montant : duConv(c, s)).replace('.', ',') : '', c.recu_num])));
 }
 
 // ======================== DÉMARRAGE ========================

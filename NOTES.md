@@ -405,3 +405,8 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - Mail de convocation : « avant le <date> inclus » (date du stage, ou J+7 pour un remplaçant). Admin : « Convoqué(e) après la date limite · réponse avant le … ». Espace club : couleur selon la date limite personnelle (`limite` dans `ecl_stages`).
 - Scripts : `sql/stages/supabase-non-reponse.sql` puis `sql/stages/supabase-delai-reponse.sql`.
 - À faire plus tard (quand on construira les autres stages, beach / été) : même principe pour les stages sur inscription — date limite après laquelle les parents ne peuvent plus modifier ni se désister en ligne ; ils doivent prévenir le Comité directement (contact@volley83.fr).
+
+## Stages : mode de paiement prévu par les parents (08/12/2026)
+- Espace parents (bloc Paiement, tant que non payé et stage pas passé) : « Comment prévoyez-vous de payer ? » — virement, HelloAsso, carte / espèces / chèque / chèques vacances sur place (`stg_parent_mode`, `stg_parent_modes`).
+- Admin des stages, colonne Paiement : pastille « Prévu : … » bleue (à distance) ou orange (sur place) ; pour virement / HelloAsso, bouton « ⏰ Relancer le paiement » (brouillon Gmail, relances notées : `stg_admin_relance_paiement`). En cochant « Payé », le mode est prérempli d'après le mode prévu. Colonne « Paiement prévu » dans l'export du suivi.
+- Script `sql/stages/supabase-mode-paiement.sql` (colonnes `mode_prevu`, `mode_prevu_le`, `relances_paiement`).
