@@ -138,6 +138,12 @@ alter table fac_signalements add column if not exists details text;
 alter table fac_signalements add column if not exists nb_qualifies int;    -- joueurs régulièrement qualifiés inscrits (pour le courrier)
 alter table fac_signalements add column if not exists nb_genre text;        -- 'm' joueurs / 'f' joueuses    -- précisions du vérificateur (nom, licence…) : non publiées sur le RIS
 alter table fac_ris_items add column if not exists signalement_id bigint;
+alter table fac_ris_items add column if not exists date_match date;       -- date de la rencontre (courrier de décision)
+alter table fac_ris_items add column if not exists nb_qualifies int;      -- joueurs régulièrement qualifiés inscrits (courrier)
+alter table fac_ris_items add column if not exists nb_genre text;         -- 'm' joueurs / 'f' joueuses
+-- reprise des infractions déjà issues d'un signalement
+update fac_ris_items i set date_match = g.date_match, nb_qualifies = coalesce(i.nb_qualifies, g.nb_qualifies), nb_genre = coalesce(i.nb_genre, g.nb_genre)
+  from fac_signalements g where g.id = i.signalement_id and i.date_match is null;
 
 -- Rappels envoyés aux clubs pour les bordereaux non réglés
 create table if not exists fac_rappels (
@@ -562,6 +568,9 @@ begin
     commentaire = case when p ? 'commentaire' then nullif(trim(p->>'commentaire'), '') else commentaire end,
     note        = case when p ? 'note' then nullif(left(trim(p->>'note'), 300), '') else note end,
     detail      = case when p ? 'detail' then nullif(left(trim(p->>'detail'), 300), '') else detail end,
+    date_match  = case when p ? 'date_match' then nullif(p->>'date_match', '')::date else date_match end,
+    nb_qualifies = case when p ? 'nb_qualifies' then nullif(p->>'nb_qualifies', '')::int else nb_qualifies end,
+    nb_genre    = case when p ? 'nb_genre' then nullif(p->>'nb_genre', '') else nb_genre end,
     ordre      = coalesce(nullif(p->>'ordre', '')::int, ordre)
   where id = iid;
   return iid;
@@ -697,7 +706,8 @@ begin
   elsif p->>'action' = 'integrer' then
     if g.statut = 'integre' and g.ris_item_id is not null then raise exception 'Déjà intégré à un RIS'; end if;
     iid := fac_admin_ris_item(pwd, jsonb_build_object('ris_id', p->>'ris_id', 'rubrique', it->>'rubrique', 'match', it->>'match', 'club', it->>'club',
-             'article_id', it->>'article_id', 'intitule', it->>'intitule', 'montant', it->>'montant', 'detail', it->>'detail', 'ordre', 999));
+             'article_id', it->>'article_id', 'intitule', it->>'intitule', 'montant', it->>'montant', 'detail', it->>'detail', 'ordre', 999,
+             'date_match', coalesce(it->>'date_match', g.date_match::text), 'nb_qualifies', coalesce(it->>'nb_qualifies', g.nb_qualifies::text), 'nb_genre', coalesce(it->>'nb_genre', g.nb_genre)));
     update fac_ris_items set commentaire = nullif(trim(it->>'commentaire'), ''), signalement_id = p_id where id = iid;
     update fac_signalements set statut = 'integre', ris_item_id = iid, traite_le = now() where id = p_id;
     -- signalements identiques regroupés (même match, club et infraction) : une seule infraction dans le RIS

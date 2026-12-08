@@ -1024,7 +1024,12 @@ function mailAcces(id) {
 async function nouveauRis() {
   try { const id = await rpc('fac_admin_ris', { pwd: PWD, p: { saison: SAISON, date: today() } }); await load(); location.hash = 'ris/' + id; } catch(e) { fail(e); }
 }
-let RIS_SAISIE = { rubrique: 5, match: '', club: '' };
+let RIS_SAISIE = { rubrique: 5, match: '', club: '', date: '' };
+// Saisie manuelle au RIS, sur le modèle de la page des vérificateurs : nombre de joueurs qualifiés (courrier) et dates des demandes au calendrier
+const MODELES_NBQ = ['report', 'licence', 'nonvalidee', 'validation', 'surclassement', 'mutes', 'categorie', 'incomplete'];
+const besoinNbqRis = intitule => !!String(intitule || '').trim() && MODELES_NBQ.includes(modeleDe({ intitule }));
+const RE_CAL_REPORT = /REPORT DE MATCH/i, RE_CAL_MODIF = /MODIFICATION AU CALENDRIER/i;
+const estCalRis = a => !!a && (RE_CAL_REPORT.test(a.designation) || RE_CAL_MODIF.test(a.designation));
 function renderRis(r) {
   const its = itemsDe(r.id), as = articlesRis(), clubs = D.clubs.filter(c => c.actif).sort((a, b) => coll.compare(a.code, b.code));
   const afact = its.filter(i => num(i.montant) && !ligneRis(i));
@@ -1032,7 +1037,8 @@ function renderRis(r) {
   const ligne = i => { const l = ligneRis(i), b = l && bord(l.bordereau_id), lock = !!l;
     return `<tr data-id="${i.id}">
       <td><select data-k="rubrique" ${lock ? 'disabled' : ''} style="width:64px" title="Rubrique">${RUBRIQUES.map((t, k) => `<option value="${k + 1}" ${i.rubrique === k + 1 ? 'selected' : ''} title="${esc(t)}">${k + 1}</option>`).join('')}</select></td>
-      <td><input data-k="match" value="${esc(i.match || '')}" ${lock ? 'disabled' : ''} style="width:150px"></td>
+      <td><input data-k="match" value="${esc(i.match || '')}" ${lock ? 'disabled' : ''} style="width:150px">
+        <input type="date" data-k="date_match" value="${esc(i.date_match || '')}" ${lock ? 'disabled' : ''} title="Date de la rencontre" style="width:150px;margin-top:4px;font-size:12.5px;padding:5px 8px;color:var(--muted)">${i.nb_qualifies != null ? `<div class="small muted" style="margin-top:3px">${i.nb_qualifies} ${i.nb_genre === 'f' ? 'joueuse(s)' : 'joueur(s)'} qualifié(e)s</div>` : ''}</td>
       <td><select data-k="club" ${lock ? 'disabled' : ''} style="width:100px">${clubs.map(c => `<option ${c.code === i.club ? 'selected' : ''}>${esc(c.code)}</option>`).join('')}</select></td>
       <td><input data-k="intitule" value="${esc(i.intitule)}" ${lock ? 'disabled' : ''} style="min-width:320px">
         <input data-k="note" value="${esc(i.note || '')}" ${lock ? 'disabled' : ''} placeholder="Note explicative (facultatif, imprimée sur le RIS)" style="margin-top:4px;font-size:12.5px;padding:5px 8px;color:var(--muted)">
@@ -1056,7 +1062,8 @@ function renderRis(r) {
       <div class="field" style="grid-column:span 2"><label>Facturation</label><div class="small muted" style="padding-top:8px">${afact.length ? `Les ${afact.length} infraction(s) avec un montant iront sur ${cible ? `le <b>bordereau n° ${cible.numero}</b> (brouillon)` : 'un <b>nouveau bordereau</b>, créé automatiquement'}.` : 'Rien à facturer.'}</div></div></div>
   </div>
   <div class="card stack"><h3>Ajouter des infractions</h3>
-    <div class="grid" style="grid-template-columns:minmax(0,1fr) 160px;gap:10px;max-width:560px">
+    <div class="grid" style="grid-template-columns:170px minmax(0,1fr) 160px;gap:10px;max-width:720px">
+      <div class="field"><label>Date de la rencontre</label><input type="date" id="ri-date" value="${esc(RIS_SAISIE.date)}"></div>
       <div class="field"><label>N° de match ou tournoi</label><input id="ri-match" value="${esc(RIS_SAISIE.match)}" placeholder="DFB007, OPEN 2x2 – T1…"></div>
       <div class="field"><label>Club</label><select id="ri-club"><option value="">—</option>${clubs.map(c => `<option ${c.code === RIS_SAISIE.club ? 'selected' : ''}>${esc(c.code)}</option>`).join('')}</select></div>
     </div>
@@ -1076,22 +1083,37 @@ function renderRis(r) {
       <div class="field"><label>Montant €</label><input data-r="mt" class="n" inputmode="decimal"></div>
       <button class="x" title="Retirer cette ligne" style="height:40px">✕</button>
       <div class="field" style="grid-column:1 / 3"><input data-r="note" placeholder="Note explicative (facultatif, imprimée sur le RIS et la facture) : ex. 2ᵉ demande"></div>
-      <div class="field" style="grid-column:3 / -1"><input data-r="detail" placeholder="🔒 Précision facture seulement : nom, licence… (jamais sur le RIS)"></div>`;
+      <div class="field" style="grid-column:3 / -1"><input data-r="detail" placeholder="🔒 Précision facture seulement : nom, licence… (jamais sur le RIS)"></div>
+      <div class="field" data-z="cal" hidden style="grid-column:1 / -1"><label>Précisions sur la demande <span class="small muted">(reprises sur la facture, jamais sur le RIS)</span></label>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,200px));gap:10px">
+          <div class="field"><span class="small">Date de la demande</span><input type="date" data-r="dd"></div>
+          <div class="field"><span class="small">Date initiale du match</span><input type="date" data-r="di"></div>
+          <div class="field"><span class="small">Date de report / nouvelle date</span><input type="date" data-r="dr"></div></div></div>
+      <div class="field" data-z="nbq" hidden style="grid-column:1 / -1"><label>Nombre de joueurs régulièrement qualifiés inscrits sur la feuille de match <span class="small muted">(repris dans le courrier de décision)</span></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="number" min="0" data-r="nbq" style="width:110px" placeholder="Nombre">
+          <select data-r="genre" style="width:auto"><option value="m">joueurs régulièrement qualifiés</option><option value="f">joueuses régulièrement qualifiées</option></select></div></div>`;
     const q = k => d.querySelector(`[data-r="${k}"]`);
+    const zones = () => { d.querySelector('[data-z="cal"]').hidden = !estCalRis(art(q('art').value)); d.querySelector('[data-z="nbq"]').hidden = !besoinNbqRis(q('int').value);
+      if (/joueuses?\b|licenciée|qualifiée/i.test(q('int').value)) q('genre').value = 'f'; };
+    q('int').addEventListener('input', zones);
     q('rub').onchange = () => { const v = q('art').value; q('art').innerHTML = optArt(+q('rub').value); if ([...q('art').options].some(o => o.value === v)) q('art').value = v; q('art').focus(); };
-    q('art').onchange = () => { const a = art(q('art').value); if (a) { q('int').value = intituleArticle(a); q('mt').value = num(a.prix) ? fmtN(a.prix) : ''; if (!num(a.prix)) q('mt').focus(); if (!q('rub').value) q('rub').value = rubriqueArticle(a); } else if (q('art').value === 'libre') { q('int').value = ''; q('mt').value = ''; q('int').focus(); } };
-    d.querySelector('.x').onclick = () => { if (document.querySelectorAll('.ri-row').length > 1) d.remove(); else { q('art').value = ''; q('int').value = ''; q('mt').value = ''; q('note').value = ''; q('detail').value = ''; } };
+    q('art').onchange = () => { const a = art(q('art').value); if (a) { q('int').value = intituleArticle(a); q('mt').value = num(a.prix) ? fmtN(a.prix) : ''; if (!num(a.prix)) q('mt').focus(); if (!q('rub').value) q('rub').value = rubriqueArticle(a); } else if (q('art').value === 'libre') { q('int').value = ''; q('mt').value = ''; q('int').focus(); } zones(); };
+    d.querySelector('.x').onclick = () => { if (document.querySelectorAll('.ri-row').length > 1) d.remove(); else { ['art', 'int', 'mt', 'note', 'detail', 'dd', 'di', 'dr', 'nbq'].forEach(k => q(k).value = ''); zones(); } };
     $('ri-rows').appendChild(d); return d;
   };
   addRow();
   $('ri-plus').onclick = () => addRow().querySelector('[data-r="rub"]').focus();
   $('ri-ok').onclick = async () => {
-    const match = $('ri-match').value.trim(), club = $('ri-club').value;
+    const match = $('ri-match').value.trim(), club = $('ri-club').value, date_match = $('ri-date').value;
     if (!club) return alert('Choisissez le club.');
-    const rows = [...document.querySelectorAll('.ri-row')].map(d => { const q = k => d.querySelector(`[data-r="${k}"]`);
-      return { rubrique: +q('rub').value || 5, article_id: art(q('art').value) ? String(art(q('art').value).id) : null, intitule: q('int').value.trim(), montant: String(num(q('mt').value)), note: q('note').value.trim(), detail: q('detail').value.trim() }; })
+    const dFr = x => x ? fmtD(x) : '';
+    const rows = [...document.querySelectorAll('.ri-row')].map(d => { const q = k => d.querySelector(`[data-r="${k}"]`), a = art(q('art').value), cal = estCalRis(a), nbq = besoinNbqRis(q('int').value);
+      const dates = cal ? [q('dd').value && 'Demande du ' + dFr(q('dd').value), q('di').value && 'date initiale ' + dFr(q('di').value), q('dr').value && 'nouvelle date ' + dFr(q('dr').value)].filter(Boolean).join(' · ') : '';
+      return { rubrique: +q('rub').value || 5, article_id: a ? String(a.id) : null, intitule: q('int').value.trim(), montant: String(num(q('mt').value)), note: q('note').value.trim(),
+        detail: [q('detail').value.trim(), dates].filter(Boolean).join(' · '), date_match, nb_qualifies: nbq ? q('nbq').value : '', nb_genre: nbq && q('nbq').value !== '' ? q('genre').value : '' }; })
       .filter(x => x.intitule);
     if (!rows.length) return alert('Indiquez au moins une infraction.');
+    if (!date_match && rows.some(x => x.rubrique !== 5)) return alert('Indiquez la date de la rencontre.');
     // même infraction déjà saisie pour ce match (même club ou autre club) : confirmation
     const memeMatch = i => match && norm(i.match) === norm(match);
     const avert = [];
@@ -1102,7 +1124,7 @@ function renderRis(r) {
     if (avert.length && !confirm(`Attention :\n• ${[...new Set(avert)].join('\n• ')}\n\nAjouter quand même ? (pensez à une note explicative si la pénalité est appliquée plusieurs fois)`)) return;
     try {
       for (const [k, x] of rows.entries()) await rpc('fac_admin_ris_item', { pwd: PWD, p: { ris_id: r.id, match, club, ...x, ordre: its.length + k } });
-      RIS_SAISIE = { rubrique: 5, match, club }; await load(); renderRis(risDe(r.id)); toast(`✓ ${rows.length} infraction${rows.length > 1 ? 's' : ''} ajoutée${rows.length > 1 ? 's' : ''}`);
+      RIS_SAISIE = { rubrique: 5, match, club, date: date_match }; await load(); renderRis(risDe(r.id)); toast(`✓ ${rows.length} infraction${rows.length > 1 ? 's' : ''} ajoutée${rows.length > 1 ? 's' : ''}`);
       document.querySelector('.ri-row [data-r="rub"]').focus();
     } catch(e) { fail(e); }
   };
@@ -1738,8 +1760,8 @@ function texteCourrier(c) {
 }
 function courrierInitial(it) {
   const g = (D.signalements || []).find(x => String(x.id) === String(it.signalement_id)), modele = modeleDe(it);
-  const c = { modele, date: today(), match: it.match || (g && g.match) || '', date_match: (g && g.date_match) || '', dest: [{ code: it.club, civ: civDe(it.club), montant: num(it.montant) }],
-    f: { joueurs: it.detail || (g && g.details) || '', motif: MOTIF_DEF[modele] || '', article: ARTICLE_SURCL, nbq_n: g && g.nb_qualifies != null ? String(g.nb_qualifies) : '', genre: (g && g.nb_genre) || 'm', rpe: /compet.?lib/i.test(it.intitule || '') ? 'RPE COMPETLIB 4x4 Mixte' : 'RPE Senior Accession', perte: ['forfait', 'incomplete'].includes(modele) ? 'forfait' : 'penalite' } };
+  const c = { modele, date: today(), match: it.match || (g && g.match) || '', date_match: it.date_match || (g && g.date_match) || '', dest: [{ code: it.club, civ: civDe(it.club), montant: num(it.montant) }],
+    f: { joueurs: it.detail || (g && g.details) || '', motif: MOTIF_DEF[modele] || '', article: ARTICLE_SURCL, nbq_n: it.nb_qualifies != null ? String(it.nb_qualifies) : g && g.nb_qualifies != null ? String(g.nb_qualifies) : '', genre: it.nb_genre || (g && g.nb_genre) || 'm', rpe: /compet.?lib/i.test(it.intitule || '') ? 'RPE COMPETLIB 4x4 Mixte' : 'RPE Senior Accession', perte: ['forfait', 'incomplete'].includes(modele) ? 'forfait' : 'penalite' } };
   c.f.points = pointsDef(c.f);
   return Object.assign(c, texteCourrier(c), { edite: false });
 }
