@@ -611,10 +611,11 @@ async function chargeImplantations(msg) {
     <div class="impl-h"><span>${o.entete}</span><span class="small">${o.etat}</span></div>
     ${o.fige ? '' : `<div class="impl-f">
       <label>Jour${o.jourFixe ? `<select data-k="jour" disabled><option value="${o.date}">${esc(jLongE(o.date))}</option></select>` : `<select data-k="jour">${weekend(o.date).map(d => `<option value="${d}" ${d === o.jour ? 'selected' : ''}>${esc(jLongE(d))}</option>`).join('')}</select>`}</label>
-      <label>Heure<select data-k="heure"><option value="">—</option>${[...new Set([...o.hs, ...(o.h && !o.hs.includes(o.h) ? [o.h] : [])])].map(v => `<option ${v === o.h ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label>Heure<select data-k="heure"><option value="">—</option>${[...new Set([...o.hs, ...(o.h && !o.hs.includes(o.h) ? [o.h] : [])])].map(v => `<option ${v === o.h ? 'selected' : ''}>${v}</option>`).join('')}${o.mode === 'tournoi' ? '<option value="__autre">Autre horaire…</option>' : ''}</select></label>
       <label class="g">Gymnase<select data-k="gymnase">${optGym(o.gsel)}</select></label>
       <label class="g">Remarque<input data-k="remarque" value="${esc(o.remarque || '')}" placeholder="Facultatif"></label>
       <button class="btn primary sm" data-isave>${o.btn}</button>${o.retirer ? '<button class="linkbtn" style="color:var(--bad)" data-iretirer>Retirer</button>' : ''}</div>
+    ${o.mode === 'tournoi' ? `<div data-z="autre" hidden class="msg warn small" style="margin-top:6px">Un horaire en dehors de la plage (ex. midi au lieu de 13 h) est possible <b>avec l'accord des autres clubs de la poule</b>. Proposez ici un horaire dans la plage ; une fois le tournoi implanté par le Comité, faites une <a href="#modifs">demande de modification</a> dans votre espace club (rubrique « Demandes de modification ») : les clubs de la poule y donnent leur accord, puis le Comité valide.</div>` : ''}
     <div data-z="ajout" hidden class="impl-f" style="margin-top:6px"><label class="g">Nom du nouveau gymnase<input data-k="g-nom" placeholder="Gymnase …"></label><label>Ville<input data-k="g-ville"></label><label class="g">Adresse<input data-k="g-adr" placeholder="Facultatif"></label><button class="btn ghost sm" data-gajout>Ajouter ce gymnase</button></div>`}</div>`;
   const etatProp = (x, att) => x && x.statut === 'retenue' ? '<span style="color:var(--ok);font-weight:700">✓ Retenue par le Comité : vous recevez ce tournoi</span>'
     : x && x.statut === 'non_retenue' ? '<span class="muted" style="font-weight:700">Non retenue (tournoi attribué à un autre club)</span>'
@@ -664,11 +665,12 @@ async function chargeImplantations(msg) {
   box.onchange = ev => {
     const t = ev.target, tr = t.closest('[data-impl]'); if (!tr) return;
     if (t.dataset.k === 'gymnase') tr.querySelector('[data-z=ajout]').hidden = t.value !== '__ajout';
+    if (t.dataset.k === 'heure' && tr.querySelector('[data-z=autre]')) { tr.querySelector('[data-z=autre]').hidden = t.value !== '__autre'; if (t.value === '__autre') t.value = ''; }
     if (t.dataset.k === 'jour' && tr.dataset.camp) {   // plage horaire du jour choisi
       const cp = camps.find(c => String(c.id) === tr.dataset.camp), [sam] = weekend(tr.dataset.date);
       const plJ = (cp.plages || {})[t.value === sam ? 'samedi' : 'dimanche'] || ['08:00', '22:00'], hs = heures(plJ[0], plJ[1]);
       const sh = tr.querySelector('[data-k=heure]'), cur = sh.value;
-      sh.innerHTML = '<option value="">—</option>' + hs.map(v => `<option ${v === cur ? 'selected' : ''}>${v}</option>`).join('');
+      sh.innerHTML = '<option value="">—</option>' + hs.map(v => `<option ${v === cur ? 'selected' : ''}>${v}</option>`).join('') + (tr.dataset.mode === 'tournoi' ? '<option value="__autre">Autre horaire…</option>' : '');
     }
   };
   box.onclick = async ev => {
