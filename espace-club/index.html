@@ -40,6 +40,7 @@
   .btn.primary { background: var(--navy); color: #fff; } .btn.primary:hover { color: #fff; background: #13306A; }
   .btn.ghost { background: #fff; border-color: #C9D2E2; color: var(--text); } .btn.ghost:hover { border-color: var(--navy); }
   .btn.red { background: #fff; border-color: #E5B5B2; color: var(--bad); }
+  .btn.ok { background: var(--ok); color: #fff; }
   .btn.sm { min-height: 38px; padding: 0 12px; font-size: 13px; }
   .btn[disabled] { opacity: .5; cursor: default; }
   .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -552,78 +553,126 @@ async function chargeStages() {
 }
 
 /* ---------- Vos implantations (en construction : IMPL_EN_LIGNE = false → visible seulement en aperçu Comité) ----------
-   Le Comité ouvre une saisie pour des poules FF Volley (impl_campagnes). Pour chaque match à domicile du club :
-   jour (samedi / dimanche du week-end), heure (plage autorisée), gymnase (liste, jamais tapé), remarque. */
+   Menu : une entrée par saisie ouverte par le Comité (matchs aller-retour FF Volley ou tournois jeunes FF Volley),
+   puis OPEN 2x2, OPEN 4x4, M15 · M18 4x4 et Pitchoun' Volley (tournois du calendrier volley83.fr sans organisateur).
+   - matchs : jour (samedi / dimanche du week-end), heure (plage autorisée), gymnase → le Comité « valide » quand c'est saisi au fédéral ;
+   - tournois : le club propose d'en recevoir (jour, heure, gymnase) → le Comité retient une proposition ou non. */
 const IMPL_EN_LIGNE = false;
 const cleGymE = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/\s*\([^)]*\)\s*/g, ' ').replace(/^(GYMNASE|GYM\.?)\s+(DE LA |DE L'|DES |DU |DE |D')?/, '').replace(/\s+/g, ' ').trim();
 const isoD = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const weekend = d => { const x = dt(d), w = x.getDay(), sam = new Date(x); sam.setDate(x.getDate() + (w === 0 ? -1 : 6 - w)); const dim = new Date(sam); dim.setDate(sam.getDate() + 1); return [isoD(sam), isoD(dim)]; };
 const heures = (a, b) => { const r = []; let [h, m] = a.split(':').map(Number); const [h2, m2] = b.split(':').map(Number); while (h * 60 + m <= h2 * 60 + m2) { r.push(String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0')); m += 15; if (m >= 60) { m -= 60; h++; } } return r; };
 const exemptE = n => !n || /^\s*x{3,}\s*$/i.test(n);
-let IMPL = null, FFVB = null;
+const jLongE = d => dt(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+const plTexte = pl => Object.entries(pl || {}).map(([j, [a, b]]) => `${j} de ${a.replace(':', ' h ')} à ${b.replace(':', ' h ')}`).join(', ').replace(/ h 00/g, ' h').replace(/\b0(\d) h/g, '$1 h');
+let IMPL = null, FFVB = null, IMPL_ONG = null;
 async function chargeFfvb() { if (!FFVB) FFVB = await (await fetch('/championnats/data/ffvb.json', { cache: 'no-cache' })).json(); return FFVB; }
-// Matchs des poules d'une campagne (sans les exempts)
+// Matchs (aller-retour) des poules d'une saisie, sans les exempts
 const matchsCampagne = cp => { const ms = [];
   (FFVB.categories || []).forEach(c => c.poules.forEach(p => { if (!(cp.poules || []).includes(p.code)) return;
     p.journees.forEach(j => j.matchs.forEach(m => { if (!exemptE(m.dom) && !exemptE(m.ext) && m.date) ms.push({ ...m, poule: p.code, cat: c.titre, journee: j.titre }); })); }));
   return ms; };
+// Tournois (journées « Tournoi NN ») des poules d'une saisie jeunes : date, équipes, implantation éventuelle
+const tournoisCampagne = cp => { const ts = [];
+  (FFVB.categories || []).forEach(c => c.poules.forEach(p => { if (!(cp.poules || []).includes(p.code)) return;
+    const eqs = new Set([...(p.classement || []).map(x => x.equipe), ...p.journees.flatMap(j => j.matchs.flatMap(m => [m.dom, m.ext]))].filter(n => !exemptE(n)));
+    p.journees.forEach(j => { if (!/^TOURNOI/i.test(j.titre)) return;
+      const ms = j.matchs.filter(m => m.date && !exemptE(m.dom) && !exemptE(m.ext)); if (!ms.length) return;
+      ts.push({ cle: p.code + '|' + j.titre, poule: p.code, cat: c.titre, titre: j.titre, date: ms.map(m => m.date).sort()[0],
+        heure: ms.map(m => m.heure).filter(Boolean).sort()[0] || '', lieu: (ms.find(m => m.lieu) || {}).lieu || '', equipes: [...eqs] }); }); }));
+  return ts; };
+const GROUPES_COMITE = [
+  { k: 'O11', t: 'OPEN 2 contre 2', f: x => x.competition === 'O11' },
+  { k: 'O13', t: 'OPEN 4 contre 4', f: x => x.competition === 'O13' },
+  { k: '4x4', t: 'M15 · M18 4x4', f: x => x.famille === '4x4' },
+  { k: 'PIT', t: "Pitchoun' Volley", f: x => x.famille === 'pitchoun' } ];
 async function chargeImplantations(msg) {
   const box = $('impl-in'); if (!box) return;
   try { IMPL = await rpc('ecl_impl_get', { p_jeton: JETON.get() }); await chargeFfvb(); }
   catch (e) { box.className = ''; box.innerHTML = `<div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Module pas encore installé (script supabase-implantations.sql).' : e.message)}</div>`; return; }
-  const camps = IMPL.campagnes || [];
   box.className = '';
-  if (!camps.length) { box.innerHTML = '<p class="muted">Aucune saisie d\'implantations en cours. Le Comité vous préviendra à la création des prochains calendriers.</p>'; return; }
-  const parCamp = camps.map(cp => ({ cp, ms: matchsCampagne(cp) }));
-  const noms = [...new Set(parCamp.flatMap(x => x.ms.map(m => m.dom)))];
-  let miens = [];
-  try { miens = await rpc('ecl_impl_equipes', { p_jeton: JETON.get(), p_noms: noms }) || []; } catch (e) {}
+  const camps = IMPL.campagnes || [], TC = IMPL.tournois_comite || [], club = IMPL.club || {};
   const S = Object.fromEntries((IMPL.saisies || []).map(x => [x.code_match, x]));
+  const P = Object.fromEntries((IMPL.propositions || []).map(x => [(x.campagne_id || 0) + '#' + x.cle, x]));
+  const ATT = Object.fromEntries((IMPL.attribues || []).map(x => [(x.campagne_id || 0) + '#' + x.cle, x]));
+  // Équipes du club parmi celles des poules des saisies ouvertes
+  const noms = [...new Set(camps.flatMap(cp => cp.type === 'tournois' ? tournoisCampagne(cp).flatMap(t => t.equipes) : matchsCampagne(cp).map(m => m.dom)))];
+  let miens = [];
+  try { if (noms.length) miens = await rpc('ecl_impl_equipes', { p_jeton: JETON.get(), p_noms: noms }) || []; } catch (e) {}
   const G = IMPL.gymnases || [], gDuClub = G.filter(g => g.du_club), gAutres = G.filter(g => !g.du_club);
   const optG = (g, sel) => `<option value="${esc(g.cle)}" ${g.cle === sel ? 'selected' : ''}>${esc(g.nom)}${g.ville ? ' (' + esc(g.ville) + ')' : ''}</option>`;
   const optGym = sel => `<option value="">— Choisir le gymnase —</option>
     ${gDuClub.length ? `<optgroup label="Vos gymnases">${gDuClub.map(g => optG(g, sel)).join('')}</optgroup>` : ''}
     <optgroup label="Autres gymnases">${gAutres.map(g => optG(g, sel)).join('')}</optgroup>
     <option value="__ajout">＋ Ajouter un gymnase…</option>`;
-  const jLong = d => dt(d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-  box.innerHTML = (msg ? `<div class="msg ok">${esc(msg)}</div>` : '') + parCamp.map(({ cp, ms }) => {
-    const mes = ms.filter(m => miens.includes(m.dom) && m.date >= auj()).sort((a, b) => a.date.localeCompare(b.date));   // matchs à venir
-    const pl = cp.plages || {}, depasse = cp.date_limite && cp.date_limite < auj();
-    const ligne = m => {
-      const x = S[m.code] || {}, [sam, dim] = weekend(m.date);
-      const jour = x.jour || (cp.jour_defaut === 'dimanche' ? dim : sam), nomJ = jour === dim ? 'dimanche' : 'samedi';
-      const plJ = pl[nomJ] || ['08:00', '22:00'], hs = heures(plJ[0], plJ[1]);
-      const h = x.heure || (m.heure && hs.includes(m.heure) ? m.heure : '');
-      const gsel = x.gymnase || (m.lieu && G.some(g => g.cle === cleGymE(m.lieu)) ? cleGymE(m.lieu) : (gDuClub[0] || {}).cle || '');
-      return `<div class="impl-l" data-impl="${esc(m.code)}" data-camp="${cp.id}" data-date="${esc(m.date)}">
-        <div class="impl-h"><span><b>${esc(m.code)}</b> · ${esc(m.journee)} · ${esc(m.dom)} – ${esc(m.ext)}</span>
-          <span class="small">${x.reporte_le ? '<span style="color:var(--ok);font-weight:700">✓ Reporté au calendrier fédéral</span>' : x.code_match ? `<span style="color:var(--ok);font-weight:700">✓ Enregistré le ${esc(fmtJ(x.saisi_le))}${x.par_comite ? ' (par le Comité)' : ''}</span>` : '<span style="color:var(--bad);font-weight:700">À saisir</span>'}</span></div>
-        <div class="impl-f">
-        <label>Jour<select data-k="jour"><option value="${sam}" ${jour === sam ? 'selected' : ''}>${esc(jLong(sam))}</option><option value="${dim}" ${jour === dim ? 'selected' : ''}>${esc(jLong(dim))}</option></select></label>
-        <label>Heure<select data-k="heure"><option value="">—</option>${[...new Set([...hs, ...(h && !hs.includes(h) ? [h] : [])])].map(v => `<option ${v === h ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
-        <label class="g">Gymnase<select data-k="gymnase">${optGym(gsel)}</select></label>
-        <label class="g">Remarque<input data-k="remarque" value="${esc(x.remarque || '')}" placeholder="Facultatif"></label>
-        <button class="btn primary sm" data-isave>${x.code_match ? 'Modifier' : 'Enregistrer'}</button></div>
-        <div data-z="ajout" hidden class="impl-f" style="margin-top:6px"><label class="g">Nom du nouveau gymnase<input data-k="g-nom" placeholder="Gymnase …"></label><label>Ville<input data-k="g-ville"></label><label class="g">Adresse<input data-k="g-adr" placeholder="Facultatif"></label><button class="btn ghost sm" data-gajout>Ajouter ce gymnase</button></div></div>`;
-    };
-    return `<div class="dm" style="margin-bottom:12px">
-      <div class="row" style="justify-content:space-between"><span class="t">${esc(cp.titre)}</span>${cp.date_limite ? `<span class="badge ${depasse ? 'b-bad' : 'b-new'}">${depasse ? 'Saisie close depuis le ' : 'À saisir avant le '}${esc(fmtLong(cp.date_limite, false))}</span>` : ''}</div>
-      <p class="small muted" style="margin:4px 0 8px">Horaires autorisés : ${Object.entries(pl).map(([j, [a, b]]) => `${j} de ${a.replace(':', ' h ')} à ${b.replace(':', ' h ')}`).join(', ').replace(/ h 00/g, ' h')}. Pour un autre horaire (dérogation) ou un autre week-end, faites une demande de modification dans votre espace fédéral.</p>
-      ${mes.length ? mes.map(ligne).join('')
-        : '<p class="muted small">Aucun match à domicile pour votre club dans ce championnat.</p>'}
-      <div class="small muted" style="margin-top:6px">${mes.filter(m => S[m.code]).length} / ${mes.length} match(s) saisi(s)</div></div>`;
-  }).join('');
+  const gymDefaut = lieu => lieu && G.some(g => g.cle === cleGymE(lieu)) ? cleGymE(lieu) : (gDuClub[0] || {}).cle || '';
+  // Une ligne de saisie (match ou tournoi)
+  const ligne = o => `<div class="impl-l" data-impl="${esc(o.cle)}" data-camp="${o.camp || ''}" data-date="${esc(o.date)}" data-mode="${o.mode}" ${o.poule ? `data-poule="${esc(o.poule)}" data-titre="${esc(o.titre)}"` : ''}>
+    <div class="impl-h"><span>${o.entete}</span><span class="small">${o.etat}</span></div>
+    ${o.fige ? '' : `<div class="impl-f">
+      <label>Jour${o.jourFixe ? `<select data-k="jour" disabled><option value="${o.date}">${esc(jLongE(o.date))}</option></select>` : `<select data-k="jour">${weekend(o.date).map(d => `<option value="${d}" ${d === o.jour ? 'selected' : ''}>${esc(jLongE(d))}</option>`).join('')}</select>`}</label>
+      <label>Heure<select data-k="heure"><option value="">—</option>${[...new Set([...o.hs, ...(o.h && !o.hs.includes(o.h) ? [o.h] : [])])].map(v => `<option ${v === o.h ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+      <label class="g">Gymnase<select data-k="gymnase">${optGym(o.gsel)}</select></label>
+      <label class="g">Remarque<input data-k="remarque" value="${esc(o.remarque || '')}" placeholder="Facultatif"></label>
+      <button class="btn primary sm" data-isave>${o.btn}</button>${o.retirer ? '<button class="linkbtn" style="color:var(--bad)" data-iretirer>Retirer</button>' : ''}</div>
+    <div data-z="ajout" hidden class="impl-f" style="margin-top:6px"><label class="g">Nom du nouveau gymnase<input data-k="g-nom" placeholder="Gymnase …"></label><label>Ville<input data-k="g-ville"></label><label class="g">Adresse<input data-k="g-adr" placeholder="Facultatif"></label><button class="btn ghost sm" data-gajout>Ajouter ce gymnase</button></div>`}</div>`;
+  const etatProp = (x, att) => x && x.statut === 'retenue' ? '<span style="color:var(--ok);font-weight:700">✓ Retenue par le Comité : vous recevez ce tournoi</span>'
+    : x && x.statut === 'non_retenue' ? '<span class="muted" style="font-weight:700">Non retenue (tournoi attribué à un autre club)</span>'
+    : x ? `<span style="color:#1E3F7A;font-weight:700">⏳ Proposition envoyée le ${esc(fmtJ(x.saisi_le))}${x.par_comite ? ' (par le Comité)' : ''} · en attente du Comité</span>`
+    : att ? '<span class="muted">Déjà attribué à un autre club</span>' : '<span class="muted">Sans organisateur</span>';
+  // Onglets du menu
+  const ongs = [];
+  camps.forEach(cp => {
+    const pl = cp.plages || {}, depasse = cp.date_limite && cp.date_limite < auj(), hsJ = j => { const x = pl[j] || ['08:00', '22:00']; return heures(x[0], x[1]); };
+    const bandeau = `<div class="row" style="justify-content:space-between"><span class="small muted">Horaires autorisés : ${plTexte(pl)}.</span>${cp.date_limite ? `<span class="badge ${depasse ? 'b-bad' : 'b-new'}">${depasse ? 'Saisie close depuis le ' : 'À saisir avant le '}${esc(fmtLong(cp.date_limite, false))}</span>` : ''}</div>`;
+    if (cp.type === 'tournois') {
+      const ts = tournoisCampagne(cp).filter(t => t.date >= auj() && t.equipes.some(n => miens.includes(n)) && (!t.lieu || P[cp.id + '#' + t.cle]))
+        .sort((a, b) => a.date.localeCompare(b.date) || a.poule.localeCompare(b.poule));
+      const n = ts.filter(t => !P[cp.id + '#' + t.cle] && !ATT[cp.id + '#' + t.cle]).length;
+      ongs.push({ k: 'c' + cp.id, t: cp.titre, n, offre: true, html: bandeau + `<p class="small muted" style="margin:6px 0">Tournois actuellement sans implantation dans les poules où vous avez une équipe. Proposez d'en recevoir un ou plusieurs : le Comité choisit si plusieurs clubs proposent le même. Pour un autre week-end, contactez le Comité.</p>`
+        + (ts.map(t => { const x = P[cp.id + '#' + t.cle], att = ATT[cp.id + '#' + t.cle], [sam, dim] = weekend(t.date);
+            const jour = x ? x.jour : (cp.jour_defaut === 'dimanche' ? dim : sam), hs = hsJ(jour === dim ? 'dimanche' : 'samedi');
+            return ligne({ mode: 'tournoi', cle: t.cle, camp: cp.id, poule: t.poule, titre: t.titre, date: t.date, jour, hs, h: x ? x.heure : (hs.includes(t.heure) ? t.heure : ''),
+              gsel: x ? x.gymnase : gymDefaut(''), remarque: x && x.remarque, fige: (x && x.statut !== 'proposee') || (!x && att),
+              entete: `<b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · week-end du ${esc(fmtLong(sam, false))}`, etat: etatProp(x, att),
+              btn: x ? 'Modifier' : 'Proposer', retirer: !!x }); }).join('') || '<p class="muted small">Aucun tournoi sans implantation dans vos poules.</p>') });
+    } else {
+      const mes = matchsCampagne(cp).filter(m => miens.includes(m.dom) && m.date >= auj()).sort((a, b) => a.date.localeCompare(b.date));
+      ongs.push({ k: 'c' + cp.id, t: cp.titre, n: mes.filter(m => !S[m.code]).length, html: bandeau + `<p class="small muted" style="margin:6px 0">Vos matchs à domicile. Pour un autre horaire (dérogation) ou un autre week-end, faites une demande de modification dans votre espace fédéral.</p>`
+        + (mes.map(m => { const x = S[m.code] || {}, [sam, dim] = weekend(m.date), jour = x.jour || (cp.jour_defaut === 'dimanche' ? dim : sam), hs = hsJ(jour === dim ? 'dimanche' : 'samedi');
+            return ligne({ mode: 'match', cle: m.code, camp: cp.id, date: m.date, jour, hs, h: x.heure || (m.heure && hs.includes(m.heure) ? m.heure : ''), gsel: x.gymnase || gymDefaut(m.lieu), remarque: x.remarque,
+              entete: `<b>${esc(m.code)}</b> · ${esc(m.journee)} · ${esc(m.dom)} – ${esc(m.ext)}`,
+              etat: x.reporte_le ? '<span style="color:var(--ok);font-weight:700">✓ Validé par le Comité (saisi au calendrier fédéral)</span>' : x.code_match ? `<span style="color:#1E3F7A;font-weight:700">⏳ Envoyé le ${esc(fmtJ(x.saisi_le))}${x.par_comite ? ' (par le Comité)' : ''} · en attente de validation</span>` : '<span style="color:var(--bad);font-weight:700">À saisir</span>',
+              btn: x.code_match ? 'Modifier' : 'Enregistrer' }); }).join('') || '<p class="muted small">Aucun match à domicile pour votre club.</p>')
+        + `<div class="small muted" style="margin-top:6px">${mes.filter(m => S[m.code]).length} / ${mes.length} match(s) saisi(s)</div>` });
+    }
+  });
+  GROUPES_COMITE.forEach(g => {
+    const ts = TC.filter(g.f).sort((a, b) => a.date.localeCompare(b.date) || a.ordre - b.ordre), hs = heures('08:00', '20:00');
+    ongs.push({ k: g.k, t: g.t, n: ts.filter(t => t.libre && !P['0#' + t.cle]).length, offre: true, html: `<p class="small muted" style="margin:6px 0">Tournois du calendrier du Comité encore sans organisateur. Proposez d'en recevoir un ou plusieurs : le Comité choisit si plusieurs clubs proposent le même.</p>`
+      + (ts.map(t => { const x = P['0#' + t.cle];
+          return ligne({ mode: 'comite', cle: t.cle, date: t.date, jourFixe: true, hs, h: x ? x.heure : (t.heure || ''), gsel: x ? x.gymnase : gymDefaut(''), remarque: x && x.remarque,
+            fige: (x && x.statut !== 'proposee') || (!x && !t.libre),
+            entete: `<b>${esc(t.comp_nom)}</b>${t.numero ? ' · Tournoi ' + t.numero : ''} · ${esc(fmtLong(t.date, false))}`, etat: etatProp(x, !t.libre), btn: x ? 'Modifier' : 'Proposer', retirer: !!x }); }).join('')
+        || '<p class="muted small">Aucun tournoi sans organisateur pour l\'instant.</p>') });
+  });
+  if (!ongs.some(o => o.k === IMPL_ONG)) IMPL_ONG = (ongs.find(o => o.n) || ongs[0]).k;
+  const o = ongs.find(x => x.k === IMPL_ONG);
+  box.innerHTML = (msg ? `<div class="msg ok">${esc(msg)}</div>` : '')
+    + `<div class="row" style="gap:6px;margin-bottom:10px">${ongs.map(x => `<button class="btn ${x.k === IMPL_ONG ? 'primary' : 'ghost'} sm" data-iong="${x.k}">${esc(x.t)}${x.n ? ` <span class="badge ${x.offre ? 'b-wait' : 'b-bad'}" style="margin-left:6px" title="${x.offre ? 'tournoi(s) sans organisateur' : 'match(s) à saisir'}">${x.n}</span>` : ''}</button>`).join('')}</div>`
+    + `<div class="dm">${o.html}</div>`;
   box.onchange = ev => {
     const t = ev.target, tr = t.closest('[data-impl]'); if (!tr) return;
     if (t.dataset.k === 'gymnase') tr.querySelector('[data-z=ajout]').hidden = t.value !== '__ajout';
-    if (t.dataset.k === 'jour') {   // plage horaire du jour choisi
-      const cp = (IMPL.campagnes || []).find(c => String(c.id) === tr.dataset.camp), [sam] = weekend(tr.dataset.date);
+    if (t.dataset.k === 'jour' && tr.dataset.camp) {   // plage horaire du jour choisi
+      const cp = camps.find(c => String(c.id) === tr.dataset.camp), [sam] = weekend(tr.dataset.date);
       const plJ = (cp.plages || {})[t.value === sam ? 'samedi' : 'dimanche'] || ['08:00', '22:00'], hs = heures(plJ[0], plJ[1]);
       const sh = tr.querySelector('[data-k=heure]'), cur = sh.value;
       sh.innerHTML = '<option value="">—</option>' + hs.map(v => `<option ${v === cur ? 'selected' : ''}>${v}</option>`).join('');
     }
   };
   box.onclick = async ev => {
+    const og = ev.target.closest('[data-iong]'); if (og) { IMPL_ONG = og.dataset.iong; chargeImplantations(); return; }
     const tr = ev.target.closest('[data-impl]'); if (!tr) return;
     const v = k => (tr.querySelector(`[data-k="${k}"]`) || {}).value || '';
     if (ev.target.closest('[data-gajout]')) {
@@ -631,12 +680,22 @@ async function chargeImplantations(msg) {
         IMPL.gymnases.push(g); const sel = tr.querySelector('[data-k=gymnase]'); sel.insertAdjacentHTML('afterbegin', optG(g, g.cle)); sel.value = g.cle; tr.querySelector('[data-z=ajout]').hidden = true; }
       catch (e) { alert(e.message); } return;
     }
+    const mode = tr.dataset.mode, base = { campagne_id: tr.dataset.camp ? +tr.dataset.camp : '', cle: tr.dataset.impl, poule: tr.dataset.poule, titre: tr.dataset.titre, date_ffvb: tr.dataset.date };
+    if (ev.target.closest('[data-iretirer]')) {
+      if (!confirm('Retirer votre proposition pour ce tournoi ?')) return;
+      try { await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { ...base, retirer: true } }); chargeImplantations('Proposition retirée.'); } catch (e) { alert(e.message); } return;
+    }
     if (!ev.target.closest('[data-isave]')) return;
-    if (!v('heure')) return alert('Choisissez l\'heure du match.');
+    if (!v('heure')) return alert('Choisissez l\'heure.');
     if (!v('gymnase') || v('gymnase') === '__ajout') return alert('Choisissez le gymnase (ou ajoutez-le).');
     try {
-      await rpc('ecl_impl_saisir', { p_jeton: JETON.get(), p: { campagne_id: +tr.dataset.camp, code_match: tr.dataset.impl, date_ffvb: tr.dataset.date, jour: v('jour'), heure: v('heure'), gymnase: v('gymnase'), remarque: v('remarque') } });
-      chargeImplantations('Implantation du match ' + tr.dataset.impl + ' enregistrée.');
+      if (mode === 'match') {
+        await rpc('ecl_impl_saisir', { p_jeton: JETON.get(), p: { campagne_id: +tr.dataset.camp, code_match: tr.dataset.impl, date_ffvb: tr.dataset.date, jour: v('jour'), heure: v('heure'), gymnase: v('gymnase'), remarque: v('remarque') } });
+        chargeImplantations('Implantation du match ' + tr.dataset.impl + ' enregistrée.');
+      } else {
+        await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { ...base, jour: mode === 'comite' ? tr.dataset.date : v('jour'), heure: v('heure'), gymnase: v('gymnase'), remarque: v('remarque') } });
+        chargeImplantations('Proposition envoyée au Comité.');
+      }
     } catch (e) { alert(e.message); }
   };
 }
@@ -965,7 +1024,8 @@ async function vueStagesComite(msg) {
     catch (e) { alert(e.message); } };
 }
 
-/* ---------- Comité › Implantations (saisies des clubs, à reporter dans le logiciel fédéral) ---------- */
+/* ---------- Comité › Implantations : saisies des clubs (matchs à valider) et propositions d'accueil des tournois ---------- */
+let IMPL_ADM_ONG = null;
 async function vueImplComite(msg) {
   $('app').onclick = null; $('app').onchange = null;
   $('app').innerHTML = ongletsComite('impl') + '<div class="muted">Chargement…</div>'; lierSortie();
@@ -973,9 +1033,12 @@ async function vueImplComite(msg) {
   try { R = await rpc('impl_admin_get', { pwd: PWD }); await chargeFfvb(); }
   catch (e) { $('app').innerHTML = ongletsComite('impl') + `<div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Le script sql/espace-club/supabase-implantations.sql n\'a pas encore été lancé dans Supabase.' : e.message)}</div>`; lierSortie(); return; }
   const S = Object.fromEntries((R.saisies || []).map(x => [x.code_match, x]));
+  const PP = {}; (R.propositions || []).forEach(x => (PP[(x.campagne_id || 0) + '#' + x.cle] = PP[(x.campagne_id || 0) + '#' + x.cle] || []).push(x));
   const jC = d => d ? dt(d).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' }) : '';
-  const formC = (c = {}) => { const pl = c.plages || { samedi: ['17:00', '21:00'], dimanche: ['10:00', '18:00'] };
-    return `<div class="grid2" data-cform="${c.id || ''}" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;align-items:end">
+  const camps = R.campagnes || [], TC = R.tournois_comite || [];
+  const formC = (c = {}) => { const tour = c.type === 'tournois', pl = c.plages || { samedi: ['17:00', '21:00'], dimanche: ['10:00', '18:00'] };
+    return `<div data-cform="${c.id || ''}" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;align-items:end">
+      <label class="small">Type<select data-f="type"><option value="matchs" ${!tour ? 'selected' : ''}>Matchs aller-retour (seniors, Compet'Lib)</option><option value="tournois" ${tour ? 'selected' : ''}>Tournois jeunes (le club propose d'accueillir)</option></select></label>
       <label class="small">Titre<input data-f="titre" value="${esc(c.titre || '')}" placeholder="Senior Accession – phase 2"></label>
       <label class="small">Poules FF Volley (séparées par des virgules)<input data-f="poules" value="${esc((c.poules || []).join(', '))}" placeholder="DMA, DMB, DFA"></label>
       <label class="small">Date limite de saisie<input type="date" data-f="date_limite" value="${esc(c.date_limite || '')}"></label>
@@ -983,54 +1046,85 @@ async function vueImplComite(msg) {
       <label class="small">Samedi : de / à<span style="display:flex;gap:4px"><input type="time" data-f="sa1" value="${esc(pl.samedi[0])}"><input type="time" data-f="sa2" value="${esc(pl.samedi[1])}"></span></label>
       <label class="small">Dimanche : de / à<span style="display:flex;gap:4px"><input type="time" data-f="di1" value="${esc(pl.dimanche[0])}"><input type="time" data-f="di2" value="${esc(pl.dimanche[1])}"></span></label>
       <label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-f="ouverte" ${c.ouverte !== false ? 'checked' : ''} style="width:auto"> Saisie ouverte aux clubs</label>
-      <div class="row" style="gap:6px"><button class="btn primary sm" data-csave>${c.id ? 'Enregistrer' : 'Créer la saisie'}</button>${c.id ? '<button class="linkbtn red" data-csuppr>Supprimer</button>' : ''}</div></div>`; };
-  const blocCamp = c => {
-    const ms = matchsCampagne(c).sort((a, b) => a.date.localeCompare(b.date) || a.code.localeCompare(b.code));
-    const faits = ms.filter(m => S[m.code]), aRep = faits.filter(m => !S[m.code].reporte_le);
-    return `<div class="card" style="margin-bottom:14px">
-      <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(c.titre)}</h2><span class="badge ${c.ouverte ? 'b-ok' : 'b-no'}">${c.ouverte ? 'Ouverte' : 'Fermée'}</span></div>
-      <p class="small muted">${ms.length} match(s) · ${faits.length} saisi(s) · ${aRep.length} à reporter dans le logiciel fédéral · ${ms.length - faits.length} pas encore saisi(s)</p>
-      <details><summary class="small" style="cursor:pointer;font-weight:700">Réglages de la saisie</summary><div style="margin-top:8px">${formC(c)}</div></details>
-      <div class="row" style="gap:8px;margin:10px 0"><button class="btn ghost sm" data-exp="${c.id}">⬇ Export (Excel / CSV)</button>${aRep.length ? `<button class="btn ok sm" data-toutrep="${c.id}">✓ Tout marquer « reporté » (${aRep.length})</button>` : ''}</div>
-      <table class="tbl"><thead><tr><th>Match</th><th>Date FF Volley</th><th>Domicile – extérieur</th><th>Saisie du club</th><th>Reporté</th></tr></thead><tbody>
+      <div class="row" style="gap:6px"><button class="btn primary sm" data-csave>${c.id ? 'Enregistrer' : 'Créer la saisie'}</button>${c.id ? '<button class="linkbtn" style="color:var(--bad)" data-csuppr>Supprimer</button>' : ''}</div></div>`; };
+  // Propositions d'un tournoi, avec les boutons de décision
+  const blocProps = (ps = []) => ps.length ? ps.map(x => `<div class="row" style="gap:8px;padding:6px 0;border-top:1px dashed #E3E7EE">
+      <span class="badge ${x.statut === 'retenue' ? 'b-ok' : x.statut === 'non_retenue' ? 'b-no' : 'b-wait'}">${x.statut === 'retenue' ? 'Retenue' : x.statut === 'non_retenue' ? 'Non retenue' : 'Proposée'}</span>
+      <b>${esc(x.club_nom || x.club)}</b><span>${esc(jC(x.jour))} · ${esc(x.heure)} · ${esc(x.gymnase_nom || x.gymnase)}${x.gymnase_ville ? ' (' + esc(x.gymnase_ville) + ')' : ''}</span>
+      ${x.remarque ? `<span class="small muted">« ${esc(x.remarque)} »</span>` : ''}<span class="small muted">le ${esc(fmtJ(x.saisi_le))}${x.par_comite ? ' · par le Comité' : ''}</span>
+      <span style="margin-left:auto" class="row">${x.statut !== 'retenue' ? `<button class="btn ok sm" data-dec="${x.id}" data-st="retenue">✓ Retenir</button>` : ''}${x.statut === 'proposee' ? `<button class="btn ghost sm" data-dec="${x.id}" data-st="non_retenue">Non retenue</button>` : `<button class="linkbtn" data-dec="${x.id}" data-st="proposee">↺ Annuler la décision</button>`}</span></div>`).join('')
+    : '<div class="small muted">Aucune proposition pour l\'instant.</div>';
+  const ongs = [];
+  camps.forEach(c => {
+    let corps, resume;
+    if (c.type === 'tournois') {
+      const ts = tournoisCampagne(c).filter(t => t.date >= auj() && (!t.lieu || PP[c.id + '#' + t.cle])).sort((a, b) => a.date.localeCompare(b.date) || a.poule.localeCompare(b.poule));
+      const avec = ts.filter(t => PP[c.id + '#' + t.cle]), aDec = avec.filter(t => !PP[c.id + '#' + t.cle].some(x => x.statut === 'retenue'));
+      resume = `${ts.length} tournoi(s) sans implantation · ${avec.length} avec proposition(s) · ${aDec.length} à décider`;
+      corps = ts.map(t => `<div class="impl-l"><div class="impl-h"><span><b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · ${esc(jC(t.date))}${t.lieu ? ' · ' + esc(t.lieu) : ''}</span>${(PP[c.id + '#' + t.cle] || []).some(x => x.statut === 'retenue') ? '<span class="badge b-ok">Attribué</span>' : ''}</div>${blocProps(PP[c.id + '#' + t.cle])}</div>`).join('') || '<p class="muted">Aucun tournoi sans implantation dans ces poules.</p>';
+    } else {
+      const ms = matchsCampagne(c).sort((a, b) => a.date.localeCompare(b.date) || a.code.localeCompare(b.code));
+      const faits = ms.filter(m => S[m.code]), aVal = faits.filter(m => !S[m.code].reporte_le);
+      resume = `${ms.length} match(s) · ${faits.length} saisi(s) · ${aVal.length} à valider (après saisie au calendrier fédéral) · ${ms.length - faits.length} pas encore saisi(s)`;
+      corps = `<div class="row" style="gap:8px;margin:10px 0"><button class="btn ghost sm" data-exp="${c.id}">⬇ Export (Excel / CSV)</button>${aVal.length ? `<button class="btn ok sm" data-toutrep="${c.id}">✓ Tout valider (${aVal.length})</button>` : ''}</div>
+      <table class="tbl"><thead><tr><th>Match</th><th>Date FF Volley</th><th>Domicile – extérieur</th><th>Saisie du club</th><th>Validé</th></tr></thead><tbody>
       ${ms.map(m => { const x = S[m.code]; return `<tr>
         <td><b>${esc(m.code)}</b><div class="small muted">${esc(m.journee)}</div></td>
         <td>${esc(jC(m.date))}${m.heure ? ' · ' + esc(m.heure) : ''}<div class="small muted">${esc(m.lieu || '')}</div></td>
         <td>${esc(m.dom)} – ${esc(m.ext)}</td>
         <td>${x ? `<b>${esc(jC(x.jour))} · ${esc(x.heure)}</b><div class="small">${esc(x.gymnase_nom || x.gymnase)}${x.gymnase_ville ? ' (' + esc(x.gymnase_ville) + ')' : ''}</div>${x.remarque ? `<div class="small muted">« ${esc(x.remarque)} »</div>` : ''}<div class="small muted">${esc(x.club_nom || x.club)} · ${esc(fmtJ(x.saisi_le))}${x.par_comite ? ' · par le Comité' : ''}</div>` : '<span class="small" style="color:var(--bad);font-weight:700">Pas encore saisi</span>'}</td>
         <td>${x ? `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-rep="${esc(m.code)}" ${x.reporte_le ? 'checked' : ''} style="width:auto">${x.reporte_le ? '<span class="small muted">' + esc(fmtJ(x.reporte_le)) + '</span>' : ''}</label>` : ''}</td></tr>`; }).join('')}
-      </tbody></table></div>`;
-  };
-  const camps = R.campagnes || [];
+      </tbody></table>`;
+    }
+    ongs.push({ k: 'c' + c.id, t: c.titre, n: c.type === 'tournois' ? Object.entries(PP).filter(([k, ps]) => k.startsWith(c.id + '#') && !ps.some(x => x.statut === 'retenue') && ps.some(x => x.statut === 'proposee')).length : (R.saisies || []).filter(x => x.campagne_id === c.id && !x.reporte_le).length,
+      html: `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(c.titre)}</h2><span class="badge ${c.ouverte ? 'b-ok' : 'b-no'}">${c.ouverte ? 'Ouverte' : 'Fermée'}</span></div>
+        <p class="small muted">${c.type === 'tournois' ? 'Tournois jeunes' : 'Matchs aller-retour'} · poules ${esc((c.poules || []).join(', '))} · ${resume}</p>
+        <details><summary class="small" style="cursor:pointer;font-weight:700">Réglages de la saisie</summary><div style="margin-top:8px">${formC(c)}</div></details>${corps}</div>` });
+  });
+  GROUPES_COMITE.forEach(g => {
+    const ts = TC.filter(g.f).sort((a, b) => a.date.localeCompare(b.date) || a.ordre - b.ordre);
+    const n = ts.filter(t => (PP['0#' + t.cle] || []).some(x => x.statut === 'proposee') && !(PP['0#' + t.cle] || []).some(x => x.statut === 'retenue')).length;
+    ongs.push({ k: g.k, t: g.t, n, html: `<div class="card" style="margin-bottom:14px"><h2 style="margin:0">${esc(g.t)}</h2>
+      <p class="small muted">Tournois à venir sans organisateur dans le calendrier volley83.fr. « Retenir » remplit le calendrier (organisateur, gymnase, ville, heure s'ils sont vides) : le tournoi disparaît alors de la liste des clubs.</p>
+      ${ts.map(t => `<div class="impl-l"><div class="impl-h"><span><b>${esc(t.comp_nom)}</b>${t.numero ? ' · Tournoi ' + t.numero : ''} · ${esc(jC(t.date))}${t.ville ? ' · ' + esc(t.ville) : ''}</span>${t.libre ? '' : '<span class="badge b-ok">Organisateur saisi</span>'}</div>${blocProps(PP['0#' + t.cle])}</div>`).join('') || '<p class="muted">Aucun tournoi sans organisateur.</p>'}</div>` });
+  });
+  ongs.push({ k: 'new', t: '＋ Nouvelle saisie', n: 0, html: `<div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">Nouvelle saisie FF Volley</h2><p class="small muted">Choisissez les poules du calendrier FF Volley. <b>Matchs aller-retour</b> (ex. DMA, DMB, DFA pour la Senior Accession) : chaque club indique jour, heure et gymnase de ses matchs à domicile. <b>Tournois jeunes</b> (ex. BFA, BMA, MFA, CFA…) : chaque club voit les tournois sans implantation de ses poules et propose d'en recevoir.</p>${formC({ type: 'matchs' })}</div>` });
+  if (!ongs.some(o => o.k === IMPL_ADM_ONG)) IMPL_ADM_ONG = (ongs.find(o => o.n) || ongs[0]).k;
   $('app').innerHTML = ongletsComite('impl') + `<h1>Implantations des clubs</h1>
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     <div class="msg warn">En construction : pas encore visible par les clubs. Pour tester, ouvrez l'espace d'un club en aperçu (onglet Accès des clubs › 👁) : la carte « Vos implantations » y fonctionne, les saisies sont notées « par le Comité ».</div>
-    <div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">Nouvelle saisie</h2><p class="small muted">Choisissez les poules du calendrier FF Volley (ex. DMA, DMB, DMC, DFA, DFB pour la Senior Accession) : chaque club verra ses matchs à domicile de ces poules et indiquera jour, heure et gymnase.</p>${formC()}</div>
-    ${camps.map(blocCamp).join('') || '<p class="muted">Aucune saisie créée.</p>'}`;
+    <div class="row" style="gap:6px;margin:12px 0">${ongs.map(x => `<button class="btn ${x.k === IMPL_ADM_ONG ? 'primary' : 'ghost'} sm" data-aong="${x.k}">${esc(x.t)}${x.n ? ` <span class="badge b-bad" style="margin-left:6px">${x.n}</span>` : ''}</button>`).join('')}</div>
+    ${ongs.find(o => o.k === IMPL_ADM_ONG).html}`;
   lierSortie();
+  // Plages par défaut selon le type choisi (nouvelle saisie)
+  $('app').querySelectorAll('[data-cform=""] [data-f=type]').forEach(sel => sel.onchange = () => { const f = sel.closest('[data-cform]'), t = sel.value === 'tournois';
+    [['sa1', t ? '09:00' : '17:00'], ['sa2', t ? '18:00' : '21:00'], ['di1', t ? '09:00' : '10:00'], ['di2', t ? '17:00' : '18:00']].forEach(([k, v]) => f.querySelector(`[data-f=${k}]`).value = v); });
   $('app').onclick = async ev => {
+    const og = ev.target.closest('[data-aong]'); if (og) { IMPL_ADM_ONG = og.dataset.aong; vueImplComite(); return; }
+    const dc = ev.target.closest('[data-dec]');
+    if (dc) { try { await rpc('impl_admin_decider', { pwd: PWD, p_id: +dc.dataset.dec, p_statut: dc.dataset.st }); vueImplComite(dc.dataset.st === 'retenue' ? 'Proposition retenue.' : 'Décision enregistrée.'); } catch (e) { alert(e.message); } return; }
     const f = ev.target.closest('[data-cform]');
     if (f && ev.target.closest('[data-csave]')) {
       const g = k => (f.querySelector(`[data-f="${k}"]`) || {});
-      const p = { id: f.dataset.cform, titre: g('titre').value.trim(), poules: g('poules').value.split(/[,;\s]+/).filter(Boolean), date_limite: g('date_limite').value,
+      const p = { id: f.dataset.cform, type: g('type').value, titre: g('titre').value.trim(), poules: g('poules').value.split(/[,;\s]+/).filter(Boolean), date_limite: g('date_limite').value,
         jour_defaut: g('jour_defaut').value, ouverte: g('ouverte').checked, plages: { samedi: [g('sa1').value, g('sa2').value], dimanche: [g('di1').value, g('di2').value] } };
       if (!p.titre || !p.poules.length) return alert('Indiquez un titre et au moins une poule.');
-      try { await rpc('impl_admin_campagne', { pwd: PWD, p }); vueImplComite('Saisie « ' + p.titre + ' » enregistrée.'); } catch (e) { alert(e.message); }
+      try { const id = await rpc('impl_admin_campagne', { pwd: PWD, p }); IMPL_ADM_ONG = 'c' + id; vueImplComite('Saisie « ' + p.titre + ' » enregistrée.'); } catch (e) { alert(e.message); }
       return;
     }
     if (f && ev.target.closest('[data-csuppr]')) {
-      if (!confirm('Supprimer cette saisie et toutes les implantations saisies par les clubs ?')) return;
+      if (!confirm('Supprimer cette saisie et tout ce que les clubs y ont saisi ?')) return;
       try { await rpc('impl_admin_campagne', { pwd: PWD, p: { id: f.dataset.cform, supprimer: true } }); vueImplComite('Saisie supprimée.'); } catch (e) { alert(e.message); }
       return;
     }
     const tr = ev.target.closest('[data-toutrep]');
     if (tr) { const c = camps.find(x => String(x.id) === tr.dataset.toutrep);
       const codes = matchsCampagne(c).filter(m => S[m.code] && !S[m.code].reporte_le).map(m => m.code);
-      try { await rpc('impl_admin_reporte', { pwd: PWD, p_codes: codes, p_val: true }); vueImplComite(codes.length + ' implantation(s) marquée(s) « reporté ».'); } catch (e) { alert(e.message); }
+      try { await rpc('impl_admin_reporte', { pwd: PWD, p_codes: codes, p_val: true }); vueImplComite(codes.length + ' implantation(s) validée(s).'); } catch (e) { alert(e.message); }
       return; }
     const ex = ev.target.closest('[data-exp]');
     if (ex) { const c = camps.find(x => String(x.id) === ex.dataset.exp);
-      const rows = [['Match', 'Poule', 'Date FF Volley', 'Domicile', 'Extérieur', 'Jour saisi', 'Heure', 'Gymnase', 'Ville', 'Remarque', 'Club', 'Saisi le', 'Reporté']]
+      const rows = [['Match', 'Poule', 'Date FF Volley', 'Domicile', 'Extérieur', 'Jour saisi', 'Heure', 'Gymnase', 'Ville', 'Remarque', 'Club', 'Saisi le', 'Validé']]
         .concat(matchsCampagne(c).map(m => { const x = S[m.code] || {}; return [m.code, m.poule, m.date, m.dom, m.ext, x.jour || '', x.heure || '', x.gymnase_nom || x.gymnase || '', x.gymnase_ville || '', x.remarque || '', x.club_nom || '', x.saisi_le ? String(x.saisi_le).slice(0, 10) : '', x.reporte_le ? 'Oui' : '']; }));
       const csv = '﻿' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' })); a.download = 'Implantations-' + c.titre.replace(/[^\w-]+/g, '-') + '.csv'; a.click();
