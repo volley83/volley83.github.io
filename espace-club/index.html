@@ -730,7 +730,7 @@ async function chargeImplantations(msg) {
     const jourDef = (poule, d) => { const [sam, dim] = weekend(d), P = plagesDe(cp, poule), j = cp.jour_defaut === 'dimanche' ? 'dimanche' : 'samedi'; return (P[j] ? j : (P.samedi ? 'samedi' : 'dimanche')) === 'dimanche' ? dim : sam; };
     const cats = [...new Set((cp.poules || []).map(catPoule))];
     const txtPl = cats.map(c => (c ? c + ' : ' : (cats.length > 1 ? 'autres : ' : '')) + plTexte(plagesDe(cp, c ? { M11: 'P', M13: 'B', M15: 'M', M18: 'C' }[c] : 'D'))).join(' · ');
-    const bandeau = `<div class="row" style="justify-content:space-between"><span class="small muted">Horaires du règlement : ${txtPl}.</span>${cp.date_limite ? `<span class="badge ${depasse ? 'b-bad' : 'b-new'}">${depasse ? 'Saisie close depuis le ' : 'À saisir avant le '}${esc(fmtLong(cp.date_limite, false))}</span>` : ''}</div>`;
+    const bandeau = `<div class="row" style="justify-content:space-between"><span class="small muted">Horaires du règlement : ${txtPl}.</span>${cp.date_limite ? `<span style="text-align:right"><span class="badge ${depasse ? 'b-bad' : 'b-new'}">${depasse ? 'Saisie close depuis le ' : 'À saisir avant le '}${esc(fmtLong(cp.date_limite, false))}</span>${cp.type !== 'tournois' ? '<div class="small" style="color:var(--bad);margin-top:3px">Passé ce délai, une amende prévue aux tarifs du Comité s’applique (RPE, art. 3).</div>' : ''}</span>` : ''}</div>`;
     if (cp.type === 'tournois') {
       const ts = tournoisCampagne(cp).filter(t => t.date >= auj() && t.equipes.some(n => miens.includes(n)) && (!t.lieu || P[cp.id + '#' + t.cle]))
         .sort((a, b) => a.date.localeCompare(b.date) || a.poule.localeCompare(b.poule));

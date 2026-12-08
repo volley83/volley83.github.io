@@ -158,6 +158,7 @@ const GROUPES = [
   { titre: 'Site', items: [
     { ic: '📄', nom: 'Documents', txt: 'Ajouter, remplacer ou retirer les documents à télécharger', href: '../documents/#comite' },
     { ic: '🏠', nom: 'Clubs du Var', txt: 'Fiches des clubs : envoyer les liens, valider les fiches reçues', href: '../clubs/#comite' },
+    { ic: '📍', nom: 'Implantations des clubs', txt: 'Matchs aller-retour à valider, propositions d’accueil des tournois jeunes, OPEN, 4x4 et Pitchoun’ (en construction)', href: '../espace-club/#comite/implantations' },
     { ic: '🔑', nom: 'Espace club du Comité', txt: 'Demandes de modification des tournois jeunes, accès des clubs (mots de passe)', href: '../espace-club/#comite/demandes' },
     { ic: '👤', nom: 'Accès personnels', txt: 'Responsable des formations, vérificateurs RIS et OPEN, entraîneurs créés par les clubs', href: '../acces/#comite' },
     { ic: '🌐', nom: 'Accueil du site', txt: 'Voir la page d’accueil publique (actualités, à venir)', href: '../accueil/' },
@@ -232,6 +233,7 @@ function blocTodo(R) {
     { k: 'classements', t: 'Classements OPEN / 4x4', s: 'saisis par les clubs, à valider', href: '../championnats/#admin/classements' },
     { k: 'plateaux', t: "Plateaux Pitchoun'", s: 'résultats saisis, à valider', href: '../pitchounvolley/#admin' },
     { k: 'modifications', t: 'Demandes de modification', s: 'tournois jeunes : à décider ou à saisir FF Volley', href: '../espace-club/#comite/demandes' },
+    { k: 'implantations', t: 'Implantations', s: 'propositions des clubs à décider, matchs à valider', href: '../espace-club/#comite/implantations', siBesoin: true },
     { k: 'clubs_stagiaires', t: 'Clubs des stagiaires', s: 'écritures de club non reconnues, à rattacher', href: '../espace-club/#comite/stages', siBesoin: true },
     { k: 'fiches_clubs', t: 'Fiches clubs', s: 'modifiées par les clubs, à valider', href: '../clubs/#comite', siBesoin: true },   // affichée seulement s'il y a une fiche à valider (toutes les fiches reçues, 30/11/2026)
     { k: 'factures_impayees', t: 'Factures non réglées', s: 'envoyées, en attente de paiement', href: '../facturation/#factures' },

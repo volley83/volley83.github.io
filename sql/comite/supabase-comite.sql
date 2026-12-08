@@ -69,6 +69,14 @@ begin
               or not exists (select 1 from unnest(d.clubs) c where not exists (select 1 from mod_reponses x where x.demande_id = d.id and x.club = c))))));
   exception when others then null; end;
 
+  -- Implantations : tournois avec une proposition d'accueil en attente (aucune retenue) + matchs saisis par les clubs à valider
+  begin
+    r := r || jsonb_build_object('implantations',
+      (select count(*) from (select 1 from impl_propositions x group by coalesce(x.campagne_id, 0), x.cle
+         having bool_or(x.statut = 'proposee') and not bool_or(x.statut = 'retenue')) t)
+      + (select count(*) from impl_saisies where reporte_le is null));
+  exception when others then null; end;
+
   -- Stagiaires dont le club n'est pas reconnu (suivi des licenciés en stage de l'espace club du Comité)
   begin
     r := r || jsonb_build_object('clubs_stagiaires', (select count(*) from (

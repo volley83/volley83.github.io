@@ -155,7 +155,7 @@ begin
   pl := impl_plage(cp.plages, left(p->>'code_match', 3), jn);
   if h !~ '^\d{2}:\d{2}$' then raise exception 'Heure invalide'; end if;
   if pl = '[]'::jsonb and not k.comite then
-    raise exception 'Pas de rencontre le % dans cette catégorie : pour un autre jour, faites une demande de modification avec l''accord du club adverse.', jn;
+    raise exception 'Pas de rencontre le % dans cette catégorie : pour un autre jour, faites une demande de modification dans votre espace fédéral, avec l''accord du club adverse.', jn;
   end if;
   if jsonb_array_length(coalesce(nullif(pl, '[]'::jsonb), '[0]')) = 2 and (h < pl->>0 or h > pl->>1) and not k.comite then
     raise exception 'Horaire hors de la plage autorisée le % (% – %) : faites une demande de dérogation dans votre espace fédéral.', jn, replace(pl->>0, ':', ' h '), replace(pl->>1, ':', ' h ');
@@ -239,10 +239,10 @@ begin
   pl := impl_plage(cp.plages, p->>'poule', jn);
   if h !~ '^\d{2}:\d{2}$' then raise exception 'Heure invalide'; end if;
   if pl = '[]'::jsonb and not k.comite then
-    raise exception 'Pas de tournoi le % dans cette catégorie (règlement de l''épreuve). Un autre créneau demande l''accord écrit des autres clubs : faites une demande de modification une fois le tournoi implanté.', jn;
+    raise exception 'Pas de tournoi le % dans cette catégorie (règlement de l''épreuve). Un autre créneau demande l''accord écrit des autres clubs : faites une demande de modification dans votre espace club du Comité une fois le tournoi implanté.', jn;
   end if;
   if jsonb_array_length(coalesce(nullif(pl, '[]'::jsonb), '[0]')) = 2 and (h < pl->>0 or h > pl->>1) and not k.comite then
-    raise exception 'Horaire hors de la plage prévue le % (% – %) : un autre horaire demande l''accord écrit des autres clubs (demande de modification une fois le tournoi implanté).', jn, replace(pl->>0, ':', ' h '), replace(pl->>1, ':', ' h ');
+    raise exception 'Horaire hors de la plage prévue le % (% – %) : un autre horaire demande l''accord écrit des autres clubs (demande de modification dans votre espace club du Comité, une fois le tournoi implanté).', jn, replace(pl->>0, ':', ' h '), replace(pl->>1, ':', ' h ');
   end if;
   if not exists (select 1 from chp_gymnases where cle = p->>'gymnase') then raise exception 'Gymnase inconnu'; end if;
   insert into impl_propositions (campagne_id, cle, poule, titre, date_ffvb, club, jour, heure, gymnase, remarque, par_comite)
