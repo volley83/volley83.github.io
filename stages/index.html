@@ -1340,7 +1340,7 @@ function mailInscription(c, s, remplacement) {
     + `${s.lieu ? 'Lieu : ' + s.lieu + '\n' : ''}${s.horaires ? 'Horaires : ' + s.horaires.replace(/\n/g, ' ') + '\n' : ''}Montant : ${euros(duConv(c, s))}\n\n`
     + (valideConv(c, s) ? `L'inscription est validée, merci !\n\n`
        : `L'inscription sera validée dès réception de la fiche de renseignements ou d'un paiement d'au moins ${euros(s.tarif)}.\n\n`)
-    + `Sur l'espace parents, vous pouvez suivre le dossier et le paiement, télécharger la fiche de renseignements, puis le reçu après le stage :\n${SITE_URL}#parents\n\n`
+    + `Sur l'espace parents, vous pouvez suivre le dossier, indiquer comment vous prévoyez de payer, suivre le paiement, télécharger la fiche de renseignements, puis le reçu après le stage :\n${SITE_URL}#parents\n\n`
     + `Vos identifiants :\n${c.prenom} — Nom : ${c.nom} · Année de naissance : ${c.annee_naissance} · Code : ${c.code}\n`
     + (s.contact ? `\nContact :\n${s.contact}\n` : '');
   window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(c.email_parent.trim())}&su=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`, '_blank', 'noopener');
