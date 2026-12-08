@@ -55,7 +55,7 @@ begin
       'date_debut', s.date_debut, 'date_fin', s.date_fin, 'lieu', s.lieu, 'date_limite', s.date_limite,
       'termine', coalesce(s.date_fin, s.date_debut) < current_date,
       'points_url', case when coalesce(s.date_fin, s.date_debut) < current_date then s.points_url end,
-      'enfants', (select jsonb_agg(jsonb_build_object('nom', e.nom, 'prenom', e.prenom, 'sexe', e.sexe, 'statut', v.statut, 'reponse', v.reponse, 'non_reponse', coalesce(v.non_reponse, false), 'tard', s.date_limite is not null and v.created_at::date > s.date_limite,
+      'enfants', (select jsonb_agg(jsonb_build_object('nom', e.nom, 'prenom', e.prenom, 'sexe', e.sexe, 'statut', v.statut, 'reponse', v.reponse, 'non_reponse', coalesce(v.non_reponse, false), 'tard', s.date_limite is not null and v.created_at::date > s.date_limite, 'limite', case when s.date_limite is null then null when v.created_at::date > s.date_limite then v.created_at::date + 7 else s.date_limite end,
                                                       'rang', v.rang_attente, 'jours', v.jours)
                                    order by v.statut, v.rang_attente, e.nom, e.prenom)
                     from stg_convocations v join stg_enfants e on e.id = v.enfant_id

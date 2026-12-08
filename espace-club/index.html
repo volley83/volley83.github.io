@@ -518,11 +518,11 @@ async function chargeStages() {
   const etat = (s, x) => x.statut === 'attente' ? ['b-no', 'Liste d\'attente' + (x.rang ? ' n° ' + x.rang : '')]
     : s.inscription ? ['b-ok', 'Inscrit(e)']
     : x.reponse === 'present' ? ['b-ok', 'Présent(e)']
-    : x.non_reponse || (x.reponse !== 'absent' && !x.tard && s.date_limite && s.date_limite < auj()) ? ['b-late', 'Délai dépassé · sans réponse']
+    : x.non_reponse || (x.reponse !== 'absent' && (x.limite || s.date_limite) && (x.limite || s.date_limite) < auj()) ? ['b-late', 'Délai dépassé · sans réponse']
     : x.reponse === 'absent' ? ['b-bad', 'Absent(e)'] : ['b-wait', 'En attente de réponse'];
   const delaiPasse = s => !!s.date_limite && s.date_limite < auj();
   const bloc = s => {
-    const es = s.enfants || [], sr = !s.inscription && !s.termine ? es.filter(x => x.statut !== 'attente' && x.reponse === 'attente' && !(delaiPasse(s) && x.tard)).length : 0;
+    const es = s.enfants || [], sr = !s.inscription && !s.termine ? es.filter(x => x.statut !== 'attente' && x.reponse === 'attente' && (delaiPasse(s) ? (x.limite || s.date_limite) < auj() : true)).length : 0;
     return `<div class="dm">
       <div class="row" style="justify-content:space-between"><span class="t">${esc(s.titre)}</span><span class="badge ${s.termine ? 'b-no' : 'b-new'}">${s.termine ? 'Terminé' : typeNom(s)}</span></div>
       <div class="small muted">${esc(fmtLong(s.date_debut))}${s.date_fin && s.date_fin !== s.date_debut ? ' au ' + esc(fmtLong(s.date_fin)) : ''}${s.lieu ? ' · ' + esc(s.lieu) : ''}${!s.termine && s.date_limite && !s.inscription ? ' · réponse des familles avant le ' + esc(fmtLong(s.date_limite, false)) : ''}</div>

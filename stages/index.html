@@ -786,6 +786,12 @@ async function refreshParent() {
 
 function renderChild() {
   const d = PARENT.data;
+  // Dates limites de réponse (personnelles pour un enfant convoqué après la date limite du stage)
+  if (PARENT.limites === undefined) {
+    PARENT.limites = {};
+    rpc('stg_parent_limites', { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code })
+      .then(l => { PARENT.limites = l || {}; if (!$('child-view').hidden) renderChild(); }).catch(() => {});
+  }
   $('login-form').hidden = true;
   const v = $('child-view'); v.hidden = false;
   const convs = d.convocations || [];
@@ -817,6 +823,8 @@ function renderConv(c) {
   const paid = c.paye ? Number(c.montant != null ? c.montant : du) : 0;
   const valide = (docs.length && !manquants.length) || (Number(c.tarif) > 0 && paid >= Number(c.tarif));
   const contactMail = mailDe(c.contact) || 'contact@volley83.fr';
+  const lim = (PARENT.limites || {})[c.stage_id] || c.date_limite;
+  const clos = !c.inscription && !!lim && lim < today();   // date limite dépassée : réponse figée, contacter le Comité
   const repTxt = c.inscription ? (rep === 'absent' ? '<span class="status bad">Désistement signalé</span>' : valide ? '<span class="status ok">✓ Inscription validée</span>' : '<span class="status warn">Inscription à valider</span>')
     : rep === 'present' ? '<span class="status ok">✓ Présence confirmée</span>' : rep === 'absent' ? '<span class="status bad">Absence signalée</span>' : '<span class="status warn">En attente de votre réponse</span>';
   return `<article class="card" id="conv-${c.stage_id}">
@@ -837,7 +845,8 @@ function renderConv(c) {
     ${passe ? '' : `<div class="block">
       <h3>1. ${c.inscription ? 'Participation' : 'Votre réponse'}</h3>
       ${c.inscription ? '<p class="small muted" style="margin-bottom:10px">En cas d\'empêchement, merci de signaler le désistement ici : la place sera proposée à la liste d\'attente.</p>' : ''}
-      ${c.date_limite ? `<p class="small muted" style="margin-bottom:10px">À donner avant le ${esc(fmtD(c.date_limite))}. Vous pouvez la modifier jusqu'au stage.</p>` : ''}
+      ${clos ? `<p class="msg warn">La date limite de réponse (${esc(fmtD(lim))}) est dépassée : la réponse ne peut plus être donnée ni modifiée ici.<br>Pour répondre ou signaler un changement, contactez le Comité par mail : <a href="mailto:contact@volley83.fr?subject=${encodeURIComponent('Réponse convocation – ' + c.titre + ' – ' + PARENT.data.prenom + ' ' + PARENT.data.nom)}">contact@volley83.fr</a></p>` : `
+      ${lim ? `<p class="small muted" style="margin-bottom:10px">À donner avant le ${esc(fmtD(lim))}${c.inscription ? '. Vous pouvez la modifier jusqu\'au stage' : ' inclus. Après cette date, la réponse ne pourra plus être modifiée ici'}.</p>` : ''}
       <div class="choice">
         <button type="button" class="${rep === 'present' ? 'sel-present' : ''}" onclick="pick(${c.stage_id},'present')">✓ ${c.inscription ? 'Participera' : 'Sera présent(e)'}</button>
         <button type="button" class="${rep === 'absent' ? 'sel-absent' : ''}" onclick="pick(${c.stage_id},'absent')">✗ ${c.inscription ? 'Se désiste' : 'Sera absent(e)'}</button>
@@ -845,7 +854,7 @@ function renderConv(c) {
       <div class="field" style="margin-top:12px"><label for="com-${c.stage_id}">Commentaire (facultatif)</label><input id="com-${c.stage_id}" value="${esc(c.commentaire || '')}" maxlength="500" placeholder="Arrivée tardive, covoiturage, information à signaler…"></div>
       <input type="hidden" id="rep-${c.stage_id}" value="${rep === 'attente' ? '' : rep}">
       <div class="btnrow"><button class="btn primary" id="save-${c.stage_id}" onclick="saveReponse(${c.stage_id})">Enregistrer ma réponse</button></div>
-      <div class="msg" id="msg-${c.stage_id}" hidden style="margin-top:10px"></div>
+      <div class="msg" id="msg-${c.stage_id}" hidden style="margin-top:10px"></div>`}
     </div>`}
 
     ${docs.length ? `<div class="block">
@@ -895,7 +904,10 @@ async function saveReponse(sid) {
     const m2 = $('msg-' + sid);
     if (m2) { m2.className = 'msg ok'; m2.textContent = rep === 'present' ? '✓ Merci, la présence est confirmée.' : '✓ Merci, l\'absence est enregistrée.'; m2.hidden = false; }
   } catch(e) {
-    msg.className = 'msg err'; msg.textContent = 'L\'enregistrement n\'a pas fonctionné. Réessayez dans quelques instants.'; msg.hidden = false;
+    msg.className = 'msg err';
+    if (/DELAI_DEPASSE/.test(e.message)) msg.innerHTML = 'La date limite de réponse est dépassée. Pour répondre ou modifier votre réponse, contactez le Comité : <a href="mailto:contact@volley83.fr">contact@volley83.fr</a>';
+    else msg.textContent = 'L\'enregistrement n\'a pas fonctionné. Réessayez dans quelques instants.';
+    msg.hidden = false;
   } finally { const b = $('save-' + sid); if (b) b.disabled = false; }
 }
 
@@ -993,12 +1005,13 @@ function adminLogout() { ADMIN_PWD = ''; try { sessionStorage.removeItem('stg_ad
 // Convocations marquées « Pas de réponse (hors délai) » : ne viennent pas, mais ne sont pas des absences excusées
 let NR = new Set();
 // Convoqués après la date limite (remplaçants) : pas encore « délai dépassé »
-let TARD = new Set();
-const delaiDepasse = (c, s) => !!s.date_limite && s.date_limite < today() && !TARD.has(c.id);
+let TARD = new Map();   // id de convocation → date limite personnelle (convocation + 7 jours)
+const limiteConv = (c, s) => TARD.get(c.id) || s.date_limite;
+const delaiDepasse = (c, s) => { const l = limiteConv(c, s); return !!l && l < today(); };
 async function loadAdmin() {
   ADMIN = await rpc('stg_admin_get', { pwd: ADMIN_PWD });
   try { NR = new Set(await rpc('stg_admin_non_reponses', { pwd: ADMIN_PWD }) || []); } catch (e) { NR = new Set(); }
-  try { TARD = new Set(await rpc('stg_admin_convoques_tard', { pwd: ADMIN_PWD }) || []); } catch (e) { TARD = new Set(); }
+  try { const t = await rpc('stg_admin_convoques_tard', { pwd: ADMIN_PWD }) || {}; TARD = Array.isArray(t) ? new Map(t.map(i => [i, null])) : new Map(Object.entries(t).map(([k, v]) => [+k, v])); } catch (e) { TARD = new Map(); }
   ADMIN.stages.sort((a, b) => String(a.date_debut).localeCompare(String(b.date_debut)));   // ordre chronologique
   if (CUR !== 'new' && !ADMIN.stages.find(s => s.id === CUR)) {
     const next = ADMIN.stages.find(s => (s.date_fin || s.date_debut) >= today());           // le prochain stage à venir
@@ -1105,7 +1118,7 @@ function rowAdmin(c, s) {
     <td><select aria-label="Réponse" class="rep rep-${NR.has(c.id) || (c.reponse === 'attente' && delaiDepasse(c, s)) ? 'late' : c.reponse}" onchange="repChange(${c.id}, this.value)">
       ${[['attente', delaiDepasse(c, s) ? 'Sans réponse (délai dépassé)' : 'En attente de réponse'],['present','Présent'],['absent','Absent'],['nr','Délai dépassé · ne vient pas']].map(([v, l]) => `<option value="${v}" ${(NR.has(c.id) ? 'nr' : c.reponse) === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
       ${c.reponse_le ? `<div class="small muted">le ${fmtShort(String(c.reponse_le).slice(0,10))}</div>` : ''}
-      ${TARD.has(c.id) ? '<div class="small" style="color:#1E3F7A;font-weight:600">Convoqué(e) après la date limite</div>' : ''}
+      ${TARD.has(c.id) ? `<div class="small" style="color:#1E3F7A;font-weight:600">Convoqué(e) après la date limite${TARD.get(c.id) ? ' · réponse avant le ' + fmtShort(TARD.get(c.id)) : ''}</div>` : ''}
       ${(c.rappels || []).length ? `<div class="small" style="color:var(--bad);font-weight:600">${c.rappels.length > 1 ? c.rappels.length + ' rappels' : 'Rappel'} : ${c.rappels.map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</div>` : ''}</td>
     <td class="${docs.length && docs.every(d => (c.docs_recus || []).includes(d)) ? 'cell-ok' : (c.docs_recus || []).some(d => docs.includes(d)) ? 'cell-part' : ''}">${docs.map((d, i) => `<label class="chk"><input type="checkbox" ${(c.docs_recus || []).includes(d) ? 'checked' : ''} onchange="toggleDoc(${c.id},${i},this.checked)">${esc(d)}</label>`).join('') || '<span class="muted small">—</span>'}</td>
     <td class="${c.paye ? 'cell-ok' : ''}"><div class="pay">
@@ -1138,6 +1151,15 @@ async function repChange(cid, v) {
     if (NR.has(cid)) { await rpc('stg_admin_non_reponse', { pwd: ADMIN_PWD, cid, p_val: false }); NR.delete(cid); }
   } catch (e) { alert('Enregistrement impossible : ' + e.message + (/stg_admin_non_reponse/.test(e.message) ? ' (script supabase-non-reponse.sql à lancer)' : '')); return loadAdmin(); }
   upd(cid, { reponse: v });
+}
+// Date limite à annoncer dans le mail : celle du stage, ou 7 jours après la convocation si elle arrive après (remplaçant)
+function limiteMail(enfants, s) {
+  if (!s.date_limite) return '';
+  if (s.date_limite >= today()) return s.date_limite;
+  const l = enfants.map(x => TARD.get(x.id)).filter(Boolean).sort().pop();
+  if (l && l >= today()) return l;
+  const d = new Date(today() + 'T12:00:00'); d.setDate(d.getDate() + 7);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 async function upd(cid, patch) {
   try {
@@ -1207,7 +1229,7 @@ function mailCode(cid, remplacement) {
     + (remplacement ? `Une place s'est libérée : ` : '')
     + `${prenoms} ${plur ? 'ont été sélectionnés' : 'a été sélectionné(e)'} pour participer au stage de perfectionnement du Centre Départemental d'Entraînement M11 / M13 de ${periode}. `
     + `Ce stage se déroule ${fmtDates(s.date_debut, s.date_fin)}${s.lieu ? ', au ' + s.lieu : ''}.\n\n`
-    + `Merci de confirmer ${plur ? 'leur' : 'sa'} présence${s.date_limite && s.date_limite >= today() ? ' avant le ' + fmtD(s.date_limite) : ' dès que possible'} sur l'espace parents, où vous trouverez aussi les informations pratiques, les documents à fournir et le suivi du paiement. Un reçu de paiement y sera téléchargeable à l'issue du stage :\n${SITE_URL}#parents\n\n`
+    + `Merci de confirmer ${plur ? 'leur' : 'sa'} présence${limiteMail(enfants, s) ? ' avant le ' + fmtD(limiteMail(enfants, s)) + ' inclus' : ' dès que possible'} sur l'espace parents, où vous trouverez aussi les informations pratiques, les documents à fournir et le suivi du paiement. Un reçu de paiement y sera téléchargeable à l'issue du stage :\n${SITE_URL}#parents\n\n`
     + `Les identifiants de connexion sont en bas de ce mail.\n\n`
     + `Vous trouverez également sur le site les dates des prochains stages de la saison, pour vous organiser à l'avance, ainsi que la liste des enfants convoqués, pour faciliter le covoiturage.\n\n`
     + (conv ? `Lien pour ouvrir la convocation (PDF) : ${conv}\nVous la retrouverez également dans votre espace parents.\n\n` : '')

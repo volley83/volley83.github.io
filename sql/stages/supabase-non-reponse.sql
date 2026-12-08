@@ -31,13 +31,14 @@ begin
   if not stg_is_admin(pwd) then raise exception 'Accès refusé'; end if;
   return coalesce((select jsonb_agg(id) from stg_convocations where non_reponse), '[]');
 end $$;
--- Comité : convocations envoyées après la date limite du stage (remplaçants) : pas « délai dépassé »
+-- Comité : convocations envoyées après la date limite (remplaçants) {id: date limite personnelle = convocation + 7 jours}
+drop function if exists stg_admin_convoques_tard(text);
 create or replace function stg_admin_convoques_tard(pwd text) returns jsonb
 language plpgsql stable security definer set search_path = public as $$
 begin
   if not stg_is_admin(pwd) then raise exception 'Accès refusé'; end if;
-  return coalesce((select jsonb_agg(v.id) from stg_convocations v join stg_stages s on s.id = v.stage_id
-                    where s.date_limite is not null and v.created_at::date > s.date_limite), '[]');
+  return coalesce((select jsonb_object_agg(v.id::text, v.created_at::date + 7) from stg_convocations v join stg_stages s on s.id = v.stage_id
+                    where s.date_limite is not null and v.created_at::date > s.date_limite), '{}');
 end $$;
 grant execute on function stg_admin_non_reponse(text, bigint, boolean), stg_admin_non_reponses(text), stg_admin_convoques_tard(text) to anon, authenticated;
 
@@ -52,7 +53,7 @@ begin
       'date_debut', s.date_debut, 'date_fin', s.date_fin, 'lieu', s.lieu, 'date_limite', s.date_limite,
       'termine', coalesce(s.date_fin, s.date_debut) < current_date,
       'points_url', case when coalesce(s.date_fin, s.date_debut) < current_date then s.points_url end,
-      'enfants', (select jsonb_agg(jsonb_build_object('nom', e.nom, 'prenom', e.prenom, 'sexe', e.sexe, 'statut', v.statut, 'reponse', v.reponse, 'non_reponse', coalesce(v.non_reponse, false), 'tard', s.date_limite is not null and v.created_at::date > s.date_limite,
+      'enfants', (select jsonb_agg(jsonb_build_object('nom', e.nom, 'prenom', e.prenom, 'sexe', e.sexe, 'statut', v.statut, 'reponse', v.reponse, 'non_reponse', coalesce(v.non_reponse, false), 'tard', s.date_limite is not null and v.created_at::date > s.date_limite, 'limite', case when s.date_limite is null then null when v.created_at::date > s.date_limite then v.created_at::date + 7 else s.date_limite end,
                                                       'rang', v.rang_attente, 'jours', v.jours)
                                    order by v.statut, v.rang_attente, e.nom, e.prenom)
                     from stg_convocations v join stg_enfants e on e.id = v.enfant_id

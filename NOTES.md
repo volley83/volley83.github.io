@@ -398,3 +398,9 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - Onglets : Présentation, Inscriptions, Candidature sélection (mode inscriptions) ; Accueil, Tour 1 et Tour 2 masculin/féminin, Phases finales, Classement général, Équipe (mode tournoi) ; Palmarès (toujours). Scores dans la table `scores`, candidatures dans `candidatures`, palmarès dans `archives` (`archive_classement`). Script d'installation : `sql/tip/supabase-installation.sql` (version d'origine ; des mises à jour ultérieures ont pu être lancées directement dans Supabase).
 - À faire avant mai 2027 : voir « À faire / idées » (affichage par terrain, passage phase 1 → 2, verrouillage des scores, palmarès manquants).
 
+
+## Stages CDE : date limite de réponse (08/12/2026)
+- Date limite de réponse d'une convocation = date limite du stage, ou **7 jours après la convocation** si elle est envoyée après (remplaçant) : `stg_limite_reponse(created_at, date_limite)`.
+- Après cette date, l'espace parents n'affiche plus les boutons (stages sur convocation seulement, pas les stages « inscription ») : message « contactez le Comité : contact@volley83.fr » ; `stg_parent_repondre` refuse (exception DELAI_DEPASSE). Le Comité peut toujours modifier la réponse dans l'admin.
+- Mail de convocation : « avant le <date> inclus » (date du stage, ou J+7 pour un remplaçant). Admin : « Convoqué(e) après la date limite · réponse avant le … ». Espace club : couleur selon la date limite personnelle (`limite` dans `ecl_stages`).
+- Scripts : `sql/stages/supabase-non-reponse.sql` puis `sql/stages/supabase-delai-reponse.sql`.
