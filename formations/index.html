@@ -66,6 +66,13 @@
   .tabsC a, .tabsC button { padding: 8px 14px; border-radius: 10px; border: 1px solid #C9D2E2; background: #fff; font-weight: 700; text-decoration: none; color: var(--text); font-family: inherit; font-size: 14px; cursor: pointer; }
   .tabsC .on { background: var(--navy); color: #fff; border-color: var(--navy); }
   details > summary { cursor: pointer; font-weight: 700; }
+  /* Questionnaire de satisfaction : notes 1 à 4 / X */
+  .evn { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; max-width: 560px; clear: both; }
+  .evn label { cursor: pointer; } .evn input { position: absolute; opacity: 0; pointer-events: none; }
+  .evn span { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; border: 1px solid #C9D2E2; border-radius: 10px; font-weight: 800; font-size: 18px; color: var(--navy); background: #fff; line-height: 1.1; text-align: center; padding: 4px; }
+  .evn span small { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .evn input:checked + span { background: var(--navy); color: #fff; border-color: var(--navy); } .evn input:checked + span small { color: #DCE3F0; }
+  .evn input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
   footer { border-top: 1px solid var(--line); background: #fff; }
   footer .wrap { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; gap: 6px 20px; justify-content: space-between; font-size: 13px; color: var(--muted); }
 </style>
@@ -289,10 +296,11 @@ function vueLogin(titre, cle, texte, entrer) {
     <div class="msg err" id="lg-e" hidden></div><div class="row"><button class="btn primary">Entrer</button><a href="#" class="small">Retour aux formations</a></div></form>`;
   $('lg').onsubmit = async e => { e.preventDefault(); const p = $('lg-p').value; try { await entrer(p); store.set(cle, p); } catch (x) { $('lg-e').textContent = /refus|incorrect/i.test(x.message) ? 'Mot de passe incorrect.' : x.message; $('lg-e').hidden = false; } };
 }
-async function entrerComite(p) { ADM = await rpc('frm_admin_get', { pwd: p }); PWD = p; vueComite(); }
+const statsEval = async p => { try { ADM.evalStats = await rpc('frm_admin_eval_stats', { pwd: p }); } catch (e) { ADM.evalStats = {}; } };
+async function entrerComite(p) { ADM = await rpc('frm_admin_get', { pwd: p }); PWD = p; await statsEval(p); vueComite(); }
 const fDe = id => ADM.formations.find(f => f.id === id);
 const insDe = id => ADM.inscriptions.filter(i => i.formation_id === id);
-async function recharger(msg) { ADM = await rpc('frm_admin_get', { pwd: PWD }); vueComite(msg); }
+async function recharger(msg) { ADM = await rpc('frm_admin_get', { pwd: PWD }); await statsEval(PWD); vueComite(msg); }
 function vueComite(msg) {
   const app = $('app'); app.onclick = null; app.onchange = null;
   const fs = ADM.formations, sel = SEL && fDe(SEL);
@@ -305,14 +313,15 @@ function vueComite(msg) {
         ${l.map(f => { const li = insDe(f.id).filter(i => !i.annule), np = li.filter(i => !i.prise_en_charge && !i.paye).length, af = li.filter(i => i.prise_en_charge && !i.facture).length;
           return `<tr><td>${esc(f.saison)}</td><td><b>${esc(f.titre)}</b><div class="small muted">${esc(TYPES[f.type].nom)}${f.visible ? '' : ' · masquée'}</div></td><td>${esc(fmtC(f.date_debut))}</td>
           <td>${f.ouvert && !(f.date_limite && auj() > f.date_limite) ? `<span class="badge b-ok">ouvertes</span>${f.date_limite ? ` <span class="small muted">→ ${esc(fmtC(f.date_limite))}</span>` : ''}` : (f.en_cours ? '<span class="badge b-no">closes</span><div class="small muted">formation en cours</div>' : '<span class="badge b-no">closes</span>')}</td>
-          <td><b>${li.length}</b>${f.places ? ' / ' + f.places : ''}${np ? ` <span class="badge b-new">${np} à payer</span>` : ''}${af ? ` <span class="badge b-new">${af} à facturer</span>` : ''}</td><td>${euro(f.prix)}</td>
+          <td><b>${li.length}</b>${f.places ? ' / ' + f.places : ''}${np ? ` <span class="badge b-new">${np} à payer</span>` : ''}${af ? ` <span class="badge b-new">${af} à facturer</span>` : ''}${((ADM.evalStats || {})[f.id] || {}).nb ? `<div class="small muted">📋 ${pl(ADM.evalStats[f.id].nb, 'avis', 'avis')}</div>` : ((ADM.evalStats || {})[f.id] || {}).ouverte ? '<div class="small muted">📋 questionnaire ouvert</div>' : ''}</td><td>${euro(f.prix)}</td>
           <td><div class="row" style="flex-wrap:nowrap;gap:6px"><button class="btn ghost sm" data-modif="${f.id}" title="Dates, date limite, inscriptions ouvertes ou closes, tarif, lien HelloAsso…">✎ Modifier</button><button class="btn ${SEL === f.id ? 'primary' : 'ghost'} sm" data-sel="${f.id}">Inscrits</button></div></td></tr>`; }).join('')}</tbody></table></div>` : '<p class="small muted">Aucune formation.</p>'}</div>`).join('')}
       <div id="f-form"></div></section>
-    ${sel ? blocInscrits(sel) : ''}
+    ${sel ? blocInscrits(sel) + '<section class="card" id="eval"><p class="muted">Chargement du questionnaire…</p></section>' : ''}
     <section class="card"><h2>Accès responsable</h2><p class="small muted">Pour le responsable des formations d'officiels (arbitres et marqueurs) : il voit, en consultation seulement, la liste des inscrits au fur et à mesure (tout ce que les stagiaires ont rempli). Rien d'autre : pas de modification, pas d'export, pas de paiement ni de facturation.</p>
       <p class="small">Depuis le 7 décembre 2026, c'est un <b>accès personnel</b> (adresse mail et mot de passe choisi par la personne) : il se crée dans Espace Comité › Accès personnels, avec la case « Responsable des formations d'officiels ».</p>
       <div class="row"><a class="btn ghost sm" href="/acces/#comite">Gérer les accès personnels</a></div></section>`;
   $('out').onclick = () => { PWD = ''; store.set('frm_admin', ''); location.hash = ''; route(); };
+  if (sel) blocEvaluation(sel);
   $('f-new').onclick = () => formFormation({ saison: saisonCourante(), type: 'marqueur', ouvert: true, visible: true, jours_choix: [] });
   app.onclick = async ev => {
     const b = ev.target.closest('[data-sel]'); if (b) { SEL = +b.dataset.sel; FILTRE = 'tous'; vueComite(); $('ins').scrollIntoView({ behavior: 'smooth' }); return; }
@@ -343,7 +352,7 @@ function blocInscrits(f) {
   const tout = colsUtiles(colonnes(f.type, false), l, f).filter(c => c[0] !== 'Commentaire'), deb = ['J / D', 'NOM, Prénom', 'Nom du club'];
   const C1 = deb.map(n => tout.find(c => c[0] === n)).filter(Boolean), C2 = tout.filter(c => !deb.includes(c[0])), C = C1;
   return `<section class="card" id="ins"><div class="row" style="justify-content:space-between"><div><h2>${esc(f.titre)}</h2><div class="small muted">${esc(TYPES[f.type].nom)} · ${esc(f.saison)} · ${pl(actifs.length, 'inscrit')}${tous.length > actifs.length ? ` (+ ${tous.length - actifs.length} annulé${tous.length - actifs.length > 1 ? 's' : ''})` : ''}${f.min_inscrits && actifs.length < f.min_inscrits ? ` · <b style="color:var(--bad)">minimum ${f.min_inscrits} pour démarrer</b>` : ''}</div></div>
-      <div class="row"><button class="btn ghost sm" id="f-edit">✎ Modifier la formation</button><button class="btn ghost sm" id="x-xls">⬇ Fichier Excel</button><button class="btn ghost sm" id="x-mail" title="Brouillon Gmail aux clubs du Var (en copie cachée) avec la présentation et le lien d'inscription">✉ Mail d'info aux clubs</button><button class="btn primary sm" id="x-fac" ${af ? '' : 'disabled'}>Facturer la formation${af ? ` (${af})` : ''}</button></div></div>
+      <div class="row"><button class="btn ghost sm" id="f-edit">✎ Modifier la formation</button><button class="btn ghost sm" id="x-xls">⬇ Fichier Excel</button><a class="btn ghost sm" href="#" onclick="document.getElementById('eval').scrollIntoView({behavior:'smooth'});return false">📋 Questionnaire de satisfaction</a><button class="btn ghost sm" id="x-mail" title="Brouillon Gmail aux clubs du Var (en copie cachée) avec la présentation et le lien d'inscription">✉ Mail d'info aux clubs</button><button class="btn primary sm" id="x-fac" ${af ? '' : 'disabled'}>Facturer la formation${af ? ` (${af})` : ''}</button></div></div>
     <div class="tabsC"><button data-filtre="tous" class="${FILTRE === 'tous' ? 'on' : ''}">Tous (${tous.length})</button><button data-filtre="apayer" class="${FILTRE === 'apayer' ? 'on' : ''}">À payer sur HelloAsso (${np})</button><button data-filtre="afacturer" class="${FILTRE === 'afacturer' ? 'on' : ''}">Club à facturer (${af})</button></div>
     ${f.facture_le ? `<div class="small muted">Dernière facturation le ${esc(fmtC(f.facture_le))}. Les inscrits ajoutés depuis peuvent être facturés avec le même bouton (jamais deux fois la même personne).</div>` : ''}
     ${l.length ? `<div class="tw"><table class="tbl"><thead><tr>${C.map(c => `<th>${esc(c[0].split('\n')[0].replace('Formation prise en charge par le club', 'Pris en charge'))}</th>`).join('')}
@@ -424,10 +433,173 @@ function vueResp() {
 }
 
 /* =====================================================================
+   QUESTIONNAIRE DE SATISFACTION (demande du 09/12/2026)
+   Modèle FFVB (Service Formation DTN) : profil, items notés 1 à 4 ou X, poursuite, autres thématiques.
+   Visio (marqueur) : « Environnement général » remplacé par la formation à distance.
+   Public : #evaluation/<id> (anonyme, ouvert / fermé par le Comité). Base : sql/formations/supabase-evaluations.sql
+   ===================================================================== */
+const EVAL_ECHELLE = [['1', 'Très faible'], ['2', 'Faible'], ['3', 'Bonne'], ['4', 'Très bonne'], ['X', 'Non concerné(e)']];
+const EVAL_SECTIONS = mode => [
+  mode === 'visio'
+    ? ['FORMATION À DISTANCE (VISIO)', [
+        ['v_organisation', 'Êtes-vous satisfait(e) de l’organisation de la formation à distance (horaires, envoi du lien, durée des séances) ?'],
+        ['v_technique', 'Êtes-vous satisfait(e) de la qualité technique de la visioconférence (son, image, partage d’écran) ?'],
+        ['v_supports', 'Êtes-vous satisfait(e) des supports transmis (documents, feuilles de match, exercices) ?'],
+        ['v_echanges', 'Êtes-vous satisfait(e) des possibilités d’échange avec les intervenants (questions, réponses) ?']]]
+    : ['ENVIRONNEMENT GÉNÉRAL', [
+        ['salles', 'Êtes-vous satisfait(e) des salles mises à disposition pour la formation ?'],
+        ['pratique', 'Êtes-vous satisfait(e) des conditions de pratique sportive ?'],
+        ['hebergement', 'Êtes-vous satisfait(e) de la structure d’accueil et d’hébergement de la formation ?'],
+        ['restauration', 'Êtes-vous satisfait(e) des conditions de restauration ?']]],
+  ['PÉDAGOGIE', [
+    ['contenus', 'Êtes-vous satisfait(e) du traitement des contenus de formation annoncés ?'],
+    ['deroule', 'Êtes-vous satisfait(e) du déroulé pédagogique de la formation ?'],
+    ['intervenants', 'Êtes-vous satisfait(e) de la prestation des intervenants ?']]],
+  ['ANALYSE GÉNÉRALE', [
+    ['apprecie', 'J’ai apprécié de pouvoir suivre ce module de formation ?'],
+    ['reinvestir', 'Je vais pouvoir réinvestir cette formation durant la saison en cours ou à venir ?']]] ];
+// Profil : questions du modèle FFVB pour les entraîneurs, adaptées pour les officiels
+const EVAL_PROFIL = theme => theme === 'entraineurs' ? [
+    ['niveau', 'Niveau d’encadrement', 'radio', ['LNV', 'Élite', 'National 2 / 3', 'Régional / Départemental']],
+    ['publics', 'Type d’encadrement', 'check', ['Adultes', 'Jeunes', 'Beach', 'Volley Santé', 'Para-volley']],
+    ['statut', 'Quel est votre statut dans l’entraînement ?', 'radio', ['Salarié(e)', 'Indemnisé(e)', 'Aucune rémunération']] ]
+  : [ ['situation', 'Vous êtes', 'check', ['Joueur(se)', 'Entraîneur(e)', 'Dirigeant(e)', 'Parent', 'Autre']],
+      ['deja', 'Aviez-vous déjà officié (marque ou arbitrage) avant cette formation ?', 'radio', ['Oui', 'Non']] ];
+const evalLien = id => 'https://volley83.fr/formations/#evaluation/' + id;
+const dejaRepondu = id => { try { return !!localStorage.getItem('frm_eval_' + id); } catch (e) { return false; } };
+
+async function vueEvaluation(id, encore) {
+  const app = $('app'); app.onclick = null; app.onchange = null;
+  app.innerHTML = '<p class="muted">Chargement…</p>';
+  let F;
+  try { F = await rpc('frm_eval_info', { p_id: id }); } catch (e) { app.innerHTML = `<div class="msg err">${esc(e.message)}</div>`; return; }
+  if (!F) { app.innerHTML = '<div class="card"><h1>Questionnaire</h1><p>Ce questionnaire n\'existe pas.</p></div>'; return; }
+  const tete = `<div><div class="lab" style="color:var(--blue);text-transform:uppercase;font-size:13px">Questionnaire de satisfaction${F.mode === 'visio' ? ' · formation en visio' : ''}</div><h1>${esc(F.titre)}</h1>${F.session ? `<div class="muted">${esc(F.session)}</div>` : ''}</div>`;
+  if (!F.ouverte) { app.innerHTML = `<div class="card">${tete}<p>Le questionnaire de cette formation n'est pas ouvert pour le moment.</p><p class="small muted">Contact : <a href="mailto:${MAIL_COMITE}">${MAIL_COMITE}</a></p></div>`; return; }
+  if (dejaRepondu(id) && !encore) {
+    app.innerHTML = `<div class="card">${tete}<div class="msg ok">Merci, votre réponse a bien été enregistrée.</div><p class="small muted">Plusieurs stagiaires sur le même téléphone ou ordinateur ?</p><div class="row"><button class="btn ghost" id="ev-enc">Remplir un autre questionnaire</button></div></div>`;
+    $('ev-enc').onclick = () => vueEvaluation(id, true); return; }
+  const secs = EVAL_SECTIONS(F.mode), prof = EVAL_PROFIL(F.theme);
+  app.innerHTML = `<form class="card" id="ev" style="max-width:900px;gap:16px">${tete}
+    <p class="small muted">Questionnaire anonyme. Merci de prendre quelques minutes pour nous aider à améliorer nos formations.</p>
+    ${prof.map(([k, t, ty, opts]) => `<fieldset class="field" style="border:0"><legend class="lab" style="margin-bottom:6px">${esc(t)}${ty === 'check' ? ' <span class="small muted" style="font-weight:500">(plusieurs choix possibles)</span>' : ''}</legend>
+      <div class="radios">${opts.map(o => `<label class="chk"><input type="${ty === 'check' ? 'checkbox' : 'radio'}" name="p-${k}" value="${esc(o)}"> ${esc(o)}</label>`).join('')}</div></fieldset>`).join('')}
+    <div class="msg info small">Ma satisfaction : <b>1</b> Très faible · <b>2</b> Faible · <b>3</b> Bonne · <b>4</b> Très bonne · <b>X</b> Non concerné(e)</div>
+    ${secs.map(([titre, qs]) => `<div><h2 style="font-size:20px;margin-bottom:8px">${esc(titre)}</h2>${qs.map(([k, q]) => `<fieldset class="evq" style="border:0;border-top:1px solid var(--line);padding:10px 0"><legend style="font-weight:600;margin-bottom:8px;float:left;width:100%">${esc(q)}</legend>
+        <div class="evn" role="radiogroup">${EVAL_ECHELLE.map(([v, l]) => `<label title="${esc(l)}"><input type="radio" name="q-${k}" value="${v}" required><span>${v}<small>${esc(l)}</small></span></label>`).join('')}</div></fieldset>`).join('')}</div>`).join('')}
+    <fieldset class="field" style="border:0"><legend class="lab" style="margin-bottom:6px">Je souhaite poursuivre ma formation sur cette thématique</legend><div class="radios"><label class="chk"><input type="radio" name="poursuivre" value="oui"> Oui</label><label class="chk"><input type="radio" name="poursuivre" value="non"> Non</label></div></fieldset>
+    <div class="field"><label for="ev-th">Je souhaite m'orienter sur d'autres thématiques (lesquelles ?)</label><textarea id="ev-th" rows="2"></textarea></div>
+    <div class="field"><label for="ev-com">Si certains items ne vous ont pas satisfait(e), merci d'en détailler les raisons. Remarques et suggestions :</label><textarea id="ev-com" rows="4"></textarea></div>
+    <div class="msg err" id="ev-e" hidden></div>
+    <div class="row"><button class="btn primary">Envoyer mes réponses</button></div></form>`;
+  $('ev').onsubmit = async ev => { ev.preventDefault();
+    const fd = new FormData($('ev')), notes = {}, profil = {};
+    secs.forEach(([, qs]) => qs.forEach(([k]) => { const v = fd.get('q-' + k); if (v) notes[k] = v; }));
+    prof.forEach(([k, , ty]) => { const v = ty === 'check' ? fd.getAll('p-' + k) : fd.get('p-' + k); if (v && v.length) profil[k] = v; });
+    const manque = secs.flatMap(([, qs]) => qs).filter(([k]) => !notes[k]);
+    if (manque.length) { $('ev-e').textContent = `Merci de répondre à toutes les questions notées (${manque.length} sans réponse, cochez X si vous n'êtes pas concerné(e)).`; $('ev-e').hidden = false; return; }
+    try { await rpc('frm_eval_repondre', { p: { formation_id: id, profil, notes, poursuivre: fd.get('poursuivre') || '', thematiques: $('ev-th').value, commentaire: $('ev-com').value } });
+      try { localStorage.setItem('frm_eval_' + id, '1'); } catch (e) {}
+      window.scrollTo(0, 0); vueEvaluation(id); }
+    catch (e) { $('ev-e').textContent = e.message; $('ev-e').hidden = false; } };
+}
+
+/* ---------- Comité : récapitulatif d'une formation ---------- */
+let EVAL_REP = {};
+// Comptes par item : { k: { '1': n, …, X: n, total (1 à 4) } }
+function evalStats(reps, mode) {
+  const secs = EVAL_SECTIONS(mode), r = {};
+  secs.forEach(([, qs]) => qs.forEach(([k]) => { const c = { 1: 0, 2: 0, 3: 0, 4: 0, X: 0 }; reps.forEach(e => { const v = (e.notes || {})[k]; if (v in c) c[v]++; }); c.total = c[1] + c[2] + c[3] + c[4]; r[k] = c; }));
+  return r;
+}
+const pct = (n, t) => t ? Math.round(n / t * 1000) / 10 : 0;
+async function blocEvaluation(f) {
+  const box = $('eval'); if (!box) return;
+  const st = (ADM.evalStats || {})[f.id] || {}, mode = st.mode || (f.type === 'marqueur' ? 'visio' : 'presentiel');
+  let reps;
+  try { reps = EVAL_REP[f.id] = await rpc('frm_admin_evaluations', { pwd: PWD, p_formation: f.id }); }
+  catch (e) { box.innerHTML = `<h2>Questionnaire de satisfaction</h2><div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Lancer d\'abord le script sql/formations/supabase-evaluations.sql dans Supabase.' : e.message)}</div>`; return; }
+  const parMode = reps.filter(e => e.mode === mode), autres = reps.length - parMode.length;
+  const S = evalStats(parMode, mode), secs = EVAL_SECTIONS(mode), prof = EVAL_PROFIL(TYPES[f.type].theme);
+  const oui = parMode.filter(e => e.poursuivre === 'oui').length, non = parMode.filter(e => e.poursuivre === 'non').length;
+  const couleurs = ['#C0392B', '#E67E22', '#7FB3D5', '#1E4FA3'];
+  const barre = c => c.total ? `<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;min-width:140px;background:#EEF1F5">${[1, 2, 3, 4].map(i => c[i] ? `<span title="${i} : ${pct(c[i], c.total)} %" style="width:${pct(c[i], c.total)}%;background:${couleurs[i - 1]}"></span>` : '').join('')}</div>` : '';
+  const ins = insDe(f.id).filter(i => !i.annule);
+  box.innerHTML = `<div class="row" style="justify-content:space-between"><h2>Questionnaire de satisfaction</h2><span class="badge ${st.ouverte ? 'b-ok' : 'b-no'}">${st.ouverte ? 'ouvert' : 'fermé'}</span></div>
+    <div class="row">
+      <label class="chk"><input type="checkbox" id="ev-ouv" ${st.ouverte ? 'checked' : ''}> Questionnaire ouvert aux stagiaires</label>
+      <label class="chk">Modèle <select id="ev-mode" style="width:auto"><option value="presentiel" ${mode === 'presentiel' ? 'selected' : ''}>Présentiel (modèle FFVB)</option><option value="visio" ${mode === 'visio' ? 'selected' : ''}>Visio (formation à distance)</option></select></label></div>
+    <div class="row"><input readonly value="${esc(evalLien(f.id))}" style="max-width:440px" id="ev-lien"><button class="btn ghost sm" id="ev-copie">Copier le lien</button><a class="btn ghost sm" href="#evaluation/${f.id}" target="_blank" rel="noopener">Voir le questionnaire</a>
+      <button class="btn ghost sm" id="ev-mail" ${ins.some(i => i.email) ? '' : 'disabled'}>✉ Mail aux stagiaires (${ins.filter(i => i.email).length})</button>
+      ${parMode.length ? '<button class="btn primary sm" id="ev-xls">⬇ Récapitulatif Excel</button>' : ''}</div>
+    <p><b>${pl(parMode.length, 'réponse')}</b>${ins.length ? ` sur ${pl(ins.length, 'stagiaire')} (${pct(parMode.length, ins.length)} %)` : ''}${autres ? ` <span class="small muted">· ${autres} réponse(s) à l'autre modèle, non comptée(s)</span>` : ''}</p>
+    ${parMode.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Ma satisfaction</th><th>1</th><th>2</th><th>3</th><th>4</th><th>X</th><th>Total</th><th>% 1</th><th>% 2</th><th>% 3</th><th>% 4</th><th></th></tr></thead><tbody>
+      ${secs.map(([t, qs]) => `<tr><td colspan="12" style="background:#FAFBFD;font-weight:800;color:var(--navy)">${esc(t)}</td></tr>${qs.map(([k, q]) => { const c = S[k];
+        return `<tr><td style="min-width:260px">${esc(q)}</td>${[1, 2, 3, 4, 'X'].map(i => `<td>${c[i] || ''}</td>`).join('')}<td><b>${c.total}</b></td>${[1, 2, 3, 4].map(i => `<td style="white-space:nowrap">${c.total ? pct(c[i], c.total) + ' %' : ''}</td>`).join('')}<td>${barre(c)}</td></tr>`; }).join('')}`).join('')}
+      <tr><td colspan="12" style="background:#FAFBFD;font-weight:800;color:var(--navy)">Je souhaite poursuivre ma formation sur cette thématique</td></tr>
+      <tr><td>Oui : <b>${oui}</b> · Non : <b>${non}</b></td><td colspan="11">${oui + non ? `${pct(oui, oui + non)} % oui · ${pct(non, oui + non)} % non` : ''}</td></tr></tbody></table></div>
+      <div class="g3">${prof.map(([k, t, , opts]) => `<div><div class="lab">${esc(t)}</div><div class="small">${opts.map(o => { const n = parMode.filter(e => [].concat((e.profil || {})[k] || []).includes(o)).length; return n ? `${esc(o)} : <b>${n}</b>` : ''; }).filter(Boolean).join(' · ') || '<span class="muted">—</span>'}</div></div>`).join('')}</div>
+      ${parMode.some(e => e.thematiques) ? `<div><div class="lab">Autres thématiques souhaitées</div><ul style="padding-left:20px">${parMode.filter(e => e.thematiques).map(e => `<li>${esc(e.thematiques)}</li>`).join('')}</ul></div>` : ''}
+      ${parMode.some(e => e.commentaire) ? `<div><div class="lab">Remarques</div><ul style="padding-left:20px">${parMode.filter(e => e.commentaire).map(e => `<li>${esc(e.commentaire)}</li>`).join('')}</ul></div>` : ''}
+      <details><summary class="small">Réponses une par une (supprimer une réponse de test)</summary><div class="tw" style="margin-top:8px"><table class="tbl"><thead><tr><th>Reçue le</th>${secs.flatMap(([, qs]) => qs).map(([k]) => `<th>${esc(k)}</th>`).join('')}<th>Poursuivre</th><th></th></tr></thead><tbody>
+        ${reps.map(e => `<tr><td>${esc(new Date(e.created_at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }))}</td>${secs.flatMap(([, qs]) => qs).map(([k]) => `<td>${esc((e.notes || {})[k] || '')}</td>`).join('')}<td>${esc(e.poursuivre || '')}</td><td><button class="linkbtn" data-evsup="${e.id}">✕</button></td></tr>`).join('')}</tbody></table></div></details>`
+      : '<p class="small muted">Aucune réponse pour l\'instant. Ouvrez le questionnaire et envoyez le lien aux stagiaires (à la fin de la dernière séance, par exemple).</p>'}`;
+  const regler = async p => { try { await rpc('frm_admin_eval_reglage', { pwd: PWD, p: { formation_id: f.id, ...p } }); ADM.evalStats = await rpc('frm_admin_eval_stats', { pwd: PWD }); blocEvaluation(f); } catch (e) { alert(e.message); } };
+  $('ev-ouv').onchange = ev => regler({ ouverte: ev.target.checked });
+  $('ev-mode').onchange = ev => { if (reps.length && !confirm('Des réponses ont déjà été reçues avec l\'autre modèle : elles ne seront plus comptées dans le récapitulatif. Changer quand même ?')) { ev.target.value = mode; return; } regler({ mode: ev.target.value }); };
+  $('ev-copie').onclick = () => { $('ev-lien').select(); try { navigator.clipboard.writeText(evalLien(f.id)); } catch (e) { document.execCommand('copy'); } $('ev-copie').textContent = 'Copié ✓'; };
+  if ($('ev-mail')) $('ev-mail').onclick = () => mailEvaluation(f, ins);
+  if ($('ev-xls')) $('ev-xls').onclick = () => excelEvaluation(f, parMode, mode);
+  box.onclick = async ev => { const b = ev.target.closest('[data-evsup]'); if (!b) return; if (!confirm('Supprimer cette réponse ?')) return; await regler({ supprimer_reponse: +b.dataset.evsup }); };
+}
+function mailEvaluation(f, ins) {
+  const dest = [...new Set(ins.map(i => String(i.email || '').trim().toLowerCase()).filter(e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)))];
+  const corps = `Bonjour,
+
+Merci d'avoir suivi la ${f.titre}${f.session ? ' (' + f.session + ')' : ''}.
+
+Pour nous aider à améliorer nos formations, merci de prendre quelques minutes pour répondre à ce questionnaire de satisfaction (anonyme) :
+${evalLien(f.id)}
+
+Sportivement,
+
+`;
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL_COMITE) + '&bcc=' + encodeURIComponent(dest.join(',')) +
+    '&su=' + encodeURIComponent('Questionnaire de satisfaction – ' + f.titre) + '&body=' + encodeURIComponent(corps), '_blank');
+}
+// Récapitulatif au format du tableau « statistiques évaluation des formations » (mêmes colonnes et formules)
+function excelEvaluation(f, reps, mode) {
+  const S = evalStats(reps, mode), secs = EVAL_SECTIONS(mode), ws = {}, merges = [];
+  const put = (ref, v) => { ws[ref] = typeof v === 'object' && v && v.f ? { t: 'n', f: v.f } : typeof v === 'number' ? { t: 'n', v } : { t: 's', v: String(v) }; };
+  put('A1', f.titre + (f.session ? ' – ' + f.session : '') + ` (${reps.length} réponse${reps.length > 1 ? 's' : ''})`);
+  ['B', 'C', 'D', 'E'].forEach((c, i) => put(c + '1', i + 1)); put('F1', 'X'); put('G1', 'total'); ['H', 'I', 'J', 'K'].forEach((c, i) => put(c + '1', i + 1));
+  let r = 2;
+  secs.forEach(([t, qs]) => {
+    put('A' + r, t); merges.push({ s: { r: r - 1, c: 1 }, e: { r: r - 1, c: 5 } }, { s: { r: r - 1, c: 7 }, e: { r: r - 1, c: 10 } }); r++;
+    qs.forEach(([k, q]) => { const c = S[k]; put('A' + r, q);
+      ['B', 'C', 'D', 'E'].forEach((col, i) => { if (c[i + 1]) put(col + r, c[i + 1]); }); if (c.X) put('F' + r, c.X);
+      put('G' + r, { f: `SUM(B${r}:E${r})` }); ['H', 'I', 'J', 'K'].forEach((col, i) => put(col + r, { f: `IF(G${r}=0,0,${'BCDE'[i]}${r}/G${r}*100)` })); r++; });
+  });
+  const oui = reps.filter(e => e.poursuivre === 'oui').length, non = reps.filter(e => e.poursuivre === 'non').length;
+  put('A' + r, 'Je souhaite poursuivre ma formation sur cette thématique '); put('B' + r, 'oui'); put('C' + r, 'non'); put('E' + r, '% oui'); put('F' + r, '% non'); r++;
+  put('B' + r, oui); put('C' + r, non); put('D' + r, { f: `SUM(B${r},C${r})` }); put('E' + r, { f: `IF(D${r}=0,0,B${r}/D${r}*100)` }); put('F' + r, { f: `IF(D${r}=0,0,C${r}/D${r}*100)` });
+  ws['!ref'] = 'A1:K' + r; ws['!merges'] = merges; ws['!cols'] = [{ wch: 78 }, ...Array(10).fill({ wch: 7 })];
+  // 2e feuille : profil, thématiques, remarques
+  const prof = EVAL_PROFIL(TYPES[f.type].theme), rows = [['Profil des répondants'], []];
+  prof.forEach(([k, t, , opts]) => { rows.push([t]); opts.forEach(o => rows.push(['  ' + o, reps.filter(e => [].concat((e.profil || {})[k] || []).includes(o)).length])); rows.push([]); });
+  rows.push(['Autres thématiques souhaitées']); reps.filter(e => e.thematiques).forEach(e => rows.push([e.thematiques])); rows.push([]);
+  rows.push(['Remarques']); reps.filter(e => e.commentaire).forEach(e => rows.push([e.commentaire]));
+  const ws2 = XLSX.utils.aoa_to_sheet(rows); ws2['!cols'] = [{ wch: 90 }, { wch: 8 }];
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Modèle'); XLSX.utils.book_append_sheet(wb, ws2, 'Profil et remarques');
+  XLSX.writeFile(wb, `Evaluation_${f.titre.replace(/[\\/:*?"<>|]+/g, '').replace(/\s+/g, '_')}.xlsx`);
+}
+
+/* =====================================================================
    AIGUILLAGE
    ===================================================================== */
 async function route() {
   const h = location.hash;
+  if (/^#evaluation\/\d+/.test(h)) return vueEvaluation(+h.split('/')[1]);
   if (h === '#comite') {
     if (PWD) return vueComite();
     const mem = store.get('frm_admin');
