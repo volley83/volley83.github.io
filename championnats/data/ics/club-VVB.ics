@@ -105,7 +105,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 1
-LOCATION:Les Bosquettes (Sainte-Maxime)
+LOCATION:Jean-Yves Gosse (Le Luc)
 DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFD
 END:VEVENT
@@ -115,7 +115,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Vidauban Volley-Ball
-LOCATION:Les Bosquettes (Sainte-Maxime)
+LOCATION:Jean-Yves Gosse (Le Luc)
 DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFD
 END:VEVENT
@@ -125,7 +125,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 3 – Vidauban Volley-Ball
-LOCATION:Les Bosquettes (Sainte-Maxime)
+LOCATION:Jean-Yves Gosse (Le Luc)
 DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFD
 END:VEVENT
@@ -402,7 +402,7 @@ DTSTART;TZID=Europe/Paris:20261211T210000
 DTEND;TZID=Europe/Paris:20261211T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
  4 – Vidauban Volley-Ball
-LOCATION:Complexe du Pas de la Garenne
+LOCATION:Gymnase du Golf Hotel
 DESCRIPTION:Poule M4E – classement et résultats : https://volley83.fr/
  championnats/#championnats/competlib/M4E
 END:VEVENT

@@ -106,7 +106,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Draguignan Union Club Var VB – Le Luc Volley-Ball
-LOCATION:Les Bosquettes (Sainte-Maxime)
+LOCATION:Jean-Yves Gosse (Le Luc)
 DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFD
 END:VEVENT
@@ -117,7 +117,7 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Draguignan Union Club Var VB – Sainte-Maxime Cogolin V
  olley 3
-LOCATION:Les Bosquettes (Sainte-Maxime)
+LOCATION:Jean-Yves Gosse (Le Luc)
 DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFD
 END:VEVENT
@@ -128,7 +128,7 @@ DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 1 – Draguignan Union Club
   Var VB
-LOCATION:Les Bosquettes (Sainte-Maxime)
+LOCATION:Jean-Yves Gosse (Le Luc)
 DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFD
 END:VEVENT
@@ -839,8 +839,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:M4F010@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;TZID=Europe/Paris:20261204T203000
-DTEND;TZID=Europe/Paris:20261204T223000
+DTSTART;TZID=Europe/Paris:20261211T203000
+DTEND;TZID=Europe/Paris:20261211T223000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Draguignan Union Club Var VB – Volley C
  lub Hyères / Pierrefeu La Londe 2
 LOCATION:Complexe Saint Exupery
