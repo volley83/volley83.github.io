@@ -38,6 +38,10 @@ begin
     masque = case when p ? 'masque' then excluded.masque else chp_gymnases.masque end, updated_at = now();
 end $$;
 
+-- Robot du matin (GitHub, .github/workflows/controle-resultats.yml) : clé secrète « robot_cle »,
+-- à copier dans GitHub › Settings › Secrets and variables › Actions › secret ROBOT_CLE (affichée à la fin du script)
+insert into private_config (key, value) values ('robot_cle', encode(extensions.gen_random_bytes(18), 'hex')) on conflict (key) do nothing;
+
 create unique index if not exists fac_signalements_cle on fac_signalements(cle) where cle is not null;
 
 -- Club d'une équipe FF Volley (« SUD SAINTE-BAUME VOLLEY CLUB 2 » → 2SBVC) : début du nom le plus long parmi
@@ -59,7 +63,7 @@ create or replace function fac_controle_resultats(pwd text, p jsonb) returns jso
 language plpgsql security definer set search_path = public as $$
 declare x jsonb; a fac_articles; n int := 0; r int := 0; m int := 0; sid bigint; cl text; adr text;
 begin
-  if not fac_is_admin(pwd) then raise exception 'Accès refusé'; end if;
+  if not (fac_is_admin(pwd) or exists (select 1 from private_config where key = 'robot_cle' and value = pwd)) then raise exception 'Accès refusé'; end if;
   select * into a from fac_articles where designation ~* 'RÉSULTAT NON SAISI' and coalesce(actif, true) order by id desc limit 1;
   for x in select * from jsonb_array_elements(coalesce(p->'manquants', '[]')) loop
     if not exists (select 1 from fac_signalements where cle = x->>'cle') then
@@ -107,3 +111,6 @@ end $$;
 
 revoke execute on function fac_club_equipe(text) from public, anon, authenticated;
 grant execute on function fac_controle_resultats(text, jsonb), fac_admin_sig_mail(text, bigint, text, text) to anon;
+
+-- Clé du robot du matin : à copier dans le secret GitHub ROBOT_CLE
+select value as cle_robot_pour_github from private_config where key = 'robot_cle';

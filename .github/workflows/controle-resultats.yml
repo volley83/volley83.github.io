@@ -1,0 +1,21 @@
+name: Contrôle des résultats non saisis
+# Chaque matin : crée les signalements « Résultat non saisi » du RIS et envoie le mail au club recevant
+# (même contrôle qu'à l'ouverture de l'Espace Comité). Clé : secret ROBOT_CLE.
+on:
+  schedule:
+    - cron: '17 6 * * *'            # 7 h 17 l'hiver, 8 h 17 l'été (heure de Paris)
+  workflow_dispatch:                # bouton « Run workflow » pour lancer à la main
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Contrôle
+        env:
+          ROBOT_CLE: ${{ secrets.ROBOT_CLE }}
+          TZ: Europe/Paris
+        run: node scripts/controle-resultats.mjs
