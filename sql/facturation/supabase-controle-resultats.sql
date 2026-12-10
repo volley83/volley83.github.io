@@ -5,8 +5,9 @@
 --  « à vérifier » dans le RIS quand un résultat manque après le délai :
 --   - championnats jeunes (tournois) : lundi 18 h qui suit le tournoi ;
 --   - Compet'Lib : 48 h après la date et l'heure de la rencontre.
---  Dans le RIS, Clément peut ensuite envoyer un mail au club recevant (file des mails
---  automatiques), puis valider (pénalité au RIS) ou rejeter (mis en conformité, rencontre
+--  Mail au club recevant envoyé automatiquement à la création du signalement (demande du 10/12/2026)
+--  quand le club recevant est sûr (sinon : bouton « Mail au club recevant » dans le RIS),
+--  puis Clément valide (pénalité au RIS) ou rejeter (mis en conformité, rencontre
 --  non jouée…). Si le résultat apparaît ensuite sur le site FF Volley, le signalement
 --  l'indique (« résultat saisi depuis »).
 --
@@ -56,7 +57,7 @@ $$;
 -- club : club recevant déduit du gymnase (tournois jeunes) ; à défaut, club de l'équipe « equipe »
 create or replace function fac_controle_resultats(pwd text, p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare x jsonb; a fac_articles; n int := 0; r int := 0;
+declare x jsonb; a fac_articles; n int := 0; r int := 0; m int := 0; sid bigint; cl text; adr text;
 begin
   if not fac_is_admin(pwd) then raise exception 'Accès refusé'; end if;
   select * into a from fac_articles where designation ~* 'RÉSULTAT NON SAISI' and coalesce(actif, true) order by id desc limit 1;
@@ -64,15 +65,27 @@ begin
     if not exists (select 1 from fac_signalements where cle = x->>'cle') then
       insert into fac_signalements (saison, auteur, date_match, match, club, article_id, nature, commentaire, cle, infos)
       values (x->>'saison', 'Contrôle automatique des résultats', (x->>'date_match')::date, left(x->>'match', 80),
-              coalesce(fac_club_equipe(x->>'club'), fac_club_equipe(x->>'equipe')), a.id, coalesce(x->>'nature', 'Résultat non saisi'), x->>'commentaire', x->>'cle', x->'infos');
+              coalesce(fac_club_equipe(x->>'club'), fac_club_equipe(x->>'equipe')), a.id, coalesce(x->>'nature', 'Résultat non saisi'), x->>'commentaire', x->>'cle', x->'infos')
+      returning id, club into sid, cl;
       n := n + 1;
+      -- mail automatique au club recevant (club sûr, adresse connue, file des mails installée)
+      if coalesce((x->>'auto_mail')::boolean, false) and cl is not null and x->'mail' ? 'texte'
+         and to_regprocedure('mail_ajouter(text,text,text,text)') is not null then
+        select string_agg(distinct lower(trim(e)), ',') into adr from fac_clubs f, unnest(string_to_array(coalesce(f.email, ''), ',')) e
+         where f.code = cl and trim(e) like '%@%';
+        if adr is not null then
+          perform mail_ajouter(adr, null, x->'mail'->>'sujet', x->'mail'->>'texte');
+          update fac_signalements set mail_club_le = now(), mail_club_a = adr where id = sid;
+          m := m + 1;
+        end if;
+      end if;
     end if;
   end loop;
   -- résultat apparu depuis : on le note (le signalement reste à vérifier : hors délai ou mise en conformité)
   update fac_signalements set resultat_le = now()
    where cle in (select jsonb_array_elements_text(coalesce(p->'regles', '[]'))) and resultat_le is null;
   get diagnostics r = row_count;
-  return jsonb_build_object('nouveaux', n, 'regles', r);
+  return jsonb_build_object('nouveaux', n, 'regles', r, 'mails', m);
 end $$;
 
 -- Mail au club recevant (file des mails automatiques, envoyé par le Gmail du Comité)

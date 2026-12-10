@@ -84,6 +84,11 @@
         });
       }
     })));
+    // Mail au club recevant envoyé tout de suite à la création du signalement (demande du 10/12/2026),
+    // seulement si le club recevant est sûr (gymnase connu, fiche club FF Volley, équipe à domicile) ;
+    // sinon (ville du gymnase, gymnase partagé, 1er match) le mail reste à envoyer à la main depuis le RIS.
+    const SURS = ['gymnase', 'salle', 'equipe'];
+    manquants.forEach(x => { x.mail = window.mailResultatManquant({ infos: x.infos, date_match: x.date_match, match: x.match }); x.auto_mail = SURS.includes((x.infos || {}).recevant_source); });
     try { return await rpc('fac_controle_resultats', { pwd, p: { manquants, regles } }); }
     catch (e) { console.warn('Contrôle des résultats :', e.message); return null; }
   };
