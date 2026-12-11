@@ -160,9 +160,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261210T210000
 DTEND;TZID=Europe/Paris:20261210T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 2 – Volley Club 
- Hyères / Pierrefeu La Londe 3
+ Hyères / Pierrefeu La Londe 3 (2-3)
 LOCATION:Complexe Sportif du Verger
-DESCRIPTION:Poule M4B – classement et résultats : https://volley83.fr/
- championnats/#championnats/competlib/M4B
+DESCRIPTION:Résultat : 2-3 (25:22\, 18:25\, 25:16\, 22:25\, 12:15)\nPoul
+ e M4B – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/competlib/M4B
 END:VEVENT
 END:VCALENDAR
