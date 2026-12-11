@@ -25,16 +25,6 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:chp-44@volley83.github.io
-DTSTAMP:20260901T000000Z
-DTSTART;TZID=Europe/Paris:20260502T093000
-DTEND;TZID=Europe/Paris:20260502T133000
-SUMMARY:M15 4x4 masculin · Tournoi 6
-LOCATION:Gymnase Jean-Yves Gosse\, Le Luc en Provence
-DESCRIPTION:Inscriptions jusqu'au 30/04 à 12:00\nhttps://volley83.fr/cha
- mpionnats/#4x4/M4M
-END:VEVENT
-BEGIN:VEVENT
 UID:chp-7@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261107T133000
@@ -80,6 +70,16 @@ DTSTART;VALUE=DATE:20270327
 DTEND;VALUE=DATE:20270328
 SUMMARY:M15 4x4 masculin · Tournoi 5
 DESCRIPTION:Inscriptions jusqu'au 25/03 à 12:00\nhttps://volley83.fr/cha
+ mpionnats/#4x4/M4M
+END:VEVENT
+BEGIN:VEVENT
+UID:chp-44@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270502T093000
+DTEND;TZID=Europe/Paris:20270502T133000
+SUMMARY:M15 4x4 masculin · Tournoi 6
+LOCATION:Gymnase Jean-Yves Gosse\, Le Luc en Provence
+DESCRIPTION:Inscriptions jusqu'au 29/04 à 12:00\nhttps://volley83.fr/cha
  mpionnats/#4x4/M4M
 END:VEVENT
 BEGIN:VEVENT

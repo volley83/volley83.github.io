@@ -401,10 +401,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261211T210000
 DTEND;TZID=Europe/Paris:20261211T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
- 4 – Vidauban Volley-Ball
+ 4 – Vidauban Volley-Ball (3-0)
 LOCATION:Gymnase du Golf Hotel
-DESCRIPTION:Poule M4E – classement et résultats : https://volley83.fr/
- championnats/#championnats/competlib/M4E
+DESCRIPTION:Résultat : 3-0 (25:21\, 25:14\, 25:18)\nPoule M4E – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/comp
+ etlib/M4E
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E011@volley83.github.io

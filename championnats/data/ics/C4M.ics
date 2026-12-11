@@ -35,15 +35,6 @@ DESCRIPTION:Inscriptions jusqu'au 12/11 à 12:00\nhttps://volley83.fr/cha
  mpionnats/#4x4/C4M
 END:VEVENT
 BEGIN:VEVENT
-UID:chp-23@volley83.github.io
-DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20261212
-DTEND;VALUE=DATE:20261213
-SUMMARY:M18 4x4 masculin · Tournoi 3
-DESCRIPTION:Inscriptions jusqu'au 10/12 à 12:00\nhttps://volley83.fr/cha
- mpionnats/#4x4/C4M
-END:VEVENT
-BEGIN:VEVENT
 UID:chp-24@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20270116T130000
