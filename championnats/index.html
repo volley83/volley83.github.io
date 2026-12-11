@@ -2231,11 +2231,13 @@ function docFormuleOpen(t, c, ins, groupes) {
   <div class="ft">Comité du Var de Volley-Ball · Maison des sports du Var – 133, boulevard du Général Brosset – 83200 Toulon<br>06 13 30 34 25 · contact@volley83.fr · www.volley83.fr · N° Siret 42463014300024 · Code APE 9312 Z</div>
 </div>
 <script>
-// Une page A4 si tout tient ; sinon la 2e phase passe sur une 2e page (avec le même pied de page)
+// 2 contre 2 (3 niveaux) ou 3 blocs de terrains et plus : phase 1 en page 1, phase 2 en page 2.
+// Sinon (4 contre 4) : une page A4 si tout tient, la 2e phase passe sur une 2e page seulement si besoin.
+const DEUX_PAGES = ${c.code === 'O11' || blocs.length >= 3};
 function equilibrer() {
   const p1 = document.getElementById('p1'), ph2 = document.getElementById('ph2'), ft = p1.querySelector('.ft');
   const bas = p1.getBoundingClientRect().bottom - ft.offsetHeight - 24;
-  if (ph2.parentNode === p1 && ph2.getBoundingClientRect().bottom > bas) {
+  if (ph2.parentNode === p1 && (DEUX_PAGES || ph2.getBoundingClientRect().bottom > bas)) {
     const p2 = document.createElement('div'); p2.className = 'page'; p2.contentEditable = 'true';
     p1.after(p2); p2.appendChild(ph2); p2.appendChild(ft.cloneNode(true)); ph2.style.marginTop = '0';
   }
