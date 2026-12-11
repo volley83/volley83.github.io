@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formule sportive – Comité du Var de Volley-Ball</title>
+<style>body{font-family:Inter,system-ui,sans-serif;color:#0B2149;margin:40px;text-align:center}</style></head>
+<body><p id="m">Chargement de la formule sportive…</p>
+<script>
+// Formule sportive publiée par le Comité (table chp_formules_pub) : ?t=<id du tournoi>
+(async () => {
+  const t = +new URLSearchParams(location.search).get('t');
+  try {
+    const r = await fetch('https://nssdhgpvkdbgdewsnlgl.supabase.co/rest/v1/rpc/chp_formule_pub', { method: 'POST',
+      headers: { apikey: 'sb_publishable_GeMMc45mQbDOq-ZkU5vXZw_lYJe9KXf', Authorization: 'Bearer sb_publishable_GeMMc45mQbDOq-ZkU5vXZw_lYJe9KXf', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_tid: t }) });
+    const f = r.ok ? await r.json() : null;
+    if (!f || !f.html) { document.getElementById('m').innerHTML = 'La formule sportive de ce tournoi n\'est pas encore en ligne.<br><a href="/championnats/">Championnats et tournois</a>'; return; }
+    document.open(); document.write(f.html); document.close();
+  } catch (e) { document.getElementById('m').textContent = 'Impossible de charger la formule pour le moment.'; }
+})();
+</script></body></html>

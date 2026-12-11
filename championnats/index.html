@@ -1277,7 +1277,7 @@ function adminInscriptions() {
       <div id="a-mailbox" class="stack" hidden>
         <div class="rank-head" style="margin:0"><h2>Mail aux inscrits</h2><span class="muted small">${mails.length} destinataires en Cci · complétez les [crochets] · **texte** = gras, !!texte!! = rouge · le texte est gardé sur cet ordinateur</span></div>
         <div class="field"><label for="a-mail-f">Formule sportive</label><select id="a-mail-f"><option value="">Modèle libre (à compléter)</option></select><span class="muted small" id="a-mail-fnote"></span></div>
-        ${c.famille === 'open' ? `<div class="msg" style="margin:0;background:#F6F8FC;color:var(--text)">📄 <b>Formule en pièce jointe</b> : <button class="btn ghost sm" id="a-gen">Préparer la formule sportive (PDF)</button><div id="a-genbox" class="stack" hidden style="margin-top:12px"></div></div>` : ''}
+        ${c.famille === 'open' ? `<div class="msg" style="margin:0;background:#F6F8FC;color:var(--text)">📄 <b>Formule sportive en ligne</b> (plus de pièce jointe) : <button class="btn ghost sm" id="a-gen">Préparer la formule sportive</button> puis, dans sa fenêtre, « 📤 Mettre en ligne pour les clubs ». Le mail contient le lien.<div id="a-genbox" class="stack" hidden style="margin-top:12px"></div></div>` : ''}
         <div class="field"><label for="a-mail-su">Objet</label><input id="a-mail-su"></div>
         <textarea id="a-mail-body" style="min-height:520px;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.45"></textarea>
         <div class="btnrow" style="margin:0"><button class="btn primary" id="a-mail-go">✉ Ouvrir dans Gmail</button><button class="btn ghost" id="a-mail-copy">📋 Copier le texte</button><button class="btn ghost" id="a-mail-reset">↺ Repartir du modèle</button></div>
@@ -2143,12 +2143,15 @@ function editeurFormuleOpen(box, t, c, ins) {
     $('g-reset').onclick = () => { G = { groupes: groupesOpenDefaut(c, equipesNommees(ins, c)) }; save(); draw(); };
     $('g-doc').onclick = () => {
       const html = docFormuleOpen(t, c, ins, G.groupes);
-      const w = window.open('', '_blank'); if (!w) { alert('Autorisez les fenêtres pour ce site.'); return; }
-      w.document.open(); w.document.write(html); w.document.close();
+      // page ouverte depuis un « blob » : ses scripts (mise en page sur 1 ou 2 pages, mise en ligne) s'exécutent toujours
+      const w = window.open(URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' })), '_blank'); if (!w) { alert('Autorisez les fenêtres pour ce site.'); return; }
     };
   };
   draw();
 }
+// Formule OPEN mise en ligne (chp_formules_pub) : appelée par la fenêtre de la formule
+const lienFormule = id => 'https://volley83.fr/championnats/formule.html?t=' + id;
+window.publierFormule = (tid, html) => rpc('chp_admin_formule_publier', { pwd: ADMIN_PWD, p_tid: tid, p_html: html });
 // équipes avec leur nom (FVV 1…), numérotées des Débrouillés aux Débutants
 function equipesNommees(ins, c) { return equipesInscrites(ins, c.niveaux); }
 function docFormuleOpen(t, c, ins, groupes) {
@@ -2218,7 +2221,7 @@ function docFormuleOpen(t, c, ins, groupes) {
   .ft { position: absolute; left: 12mm; right: 12mm; bottom: 8mm; border-top: 2px solid #0B2149; padding-top: 5px; text-align: center; font-size: 9.5px; color: #5A6478; line-height: 1.4; }
   @media print { body { background: #fff; } .bar { display: none; } .page { margin: 0; box-shadow: none; } }
 </style></head><body>
-<div class="bar">Texte modifiable directement sur la page avant l'impression · <button onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button> <span style="opacity:.8;font-size:12.5px">Dans la fenêtre d'impression : « Graphiques d'arrière-plan » coché, marges « Aucune ».</span></div>
+<div class="bar">Texte modifiable directement sur la page · <button onclick="publier()">📤 Mettre en ligne pour les clubs</button><button onclick="window.print()" style="background:#fff">🖨 Imprimer / PDF</button><span id="pub-etat" style="font-size:12.5px"></span></div>
 <div class="page" id="p1" contenteditable="true">
   <div class="hd"><img src="https://volley83.fr/accueil/logo-comite-var.jpg" alt="Comité du Var de Volley-Ball"><div class="t"><div class="k">Championnat OPEN · Formule sportive</div><h1 class="cond">${c.code === 'O11' ? '2 contre 2' : c.code === 'O13' ? '4 contre 4' : esc(c.nom)}</h1>
     <div class="s">${esc(jourTxt)}${t.heure ? ' · ' + esc(fmtH(t.heure)) : ''}</div>${t.lieu || t.ville ? `<div class="s2">${esc([t.lieu, t.ville].filter(Boolean).join(', '))}</div>` : ''}</div>
@@ -2244,6 +2247,17 @@ function equilibrer() {
   }
 }
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(equilibrer, 50));
+// Mise en ligne (lien dans le mail aux inscrits + espace club) : la page telle qu'elle est, sans l'édition
+function publier() {
+  const e = document.getElementById('pub-etat'), k = document.documentElement.cloneNode(true);
+  k.querySelectorAll('[contenteditable]').forEach(x => x.removeAttribute('contenteditable'));
+  k.querySelector('.bar').innerHTML = 'Formule sportive · Comité du Var de Volley-Ball <button onclick="window.print()">🖨 Imprimer / PDF</button>';
+  if (!window.opener || !window.opener.publierFormule) { e.textContent = '⚠ Rouvrez la formule depuis la gestion sportive.'; return; }
+  e.textContent = 'Mise en ligne…';
+  window.opener.publierFormule(${t.id}, '<!doctype html>' + k.outerHTML)
+    .then(() => { e.innerHTML = '✓ En ligne : <a style="color:#F6C21B" target="_blank" href="https://volley83.fr/championnats/formule.html?t=${t.id}">volley83.fr/championnats/formule.html?t=${t.id}</a>'; })
+    .catch(x => { e.textContent = '⚠ ' + x.message; });
+}
 <\/script></body></html>`;
 }
 
@@ -2297,6 +2311,9 @@ Places 5 à 8 - Poule E : Matchs en 1 set de [21]
   const consignesOpen = `La 2ème phase dépendra de si des équipes souhaitent changer de niveau. C'est possible sans problème entre les 2 phases, l'objectif étant que les enfants jouent à leur niveau et ne soient pas en échec constant, ou que ce soit trop simple.
 
 **Pour ne pas perdre trop de temps entre les phases, ne pas hésiter à utiliser un terrain qui s'est libéré pour terminer des matchs d'une poule qui aurait pris du retard, et ne pas perdre de temps avec des échauffements entre les rencontres.**
+
+**La formule sportive du tournoi est en ligne (à ouvrir ou imprimer) : ${lienFormule(t.id)}**
+Elle est aussi dans votre espace club, rubrique « Tournois de ce week-end ».
 
 !!Je vous remets en pièce jointe le règlement pour chacun des niveaux, et je vous rappelle qu'il est important de le respecter. Ces règles sont là pour faire travailler et pour favoriser le jeu, la construction et l'apprentissage.!!`;
   const milieu = !q4 && !f ? consignesOpen : f ? (f.texte.includes('{POULES}') ? f.texte.replace('{POULES}', poulesSerpentin(t, eq, lirePoules(f.poules))) : f.texte + '\n\n' + poulesSerpentin(t, eq, lirePoules(f.poules))) : libre;
