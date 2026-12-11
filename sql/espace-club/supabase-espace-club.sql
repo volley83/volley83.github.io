@@ -84,10 +84,16 @@ $$;
 
 -- Club de la session (erreur si la session n'existe plus)
 -- Club de la session, toutes sessions (y compris « accès organisateur ») : seulement pour ecl_get
+-- Fin de l'accès organisateur (remplacé par les accès entraîneurs « Gère les tournois reçus », décidé le 11/12/2026)
+create or replace function ecl_orga_fin() returns timestamptz language sql immutable as $$ select '2026-12-14 12:00 Europe/Paris'::timestamptz $$;
+
 create or replace function ecl_club_tout(p_jeton text) returns text
 language plpgsql security definer set search_path = public as $$
 declare c text;
 begin
+  if now() >= ecl_orga_fin() and exists (select 1 from ecl_sessions where jeton = p_jeton and orga) then
+    raise exception 'L''accès organisateur a été remplacé le 14 décembre 2026 par les accès entraîneurs : demandez au club de vous ouvrir un accès entraîneur avec la case « Gère les tournois reçus ».';
+  end if;
   select club into c from ecl_sessions where jeton = p_jeton and expire_le > now();
   if c is null then raise exception 'Session expirée : reconnectez-vous'; end if;
   return c;
@@ -157,6 +163,7 @@ begin
   if f.code is not null and (k.mdp_hash is null or k.mdp_hash <> crypt(coalesce(p_mdp, ''), k.mdp_hash))
      and k.mdp_orga_hash is not null and k.mdp_orga_hash = crypt(coalesce(p_mdp, ''), k.mdp_orga_hash) then
     o := true;   -- mot de passe « accès organisateur »
+    if now() >= ecl_orga_fin() then return jsonb_build_object('erreur', 'L''accès organisateur a été remplacé le 14 décembre 2026 par les accès entraîneurs : demandez au club de vous ouvrir un accès entraîneur avec la case « Gère les tournois reçus ».'); end if;
   elsif f.code is null or k.mdp_hash is null or k.mdp_hash <> crypt(coalesce(p_mdp, ''), k.mdp_hash) then
     -- pas d'exception ici : elle annulerait l'enregistrement de l'essai raté (limite anti-robot)
     insert into ecl_essais (numero, ok) values (n, false);
@@ -192,6 +199,7 @@ language plpgsql security definer set search_path = public, extensions as $$
 declare c text := ecl_club_ecrit(p_jeton); m text;
 begin
   if p_action = 'nouveau' then
+    if now() >= ecl_orga_fin() then raise exception 'L''accès organisateur n''existe plus : ouvrez un accès entraîneur avec la case « Gère les tournois reçus ».'; end if;
     m := ecl_code(4) || '-' || ecl_code(4);
     update ecl_comptes set mdp_orga_hash = crypt(m, gen_salt('bf')), mdp_orga_cree_le = now() where club = c;
     delete from ecl_sessions where club = c and orga;
