@@ -833,7 +833,7 @@ async function chargeWeekend() {
       const c = comp(x.competition);
       L.push({ date: x.date, heure: x.heure, nom: (c.nom || x.competition) + ' – tournoi n° ' + x.numero, lieu: [x.lieu, x.ville].filter(Boolean).join(', '),
         lim: x.date_limite, hlim: x.heure_limite, ouvert: !!x.ouvert, nb: x.nb_inscrits, lien: '/championnats/#inscription/' + x.id,
-        moi: M ? (M.tournois || {})[x.id] || 0 : null, unite: ['équipe', 'équipes'] });
+        moi: M ? (M.tournois || {})[x.id] || 0 : null, unite: ['équipe', 'équipes'], open: c.famille === 'open' });
     });
   } catch (e) {}
   try {
@@ -852,7 +852,7 @@ async function chargeWeekend() {
     <div class="stack" style="gap:10px">${L.map(x => `<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px">
       <div><b>${esc(x.nom)}</b><div class="small muted">${esc(jour(x.date))}${esc(hh(x.heure))}${x.lieu ? ' · ' + esc(x.lieu) : ''}${x.nb ? ' · ' + x.nb + ' équipe' + (x.nb > 1 ? 's' : '') + ' inscrite' + (x.nb > 1 ? 's' : '') + ' au total' : ''}</div>
         ${x.moi === null ? '' : `<div style="margin-top:6px;font-weight:700;color:${x.moi ? 'var(--ok)' : 'var(--bad)'}">${x.moi ? '✓ Votre club : ' + x.moi + ' ' + x.unite[x.moi > 1 ? 1 : 0] + ' inscrit' + (x.unite[0] === 'équipe' ? 'e' : '') + (x.moi > 1 ? 's' : '') : '✗ Votre club : aucun' + (x.unite[0] === 'équipe' ? 'e équipe inscrite' : ' enfant inscrit')}</div>`}</div>
-      <div class="row" style="gap:10px;align-items:center">${x.formule ? `<a class="btn ghost sm" href="${x.formule}" target="_blank" rel="noopener">📄 Formule sportive</a>` : ''}${x.ouvert
+      <div class="row" style="gap:10px;align-items:center">${x.formule ? `<a class="btn ghost sm" href="${x.formule}" target="_blank" rel="noopener">📄 Formule sportive</a>` : ''}${x.open ? '<a class="btn ghost sm" href="/championnats/docs/reglement-open-2x2-4x4.pdf" target="_blank" rel="noopener">📘 Règlement OPEN</a>' : ''}${x.ouvert
         ? `<span class="badge b-new" style="font-size:13.5px">⏰ Date limite : ${esc(jour(x.lim))}${esc(hh(x.hlim))}</span><a class="btn primary sm" href="${x.lien}">${x.moi ? 'Inscrire d\'autres ' + x.unite[1] : 'S\'inscrire'}</a>`
         : `<span class="badge b-no">Inscriptions closes</span>`}</div></div>`).join('')}</div>
   </section>`;

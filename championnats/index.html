@@ -2150,6 +2150,7 @@ function editeurFormuleOpen(box, t, c, ins) {
   draw();
 }
 // Formule OPEN mise en ligne (chp_formules_pub) : appelée par la fenêtre de la formule
+const REGLEMENT_OPEN = 'https://volley83.fr/championnats/docs/reglement-open-2x2-4x4.pdf';
 const lienFormule = id => 'https://volley83.fr/championnats/formule.html?t=' + id;
 window.publierFormule = (tid, html) => rpc('chp_admin_formule_publier', { pwd: ADMIN_PWD, p_tid: tid, p_html: html });
 // équipes avec leur nom (FVV 1…), numérotées des Débrouillés aux Débutants
@@ -2232,6 +2233,7 @@ function docFormuleOpen(t, c, ins, groupes) {
   <div class="phase" id="ph2"><div class="ph"><span class="n">2</span><span class="l">Deuxième phase</span><span class="r"></span></div>
   <div class="ph2">Formule si aucune équipe ne change de catégorie entre les 2 phases.</div>
   ${blocs.map(b => bloc(b, 2)).join('')}</div>
+  <div class="ph2" style="margin-top:8px;font-style:normal">Règlement des tournois OPEN (adaptations de règles de chaque niveau) : <a href="https://volley83.fr/championnats/docs/reglement-open-2x2-4x4.pdf">volley83.fr/championnats/docs/reglement-open-2x2-4x4.pdf</a></div>
   <div class="ft">Comité du Var de Volley-Ball · Maison des sports du Var – 133, boulevard du Général Brosset – 83200 Toulon<br>06 13 30 34 25 · contact@volley83.fr · www.volley83.fr · N° Siret 42463014300024 · Code APE 9312 Z</div>
 </div>
 <script>
@@ -2315,7 +2317,8 @@ Places 5 à 8 - Poule E : Matchs en 1 set de [21]
 **La formule sportive du tournoi est en ligne (à ouvrir ou imprimer) : ${lienFormule(t.id)}**
 Elle est aussi dans votre espace club, rubrique « Tournois de ce week-end ».
 
-!!Je vous remets en pièce jointe le règlement pour chacun des niveaux, et je vous rappelle qu'il est important de le respecter. Ces règles sont là pour faire travailler et pour favoriser le jeu, la construction et l'apprentissage.!!`;
+!!Le règlement de chacun des niveaux est en ligne : ${REGLEMENT_OPEN}
+Je vous rappelle qu'il est important de le respecter. Ces règles sont là pour faire travailler et pour favoriser le jeu, la construction et l'apprentissage.!!`;
   const milieu = !q4 && !f ? consignesOpen : f ? (f.texte.includes('{POULES}') ? f.texte.replace('{POULES}', poulesSerpentin(t, eq, lirePoules(f.poules))) : f.texte + '\n\n' + poulesSerpentin(t, eq, lirePoules(f.poules))) : libre;
   return `Bonjour à tous,
 
