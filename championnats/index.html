@@ -1474,7 +1474,18 @@ function adminTournois() {
   const put = async (id, p) => { saveMark('wait', 'Enregistrement…'); try { await rpc('chp_admin_save_tournoi', { pwd: ADMIN_PWD, t: { id, ...p } }); await loadAdmin(); await loadPublic(); saveMark('ok', '✓ Enregistré'); } catch(e) { saveMark('err', '⚠ ' + e.message); } };
   $('a-body').querySelectorAll('.trow[data-id]').forEach(tr => {
     const id = +tr.dataset.id;
-    tr.querySelectorAll('[data-f]').forEach(el => el.onchange = async () => {
+    tr.querySelectorAll('[data-f]').forEach(el => {
+      // Champs date : enregistrés en quittant le champ (pas à chaque chiffre tapé de l'année, qui déclenche « change » dans Chrome)
+      const dt = el.type === 'date', avant = () => { const t0 = ts.find(x => x.id === id) || {}; return String(t0[el.dataset.f] || ''); };
+      // (choix dans le calendrier : enregistré 1,5 s après, sauf année incomplète)
+      let tmr = null, fait = false;
+      const vaMaj = () => { clearTimeout(tmr); if (!fait && el.value && el.value !== avant()) { fait = true; maj(); } };
+      if (dt) { el.onkeydown = e => { if (e.key === 'Enter') el.blur(); };
+        el.onchange = () => { clearTimeout(tmr); if (/^(19|20)\d\d-/.test(el.value) && el.value.slice(0, 4) >= '2000') tmr = setTimeout(vaMaj, 1500); };
+        el.oninput = () => clearTimeout(tmr);
+        el.onblur = vaMaj; }
+      else el.onchange = () => maj();
+      const maj = async () => {
       const p = { [el.dataset.f]: el.value };
       if (el.dataset.f === 'date' && el.value) {
         const [deb, fin, sn] = saisonBornes();
@@ -1482,6 +1493,7 @@ function adminTournois() {
       await put(id, p);
       if (el.dataset.f === 'date') { try { await renumeroter(ACOMP); await loadPublic(); } catch (e) { saveMark('err', '⚠ ' + e.message); } }
       if (['inscriptions', 'date_limite', 'date', 'numero'].includes(el.dataset.f)) adminTournois();
+      };
     });
     const sg = tr.querySelector('[data-gym]'); if (sg) sg.onchange = async () => {
       if (sg.value === '__ancien') return;
