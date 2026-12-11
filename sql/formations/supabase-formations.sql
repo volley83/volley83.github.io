@@ -84,6 +84,10 @@ alter table frm_inscriptions add column if not exists inscrit_par_email text;
 -- Entraîneurs (DRE) : questions des Google Forms
 alter table frm_inscriptions add column if not exists equipes text;      -- équipe(s) entraînée(s) dans la saison
 alter table frm_inscriptions add column if not exists experience text;   -- nombre de saisons d'encadrement (et catégories)
+-- Présence (demande du 11/12/2026) : present / absent_nj (absent non excusé, facturé comme présent) / absent_exc (absent excusé, non facturé)
+alter table frm_inscriptions add column if not exists presence text check (presence in ('present', 'absent_nj', 'absent_exc'));
+-- Nombre de stagiaires saisi à la main (formations sans inscription en ligne) : taux de réponse du questionnaire
+alter table frm_formations add column if not exists nb_stagiaires int;
 
 alter table frm_formations   enable row level security;
 alter table frm_inscriptions enable row level security;
@@ -227,7 +231,8 @@ begin
     prix = coalesce(nullif(replace(p->>'prix', ',', '.'), '')::numeric, 0), places = nullif(p->>'places', '')::int, min_inscrits = nullif(p->>'min_inscrits', '')::int,
     helloasso_url = nullif(trim(p->>'helloasso_url'), ''), presentation_url = nullif(trim(p->>'presentation_url'), ''),
     ouvert = coalesce((p->>'ouvert')::boolean, true), visible = coalesce((p->>'visible')::boolean, true),
-    en_cours = coalesce((p->>'en_cours')::boolean, en_cours)
+    en_cours = coalesce((p->>'en_cours')::boolean, en_cours),
+    nb_stagiaires = case when p ? 'nb_stagiaires' then nullif(p->>'nb_stagiaires', '')::int else nb_stagiaires end
   where id = fid;
   return fid;
 end $$;
@@ -261,8 +266,16 @@ begin
     paye = case when p ? 'paye' then (p->>'paye')::boolean else paye end,
     paye_le = case when p ? 'paye' then case when (p->>'paye')::boolean then coalesce(nullif(p->>'paye_le', '')::date, i.paye_le, current_date) end
                    when p ? 'paye_le' then nullif(p->>'paye_le', '')::date else paye_le end,
-    annule = case when p ? 'annule' then (p->>'annule')::boolean else annule end
+    annule = case when p ? 'annule' then (p->>'annule')::boolean else annule end,
+    presence = case when p ? 'presence' then nullif(p->>'presence', '') else presence end
   where id = p_id;
+  -- Absent excusé déjà facturé : la ligne est retirée du bordereau tant qu'il est en préparation (brouillon)
+  if p->>'presence' = 'absent_exc' then
+    if exists (select 1 from fac_lignes l join fac_bordereaux b on b.id = l.bordereau_id where l.source = 'formation:' || p_id and b.statut = 'brouillon') then
+      delete from fac_lignes l using fac_bordereaux b where b.id = l.bordereau_id and l.source = 'formation:' || p_id and b.statut = 'brouillon';
+      update frm_inscriptions set facture = null where id = p_id;
+    end if;
+  end if;
 end $$;
 
 create or replace function frm_admin_resp_mdp(pwd text, p_mdp text) returns void
@@ -275,7 +288,7 @@ begin
   insert into private_config (key, value) values ('frm_responsable', trim(p_mdp)) on conflict (key) do update set value = excluded.value;
 end $$;
 
--- Facturation des stagiaires dont le club prend en charge la formation (non annulés, pas encore facturés)
+-- Facturation des stagiaires dont le club prend en charge la formation (non annulés, pas absents excusés, pas encore facturés)
 create or replace function frm_admin_facturer(pwd text, p_formation bigint) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare f frm_formations; a fac_articles; b fac_bordereaux; i frm_inscriptions; nb_var int := 0; nb_ext int := 0; g record; fid bigint; n int; lst jsonb := '[]';
@@ -292,13 +305,13 @@ begin
   end if;
 
   -- Clubs du Var : ligne dans le bordereau brouillon le plus récent de la saison (créé si besoin)
-  if exists (select 1 from frm_inscriptions where formation_id = f.id and prise_en_charge and not annule and facture is null and club_code is not null) then
+  if exists (select 1 from frm_inscriptions where formation_id = f.id and prise_en_charge and not annule and presence is distinct from 'absent_exc' and facture is null and club_code is not null) then
     select * into b from fac_bordereaux where saison = f.saison and statut = 'brouillon' order by numero desc limit 1;
     if b.id is null then
       insert into fac_bordereaux (saison, numero, date, titre) values (f.saison, (select coalesce(max(numero), 0) + 1 from fac_bordereaux where saison = f.saison), current_date, 'Formations')
       returning * into b;
     end if;
-    for i in select * from frm_inscriptions where formation_id = f.id and prise_en_charge and not annule and facture is null and club_code is not null order by club_code, nom loop
+    for i in select * from frm_inscriptions where formation_id = f.id and prise_en_charge and not annule and presence is distinct from 'absent_exc' and facture is null and club_code is not null order by club_code, nom loop
       if not exists (select 1 from fac_lignes where source = 'formation:' || i.id) then
         insert into fac_lignes (bordereau_id, club, article_id, date_ligne, code_compta, designation, precisions, quantite, prix, source, ordre)
         values (b.id, i.club_code, a.id, coalesce(f.date_debut, current_date), a.code_compta, coalesce(a.designation, f.titre), i.prenom || ' ' || i.nom || ' – ' || f.titre,
@@ -314,7 +327,7 @@ begin
                   jsonb_agg(jsonb_build_object('date', coalesce(f.date_debut, current_date), 'code_compta', a.code_compta, 'designation', coalesce(a.designation, f.titre),
                                                'precisions', prenom || ' ' || nom || ' – ' || f.titre, 'quantite', 1, 'prix', f.prix) order by nom) lignes,
                   array_agg(id) ids
-             from frm_inscriptions where formation_id = f.id and prise_en_charge and not annule and facture is null and club_code is null
+             from frm_inscriptions where formation_id = f.id and prise_en_charge and not annule and presence is distinct from 'absent_exc' and facture is null and club_code is null
             group by lower(club_nom) loop
     n := (select coalesce(max(numero), 0) + 1 from fac_factures where saison = f.saison and type = 'facture');
     insert into fac_factures (saison, type, numero, date, client_nom, client_adresse, client_email, objet, lignes, statut)

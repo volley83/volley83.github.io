@@ -45,6 +45,7 @@
   .msg { border-radius: 10px; padding: 12px 14px; }
   .msg.ok { background: var(--ok-bg); color: var(--ok); } .msg.err { background: var(--bad-bg); color: var(--bad); } .msg.info { background: #E9EFFA; color: var(--navy); } .msg.warn { background: var(--warn-bg); color: var(--warn); }
   .linkbtn { background: none; border: 0; color: var(--blue); font-weight: 600; cursor: pointer; font-family: inherit; font-size: 14px; text-decoration: underline; padding: 0; min-height: 32px; }
+  .pres-ok { color: #1E7B45; } .pres-nj { color: #B4531B; } .pres-exc { color: #6B7280; }
   .badge { display: inline-flex; padding: 2px 9px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   .b-new { background: var(--warn-bg); color: var(--warn); } .b-no { background: #EEF1F5; color: #3F4B63; } .b-bad { background: var(--bad-bg); color: var(--bad); }
 
@@ -256,6 +257,10 @@ function formInscription(id) {
 const ouiNon = b => b ? 'OUI' : 'NON';
 const nomPrenom = i => `${i.nom} ${i.prenom}`;
 const clubDe = i => i.club_nom || i.club_code || '';
+const PRESENCES = [['present', 'Présent'], ['absent_nj', 'Absent non excusé'], ['absent_exc', 'Absent excusé']];
+const presLib = i => (PRESENCES.find(x => x[0] === i.presence) || [, ''])[1];
+// à facturer au club : pris en charge, non annulé, pas absent excusé, pas encore facturé
+const aFacturer = i => !i.annule && i.prise_en_charge && !i.facture && i.presence !== 'absent_exc';
 const paiement = i => i.prise_en_charge ? (i.facture || 'Club') : i.paye ? 'HelloAsso' + (i.paye_le ? ' ' + fmtC(i.paye_le) : '') : '';
 function colonnes(type, admin) {
   const C = [];
@@ -272,6 +277,7 @@ function colonnes(type, admin) {
     [type === 'dre2' ? 'Nombre de saisons d\'encadrement chez des 15 ans et moins' : 'Nombre de saisons d\'encadrement et catégories', i => i.experience || '']);
   C.push(['Journée choisie', i => i.jour_choisi || '', 'jour'], ['Commentaire', i => i.commentaire || '', 'com'],
     ['Inscrit par', i => i.inscrit_par && i.inscrit_par_email !== i.email ? `${i.inscrit_par}${i.inscrit_par_email ? ' (' + i.inscrit_par_email + ')' : ''}` : '', 'par']);
+  if (admin) C.push(['Présence', presLib, 'pres']);
   if (admin) { C.push(['Adresse de facturation (hors Var)', i => [i.club_adresse, i.club_email].filter(Boolean).join(' · '), 'hors']); if (type === 'arbitre') C.push(['Paiement', paiement]); C.push(['Notes du Comité', i => i.notes || '']); }
   return C;
 }
@@ -314,7 +320,7 @@ function vueComite(msg) {
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     <section class="card"><div class="row" style="justify-content:space-between"><h2>Formations</h2><button class="btn primary sm" id="f-new">＋ Nouvelle formation / session</button></div>
       ${parTheme.map(([t, l]) => `<div><div class="lab" style="margin:6px 0">${t}</div>${l.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Saison</th><th>Formation</th><th>Début</th><th>Inscriptions</th><th>Inscrits</th><th>Prix</th><th></th></tr></thead><tbody>
-        ${l.map(f => { const li = insDe(f.id).filter(i => !i.annule), np = li.filter(i => !i.prise_en_charge && !i.paye).length, af = li.filter(i => i.prise_en_charge && !i.facture).length;
+        ${l.map(f => { const li = insDe(f.id).filter(i => !i.annule), np = li.filter(i => !i.prise_en_charge && !i.paye).length, af = li.filter(aFacturer).length;
           return `<tr><td>${esc(f.saison)}</td><td><b>${esc(f.titre)}</b><div class="small muted">${esc(TYPES[f.type].nom)}${f.visible ? '' : ' · masquée'}</div></td><td>${esc(fmtC(f.date_debut))}</td>
           <td>${f.ouvert && !(f.date_limite && auj() > f.date_limite) ? `<span class="badge b-ok">ouvertes</span>${f.date_limite ? ` <span class="small muted">→ ${esc(fmtC(f.date_limite))}</span>` : ''}` : (f.en_cours ? '<span class="badge b-no">closes</span><div class="small muted">formation en cours</div>' : '<span class="badge b-no">closes</span>')}</td>
           <td><b>${li.length}</b>${f.places ? ' / ' + f.places : ''}${np ? ` <span class="badge b-new">${np} à payer</span>` : ''}${af ? ` <span class="badge b-new">${af} à facturer</span>` : ''}${((ADM.evalStats || {})[f.id] || {}).nb ? `<div class="small muted">📋 ${pl(ADM.evalStats[f.id].nb, 'avis', 'avis')}</div>` : ((ADM.evalStats || {})[f.id] || {}).ouverte ? '<div class="small muted">📋 questionnaire ouvert</div>' : ''}</td><td>${euro(f.prix)}</td>
@@ -341,17 +347,17 @@ function vueComite(msg) {
   app.onchange = async ev => {
     const c = ev.target.closest('[data-ch]'); if (!c) return;
     const k = c.dataset.ch, v = c.type === 'checkbox' ? c.checked : c.value, i = ADM.inscriptions.find(x => x.id === +c.dataset.id);
-    try { await rpc('frm_admin_inscription', { pwd: PWD, p_id: i.id, p: { [k]: v } }); i[k] = v; if (k === 'paye' || k === 'annule') { if (k === 'paye') i.paye_le = v ? auj() : null; vueComite(); $('ins').scrollIntoView(); } }
+    try { await rpc('frm_admin_inscription', { pwd: PWD, p_id: i.id, p: { [k]: v } }); i[k] = v; if (k === 'presence') { if (v === 'absent_exc' && i.facture) await recharger(); else vueComite(); $('ins').scrollIntoView(); return; } if (k === 'paye' || k === 'annule') { if (k === 'paye') i.paye_le = v ? auj() : null; vueComite(); $('ins').scrollIntoView(); } }
     catch (e) { alert(e.message); c.type === 'checkbox' ? (c.checked = !v) : null; }
   };
 }
 function listeFiltree(f) {
   const l = insDe(f.id).sort((a, b) => a.nom.localeCompare(b.nom, 'fr') || a.prenom.localeCompare(b.prenom, 'fr'));
-  return FILTRE === 'apayer' ? l.filter(i => !i.annule && !i.prise_en_charge && !i.paye) : FILTRE === 'afacturer' ? l.filter(i => !i.annule && i.prise_en_charge && !i.facture) : l;
+  return FILTRE === 'apayer' ? l.filter(i => !i.annule && !i.prise_en_charge && !i.paye) : FILTRE === 'afacturer' ? l.filter(aFacturer) : l;
 }
 function blocInscrits(f) {
   const tous = insDe(f.id), actifs = tous.filter(i => !i.annule), l = listeFiltree(f);
-  const np = actifs.filter(i => !i.prise_en_charge && !i.paye).length, af = actifs.filter(i => i.prise_en_charge && !i.facture).length;
+  const np = actifs.filter(i => !i.prise_en_charge && !i.paye).length, af = actifs.filter(aFacturer).length;
   // tableau : identité d'abord, puis les colonnes à compléter, puis les coordonnées
   const tout = colsUtiles(colonnes(f.type, false), l, f).filter(c => c[0] !== 'Commentaire'), deb = ['J / D', 'NOM, Prénom', 'Nom du club'];
   const C1 = deb.map(n => tout.find(c => c[0] === n)).filter(Boolean), C2 = tout.filter(c => !deb.includes(c[0])), C = C1;
@@ -360,26 +366,29 @@ function blocInscrits(f) {
     <div class="tabsC"><button data-filtre="tous" class="${FILTRE === 'tous' ? 'on' : ''}">Tous (${tous.length})</button><button data-filtre="apayer" class="${FILTRE === 'apayer' ? 'on' : ''}">À payer sur HelloAsso (${np})</button><button data-filtre="afacturer" class="${FILTRE === 'afacturer' ? 'on' : ''}">Club à facturer (${af})</button></div>
     ${f.facture_le ? `<div class="small muted">Dernière facturation le ${esc(fmtC(f.facture_le))}. Les inscrits ajoutés depuis peuvent être facturés avec le même bouton (jamais deux fois la même personne).</div>` : ''}
     ${l.length ? `<div class="tw"><table class="tbl"><thead><tr>${C.map(c => `<th>${esc(c[0].split('\n')[0].replace('Formation prise en charge par le club', 'Pris en charge'))}</th>`).join('')}
-      ${f.type === 'arbitre' || f.type === 'marqueur' ? '<th>Licence ARB</th>' : ''}${f.type === 'arbitre' ? '<th>Marqueur</th>' : ''}<th>Paiement / facture</th><th>Notes</th><th>Annulé</th><th></th>${C2.map(c => `<th>${esc(c[0].split('\n')[0].replace('Formation prise en charge par le club', 'Pris en charge'))}</th>`).join('')}</tr></thead><tbody>
+      ${f.type === 'arbitre' || f.type === 'marqueur' ? '<th>Licence ARB</th>' : ''}${f.type === 'arbitre' ? '<th>Marqueur</th>' : ''}<th>Présence</th><th>Paiement / facture</th><th>Notes</th><th>Annulé</th><th></th>${C2.map(c => `<th>${esc(c[0].split('\n')[0].replace('Formation prise en charge par le club', 'Pris en charge'))}</th>`).join('')}</tr></thead><tbody>
       ${l.map(i => `<tr class="${i.annule ? 'annule' : ''}">${C.map(c => `<td>${celluleTexte(c[1](i, f))}</td>`).join('')}
         ${f.type === 'arbitre' || f.type === 'marqueur' ? `<td><select data-ch="licence_arb" data-id="${i.id}"><option value=""></option>${['OUI', 'NON'].map(o => `<option ${i.licence_arb === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td>` : ''}
         ${f.type === 'arbitre' ? `<td><select data-ch="marqueur" data-id="${i.id}"><option value=""></option>${['OUI', 'OUI -V3', 'NON', 'Inscrit session janvier'].map(o => `<option ${i.marqueur === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td>` : ''}
-        <td>${i.prise_en_charge ? (i.facture ? `<span class="badge b-ok">${esc(i.facture)}</span>` : '<span class="badge b-new">club à facturer</span>')
+        <td><select data-ch="presence" data-id="${i.id}" style="min-width:175px" ${i.annule ? 'disabled' : ''} class="${i.presence === 'absent_exc' ? 'pres-exc' : i.presence === 'absent_nj' ? 'pres-nj' : i.presence === 'present' ? 'pres-ok' : ''}"><option value=""></option>${PRESENCES.map(([v, t]) => `<option value="${v}" ${i.presence === v ? 'selected' : ''}>${t}</option>`).join('')}</select></td>
+        <td>${i.prise_en_charge ? (i.presence === 'absent_exc' && !i.facture ? '<span class="badge">non facturé (absent excusé)</span>' : i.facture ? `<span class="badge b-ok">${esc(i.facture)}</span>` : '<span class="badge b-new">club à facturer</span>')
           : `<label class="chk"><input type="checkbox" data-ch="paye" data-id="${i.id}" ${i.paye ? 'checked' : ''}> Payé HelloAsso${i.paye_le ? ' ' + esc(fmtC(i.paye_le)) : ''}</label>`}
           ${!i.club_code && i.prise_en_charge ? `<div class="small muted">${esc([i.club_adresse, i.club_email].filter(Boolean).join(' · '))}</div>` : ''}</td>
         <td><input data-ch="notes" data-id="${i.id}" value="${esc(i.notes || '')}" placeholder="…"></td>
         <td><input type="checkbox" data-ch="annule" data-id="${i.id}" ${i.annule ? 'checked' : ''} aria-label="Annulé"></td>
         <td><button class="linkbtn" data-sup="${i.id}" title="Supprimer">✕</button>${i.commentaire ? `<span title="${esc(i.commentaire)}" style="cursor:help"> 💬</span>` : ''}</td>${C2.map(c => `<td>${celluleTexte(c[1](i, f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
       : '<p class="muted">Aucune inscription pour ce filtre.</p>'}
-    <p class="small muted">Les colonnes Licence ARB, Marqueur, paiement HelloAsso et Notes sont enregistrées dès que tu les modifies et apparaissent dans le fichier Excel. « Annulé » garde la personne dans la liste (barrée) sans la facturer ni l'exporter.</p></section>`;
+    <p class="small muted">Les colonnes Licence ARB, Marqueur, paiement HelloAsso et Notes sont enregistrées dès que tu les modifies et apparaissent dans le fichier Excel. « Annulé » garde la personne dans la liste (barrée) sans la facturer ni l'exporter.<br>Présence : « Absent excusé » n'est pas facturé au club ; « Absent non excusé » est facturé comme un présent. Si un absent excusé était déjà sur un bordereau en préparation, sa ligne en est retirée ; sur un bordereau envoyé ou une facture hors Var, il faut faire l'avoir ou la correction dans la Facturation.</p></section>`;
 }
 async function facturer(f) {
-  const l = insDe(f.id).filter(i => !i.annule && i.prise_en_charge && !i.facture), v = l.filter(i => i.club_code), h = l.filter(i => !i.club_code);
+  const l = insDe(f.id).filter(aFacturer), v = l.filter(i => i.club_code), h = l.filter(i => !i.club_code);
   if (!l.length) return;
+  const sansPres = l.filter(i => !i.presence).length;
   const parClub = a => Object.entries(a.reduce((m, i) => { const k = i.club_nom || i.club_code; m[k] = (m[k] || 0) + 1; return m; }, {})).map(([k, n]) => `${k} : ${n} × ${euro(f.prix)}`).join('\n');
   if (!confirm(`Facturer « ${f.titre} » (${euro(f.prix)} par stagiaire) ?\n\n`
     + (v.length ? `Clubs du Var → lignes ajoutées au bordereau en préparation (brouillon) de la saison :\n${parClub(v)}\n\n` : '')
     + (h.length ? `Clubs hors Var → une facture « hors clubs » (brouillon) par club :\n${parClub(h)}\n\n` : '')
+    + (sansPres ? `⚠ Présence non renseignée pour ${pl(sansPres, 'stagiaire')} : ${sansPres > 1 ? 'ils seront facturés' : 'il sera facturé'} comme présent${sansPres > 1 ? 's' : ''}.\n\n` : '')
     + 'Tu pourras tout vérifier dans la Facturation avant envoi.')) return;
   try { const r = await rpc('frm_admin_facturer', { pwd: PWD, p_formation: f.id });
     recharger(`Facturation faite : ${r.clubs_var ? `${pl(r.clubs_var, 'stagiaire')} ajouté(s) au bordereau n° ${r.bordereau}` : ''}${r.clubs_var && r.hors_var ? ' ; ' : ''}${r.hors_var ? (r.factures || []).map(x => `facture n° ${x.numero} (${x.club})`).join(', ') : ''}. À vérifier dans la Facturation.`); }
@@ -400,6 +409,7 @@ function formFormation(f) {
       <div class="field"><label for="ff-prix">Frais par stagiaire (€)</label><input id="ff-prix" inputmode="decimal" value="${esc(f.prix != null ? String(f.prix).replace('.', ',') : '')}"></div>
       <div class="field"><label for="ff-pl">Places maximum (facultatif)</label><input id="ff-pl" type="number" min="1" value="${esc(f.places || '')}"></div>
       <div class="field"><label for="ff-min">Minimum pour démarrer (facultatif)</label><input id="ff-min" type="number" min="1" value="${esc(f.min_inscrits || '')}"></div></div>
+    <div class="field"><label for="ff-nbs">Nombre de stagiaires (seulement pour une formation sans inscription en ligne : sert au taux de réponse du questionnaire)</label><input id="ff-nbs" type="number" min="1" style="max-width:160px" value="${esc(f.nb_stagiaires || '')}"></div>
     <div class="field"><label for="ff-ha">Lien de paiement HelloAsso (stagiaires qui règlent eux-mêmes)</label><input id="ff-ha" type="url" value="${esc(f.helloasso_url || '')}" placeholder="https://www.helloasso.com/…"></div>
     <div class="field"><label for="ff-pdf">Lien du PDF de présentation (facultatif, par exemple un document de la rubrique Documents)</label><input id="ff-pdf" type="url" value="${esc(f.presentation_url || '')}"></div>
     <div class="row"><label class="chk"><input type="checkbox" id="ff-ouv" ${f.ouvert !== false ? 'checked' : ''}> Inscriptions ouvertes</label><label class="chk"><input type="checkbox" id="ff-vis" ${f.visible !== false ? 'checked' : ''}> Visible sur la page publique</label><label class="chk"><input type="checkbox" id="ff-enc" ${f.en_cours ? 'checked' : ''}> Formation en cours</label></div>
@@ -411,7 +421,7 @@ function formFormation(f) {
   $('ff').onsubmit = async ev => { ev.preventDefault();
     const p = { id: f.id, type: $('ff-type').value, saison: $('ff-sai').value.trim(), session: $('ff-ses').value, titre: $('ff-tit').value, description: $('ff-desc').value, dates: $('ff-dates').value,
       jours_choix: lignes($('ff-jours').value), date_debut: $('ff-deb').value, date_limite: $('ff-lim').value, prix: $('ff-prix').value, places: $('ff-pl').value, min_inscrits: $('ff-min').value,
-      helloasso_url: $('ff-ha').value, presentation_url: $('ff-pdf').value, ouvert: $('ff-ouv').checked && !$('ff-enc').checked, visible: $('ff-vis').checked, en_cours: $('ff-enc').checked };
+      helloasso_url: $('ff-ha').value, presentation_url: $('ff-pdf').value, ouvert: $('ff-ouv').checked && !$('ff-enc').checked, visible: $('ff-vis').checked, en_cours: $('ff-enc').checked, nb_stagiaires: $('ff-nbs').value };
     try { const id = await rpc('frm_admin_formation', { pwd: PWD, p }); SEL = id; recharger('Formation enregistrée.'); } catch (e) { $('ff-e').textContent = e.message; $('ff-e').hidden = false; } };
 }
 
@@ -528,7 +538,8 @@ async function blocEvaluation(f) {
   const oui = parMode.filter(e => e.poursuivre === 'oui').length, non = parMode.filter(e => e.poursuivre === 'non').length;
   const couleurs = ['#C0392B', '#E67E22', '#7FB3D5', '#1E4FA3'];
   const barre = c => c.total ? `<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;min-width:140px;background:#EEF1F5">${[1, 2, 3, 4].map(i => c[i] ? `<span title="${i} : ${pct(c[i], c.total)} %" style="width:${pct(c[i], c.total)}%;background:${couleurs[i - 1]}"></span>` : '').join('')}</div>` : '';
-  const ins = insDe(f.id).filter(i => !i.annule);
+  // stagiaires venus (les absents ne reçoivent pas le questionnaire) ; sans inscription en ligne : nombre saisi dans la formation
+  const ins = insDe(f.id).filter(i => !i.annule && !/^absent/.test(i.presence || '')), nbSt = ins.length || +f.nb_stagiaires || 0;
   box.innerHTML = `<div class="row" style="justify-content:space-between"><h2>Questionnaire de satisfaction</h2><span class="badge ${st.ouverte ? 'b-ok' : 'b-no'}">${st.ouverte ? 'ouvert' : 'fermé'}</span></div>
     <div class="row">
       <label class="chk"><input type="checkbox" id="ev-ouv" ${st.ouverte ? 'checked' : ''}> Questionnaire ouvert aux stagiaires</label>
@@ -536,7 +547,7 @@ async function blocEvaluation(f) {
     <div class="row"><input readonly value="${esc(evalLien(f.id))}" style="max-width:440px" id="ev-lien"><button class="btn ghost sm" id="ev-copie">Copier le lien</button><a class="btn ghost sm" href="#evaluation/${f.id}" target="_blank" rel="noopener">Voir le questionnaire</a>
       <button class="btn ghost sm" id="ev-mail" ${ins.some(i => i.email) ? '' : 'disabled'}>✉ Mail aux stagiaires (${ins.filter(i => i.email).length})</button>
       ${parMode.length ? '<button class="btn primary sm" id="ev-xls">⬇ Récapitulatif Excel</button>' : ''}</div>
-    <p><b>${pl(parMode.length, 'réponse')}</b>${ins.length ? ` sur ${pl(ins.length, 'stagiaire')} (${pct(parMode.length, ins.length)} %)` : ''}${autres ? ` <span class="small muted">· ${autres} réponse(s) à l'autre modèle, non comptée(s)</span>` : ''}</p>
+    <p><b>${pl(parMode.length, 'réponse')}</b>${nbSt ? ` sur ${pl(nbSt, 'stagiaire')} (${pct(parMode.length, nbSt)} %)` : ''}${autres ? ` <span class="small muted">· ${autres} réponse(s) à l'autre modèle, non comptée(s)</span>` : ''}</p>
     ${parMode.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Ma satisfaction</th><th>1</th><th>2</th><th>3</th><th>4</th><th>X</th><th>Total</th><th>% 1</th><th>% 2</th><th>% 3</th><th>% 4</th><th></th></tr></thead><tbody>
       ${secs.map(([t, qs]) => `<tr><td colspan="12" style="background:#FAFBFD;font-weight:800;color:var(--navy)">${esc(t)}</td></tr>${qs.map(([k, q]) => { const c = S[k];
         return `<tr><td style="min-width:260px">${esc(q)}</td>${[1, 2, 3, 4, 'X'].map(i => `<td>${c[i] || ''}</td>`).join('')}<td><b>${c.total}</b></td>${[1, 2, 3, 4].map(i => `<td style="white-space:nowrap">${c.total ? pct(c[i], c.total) + ' %' : ''}</td>`).join('')}<td>${barre(c)}</td></tr>`; }).join('')}`).join('')}
