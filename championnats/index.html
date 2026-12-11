@@ -1418,6 +1418,22 @@ function selectGym(t) {
   </select>`;
 }
 let GYMS_OK = false;
+// Garde-fou contre les fautes de frappe sur les dates (demande du 11/12/2026) : saison sept. → août, ordre des numéros
+const saisonBornes = () => { const d = new Date(), y = d.getMonth() >= 7 ? d.getFullYear() : d.getFullYear() - 1; return [y + '-08-01', (y + 1) + '-07-31', y + '-' + (y + 1)]; };
+function alerteDate(t, ts) {
+  if (!t.date) return '';
+  const [deb, fin, sn] = saisonBornes();
+  if (t.date < deb || t.date > fin) return `Date hors de la saison ${sn} : faute de frappe sur l'année ?`;
+  return '';
+}
+// N° des tournois d'une compétition remis dans l'ordre chronologique (1, 2, 3… selon la date) ; le serveur échange les n° deux à deux
+async function renumeroter(comp) {
+  for (let k = 0; k < 30; k++) {
+    const fr = A.tournois.filter(t => t.competition === comp).sort((a, b) => String(a.date || '9999').localeCompare(String(b.date || '9999')) || a.numero - b.numero);
+    const i = fr.findIndex((t, j) => t.numero !== j + 1); if (i < 0) return;
+    await rpc('chp_admin_save_tournoi', { pwd: ADMIN_PWD, t: { id: fr[i].id, numero: i + 1 } }); await loadAdmin();
+  }
+}
 function adminTournois() {
   if (!GYMS_OK) {   // liste des gymnases pas encore chargée (arrivée directe sur l'onglet) : on la charge d'abord
     GYMS_OK = true;
@@ -1428,8 +1444,9 @@ function adminTournois() {
   const c = aComp(ACOMP), ts = A.tournois.filter(t => t.competition === ACOMP).sort((a, b) => a.numero - b.numero);
   $('a-body').innerHTML = `<div class="stack">
     <div class="tabs">${A.competitions.map(x => `<button class="tab ${kind(x)} ${x.code === ACOMP ? 'on' : ''}" data-c="${x.code}"><span class="sw ${kind(x)}"></span>${esc(x.nom)}</button>`).join('')}</div>
-    <p class="small muted">Les modifications sont enregistrées dès que vous quittez un champ. Inscriptions « Auto » : ouvertes 6 semaines avant le tournoi, jusqu'au jeudi précédent à 12 h (la date limite se recalcule quand vous changez la date du tournoi). Le club recevant retrouve ses tournois dans son <a href="/espace-club/" target="_blank">espace club</a> (n° de club + mot de passe) : inscrits, documents du tournoi${c.famille === '4x4' ? ' et saisie du classement' : ''}. Le bouton « ✉ Mail au club recevant » lui envoie les informations du tournoi. Le code reste un accès de secours, sans connexion.</p>
+    <p class="small muted">Les modifications sont enregistrées dès que vous quittez un champ. Les n° des tournois se remettent tout seuls dans l'ordre des dates quand vous changez une date. Inscriptions « Auto » : ouvertes 6 semaines avant le tournoi, jusqu'au jeudi précédent à 12 h (la date limite se recalcule quand vous changez la date du tournoi). Le club recevant retrouve ses tournois dans son <a href="/espace-club/" target="_blank">espace club</a> (n° de club + mot de passe) : inscrits, documents du tournoi${c.famille === '4x4' ? ' et saisie du classement' : ''}. Le bouton « ✉ Mail au club recevant » lui envoie les informations du tournoi. Le code reste un accès de secours, sans connexion.</p>
     <div class="tlist">${ts.map(t => `<div class="trow" data-id="${t.id}">
+      ${alerteDate(t, ts) ? `<div class="msg warn small" style="margin:0 0 6px;padding:6px 10px">⚠ ${esc(alerteDate(t, ts))}</div>` : ''}
       <div class="tr-l">
         <label class="tf" style="width:64px"><span>N°</span><input data-f="numero" type="number" value="${t.numero}"></label>
         <label class="tf" style="width:150px"><span>Date</span><input data-f="date" type="date" value="${esc(t.date)}"></label>
@@ -1454,8 +1471,12 @@ function adminTournois() {
     const id = +tr.dataset.id;
     tr.querySelectorAll('[data-f]').forEach(el => el.onchange = async () => {
       const p = { [el.dataset.f]: el.value };
-      if (el.dataset.f === 'date' && el.value) { p.date_limite = jeudiAvant(el.value); p.heure_limite = '12:00'; }   // clôture : le jeudi d'avant à 12 h
-      await put(id, p); if (['inscriptions', 'date_limite', 'date', 'numero'].includes(el.dataset.f)) adminTournois();
+      if (el.dataset.f === 'date' && el.value) {
+        const [deb, fin, sn] = saisonBornes();
+        if ((el.value < deb || el.value > fin) && !confirm(`Le ${fmtD(el.value)} est en dehors de la saison ${sn}.\n\nFaute de frappe sur l'année ? « Annuler » pour corriger, « OK » pour enregistrer quand même.`)) { el.value = (ts.find(x => x.id === id) || {}).date || ''; return; } p.date_limite = jeudiAvant(el.value); p.heure_limite = '12:00'; }   // clôture : le jeudi d'avant à 12 h
+      await put(id, p);
+      if (el.dataset.f === 'date') { try { await renumeroter(ACOMP); await loadPublic(); } catch (e) { saveMark('err', '⚠ ' + e.message); } }
+      if (['inscriptions', 'date_limite', 'date', 'numero'].includes(el.dataset.f)) adminTournois();
     });
     const sg = tr.querySelector('[data-gym]'); if (sg) sg.onchange = async () => {
       if (sg.value === '__ancien') return;
