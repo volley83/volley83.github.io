@@ -455,7 +455,11 @@ function vueResp() {
    Public : #evaluation/<id> (anonyme, ouvert / fermé par le Comité). Base : sql/formations/supabase-evaluations.sql
    ===================================================================== */
 const EVAL_ECHELLE = [['1', 'Très faible'], ['2', 'Faible'], ['3', 'Bonne'], ['4', 'Très bonne'], ['X', 'Non concerné(e)']];
-const EVAL_SECTIONS = mode => [
+// Adaptations par formation (11/12/2026) : arbitre sans hébergement ni restauration ; marqueur sans « poursuivre »
+const EVAL_SANS = { arbitre: ['hebergement', 'restauration'] };
+const avecPoursuite = type => type !== 'marqueur';
+const EVAL_SECTIONS = (mode, type) => evalSections(mode).map(([t, qs]) => [t, qs.filter(([k]) => !(EVAL_SANS[type] || []).includes(k))]).filter(([, qs]) => qs.length);
+const evalSections = mode => [
   mode === 'visio'
     ? ['FORMATION À DISTANCE (VISIO)', [
         ['v_organisation', 'Êtes-vous satisfait(e) de l’organisation de la formation à distance (horaires, envoi du lien, durée des séances) ?'],
@@ -495,7 +499,7 @@ async function vueEvaluation(id, encore) {
   if (dejaRepondu(id) && !encore) {
     app.innerHTML = `<div class="card">${tete}<div class="msg ok">Merci, votre réponse a bien été enregistrée.</div><p class="small muted">Plusieurs stagiaires sur le même téléphone ou ordinateur ?</p><div class="row"><button class="btn ghost" id="ev-enc">Remplir un autre questionnaire</button></div></div>`;
     $('ev-enc').onclick = () => vueEvaluation(id, true); return; }
-  const secs = EVAL_SECTIONS(F.mode), prof = EVAL_PROFIL(F.theme);
+  const secs = EVAL_SECTIONS(F.mode, F.type), prof = EVAL_PROFIL(F.theme);
   app.innerHTML = `<form class="card" id="ev" style="max-width:900px;gap:16px">${tete}
     <p class="small muted">Questionnaire anonyme. Merci de prendre quelques minutes pour nous aider à améliorer nos formations.</p>
     ${prof.map(([k, t, ty, opts]) => `<fieldset class="field" style="border:0"><legend class="lab" style="margin-bottom:6px">${esc(t)}${ty === 'check' ? ' <span class="small muted" style="font-weight:500">(plusieurs choix possibles)</span>' : ''}</legend>
@@ -503,7 +507,7 @@ async function vueEvaluation(id, encore) {
     <div class="msg info small">Ma satisfaction : <b>1</b> Très faible · <b>2</b> Faible · <b>3</b> Bonne · <b>4</b> Très bonne · <b>X</b> Non concerné(e)</div>
     ${secs.map(([titre, qs]) => `<div><h2 style="font-size:20px;margin-bottom:8px">${esc(titre)}</h2>${qs.map(([k, q]) => `<fieldset class="evq" style="border:0;border-top:1px solid var(--line);padding:10px 0"><legend style="font-weight:600;margin-bottom:8px;float:left;width:100%">${esc(q)}</legend>
         <div class="evn" role="radiogroup">${EVAL_ECHELLE.map(([v, l]) => `<label title="${esc(l)}"><input type="radio" name="q-${k}" value="${v}" required><span>${v}<small>${esc(l)}</small></span></label>`).join('')}</div></fieldset>`).join('')}</div>`).join('')}
-    <fieldset class="field" style="border:0"><legend class="lab" style="margin-bottom:6px">Je souhaite poursuivre ma formation sur cette thématique</legend><div class="radios"><label class="chk"><input type="radio" name="poursuivre" value="oui"> Oui</label><label class="chk"><input type="radio" name="poursuivre" value="non"> Non</label></div></fieldset>
+    ${avecPoursuite(F.type) ? `<fieldset class="field" style="border:0"><legend class="lab" style="margin-bottom:6px">Je souhaite poursuivre ma formation sur cette thématique</legend><div class="radios"><label class="chk"><input type="radio" name="poursuivre" value="oui"> Oui</label><label class="chk"><input type="radio" name="poursuivre" value="non"> Non</label></div></fieldset>` : ''}
     <div class="field"><label for="ev-th">Je souhaite m'orienter sur d'autres thématiques (lesquelles ?)</label><textarea id="ev-th" rows="2"></textarea></div>
     <div class="field"><label for="ev-com">Si certains items ne vous ont pas satisfait(e), merci d'en détailler les raisons. Remarques et suggestions :</label><textarea id="ev-com" rows="4"></textarea></div>
     <div class="msg err" id="ev-e" hidden></div>
@@ -523,8 +527,8 @@ async function vueEvaluation(id, encore) {
 /* ---------- Comité : récapitulatif d'une formation ---------- */
 let EVAL_REP = {};
 // Comptes par item : { k: { '1': n, …, X: n, total (1 à 4) } }
-function evalStats(reps, mode) {
-  const secs = EVAL_SECTIONS(mode), r = {};
+function evalStats(reps, mode, type) {
+  const secs = EVAL_SECTIONS(mode, type), r = {};
   secs.forEach(([, qs]) => qs.forEach(([k]) => { const c = { 1: 0, 2: 0, 3: 0, 4: 0, X: 0 }; reps.forEach(e => { const v = (e.notes || {})[k]; if (v in c) c[v]++; }); c.total = c[1] + c[2] + c[3] + c[4]; r[k] = c; }));
   return r;
 }
@@ -536,7 +540,7 @@ async function blocEvaluation(f) {
   try { reps = EVAL_REP[f.id] = await rpc('frm_admin_evaluations', { pwd: PWD, p_formation: f.id }); }
   catch (e) { box.innerHTML = `<h2>Questionnaire de satisfaction</h2><div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Lancer d\'abord le script sql/formations/supabase-evaluations.sql dans Supabase.' : e.message)}</div>`; return; }
   const parMode = reps.filter(e => e.mode === mode), autres = reps.length - parMode.length;
-  const S = evalStats(parMode, mode), secs = EVAL_SECTIONS(mode), prof = EVAL_PROFIL(TYPES[f.type].theme);
+  const S = evalStats(parMode, mode, f.type), secs = EVAL_SECTIONS(mode, f.type), prof = EVAL_PROFIL(TYPES[f.type].theme);
   const oui = parMode.filter(e => e.poursuivre === 'oui').length, non = parMode.filter(e => e.poursuivre === 'non').length;
   const couleurs = ['#C0392B', '#E67E22', '#7FB3D5', '#1E4FA3'];
   const barre = c => c.total ? `<div style="display:flex;height:12px;border-radius:6px;overflow:hidden;min-width:140px;background:#EEF1F5">${[1, 2, 3, 4].map(i => c[i] ? `<span title="${i} : ${pct(c[i], c.total)} %" style="width:${pct(c[i], c.total)}%;background:${couleurs[i - 1]}"></span>` : '').join('')}</div>` : '';
@@ -553,8 +557,8 @@ async function blocEvaluation(f) {
     ${parMode.length ? `<div class="tw"><table class="tbl"><thead><tr><th>Ma satisfaction</th><th>1</th><th>2</th><th>3</th><th>4</th><th>X</th><th>Total</th><th>% 1</th><th>% 2</th><th>% 3</th><th>% 4</th><th></th></tr></thead><tbody>
       ${secs.map(([t, qs]) => `<tr><td colspan="12" style="background:#FAFBFD;font-weight:800;color:var(--navy)">${esc(t)}</td></tr>${qs.map(([k, q]) => { const c = S[k];
         return `<tr><td style="min-width:260px">${esc(q)}</td>${[1, 2, 3, 4, 'X'].map(i => `<td>${c[i] || ''}</td>`).join('')}<td><b>${c.total}</b></td>${[1, 2, 3, 4].map(i => `<td style="white-space:nowrap">${c.total ? pct(c[i], c.total) + ' %' : ''}</td>`).join('')}<td>${barre(c)}</td></tr>`; }).join('')}`).join('')}
-      <tr><td colspan="12" style="background:#FAFBFD;font-weight:800;color:var(--navy)">Je souhaite poursuivre ma formation sur cette thématique</td></tr>
-      <tr><td>Oui : <b>${oui}</b> · Non : <b>${non}</b></td><td colspan="11">${oui + non ? `${pct(oui, oui + non)} % oui · ${pct(non, oui + non)} % non` : ''}</td></tr></tbody></table></div>
+      ${avecPoursuite(f.type) ? `<tr><td colspan="12" style="background:#FAFBFD;font-weight:800;color:var(--navy)">Je souhaite poursuivre ma formation sur cette thématique</td></tr>
+      <tr><td>Oui : <b>${oui}</b> · Non : <b>${non}</b></td><td colspan="11">${oui + non ? `${pct(oui, oui + non)} % oui · ${pct(non, oui + non)} % non` : ''}</td></tr>` : ''}</tbody></table></div>
       <div class="g3">${prof.map(([k, t, , opts]) => `<div><div class="lab">${esc(t)}</div><div class="small">${opts.map(o => { const n = parMode.filter(e => [].concat((e.profil || {})[k] || []).includes(o)).length; return n ? `${esc(o)} : <b>${n}</b>` : ''; }).filter(Boolean).join(' · ') || '<span class="muted">—</span>'}</div></div>`).join('')}</div>
       ${parMode.some(e => e.thematiques) ? `<div><div class="lab">Autres thématiques souhaitées</div><ul style="padding-left:20px">${parMode.filter(e => e.thematiques).map(e => `<li>${esc(e.thematiques)}</li>`).join('')}</ul></div>` : ''}
       ${parMode.some(e => e.commentaire) ? `<div><div class="lab">Remarques</div><ul style="padding-left:20px">${parMode.filter(e => e.commentaire).map(e => `<li>${esc(e.commentaire)}</li>`).join('')}</ul></div>` : ''}
@@ -586,7 +590,7 @@ Sportivement,
 }
 // Récapitulatif au format du tableau « statistiques évaluation des formations » (mêmes colonnes et formules)
 function excelEvaluation(f, reps, mode) {
-  const S = evalStats(reps, mode), secs = EVAL_SECTIONS(mode), ws = {}, merges = [];
+  const S = evalStats(reps, mode, f.type), secs = EVAL_SECTIONS(mode, f.type), ws = {}, merges = [];
   const put = (ref, v) => { ws[ref] = typeof v === 'object' && v && v.f ? { t: 'n', f: v.f } : typeof v === 'number' ? { t: 'n', v } : { t: 's', v: String(v) }; };
   put('A1', f.titre + (f.session ? ' – ' + f.session : '') + ` (${reps.length} réponse${reps.length > 1 ? 's' : ''})`);
   ['B', 'C', 'D', 'E'].forEach((c, i) => put(c + '1', i + 1)); put('F1', 'X'); put('G1', 'total'); ['H', 'I', 'J', 'K'].forEach((c, i) => put(c + '1', i + 1));
@@ -598,8 +602,10 @@ function excelEvaluation(f, reps, mode) {
       put('G' + r, { f: `SUM(B${r}:E${r})` }); ['H', 'I', 'J', 'K'].forEach((col, i) => put(col + r, { f: `IF(G${r}=0,0,${'BCDE'[i]}${r}/G${r}*100)` })); r++; });
   });
   const oui = reps.filter(e => e.poursuivre === 'oui').length, non = reps.filter(e => e.poursuivre === 'non').length;
-  put('A' + r, 'Je souhaite poursuivre ma formation sur cette thématique '); put('B' + r, 'oui'); put('C' + r, 'non'); put('E' + r, '% oui'); put('F' + r, '% non'); r++;
-  put('B' + r, oui); put('C' + r, non); put('D' + r, { f: `SUM(B${r},C${r})` }); put('E' + r, { f: `IF(D${r}=0,0,B${r}/D${r}*100)` }); put('F' + r, { f: `IF(D${r}=0,0,C${r}/D${r}*100)` });
+  if (avecPoursuite(f.type)) {
+    put('A' + r, 'Je souhaite poursuivre ma formation sur cette thématique '); put('B' + r, 'oui'); put('C' + r, 'non'); put('E' + r, '% oui'); put('F' + r, '% non'); r++;
+    put('B' + r, oui); put('C' + r, non); put('D' + r, { f: `SUM(B${r},C${r})` }); put('E' + r, { f: `IF(D${r}=0,0,B${r}/D${r}*100)` }); put('F' + r, { f: `IF(D${r}=0,0,C${r}/D${r}*100)` });
+  } else r--;
   ws['!ref'] = 'A1:K' + r; ws['!merges'] = merges; ws['!cols'] = [{ wch: 78 }, ...Array(10).fill({ wch: 7 })];
   // 2e feuille : profil, thématiques, remarques
   const prof = EVAL_PROFIL(TYPES[f.type].theme), rows = [['Profil des répondants'], []];
