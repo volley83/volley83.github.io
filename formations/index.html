@@ -257,10 +257,11 @@ function formInscription(id) {
 const ouiNon = b => b ? 'OUI' : 'NON';
 const nomPrenom = i => `${i.nom} ${i.prenom}`;
 const clubDe = i => i.club_nom || i.club_code || '';
-const PRESENCES = [['present', 'Présent'], ['absent_nj', 'Absent non excusé'], ['absent_exc', 'Absent excusé']];
+const PRESENCES = [['present', 'Présent'], ['present_nf', 'Présent non facturé'], ['absent_nj', 'Absent non excusé'], ['absent_exc', 'Absent excusé']];
 const presLib = i => (PRESENCES.find(x => x[0] === i.presence) || [, ''])[1];
 // à facturer au club : pris en charge, non annulé, pas absent excusé, pas encore facturé
-const aFacturer = i => !i.annule && i.prise_en_charge && !i.facture && i.presence !== 'absent_exc';
+const nonFacture = i => i.presence === 'absent_exc' || i.presence === 'present_nf';
+const aFacturer = i => !i.annule && i.prise_en_charge && !i.facture && !nonFacture(i);
 const paiement = i => i.prise_en_charge ? (i.facture || 'Club') : i.paye ? 'HelloAsso' + (i.paye_le ? ' ' + fmtC(i.paye_le) : '') : '';
 function colonnes(type, admin) {
   const C = [];
@@ -349,7 +350,7 @@ function vueComite(msg) {
   app.onchange = async ev => {
     const c = ev.target.closest('[data-ch]'); if (!c) return;
     const k = c.dataset.ch, v = c.type === 'checkbox' ? c.checked : c.value, i = ADM.inscriptions.find(x => x.id === +c.dataset.id);
-    try { await rpc('frm_admin_inscription', { pwd: PWD, p_id: i.id, p: { [k]: v } }); i[k] = v; if (k === 'presence') { if (v === 'absent_exc' && i.facture) await recharger(); else vueComite(); $('ins').scrollIntoView(); return; } if (k === 'paye' || k === 'annule') { if (k === 'paye') i.paye_le = v ? auj() : null; vueComite(); $('ins').scrollIntoView(); } }
+    try { await rpc('frm_admin_inscription', { pwd: PWD, p_id: i.id, p: { [k]: v } }); i[k] = v; if (k === 'presence') { if ((v === 'absent_exc' || v === 'present_nf') && i.facture) await recharger(); else vueComite(); $('ins').scrollIntoView(); return; } if (k === 'paye' || k === 'annule') { if (k === 'paye') i.paye_le = v ? auj() : null; vueComite(); $('ins').scrollIntoView(); } }
     catch (e) { alert(e.message); c.type === 'checkbox' ? (c.checked = !v) : null; }
   };
 }
@@ -372,15 +373,15 @@ function blocInscrits(f) {
       ${l.map(i => `<tr class="${i.annule ? 'annule' : ''}">${C.map(c => `<td>${celluleTexte(c[1](i, f))}</td>`).join('')}
         ${f.type === 'arbitre' || f.type === 'marqueur' ? `<td><select data-ch="licence_arb" data-id="${i.id}"><option value=""></option>${['OUI', 'NON'].map(o => `<option ${i.licence_arb === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td>` : ''}
         ${f.type === 'arbitre' ? `<td><select data-ch="marqueur" data-id="${i.id}"><option value=""></option>${['OUI', 'OUI -V3', 'NON', 'Inscrit session janvier'].map(o => `<option ${i.marqueur === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td>` : ''}
-        <td><select data-ch="presence" data-id="${i.id}" style="min-width:175px" ${i.annule ? 'disabled' : ''} class="${i.presence === 'absent_exc' ? 'pres-exc' : i.presence === 'absent_nj' ? 'pres-nj' : i.presence === 'present' ? 'pres-ok' : ''}"><option value=""></option>${PRESENCES.map(([v, t]) => `<option value="${v}" ${i.presence === v ? 'selected' : ''}>${t}</option>`).join('')}</select></td>
-        <td>${i.prise_en_charge ? (i.presence === 'absent_exc' && !i.facture ? '<span class="badge">non facturé (absent excusé)</span>' : i.facture ? `<span class="badge b-ok">${esc(i.facture)}</span>` : '<span class="badge b-new">club à facturer</span>')
+        <td><select data-ch="presence" data-id="${i.id}" style="min-width:175px" ${i.annule ? 'disabled' : ''} class="${i.presence === 'absent_exc' ? 'pres-exc' : i.presence === 'absent_nj' ? 'pres-nj' : /^present/.test(i.presence || '') ? 'pres-ok' : ''}"><option value=""></option>${PRESENCES.map(([v, t]) => `<option value="${v}" ${i.presence === v ? 'selected' : ''}>${t}</option>`).join('')}</select></td>
+        <td>${i.prise_en_charge ? (nonFacture(i) && !i.facture ? `<span class="badge">non facturé (${i.presence === 'present_nf' ? 'cas particulier' : 'absent excusé'})</span>` : i.facture ? `<span class="badge b-ok">${esc(i.facture)}</span>` : '<span class="badge b-new">club à facturer</span>')
           : `<label class="chk"><input type="checkbox" data-ch="paye" data-id="${i.id}" ${i.paye ? 'checked' : ''}> Payé HelloAsso${i.paye_le ? ' ' + esc(fmtC(i.paye_le)) : ''}</label>`}
           ${!i.club_code && i.prise_en_charge ? `<div class="small muted">${esc([i.club_adresse, i.club_email].filter(Boolean).join(' · '))}</div>` : ''}</td>
         <td><input data-ch="notes" data-id="${i.id}" value="${esc(i.notes || '')}" placeholder="…"></td>
         <td><input type="checkbox" data-ch="annule" data-id="${i.id}" ${i.annule ? 'checked' : ''} aria-label="Annulé"></td>
         <td><button class="linkbtn" data-sup="${i.id}" title="Supprimer">✕</button>${i.commentaire ? `<span title="${esc(i.commentaire)}" style="cursor:help"> 💬</span>` : ''}</td>${C2.map(c => `<td>${celluleTexte(c[1](i, f))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
       : '<p class="muted">Aucune inscription pour ce filtre.</p>'}
-    <p class="small muted">Les colonnes Licence ARB, Marqueur, paiement HelloAsso et Notes sont enregistrées dès que tu les modifies et apparaissent dans le fichier Excel. « Annulé » garde la personne dans la liste (barrée) sans la facturer ni l'exporter.<br>Présence : « Absent excusé » n'est pas facturé au club ; « Absent non excusé » est facturé comme un présent. Si un absent excusé était déjà sur un bordereau en préparation, sa ligne en est retirée ; sur un bordereau envoyé ou une facture hors Var, il faut faire l'avoir ou la correction dans la Facturation.</p></section>`;
+    <p class="small muted">Les colonnes Licence ARB, Marqueur, paiement HelloAsso et Notes sont enregistrées dès que tu les modifies et apparaissent dans le fichier Excel. « Annulé » garde la personne dans la liste (barrée) sans la facturer ni l'exporter.<br>Présence : « Absent excusé » et « Présent non facturé » (cas particuliers) ne sont pas facturés au club ; « Absent non excusé » est facturé comme un présent. Si l'un des deux premiers était déjà sur un bordereau en préparation, sa ligne en est retirée ; sur un bordereau envoyé ou une facture hors Var, il faut faire l'avoir ou la correction dans la Facturation.</p></section>`;
 }
 async function facturer(f) {
   const l = insDe(f.id).filter(aFacturer), v = l.filter(i => i.club_code), h = l.filter(i => !i.club_code);
