@@ -2169,7 +2169,8 @@ function docFormuleOpen(t, c, ins, groupes) {
   const coul = b => COUL[[...(c.niveaux || [])].reverse().find(n => b.g.niveaux.includes(n))] || ['#0B2149', '#EEF2F8'];
   const table = (L, cols, k) => `<table class="pl" style="--c:${k[0]};--f:${k[1]}"><thead><tr>${L.map(l => `<th>Poule ${l}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: Math.max(...cols.map(x => x.length)) }, (_, r) => `<tr>${cols.map(col => `<td>${col[r] ? esc(col[r]) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const bloc = (b, ph) => { const k = coul(b), cons = ph === 1 ? b.g.c1 : b.g.c2;
-    return `<div class="bl" style="--c:${k[0]};--f:${k[1]}"><div class="bh"><span class="ter">Terrains ${esc(String(b.g.terrains || '').replace(/^N°\s*/i, ''))}</span>${b.nom ? `<span class="niv">${esc(b.nom.replace(/^ – /, ''))}</span>` : ''}</div>
+    return `<div class="bl" style="--c:${k[0]};--f:${k[1]}"><div class="bh"><span class="ter">${(() => { const n = String(b.g.terrains || '').replace(/^\s*(terrains?\s*)?(n°|no|n)\s*/i, '').trim();
+      return (/\d\D+\d/.test(n) ? 'Terrains' : 'Terrain') + (n ? ' N°' + esc(n) : ''); })()}</span>${b.nom ? `<span class="niv">${esc(b.nom.replace(/^ – /, ''))}</span>` : ''}</div>
     ${ph === 1 ? table(b.L, b.P.map(p => p.eq.map(e => e.nom)), k) : table(b.L2, b.P2, k)}
     ${cons ? `<p class="cs">${esc(cons)}</p>` : ''}</div>`; };
   const detail = nbNiv.length ? nbNiv.map(([n, k]) => `<span class="chip" style="--c:${(COUL[n] || ['#0B2149'])[0]}">${k} ${NIV_PL[n] || n}</span>`).join('') : '';
@@ -2206,7 +2207,7 @@ function docFormuleOpen(t, c, ins, groupes) {
   .ph2 { margin: -4px 0 8px; font-style: italic; color: #5A6478; font-size: 12px; }
   .bl { break-inside: avoid; border: 1px solid #DDE3EC; border-left: 5px solid var(--c); border-radius: 10px; padding: 6px 12px 8px; margin: 0 0 8px; }
   .bh { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
-  .ter { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; text-transform: uppercase; color: var(--c); }
+  .ter { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; color: var(--c); }
   .niv { font-weight: 600; color: #1B2333; font-size: 13px; }
   table.pl { border-collapse: separate; border-spacing: 0; margin: 0 auto 4px; border: 1px solid var(--c); border-radius: 8px; overflow: hidden; }
   table.pl th { background: var(--c); color: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .5px; padding: 3px 16px; }
