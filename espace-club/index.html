@@ -193,30 +193,6 @@ async function vueClub(msg) {
   const ORGA = !!CLUB.orga;   // connexion avec le mot de passe « accès organisateur » : tournois et plateaux seulement
   const t0 = auj();
   const tournois = CLUB.tournois || [], plateaux = CLUB.plateaux || [];
-  const aVenir = x => x.date >= t0;
-
-  // Tournois OPEN / M15-M18 4x4
-  const etatT = t => t.statut === 'annule' ? ['b-bad', 'Annulé'] : t.statut === 'valide' ? ['b-ok', 'Classement validé']
-    : t.statut === 'saisi' ? ['b-new', 'Classement envoyé au Comité'] : t.famille === '4x4' && !aVenir(t) ? ['b-bad', 'Classement à saisir'] : aVenir(t) ? ['b-no', 'À venir'] : ['b-no', 'Joué'];
-  const ligneT = t => { const [k, s] = etatT(t), d = dt(t.date);
-    return `<div class="ev ${aVenir(t) ? '' : 'passe'}">
-      <div class="d"><b>${d.getDate()}</b><span>${d.toLocaleDateString('fr-FR', { month: 'short' })}</span></div>
-      <div><div class="n">${esc(t.nom)} · Tournoi ${t.numero}</div>
-        <div class="small muted">${esc(fmtLong(t.date))}${t.heure ? ' · ' + esc(t.heure) : ''}${t.lieu || t.ville ? ' · ' + esc([t.lieu, t.ville].filter(Boolean).join(', ')) : ''}</div>
-        <div class="row" style="gap:6px;margin-top:4px"><span class="badge ${k}">${s}</span><span class="small muted">${t.nb_equipes ? pl(t.nb_equipes, 'équipe inscrite', 'équipes inscrites') + ' · ' + pl(t.nb_clubs, 'club') : 'Aucune équipe inscrite pour l\'instant'}</span></div></div>
-      <div class="act">${t.statut === 'annule' ? '' : `<button class="btn ${k === 'b-bad' ? 'primary' : 'ghost'} sm" data-t="${t.id}">${t.famille === '4x4' && t.statut !== 'valide' ? 'Inscrits, documents et classement' : 'Inscrits et documents'}</button>`}</div>
-    </div>`; };
-
-  // Plateaux Pitchoun'
-  const etatP = p => p.statut === 'valide' ? ['b-ok', 'Résultats validés'] : p.statut === 'saisi' ? ['b-new', 'Résultats envoyés au Comité'] : aVenir(p) ? ['b-no', 'À venir'] : ['b-bad', 'Résultats à saisir'];
-  const ligneP = p => { const [k, s] = etatP(p), d = dt(p.date);
-    return `<div class="ev ${aVenir(p) ? '' : 'passe'}">
-      <div class="d"><b>${d.getDate()}</b><span>${d.toLocaleDateString('fr-FR', { month: 'short' })}</span></div>
-      <div><div class="n">Plateau Pitchoun' Volley</div>
-        <div class="small muted">${esc(fmtLong(p.date))}${p.heure ? ' · ' + esc(p.heure) : ''}${p.lieu || p.ville ? ' · ' + esc([p.lieu, p.ville].filter(Boolean).join(', ')) : ''}</div>
-        <div class="row" style="gap:6px;margin-top:4px"><span class="badge ${k}">${s}</span><span class="small muted">${p.nb_enfants ? pl(p.nb_enfants, 'enfant inscrit', 'enfants inscrits') + ' · ' + pl(p.nb_clubs, 'club') : 'Aucun inscrit pour l\'instant'}</span></div></div>
-      <div class="act"><button class="btn ${k === 'b-bad' ? 'primary' : 'ghost'} sm" data-p="${p.id}">${p.statut === 'valide' ? 'Voir les inscrits' : 'Inscrits et résultats'}</button></div>
-    </div>`; };
 
   const f = CLUB.fiche;
   const etatFiche = !f ? '' : f.en_attente ? `<span class="badge b-new">Envoyée le ${esc(fmtJ(f.propose_le))}, en attente de validation</span>`
@@ -235,18 +211,7 @@ async function vueClub(msg) {
 
     ${ORGA ? '' : '<div id="frm-encart" hidden></div>'}
 
-    <section class="card">
-      <div class="ttl"><span class="ic" aria-hidden="true">🏐</span><div><h2>Tournois que vous organisez</h2><div class="small muted">Compétitions OPEN 2x2 / 4x4 et M15 / M18 4x4 de la saison</div></div></div>
-      ${tournois.length ? `<div>${tournois.filter(aVenir).concat(tournois.filter(t => !aVenir(t)).reverse()).map(ligneT).join('')}</div>`
-        : '<p class="muted">Aucun tournoi à votre nom cette saison.</p>'}
-      ${tournois.length ? `<p class="small muted">Pour chaque tournoi : liste des équipes inscrites, feuilles de poule et de composition à imprimer${tournois.some(t => t.famille === '4x4') ? ', et en M15 / M18 4x4 saisie du classement final, validé ensuite par le Comité' : ''}. Pensez à envoyer la feuille de composition des équipes à <a href="mailto:${MAIL_COMITE}">${MAIL_COMITE}</a>.</p>` : ''}
-    </section>
-
-    ${plateaux.length ? `<section class="card">
-      <div class="ttl"><span class="ic" aria-hidden="true">🧒</span><div><h2>Plateaux Pitchoun' Volley</h2><div class="small muted">Plateaux que vous accueillez cette saison</div></div></div>
-      <div>${plateaux.filter(aVenir).concat(plateaux.filter(p => !aVenir(p)).reverse()).map(ligneP).join('')}</div>
-      <p class="small muted">Liste des enfants inscrits, ajout d'un enfant le jour du plateau, saisie des résultats et envoi au Comité.</p>
-    </section>` : ''}
+    ${cartesOrganises(tournois, plateaux)}
 
     ${ORGA ? '' : `<section class="card">
       <div class="ttl"><span class="ic" aria-hidden="true">🗝️</span><div><h2>Accès organisateur</h2><div class="small muted">Un 2e mot de passe, à donner au responsable de vos tournois</div></div></div>
@@ -310,15 +275,7 @@ async function vueClub(msg) {
     </section>`}`;
 
   $('out').onclick = APERCU ? quitterApercu : async () => { try { await rpc('ecl_logout', { p_jeton: JETON.get() }); } catch (e) {} JETON.off(); vueConnexion(); };
-  $('app').onclick = ev => {
-    const bt = ev.target.closest('[data-t]'), bp = ev.target.closest('[data-p]');
-    if (bt) { const t = tournois.find(x => String(x.id) === bt.dataset.t); if (!t) return;
-      try { sessionStorage.setItem('chp_orga', JSON.stringify({ t: t.id, code: t.code })); } catch (e) {}
-      location.href = '/championnats/#club'; }
-    if (bp) { const p = plateaux.find(x => String(x.id) === bp.dataset.p); if (!p) return;
-      try { sessionStorage.setItem('pitchoun-orga', JSON.stringify({ plateau: p.id, code: p.code })); } catch (e) {}
-      location.href = '/pitchounvolley/#organisateur'; }
-  };
+  $('app').onclick = ev => ouvrirOrganise(ev, tournois, plateaux);
   if (ORGA) return;
   chargeFactures();
   chargeModifs();
@@ -360,6 +317,54 @@ async function reEntrerEntraineur(club) {
   }
   location.href = '/acces/?suite=/espace-club/';
 }
+/* ---------- Tournois et plateaux organisés par le club (espace du club, accès organisateur, entraîneurs « tournois reçus ») ---------- */
+const aVenirOrg = x => x.date >= auj();
+// Tournois OPEN / M15-M18 4x4
+const etatT = t => t.statut === 'annule' ? ['b-bad', 'Annulé'] : t.statut === 'valide' ? ['b-ok', 'Classement validé']
+  : t.statut === 'saisi' ? ['b-new', 'Classement envoyé au Comité'] : t.famille === '4x4' && !aVenirOrg(t) ? ['b-bad', 'Classement à saisir'] : aVenirOrg(t) ? ['b-no', 'À venir'] : ['b-no', 'Joué'];
+const ligneT = t => { const [k, s] = etatT(t), d = dt(t.date);
+  return `<div class="ev ${aVenirOrg(t) ? '' : 'passe'}">
+    <div class="d"><b>${d.getDate()}</b><span>${d.toLocaleDateString('fr-FR', { month: 'short' })}</span></div>
+    <div><div class="n">${esc(t.nom)} · Tournoi ${t.numero}</div>
+      <div class="small muted">${esc(fmtLong(t.date))}${t.heure ? ' · ' + esc(t.heure) : ''}${t.lieu || t.ville ? ' · ' + esc([t.lieu, t.ville].filter(Boolean).join(', ')) : ''}</div>
+      <div class="row" style="gap:6px;margin-top:4px"><span class="badge ${k}">${s}</span><span class="small muted">${t.nb_equipes ? pl(t.nb_equipes, 'équipe inscrite', 'équipes inscrites') + ' · ' + pl(t.nb_clubs, 'club') : 'Aucune équipe inscrite pour l\'instant'}</span></div></div>
+    <div class="act">${t.statut === 'annule' ? '' : `<button class="btn ${k === 'b-bad' ? 'primary' : 'ghost'} sm" data-t="${t.id}">${t.famille === '4x4' && t.statut !== 'valide' ? 'Inscrits, documents et classement' : 'Inscrits et documents'}</button>`}</div>
+  </div>`; };
+
+// Plateaux Pitchoun'
+const etatP = p => p.statut === 'valide' ? ['b-ok', 'Résultats validés'] : p.statut === 'saisi' ? ['b-new', 'Résultats envoyés au Comité'] : aVenirOrg(p) ? ['b-no', 'À venir'] : ['b-bad', 'Résultats à saisir'];
+const ligneP = p => { const [k, s] = etatP(p), d = dt(p.date);
+  return `<div class="ev ${aVenirOrg(p) ? '' : 'passe'}">
+    <div class="d"><b>${d.getDate()}</b><span>${d.toLocaleDateString('fr-FR', { month: 'short' })}</span></div>
+    <div><div class="n">Plateau Pitchoun' Volley</div>
+      <div class="small muted">${esc(fmtLong(p.date))}${p.heure ? ' · ' + esc(p.heure) : ''}${p.lieu || p.ville ? ' · ' + esc([p.lieu, p.ville].filter(Boolean).join(', ')) : ''}</div>
+      <div class="row" style="gap:6px;margin-top:4px"><span class="badge ${k}">${s}</span><span class="small muted">${p.nb_enfants ? pl(p.nb_enfants, 'enfant inscrit', 'enfants inscrits') + ' · ' + pl(p.nb_clubs, 'club') : 'Aucun inscrit pour l\'instant'}</span></div></div>
+    <div class="act"><button class="btn ${k === 'b-bad' ? 'primary' : 'ghost'} sm" data-p="${p.id}">${p.statut === 'valide' ? 'Voir les inscrits' : 'Inscrits et résultats'}</button></div>
+  </div>`; };
+
+// Les deux cartes, et les boutons qui ouvrent la gestion du tournoi ou du plateau
+function cartesOrganises(tournois, plateaux) {
+  return `<section class="card">
+      <div class="ttl"><span class="ic" aria-hidden="true">🏐</span><div><h2>Tournois que vous organisez</h2><div class="small muted">Compétitions OPEN 2x2 / 4x4 et M15 / M18 4x4 de la saison</div></div></div>
+      ${tournois.length ? `<div>${tournois.filter(aVenirOrg).concat(tournois.filter(t => !aVenirOrg(t)).reverse()).map(ligneT).join('')}</div>`
+        : '<p class="muted">Aucun tournoi au nom du club cette saison.</p>'}
+      ${tournois.length ? `<p class="small muted">Pour chaque tournoi : liste des équipes inscrites, feuilles de poule et de composition à imprimer${tournois.some(t => t.famille === '4x4') ? ', et en M15 / M18 4x4 saisie du classement final, validé ensuite par le Comité' : ''}. Pensez à envoyer la feuille de composition des équipes à <a href="mailto:${MAIL_COMITE}">${MAIL_COMITE}</a>.</p>` : ''}
+    </section>
+    ${plateaux.length ? `<section class="card">
+      <div class="ttl"><span class="ic" aria-hidden="true">🧒</span><div><h2>Plateaux Pitchoun' Volley</h2><div class="small muted">Plateaux que vous accueillez cette saison</div></div></div>
+      <div>${plateaux.filter(aVenirOrg).concat(plateaux.filter(p => !aVenirOrg(p)).reverse()).map(ligneP).join('')}</div>
+      <p class="small muted">Liste des enfants inscrits, ajout d'un enfant le jour du plateau, saisie des résultats et envoi au Comité.</p>
+    </section>` : ''}`;
+}
+function ouvrirOrganise(ev, tournois, plateaux) {
+  const bt = ev.target.closest('[data-t]'), bp = ev.target.closest('[data-p]');
+  if (bt) { const t = tournois.find(x => String(x.id) === bt.dataset.t); if (!t) return;
+    try { sessionStorage.setItem('chp_orga', JSON.stringify({ t: t.id, code: t.code })); } catch (e) {}
+    location.href = '/championnats/#club'; }
+  if (bp) { const p = plateaux.find(x => String(x.id) === bp.dataset.p); if (!p) return;
+    try { sessionStorage.setItem('pitchoun-orga', JSON.stringify({ plateau: p.id, code: p.code })); } catch (e) {}
+    location.href = '/pitchounvolley/#organisateur'; }
+}
 function vueEntraineur(msg) {
   $('app').innerHTML = `<div class="row" style="justify-content:space-between;align-items:flex-end">
       <div><div class="small muted" style="font-weight:700;text-transform:uppercase;letter-spacing:1px">Espace club du Comité</div><h1>${esc(CLUB.club.nom)}</h1>
@@ -371,12 +376,14 @@ function vueEntraineur(msg) {
       <div class="ttl"><span class="ic" aria-hidden="true">🎓</span><div><h2>Suivi des licenciés du club en stage</h2><div class="small muted">Stages du Comité : Centre Départemental (convocations et réponses), beach-volley et stages d'été (inscriptions)</div></div></div>
       <div id="stg-in" class="muted">Chargement…</div>
     </section>
+    ${CLUB.gere_tournois ? cartesOrganises(CLUB.tournois || [], CLUB.plateaux || []) : ''}
     <section class="card">
       <div class="ttl"><span class="ic" aria-hidden="true">🏐</span><div><h2>Tournois et inscriptions</h2><div class="small muted">Compétitions OPEN 2x2 / 4x4, M15 / M18 4x4 et Pitchoun' Volley</div></div></div>
       <p class="small muted" style="margin:0">Calendriers, inscriptions de vos équipes, classements. Une alerte vous prévient si le club a déjà des équipes inscrites au même tournoi.</p>
       <div class="row"><a class="btn ghost" href="/championnats/">Championnats et compétitions OPEN</a><a class="btn ghost" href="/pitchounvolley/">Pitchoun' Volley</a></div>
     </section>`;
   $('out').onclick = async () => { try { await rpc('ecl_logout', { p_jeton: JETON.get() }); } catch (e) {} JETON.off(); location.href = '/acces/#espace'; };
+  if (CLUB.gere_tournois) $('app').onclick = ev => ouvrirOrganise(ev, CLUB.tournois || [], CLUB.plateaux || []);
   chargeStages();
   chargeWeekend();
 }
@@ -399,6 +406,7 @@ async function chargeEntraineurs(apercu, msg) {
   box.innerHTML = `${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     ${L.length ? `<table class="tbl"><tbody>${L.map(p => `<tr><td data-l="Entraîneur"><b>${esc(p.nom)}</b><div class="small muted">${esc(p.email)}</div></td>
       <td data-l="Accès">${etat(p)}${p.derniere_connexion ? `<div class="small muted">Dernière connexion : ${esc(fmtJ(p.derniere_connexion))}</div>` : ''}</td>
+      <td data-l="Tournois reçus"><label style="display:flex;gap:6px;align-items:center;font-size:13.5px"><input type="checkbox" data-entt="${p.id}" ${p.tournois ? 'checked' : ''} ${apercu ? 'disabled' : ''} style="width:auto"> Gère les tournois reçus</label></td>
       <td class="r">${apercu ? '' : `${!p.active_le && p.actif ? `<button class="btn ghost sm" data-en="renvoyer" data-id="${p.id}">Renvoyer le lien</button> ` : ''}<button class="btn red sm" data-en="retirer" data-id="${p.id}">Retirer l'accès</button>`}</td></tr>`).join('')}</tbody></table>`
       : '<p class="muted">Aucun entraîneur n\'a d\'accès pour le moment.</p>'}
     ${apercu ? '<p class="small muted">Aperçu Comité : le club ajoute lui-même ses entraîneurs.</p>' : `<form id="en-f" class="grid2" style="align-items:end">
@@ -406,12 +414,15 @@ async function chargeEntraineurs(apercu, msg) {
       <div class="field"><label for="en-m">Son adresse mail</label><input id="en-m" type="email" required></div>
       <div><button class="btn primary" type="submit">Ajouter et envoyer le lien</button></div></form>
       <div class="msg err" id="en-err" hidden></div>
-      <p class="small muted">L'entraîneur reçoit un mail avec un lien (valable 7 jours) pour choisir son mot de passe, puis se connecte sur <b>volley83.fr/acces</b>. Quand un entraîneur quitte le club, retirez son accès : les autres ne sont pas touchés.</p>`}`;
+      <p class="small muted">« Gère les tournois reçus » : l'entraîneur voit aussi les tournois et plateaux organisés par le club (inscrits, documents, saisie du classement et des résultats). L'entraîneur reçoit un mail avec un lien (valable 7 jours) pour choisir son mot de passe, puis se connecte sur <b>volley83.fr/acces</b>. Quand un entraîneur quitte le club, retirez son accès : les autres ne sont pas touchés.</p>`}`;
   if (apercu) return;
   $('en-f').onsubmit = async ev => { ev.preventDefault(); const e = $('en-err'); e.hidden = true;
     try { const r = await rpc('acc_club_entraineur', { p_jeton: JETON.get(), p: { action: 'ajouter', nom: $('en-n').value, email: $('en-m').value } });
       chargeEntraineurs(false, r.deja_active ? 'Accès ajouté : cette personne avait déjà un accès personnel, elle est prévenue par mail.' : 'Accès créé : le lien part par mail dans les 5 minutes.'); }
     catch (x) { e.textContent = x.message; e.hidden = false; } };
+  box.querySelectorAll('[data-entt]').forEach(c => c.onchange = async () => {
+    try { await rpc('acc_club_entraineur', { p_jeton: JETON.get(), p: { action: 'tournois', id: +c.dataset.entt, valeur: c.checked } }); }
+    catch (x) { alert(x.message); c.checked = !c.checked; } });
   box.querySelectorAll('[data-en]').forEach(b => b.onclick = async () => {
     const p = L.find(x => x.id === +b.dataset.id), a = b.dataset.en;
     if (a === 'retirer' && !confirm(`Retirer l'accès entraîneur de ${p.nom} ?`)) return;

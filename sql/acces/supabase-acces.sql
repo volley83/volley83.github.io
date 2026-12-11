@@ -56,6 +56,8 @@ create table if not exists acc_clubs (
   cree_le     timestamptz not null default now(),
   primary key (personne_id, club)
 );
+-- « Gère les tournois reçus » (case cochée par le club, 11/12/2026) : l'entraîneur voit les tournois et plateaux organisés par le club
+alter table acc_clubs add column if not exists tournois boolean not null default false;
 
 create table if not exists acc_liens (               -- liens d'activation / de nouveau mot de passe (seul le hachage est gardé)
   hash        text primary key,
@@ -326,12 +328,13 @@ language plpgsql stable security definer set search_path = public as $$
 declare c text := ecl_club(p_jeton);   -- session du club (ou aperçu Comité) ; refusé aux accès organisateur et entraîneur
 begin
   return (select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'nom', p.nom, 'email', p.email, 'actif', p.actif,
-            'active_le', p.active_le, 'lien_envoye_le', p.lien_envoye_le, 'derniere_connexion', p.derniere_connexion, 'ajoute_le', k.cree_le)
+            'active_le', p.active_le, 'lien_envoye_le', p.lien_envoye_le, 'derniere_connexion', p.derniere_connexion, 'ajoute_le', k.cree_le,
+            'tournois', k.tournois)
             order by p.nom), '[]')
             from acc_clubs k join acc_personnes p on p.id = k.personne_id where k.club = c);
 end $$;
 
--- p = {action:'ajouter', nom, email} | {action:'renvoyer', id} | {action:'retirer', id}
+-- p = {action:'ajouter', nom, email} | {action:'renvoyer', id} | {action:'retirer', id} | {action:'tournois', id, valeur}
 create or replace function acc_club_entraineur(p_jeton text, p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare c text := ecl_club_ecrit(p_jeton); a text := p->>'action'; m text := acc_norm_mail(p->>'email'); n text := trim(coalesce(p->>'nom', ''));
@@ -366,6 +369,9 @@ begin
     if pr.mdp_hash is not null then raise exception 'Cet accès est déjà activé : en cas d''oubli, l''entraîneur utilise « Mot de passe oublié »'; end if;
     insert into acc_essais (cle, ok) values ('club:' || c, true);
     perform acc_envoyer_lien(pid, 'activation', 'club:' || c);
+    return '{}'::jsonb;
+  elsif a = 'tournois' then
+    update acc_clubs set tournois = coalesce((p->>'valeur')::boolean, false) where personne_id = pid and club = c;
     return '{}'::jsonb;
   elsif a = 'retirer' then
     delete from acc_clubs where personne_id = pid and club = c;

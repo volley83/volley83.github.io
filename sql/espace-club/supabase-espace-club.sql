@@ -209,15 +209,21 @@ create or replace function ecl_get(p_jeton text) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare c text := ecl_club_tout(p_jeton); f fac_clubs; d date := ecl_debut_saison(); r record; pit jsonb := '[]';
         o boolean := exists (select 1 from ecl_sessions where jeton = p_jeton and orga);
-        e bigint := (select entraineur from ecl_sessions where jeton = p_jeton); n text;
+        e bigint := (select entraineur from ecl_sessions where jeton = p_jeton); n text; gt boolean := false;
 begin
   select * into f from fac_clubs where code = c;
 
-  -- Accès entraîneur : ni tournois organisés (codes club recevant), ni compte, ni fiche
+  -- Accès entraîneur : ni compte, ni fiche ; tournois et plateaux organisés seulement si le club a coché « Gère les tournois reçus »
   if e is not null then
     if to_regclass('public.acc_personnes') is not null then execute 'select nom from acc_personnes where id = $1' into n using e; end if;
-    return jsonb_build_object('club', jsonb_build_object('code', f.code, 'nom', f.nom, 'numero', f.numero),
-                              'orga', false, 'entraineur', coalesce(n, 'Entraîneur'), 'tournois', '[]'::jsonb, 'plateaux', '[]'::jsonb);
+    if to_regclass('public.acc_clubs') is not null then
+      begin execute 'select coalesce(tournois, false) from acc_clubs where personne_id = $1 and club = $2' into gt using e, c;
+      exception when undefined_column then gt := false; end;
+    end if;
+    if not coalesce(gt, false) then
+      return jsonb_build_object('club', jsonb_build_object('code', f.code, 'nom', f.nom, 'numero', f.numero),
+                                'orga', false, 'entraineur', coalesce(n, 'Entraîneur'), 'tournois', '[]'::jsonb, 'plateaux', '[]'::jsonb);
+    end if;
   end if;
 
   -- Tournois OPEN / M15-M18 4x4 de la saison : un code club recevant est créé s'il manque
@@ -246,9 +252,11 @@ begin
   return jsonb_build_object(
     'club', jsonb_build_object('code', f.code, 'nom', f.nom, 'numero', f.numero),
     'orga', o,   -- accès organisateur : seulement les tournois et plateaux
-    'compte', case when not o then (select jsonb_build_object('mdp_change_le', k.mdp_change_le, 'mdp_cree_le', k.mdp_cree_le,
+    'entraineur', case when e is not null then coalesce(n, 'Entraîneur') end,
+    'gere_tournois', e is not null,
+    'compte', case when not o and e is null then (select jsonb_build_object('mdp_change_le', k.mdp_change_le, 'mdp_cree_le', k.mdp_cree_le,
                  'orga_cree_le', k.mdp_orga_cree_le) from ecl_comptes k where k.club = c) end,
-    'fiche', case when o then null else (select jsonb_build_object('acces', k.acces, 'publiee', k.fiche is not null, 'en_attente', k.proposition is not null,
+    'fiche', case when o or e is not null then null else (select jsonb_build_object('acces', k.acces, 'publiee', k.fiche is not null, 'en_attente', k.proposition is not null,
                                         'publie_le', k.publie_le, 'propose_le', k.propose_le)
                 from clb_clubs k where k.code = c) end,
     'tournois', (select coalesce(jsonb_agg(jsonb_build_object(
