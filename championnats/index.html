@@ -2154,7 +2154,6 @@ function equipesNommees(ins, c) { return equipesInscrites(ins, c.niveaux); }
 function docFormuleOpen(t, c, ins, groupes) {
   const eq = equipesNommees(ins, c), d = parseD(t.date);
   const nbNiv = [...(c.niveaux || [])].reverse().map(n => [n, eq.filter(e => e.niveau === n).length]).filter(x => x[1]);
-  const titre2 = c.code === 'O11' ? '2 CONTRE 2' : c.code === 'O13' ? '4 contre 4' : esc(c.nom);
   let lettre = 0;
   const blocs = groupes.filter(g => g.niveaux.length).map(g => {
     const membres = eq.filter(e => g.niveaux.includes(e.niveau || '(sans niveau)'));
@@ -2165,43 +2164,84 @@ function docFormuleOpen(t, c, ins, groupes) {
     return { g, P, L, nom, membres };
   });
   blocs.forEach(b => { b.P2 = phase2(b.P, b.L); b.L2 = b.P2.map(() => LETTRES[lettre++]); });
-  const table = (L, cols) => `<table class="pl"><tr>${L.map(l => `<th>Poule ${l}</th>`).join('')}</tr>${Array.from({ length: Math.max(...cols.map(x => x.length)) }, (_, r) => `<tr>${cols.map(col => `<td>${col[r] ? esc(col[r]) : ''}</td>`).join('')}</tr>`).join('')}</table>`;
-  const bloc = (b, ph) => `<div class="bl"><h3>Terrains ${esc(b.g.terrains)}${esc(b.nom)}</h3>
-    ${ph === 1 ? table(b.L, b.P.map(p => p.eq.map(e => e.nom))) : table(b.L2, b.P2)}
-    <p>${esc(ph === 1 ? b.g.c1 : b.g.c2)}</p></div>`;
-  const detail = nbNiv.length ? ` (${nbNiv.map(([n, k]) => `${k} ${NIV_PL[n] || n}`).join(', ')})` : '';
+  // Couleur d'un bloc d'après son niveau le plus fort (Débrouillé orange, Intermédiaire bleu, Débutant vert)
+  const COUL = { 'Débrouillé': ['#C2410C', '#FFF1E6'], 'Intermédiaire': ['#1E4FA3', '#EAF1FC'], 'Débutant': ['#15803D', '#E9F7EE'] };
+  const coul = b => COUL[[...(c.niveaux || [])].reverse().find(n => b.g.niveaux.includes(n))] || ['#0B2149', '#EEF2F8'];
+  const table = (L, cols, k) => `<table class="pl" style="--c:${k[0]};--f:${k[1]}"><thead><tr>${L.map(l => `<th>Poule ${l}</th>`).join('')}</tr></thead><tbody>${Array.from({ length: Math.max(...cols.map(x => x.length)) }, (_, r) => `<tr>${cols.map(col => `<td>${col[r] ? esc(col[r]) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const bloc = (b, ph) => { const k = coul(b), cons = ph === 1 ? b.g.c1 : b.g.c2;
+    return `<div class="bl" style="--c:${k[0]};--f:${k[1]}"><div class="bh"><span class="ter">Terrains ${esc(String(b.g.terrains || '').replace(/^N°\s*/i, ''))}</span>${b.nom ? `<span class="niv">${esc(b.nom.replace(/^ – /, ''))}</span>` : ''}</div>
+    ${ph === 1 ? table(b.L, b.P.map(p => p.eq.map(e => e.nom)), k) : table(b.L2, b.P2, k)}
+    ${cons ? `<p class="cs">${esc(cons)}</p>` : ''}</div>`; };
+  const detail = nbNiv.length ? nbNiv.map(([n, k]) => `<span class="chip" style="--c:${(COUL[n] || ['#0B2149'])[0]}">${k} ${NIV_PL[n] || n}</span>`).join('') : '';
+  const jourTxt = `${capMots(JOURS[d.getDay()])} ${d.getDate()}${d.getDate() === 1 ? 'er' : ''} ${capMots(MOIS[d.getMonth()])} ${d.getFullYear()}`;
   return `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Formule sportive – ${esc(c.nom)} – Tournoi ${t.numero}</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  @page { size: A4; margin: 14mm 14mm 18mm; }
-  body { font-family: Calibri, 'Segoe UI', Arial, sans-serif; color: #111; margin: 0; }
-  .bar { position: sticky; top: 0; background: #0B2149; color: #fff; padding: 10px 16px; display: flex; gap: 12px; align-items: center; font-size: 14px; }
-  .bar button { background: #F6C21B; border: 0; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
-  .page { max-width: 180mm; margin: 0 auto; padding: 8mm 0; }
-  .hd { display: flex; align-items: center; gap: 18px; } .hd img { width: 120px; }
-  .hd .t { flex: 1; text-align: center; } .hd h1 { margin: 0; font-size: 26px; letter-spacing: 1px; } .hd h2 { margin: 2px 0; font-size: 22px; }
-  .hd .s { font-size: 17px; font-weight: 700; } .hd .p { font-size: 18px; font-style: italic; margin-top: 4px; }
-  .nb { text-align: center; font-weight: 700; margin: 10px 0 4px; font-size: 15px; }
-  .ph { text-align: center; font-size: 20px; font-weight: 800; margin: 18px 0 6px; text-transform: uppercase; border-top: 2px solid #0B2149; padding-top: 8px; }
-  .ph2 { text-align: center; font-style: italic; margin: -2px 0 8px; }
-  .bl { break-inside: avoid; margin: 10px 0 14px; } .bl h3 { margin: 0 0 6px; font-size: 15px; text-decoration: underline; }
-  table.pl { border-collapse: collapse; margin: 0 auto 6px; } table.pl th, table.pl td { border: 1px solid #555; padding: 3px 14px; min-width: 110px; text-align: center; font-size: 14px; } table.pl th { background: #E8EDF7; }
-  .bl p { margin: 4px 0 0; font-size: 13.5px; }
-  .ft { margin-top: 18px; border-top: 1px solid #999; padding-top: 6px; text-align: center; font-size: 11px; color: #444; }
-  .p2 { break-before: page; }
-  @media print { .bar { display: none; } .page { padding: 0; } }
+  @page { size: A4; margin: 0; }   /* marges dans la page : pas d'en-têtes ni de pieds de page du navigateur */
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: Inter, Calibri, 'Segoe UI', Arial, sans-serif; color: #1B2333; margin: 0; background: #E9EDF3; font-size: 13px; }
+  .bar { position: sticky; top: 0; z-index: 2; background: #0B2149; color: #fff; padding: 10px 16px; display: flex; gap: 12px; align-items: center; font-size: 14px; }
+  .bar button { background: #F6C21B; color: #0B2149; border: 0; padding: 8px 14px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+  .page { width: 210mm; height: 297mm; overflow: hidden; margin: 10mm auto; background: #fff; padding: 10mm 12mm 20mm; position: relative; box-shadow: 0 2px 14px rgba(0,0,0,.12); break-after: page; }
+  .page:last-of-type { break-after: auto; }
+  .cond { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+  .hd { display: flex; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 4px solid #F6C21B; }
+  .hd img { width: 96px; }
+  .hd .t { flex: 1; }
+  .hd .k { font-size: 12px; font-weight: 700; color: #1E4FA3; letter-spacing: 1.5px; text-transform: uppercase; }
+  .hd h1 { margin: 0; font-size: 32px; line-height: 1; color: #0B2149; font-weight: 800; }
+  .hd h1 b { color: #1E4FA3; }
+  .hd .s { margin-top: 4px; font-size: 15px; font-weight: 600; }
+  .hd .badge { align-self: flex-start; background: #0B2149; color: #fff; border-radius: 10px; padding: 8px 12px; text-align: center; line-height: 1.1; }
+  .hd .badge b { display: block; font-size: 30px; color: #F6C21B; } .hd .badge span { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
+  .info { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 4px; }
+  .info .tot { font-weight: 700; color: #0B2149; margin-right: 4px; }
+  .chip { display: inline-block; border: 1.5px solid var(--c); color: var(--c); border-radius: 999px; padding: 2px 10px; font-weight: 600; font-size: 12px; }
+  .prev { margin-left: auto; font-style: italic; color: #5A6478; font-size: 12px; }
+  .phase { break-inside: avoid; margin-top: 10px; }
+  .ph { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; }
+  .ph .n { background: #0B2149; color: #F6C21B; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; border-radius: 8px; padding: 2px 12px; }
+  .ph .l { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; color: #0B2149; text-transform: uppercase; }
+  .ph .r { flex: 1; height: 2px; background: #D5DCE8; }
+  .ph2 { margin: -4px 0 8px; font-style: italic; color: #5A6478; font-size: 12px; }
+  .bl { break-inside: avoid; border: 1px solid #DDE3EC; border-left: 5px solid var(--c); border-radius: 10px; padding: 6px 12px 8px; margin: 0 0 8px; }
+  .bh { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
+  .ter { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; text-transform: uppercase; color: var(--c); }
+  .niv { font-weight: 600; color: #1B2333; font-size: 13px; }
+  table.pl { border-collapse: separate; border-spacing: 0; margin: 0 auto 4px; border: 1px solid var(--c); border-radius: 8px; overflow: hidden; }
+  table.pl th { background: var(--c); color: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .5px; padding: 3px 16px; }
+  table.pl td { padding: 3px 16px; min-width: 112px; text-align: center; font-size: 13px; border-top: 1px solid #E3E8F0; }
+  table.pl th + th, table.pl td + td { border-left: 1px solid rgba(255,255,255,.35); } table.pl td + td { border-left-color: #E3E8F0; }
+  table.pl tbody tr:nth-child(even) td { background: var(--f); }
+  .cs { margin: 5px 0 0; font-size: 12.5px; color: #34405A; background: #F6F8FB; border-radius: 6px; padding: 4px 9px; }
+  .ft { position: absolute; left: 12mm; right: 12mm; bottom: 8mm; border-top: 2px solid #0B2149; padding-top: 5px; text-align: center; font-size: 9.5px; color: #5A6478; line-height: 1.4; }
+  @media print { body { background: #fff; } .bar { display: none; } .page { margin: 0; box-shadow: none; } }
 </style></head><body>
-<div class="bar">Texte modifiable directement sur la page avant l'impression · <button onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button></div>
-<div class="page" contenteditable="true">
-  <div class="hd"><img src="${LOGO_MAIL}" alt=""><div class="t"><h1>CHAMPIONNAT OPEN</h1><h2>${titre2}</h2><div class="s">Tournoi N°${t.numero} le ${d.getDate() < 10 ? '0' : ''}${d.getDate()} ${capMots(MOIS[d.getMonth()])} à ${esc(t.ville || '')}</div><div class="p">Formule sportive prévisionnelle</div></div></div>
-  <div class="nb">${eq.length} équipes inscrites${detail}</div>
-  <div class="ph">1<sup>ère</sup> phase</div>
-  ${blocs.map(b => bloc(b, 1)).join('')}
-  <div class="p2"></div>
-  <div class="ph">2<sup>ème</sup> phase</div>
-  <div class="ph2">Formule si aucune équipe ne change de catégorie entre les 2 phases</div>
-  ${blocs.map(b => bloc(b, 2)).join('')}
-  <div class="ft">Maison des sports du Var – 133, Boulevard du Général Brosset – 83 200 TOULON<br>Téléphone : 06-13-30-34-25 / e-mail : contact@volley83.fr / www.volley83.fr<br>N° Siret : 42463014300024 / Code APE : 9312 Z</div>
-</div></body></html>`;
+<div class="bar">Texte modifiable directement sur la page avant l'impression · <button onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button> <span style="opacity:.8;font-size:12.5px">Dans la fenêtre d'impression : « Graphiques d'arrière-plan » coché, marges « Aucune ».</span></div>
+<div class="page" id="p1" contenteditable="true">
+  <div class="hd"><img src="${LOGO_MAIL}" alt=""><div class="t"><div class="k">Championnat OPEN · Formule sportive</div><h1 class="cond">${c.code === 'O11' ? '2 contre 2' : c.code === 'O13' ? '4 contre 4' : esc(c.nom)}</h1>
+    <div class="s">${esc(jourTxt)}${t.heure ? ' · ' + esc(fmtH(t.heure)) : ''} · ${esc([t.lieu, t.ville].filter(Boolean).join(', '))}</div></div>
+    <div class="badge"><span>Tournoi</span><b>${t.numero}</b></div></div>
+  <div class="info"><span class="tot">${eq.length} équipes inscrites</span>${detail}<span class="prev">Formule prévisionnelle</span></div>
+  <div class="phase"><div class="ph"><span class="n">1</span><span class="l">Première phase</span><span class="r"></span></div>
+  ${blocs.map(b => bloc(b, 1)).join('')}</div>
+  <div class="phase" id="ph2"><div class="ph"><span class="n">2</span><span class="l">Deuxième phase</span><span class="r"></span></div>
+  <div class="ph2">Formule si aucune équipe ne change de catégorie entre les 2 phases.</div>
+  ${blocs.map(b => bloc(b, 2)).join('')}</div>
+  <div class="ft">Comité du Var de Volley-Ball · Maison des sports du Var – 133, boulevard du Général Brosset – 83200 Toulon<br>06 13 30 34 25 · contact@volley83.fr · www.volley83.fr · N° Siret 42463014300024 · Code APE 9312 Z</div>
+</div>
+<script>
+// Une page A4 si tout tient ; sinon la 2e phase passe sur une 2e page (avec le même pied de page)
+function equilibrer() {
+  const p1 = document.getElementById('p1'), ph2 = document.getElementById('ph2'), ft = p1.querySelector('.ft');
+  const bas = p1.getBoundingClientRect().bottom - ft.offsetHeight - 24;
+  if (ph2.parentNode === p1 && ph2.getBoundingClientRect().bottom > bas) {
+    const p2 = document.createElement('div'); p2.className = 'page'; p2.contentEditable = 'true';
+    p1.after(p2); p2.appendChild(ph2); p2.appendChild(ft.cloneNode(true)); ph2.style.marginTop = '0';
+  }
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(equilibrer, 50));
+<\/script></body></html>`;
 }
 
 // Numérotation des équipes d'un club : en OPEN, du niveau le plus fort au plus faible (Débrouillé, Intermédiaire, Débutant)
