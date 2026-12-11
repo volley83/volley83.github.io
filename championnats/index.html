@@ -2186,13 +2186,13 @@ function docFormuleOpen(t, c, ins, groupes) {
   .page:last-of-type { break-after: auto; }
   .cond { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: .5px; }
   .hd { display: flex; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 4px solid #F6C21B; }
-  .hd img { width: 96px; }
-  .hd .t { flex: 1; }
+  .hd img, .hd .badge { width: 110px; flex: 0 0 110px; } .hd .lg { flex: 0 0 110px; }
+  .hd .t { flex: 1; text-align: center; }
   .hd .k { font-size: 12px; font-weight: 700; color: #1E4FA3; letter-spacing: 1.5px; text-transform: uppercase; }
   .hd h1 { margin: 0; font-size: 32px; line-height: 1; color: #0B2149; font-weight: 800; }
   .hd h1 b { color: #1E4FA3; }
-  .hd .s { margin-top: 4px; font-size: 15px; font-weight: 600; }
-  .hd .badge { align-self: flex-start; background: #0B2149; color: #fff; border-radius: 10px; padding: 8px 12px; text-align: center; line-height: 1.1; }
+  .hd .s { margin-top: 4px; font-size: 15px; font-weight: 600; } .hd .s2 { font-size: 14px; color: #34405A; }
+  .hd .badge { align-self: center; background: #0B2149; color: #fff; border-radius: 10px; padding: 8px 12px; text-align: center; line-height: 1.1; }
   .hd .badge b { display: block; font-size: 30px; color: #F6C21B; } .hd .badge span { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; }
   .info { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 4px; }
   .info .tot { font-weight: 700; color: #0B2149; margin-right: 4px; }
@@ -2219,8 +2219,8 @@ function docFormuleOpen(t, c, ins, groupes) {
 </style></head><body>
 <div class="bar">Texte modifiable directement sur la page avant l'impression · <button onclick="window.print()">🖨 Imprimer / Enregistrer en PDF</button> <span style="opacity:.8;font-size:12.5px">Dans la fenêtre d'impression : « Graphiques d'arrière-plan » coché, marges « Aucune ».</span></div>
 <div class="page" id="p1" contenteditable="true">
-  <div class="hd"><img src="${LOGO_MAIL}" alt=""><div class="t"><div class="k">Championnat OPEN · Formule sportive</div><h1 class="cond">${c.code === 'O11' ? '2 contre 2' : c.code === 'O13' ? '4 contre 4' : esc(c.nom)}</h1>
-    <div class="s">${esc(jourTxt)}${t.heure ? ' · ' + esc(fmtH(t.heure)) : ''} · ${esc([t.lieu, t.ville].filter(Boolean).join(', '))}</div></div>
+  <div class="hd"><img src="https://volley83.fr/accueil/logo-comite-var.jpg" alt="Comité du Var de Volley-Ball"><div class="t"><div class="k">Championnat OPEN · Formule sportive</div><h1 class="cond">${c.code === 'O11' ? '2 contre 2' : c.code === 'O13' ? '4 contre 4' : esc(c.nom)}</h1>
+    <div class="s">${esc(jourTxt)}${t.heure ? ' · ' + esc(fmtH(t.heure)) : ''}</div>${t.lieu || t.ville ? `<div class="s2">${esc([t.lieu, t.ville].filter(Boolean).join(', '))}</div>` : ''}</div>
     <div class="badge"><span>Tournoi</span><b>${t.numero}</b></div></div>
   <div class="info"><span class="tot">${eq.length} équipes inscrites</span>${detail}<span class="prev">Formule prévisionnelle</span></div>
   <div class="phase"><div class="ph"><span class="n">1</span><span class="l">Première phase</span><span class="r"></span></div>
