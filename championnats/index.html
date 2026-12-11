@@ -1272,6 +1272,7 @@ function adminInscriptions() {
         <button class="btn ghost" id="a-copy" ${mails.length ? '' : 'disabled'}>📋 Copier les adresses mail</button>
 <button class="btn ghost" id="a-mail" ${mails.length ? '' : 'disabled'}>✉ Écrire aux inscrits (formule sportive)</button>
       </div>
+      ${ins.length ? etatFormule(t) : ''}
       <textarea id="a-mails" readonly style="min-height:56px;font-size:13px" placeholder="Aucune adresse">${esc(mails.join(', '))}</textarea>
       <div id="a-mailbox" class="stack" hidden>
         <div class="rank-head" style="margin:0"><h2>Mail aux inscrits</h2><span class="muted small">${mails.length} destinataires en Cci · complétez les [crochets] · **texte** = gras, !!texte!! = rouge · le texte est gardé sur cet ordinateur</span></div>
@@ -1333,7 +1334,11 @@ function adminInscriptions() {
     const body = $('a-mail-body').value;
     if (/\[[^\]]*\]/.test(body) && !confirm('Il reste des passages entre [crochets] à compléter. Ouvrir quand même ?')) return;
     gmailMisEnForme({ bcc: mails.join(','), su: $('a-mail-su').value, body });
+    // noté « formule sportive envoyée » (Espace Comité : tuile Tournois OPEN / 4x4 et tournois à venir)
+    rpc('comite_rappel_envoye', { pwd: ADMIN_PWD, p_cles: ['form:' + t.id] }).then(r => { FORM_ENVOIS[t.id] = (r || {})['form:' + t.id]; const e = $('a-form-etat'); if (e) e.outerHTML = etatFormule(t); }).catch(e => console.warn('Formule non notée :', e.message));
   };
+  if (!(t.id in FORM_ENVOIS)) rpc('comite_rappels_lire', { pwd: ADMIN_PWD, p_cles: ['form:' + t.id] })
+    .then(r => { FORM_ENVOIS[t.id] = (r || {})['form:' + t.id] || null; const e = $('a-form-etat'); if (e) e.outerHTML = etatFormule(t); }).catch(() => {});
   $('n-ok').onclick = async () => {
     const club = $('n-club').value; if (!club) { saveMark('err', '⚠ Choisissez le club à ajouter'); $('n-club').focus(); return; }
     const ct = $('n-contact').value.trim(), em = (ct.match(/[^\s,;<>]+@[^\s,;<>]+/) || [''])[0];
@@ -1628,6 +1633,14 @@ async function gmailMisEnForme({ to = '', bcc = '', su = '', body = '' }) {
     saveMark('err', '⚠ Copie mise en forme impossible dans ce navigateur : texte simple envoyé à Gmail');
   }
 }
+
+// ----- Formule sportive envoyée aux inscrits (comite_rappels, cle « form:<id> », demande du 11/12/2026) -----
+let FORM_ENVOIS = {};
+window.marquerFormule = id => rpc('comite_rappel_envoye', { pwd: ADMIN_PWD, p_cles: ['form:' + id] })
+  .then(r => { FORM_ENVOIS[id] = (r || {})['form:' + id]; const e = $('a-form-etat'); if (e) e.outerHTML = etatFormule({ id }); saveMark('ok', '✓ Formule notée comme envoyée'); }).catch(e => saveMark('err', '⚠ ' + e.message));
+const etatFormule = t => { const e = FORM_ENVOIS[t.id];
+  return e ? `<div id="a-form-etat" class="msg ok small" style="margin:0">✓ Formule sportive envoyée aux inscrits le ${esc(dateHeure(e.le))}${e.nb > 1 ? ` (${e.nb} envois)` : ''}.</div>`
+    : `<div id="a-form-etat" class="msg warn small" style="margin:0">Formule sportive pas encore envoyée aux inscrits. <button class="linkbtn" style="margin-left:6px" onclick="marquerFormule(${t.id})">Déjà envoyée : la marquer comme envoyée</button></div>`; };
 
 // ----- Rappel des tournois du week-end (mail à tous les clubs, avec le lien d'inscription) -----
 let RAP_SAMEDI = null, RAP_ENVOIS = {};   // mails de rappel déjà envoyés (comite_rappels, cle « chp:<id> »), affichés dans l'Espace Comité

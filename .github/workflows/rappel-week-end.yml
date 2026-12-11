@@ -1,0 +1,21 @@
+name: Rappel des inscriptions du week-end
+# Chaque lundi matin : mail de rappel aux clubs pour les tournois OPEN / M15 · M18 4x4 du week-end
+# (s'il n'a pas déjà été envoyé depuis Championnats › Rappel week-end). Clé : secret ROBOT_CLE.
+on:
+  schedule:
+    - cron: '41 6 * * 1'            # lundi 7 h 41 l'hiver, 8 h 41 l'été (heure de Paris)
+  workflow_dispatch:
+jobs:
+  rappel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Rappel
+        env:
+          ROBOT_CLE: ${{ secrets.ROBOT_CLE }}
+          TZ: Europe/Paris
+        run: node scripts/rappel-week-end.mjs

@@ -227,6 +227,10 @@ const dans = iso => { const n = Math.round((new Date(String(iso).slice(0, 10) + 
 const pl = (n, s, p) => n + ' ' + (n > 1 ? (p || s + 's') : s);
 const nbJours = iso => Math.round((new Date(String(iso).slice(0, 10) + 'T12:00:00') - new Date(new Date().toDateString() + ' 12:00')) / 864e5);
 // Mail de rappel aux clubs : envoyé (date), ou pas encore (alerte à 7 jours ou moins). Absent si le script SQL n'a pas été relancé.
+// Formule sportive aux inscrits : envoyée (date), ou à envoyer une fois les inscriptions closes (s'il y a des équipes)
+const tagFormule = o => !('formule' in o) || (!o.formule && (!o.equipes || nbJours(o.limite || o.date) > 0)) ? ''
+  : o.formule ? `<span class="tag g">📄 formule envoyée le ${jour(o.formule)}</span>`
+  : `<a class="tag r" href="../championnats/#admin/inscriptions" style="text-decoration:none">📄 formule sportive à envoyer</a>`;
 const tagRappel = (o, href) => !('rappel' in o) ? '' : o.rappel
   ? `<span class="tag g">✉ rappel envoyé le ${jour(o.rappel)}</span>`
   : `<a class="tag ${nbJours(o.date) <= 7 ? 'r' : 'w'}" href="${href}" style="text-decoration:none">✉ rappel pas encore envoyé</a>`;
@@ -234,7 +238,7 @@ const tagRappel = (o, href) => !('rappel' in o) ? '' : o.rappel
 function blocTodo(R) {
   const items = [
     { k: 'signalements', t: 'Infractions signalées', s: 'à vérifier et intégrer au RIS', href: '../facturation/#ris' },
-    { k: 'classements', t: 'Classements OPEN / 4x4', s: 'saisis par les clubs, à valider', href: '../championnats/#admin/classements' },
+    { k: 'classements', t: 'Tournois OPEN / 4x4', s: 'classements saisis par les clubs, à valider', href: '../championnats/#admin/classements' },
     { k: 'plateaux', t: "Plateaux Pitchoun'", s: 'résultats saisis, à valider', href: '../pitchounvolley/#admin' },
     { k: 'modifications', t: 'Demandes de modification', s: 'tournois jeunes : à décider ou à saisir FF Volley', href: '../espace-club/#comite/demandes' },
     { k: 'implantations', t: 'Implantations', s: 'propositions des clubs à décider, matchs à valider', href: '../espace-club/#comite/implantations', siBesoin: true },
@@ -243,6 +247,10 @@ function blocTodo(R) {
     { k: 'factures_impayees', t: 'Factures non réglées', s: 'envoyées, en attente de paiement', href: '../facturation/#factures' },
   ].filter(i => R[i.k] != null && (!i.siBesoin || +R[i.k] > 0));
   if (!items.length) return '';
+  // Tuile « Tournois OPEN / 4x4 » : d'abord les formules sportives à envoyer (week-end qui vient), puis les classements à valider
+  const it = items.find(i => i.k === 'classements'), nf = +R.formules || 0;
+  if (it && nf) { const nc = +R.classements || 0; R.classements = nf + nc; it.href = '../championnats/#admin/inscriptions';
+    it.s = pl(nf, 'formule sportive à envoyer', 'formules sportives à envoyer') + (nc ? ' · ' + pl(nc, 'classement à valider', 'classements à valider') : ''); }
   const total = items.reduce((a, i) => a + (+R[i.k] || 0), 0);
   return `<h2 class="sec">À traiter ${total ? '' : '<span class="tag g" style="font-family:Inter;text-transform:none;letter-spacing:0">Tout est à jour ✓</span>'}</h2>
   <div class="todo">${items.map(i => { const n = +R[i.k] || 0;
@@ -260,7 +268,7 @@ function blocAVenir(R) {
     : '<p class="muted small">Aucun stage dans les 60 prochains jours.</p>'}</div>`);
   if (R.tournois) cartes.push(`<div class="card"><h3>🏐 Tournois OPEN et 4x4</h3>${R.tournois.length ? `<ul>${R.tournois.map(t =>
     `<li><a href="../championnats/#admin/inscriptions" class="d">${esc(t.competition)}</a><div class="small muted">${jour(t.date)} · ${dans(t.date)}${t.lieu ? ' · ' + esc(t.lieu) : ''}</div>
-      <div class="tags"><span class="tag ${t.equipes ? 'g' : ''}">${t.equipes ? pl(t.equipes, 'équipe inscrite', 'équipes inscrites') : 'aucune inscription'}</span>${tagRappel(t, '../championnats/#admin/rappel')}</div></li>`).join('')}</ul>`
+      <div class="tags"><span class="tag ${t.equipes ? 'g' : ''}">${t.equipes ? pl(t.equipes, 'équipe inscrite', 'équipes inscrites') : 'aucune inscription'}</span>${tagRappel(t, '../championnats/#admin/rappel')}${tagFormule(t)}</div></li>`).join('')}</ul>`
     : '<p class="muted small">Aucun tournoi dans les 30 prochains jours.</p>'}</div>`);
   if ('prochain_plateau' in R) { const p = R.prochain_plateau;
     cartes.push(`<div class="card"><h3>⭐ Pitchoun' Volley</h3>${p ? `<ul><li><a href="../pitchounvolley/#admin" class="d">Prochain plateau</a><div class="small muted">${jour(p.date)}${p.heure ? ' à ' + esc(p.heure) : ''} · ${dans(p.date)}</div><div class="small">${esc([p.lieu, p.ville].filter(Boolean).join(', '))}</div><div class="tags">${tagRappel(p, '../pitchounvolley/#admin/rappel')}</div></li></ul>` : '<p class="muted small">Aucun plateau programmé.</p>'}</div>`); }

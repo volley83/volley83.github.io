@@ -4,6 +4,7 @@
 
 -- Mails de rappel envoyés aux clubs (ajout du 30/11/2026) : une ligne par tournoi OPEN / 4x4 (cle « chp:<id> »)
 -- ou par plateau Pitchoun' (cle « pit:<id> »), notée quand le mail est ouvert dans Gmail depuis l'admin.
+-- « form:<id> » : formule sportive envoyée aux inscrits du tournoi (ajout du 11/12/2026).
 create table if not exists comite_rappels (
   cle text primary key,
   envoye_le timestamptz not null default now(),
@@ -18,7 +19,7 @@ begin
     raise exception 'Accès refusé';
   end if;
   insert into comite_rappels (cle) select distinct c from unnest(p_cles) c
-   where c ~ '^(chp|pit):[0-9]+$' or (c like 'impl:%' and length(c) <= 100)   -- impl: rappels « implantation manquante » (Championnats › Implantations)
+   where c ~ '^(chp|pit|form):[0-9]+$' or (c like 'impl:%' and length(c) <= 100)   -- impl: rappels « implantation manquante » (Championnats › Implantations)
   on conflict (cle) do update set envoye_le = now(), nb = comite_rappels.nb + 1;
   return comite_rappels_lire(pwd, p_cles);
 end $$;
@@ -91,11 +92,21 @@ begin
     r := r || jsonb_build_object('classements', (select count(*) from chp_tournois where statut = 'saisi'));
   exception when others then null; end;
 
+  -- Formules sportives à envoyer : tournois OPEN / 4x4 des 6 prochains jours, inscriptions closes, avec des équipes, formule pas encore envoyée
+  begin
+    r := r || jsonb_build_object('formules', (select count(*) from chp_tournois t
+      where t.statut <> 'annule' and t.date between current_date and current_date + 6 and coalesce(t.date_limite, t.date) <= current_date
+        and exists (select 1 from chp_inscriptions i where i.tournoi_id = t.id)
+        and not exists (select 1 from comite_rappels k where k.cle = 'form:' || t.id)));
+  exception when others then null; end;
+
   -- Prochains tournois OPEN / 4x4 (30 jours) avec le nombre d'équipes inscrites
   begin
     select coalesce(jsonb_agg(jsonb_build_object('date', t.date, 'competition', coalesce(c.nom, t.competition), 'lieu', t.lieu,
              'equipes', (select coalesce(sum(i.nb_equipes), 0) from chp_inscriptions i where i.tournoi_id = t.id),
-             'rappel', (select envoye_le from comite_rappels k where k.cle = 'chp:' || t.id)) order by t.date), '[]')
+             'rappel', (select envoye_le from comite_rappels k where k.cle = 'chp:' || t.id),
+             'formule', (select envoye_le from comite_rappels k where k.cle = 'form:' || t.id),
+             'limite', t.date_limite) order by t.date), '[]')
       into x
       from chp_tournois t left join chp_competitions c on c.code = t.competition
      where t.statut <> 'annule' and t.date between current_date and current_date + 30;
