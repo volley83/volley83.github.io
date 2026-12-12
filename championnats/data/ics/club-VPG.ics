@@ -106,10 +106,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T140000
 DTEND;TZID=Europe/Paris:20261212T160000
 SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Pradétan Gard
- éen
+ éen (2-0)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule PMD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PMD
+DESCRIPTION:Résultat : 2-0 (15:3\, 15:5)\nPoule PMD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PMD
 END:VEVENT
 BEGIN:VEVENT
 UID:PMD024@volley83.github.io
@@ -117,20 +117,20 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T140000
 DTEND;TZID=Europe/Paris:20261212T160000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Pr
- adétan Gardéen
+ adétan Gardéen (2-0)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule PMD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PMD
+DESCRIPTION:Résultat : 2-0 (15:11\, 15:3)\nPoule PMD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PMD
 END:VEVENT
 BEGIN:VEVENT
 UID:PMD027@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T140000
 DTEND;TZID=Europe/Paris:20261212T160000
-SUMMARY:M11 M · Volley Pradétan Gardéen – Fréjus Var Volley
+SUMMARY:M11 M · Volley Pradétan Gardéen – Fréjus Var Volley (0-2)
 LOCATION:Gymnase Rostand (Draguignan)
-DESCRIPTION:Poule PMD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PMD
+DESCRIPTION:Résultat : 0-2 (6:15\, 7:15)\nPoule PMD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PMD
 END:VEVENT
 BEGIN:VEVENT
 UID:BFA001@volley83.github.io

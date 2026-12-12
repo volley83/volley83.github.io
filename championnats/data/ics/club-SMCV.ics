@@ -195,30 +195,32 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 3 – Sainte-Maxime Cogolin
-  Volley 2
+  Volley 2 (1-1)
 LOCATION:Jean-Yves Gosse (Le Luc)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 1-1 (8:15\, 15:10)\nPoule PFD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD022@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
-SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 1
+SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 1 
+ (2-0)
 LOCATION:Jean-Yves Gosse (Le Luc)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 2-0 (15:9\, 15:10)\nPoule PFD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD024@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
-SUMMARY:M11 F · Le Luc Volley-Ball – Sainte-Maxime Cogolin Volley 1
+SUMMARY:M11 F · Le Luc Volley-Ball – Sainte-Maxime Cogolin Volley 1 (0
+ -2)
 LOCATION:Jean-Yves Gosse (Le Luc)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 0-2 (5:15\, 5:15)\nPoule PFD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD025@volley83.github.io
@@ -226,20 +228,21 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Draguignan Union Club Var VB – Sainte-Maxime Cogolin V
- olley 3
+ olley 3 (2-0)
 LOCATION:Jean-Yves Gosse (Le Luc)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 2-0 (15:5\, 15:9)\nPoule PFD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD026@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
-SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Vidauban Volley-Ball
+SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Vidauban Volley-Ball 
+ (0-2)
 LOCATION:Jean-Yves Gosse (Le Luc)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 0-2 (9:15\, 12:15)\nPoule PFD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD027@volley83.github.io
@@ -247,40 +250,43 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 1 – Draguignan Union Club
-  Var VB
+  Var VB (1-1)
 LOCATION:Jean-Yves Gosse (Le Luc)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 1-1 (16:18\, 15:10)\nPoule PFD – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD028@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
-SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Le Luc Volley-Ball
+SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Le Luc Volley-Ball (2
+ -0)
 LOCATION:Jean-Yves Gosse (Le Luc)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 2-0 (15:7\, 15:3)\nPoule PFD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD029@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
-SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 3 – Vidauban Volley-Ball
+SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 3 – Vidauban Volley-Ball 
+ (0-2)
 LOCATION:Jean-Yves Gosse (Le Luc)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 0-2 (6:15\, 11:15)\nPoule PFD – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:PFD030@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T133000
 DTEND;TZID=Europe/Paris:20261212T153000
-SUMMARY:M11 F · Le Luc Volley-Ball – Sainte-Maxime Cogolin Volley 3
+SUMMARY:M11 F · Le Luc Volley-Ball – Sainte-Maxime Cogolin Volley 3 (1
+ -1)
 LOCATION:Jean-Yves Gosse (Le Luc)
-DESCRIPTION:Poule PFD – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/PFD
+DESCRIPTION:Résultat : 1-1 (10:15\, 15:11)\nPoule PFD – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/PFD
 END:VEVENT
 BEGIN:VEVENT
 UID:BFB001@volley83.github.io
