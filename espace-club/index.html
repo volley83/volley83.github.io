@@ -1461,10 +1461,59 @@ async function vueFournituresComite(msg) {
    ===================================================================== */
 const fmtLimite = s => s ? new Date(s).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(':', ' h ').replace(/ h 00$/, ' h') : '';
 const optionsVote = o => `<div class="vopt">${o.map(x => `<div><div><span class="l">${esc(x.id)}</span><b>${esc(x.titre)}</b></div>${x.detail ? `<div class="small" style="white-space:pre-line;margin-top:6px">${esc(x.detail)}</div>` : ''}${x.lien ? `<div class="small" style="margin-top:6px"><a href="${esc(x.lien)}" target="_blank" rel="noopener">Voir le document ›</a></div>` : ''}</div>`).join('')}</div>`;
-const resultatsVote = (o, r) => { const tot = Object.values(r || {}).reduce((a, n) => a + n, 0);
-  return `<div style="display:flex;flex-direction:column;gap:8px">${o.map(x => { const n = (r || {})[x.id] || 0, pc = tot ? Math.round(100 * n / tot) : 0;
-    return `<div><div class="row" style="justify-content:space-between;font-size:14px"><span><b>${esc(x.id)}</b> · ${esc(x.titre)}</span><span><b>${n}</b> voix${tot ? ` · ${pc} %` : ''}</span></div><div class="vbar"><i style="width:${pc}%"></i></div></div>`; }).join('')}</div>`; };
-const nomFormule = (o, id) => { const x = o.find(y => y.id === id); return x ? `${x.id} · ${x.titre}` : id; };
+// Résultats. r : {A: voix pour A (ou ayant choisi A), …, _exprimees, _multiples, _contre: {A: n}, _pref: {A: n, '=': n}} ; % sur les voix exprimées
+const resultatsVote = (s, r) => { r = r || {}; const o = s.options, tot = r._exprimees || 0, pc = n => tot ? Math.round(100 * n / tot) : 0;
+  if (!s.choix_multiples) return `<div style="display:flex;flex-direction:column;gap:8px">${o.map(x => { const n = r[x.id] || 0;
+    return `<div><div class="row" style="justify-content:space-between;font-size:14px"><span><b>${esc(x.id)}</b> · ${esc(x.titre)}</span><span><b>${n}</b> voix${tot ? ` · ${pc(n)} %` : ''}</span></div><div class="vbar"><i style="width:${pc(n)}%"></i></div></div>`; }).join('')}</div>`;
+  const pref = r._pref || {}, ctr = r._contre || {};
+  return `<div style="display:flex;flex-direction:column;gap:8px">
+    ${o.map(x => { const n = r[x.id] || 0, c = ctr[x.id] || 0;
+      return `<div><div class="row" style="justify-content:space-between;font-size:14px"><span><b>${esc(x.id)}</b> · ${esc(x.titre)}</span><span><b>${n}</b> pour · ${c} contre</span></div><div class="vbar"><i style="width:${pc(n)}%"></i></div></div>`; }).join('')}
+    ${tot ? `<div class="small" style="margin-top:4px"><b>Formule préférée :</b> ${o.map(x => `${esc(x.id)} : <b>${pref[x.id] || 0}</b>`).join(' · ')}${pref['='] ? ` · sans préférence : <b>${pref['=']}</b>` : ''}</div>
+      <div class="small muted">${tot} voix exprimées${r._multiples ? `, dont ${r._multiples} pour plusieurs formules` : ''}. La préférée d'une voix « pour » une seule formule est celle-ci.</div>` : ''}
+  </div>`; };
+const choixListe = c => c ? c.split(',') : [];
+const nomFormule = (o, c) => choixListe(c).map(id => { const x = o.find(y => y.id === id); return x ? `${x.id} · ${x.titre}` : id; }).join(' et ');
+// Vote d'une voix en texte (« pour A et B, préfère A »)
+const texteVoix = (s, v) => {
+  if (!v.choix && !v.avis) return 'pas de vote';
+  if (!s.choix_multiples) return nomFormule(s.options, v.choix);
+  const pours = choixListe(v.choix);
+  if (!pours.length) return 'contre toutes les formules';
+  return `pour ${pours.join(' et ')}${pours.length < s.options.length ? `, contre ${s.options.map(x => x.id).filter(i => !pours.includes(i)).join(' et ')}` : ''}${pours.length > 1 ? (v.prefere === '=' ? ' (sans préférence)' : ` (préfère ${v.prefere})`) : ''}`;
+};
+// Saisie d'une voix (club et Comité). nm : préfixe unique des boutons
+const widgetVoix = (s, v, nm, dis) => {
+  const d = dis ? 'disabled' : '';
+  if (!s.choix_multiples) return `<div class="vch">${s.options.map(x => `<label><input type="radio" name="${nm}" value="${esc(x.id)}" ${v.choix === x.id ? 'checked' : ''} ${d}> Formule ${esc(x.id)}</label>`).join('')}</div>`;
+  const av = v.avis || {};
+  return `<div style="display:flex;flex-direction:column;gap:8px" data-vw="${nm}">
+    ${s.options.map(x => `<div class="row" style="justify-content:space-between;gap:6px 12px"><span style="font-size:14px"><b>Formule ${esc(x.id)}</b></span><span class="vch">
+      <label><input type="radio" name="${nm}-${esc(x.id)}" value="pour" ${av[x.id] === 'pour' ? 'checked' : ''} ${d}> Pour</label>
+      <label><input type="radio" name="${nm}-${esc(x.id)}" value="contre" ${av[x.id] === 'contre' ? 'checked' : ''} ${d}> Contre</label></span></div>`).join('')}
+    <div data-vpref="${nm}">${prefVoix(s, nm, choixListe(v.choix), v.prefere, dis)}</div></div>`;
+};
+const prefVoix = (s, nm, pours, pr, dis) => pours.length < 2 ? '' : `<div style="border-top:1px dashed var(--line);padding-top:8px"><div class="small" style="margin-bottom:6px"><b>Vous êtes pour plusieurs formules : laquelle préférez-vous ?</b></div>
+  <div class="vch">${pours.map(i => `<label><input type="radio" name="${nm}-pref" value="${esc(i)}" ${pr === i ? 'checked' : ''} ${dis ? 'disabled' : ''}> Formule ${esc(i)}</label>`).join('')}<label><input type="radio" name="${nm}-pref" value="=" ${pr === '=' ? 'checked' : ''} ${dis ? 'disabled' : ''}> Pas de préférence</label></div></div>`;
+// Lit une voix : null (rien coché), {incomplet: true}, sinon la valeur à envoyer
+const lireVoix = (s, root, nm) => {
+  const val = n => { const r = root.querySelector(`input[name="${CSS.escape(n)}"]:checked`); return r ? r.value : null; };
+  if (!s.choix_multiples) return val(nm);
+  const avis = {}; s.options.forEach(x => { const a = val(`${nm}-${x.id}`); if (a) avis[x.id] = a; });
+  const n = Object.keys(avis).length; if (!n) return null;
+  if (n < s.options.length) return { incomplet: 'Indiquez « pour » ou « contre » pour chaque formule.' };
+  const pours = s.options.filter(x => avis[x.id] === 'pour').map(x => x.id), pr = val(`${nm}-pref`);
+  if (pours.length > 1 && !pr) return { incomplet: 'Indiquez la formule préférée (ou « pas de préférence »).' };
+  return { avis, prefere: pours.length > 1 ? pr : null };
+};
+// Met à jour la question « laquelle préférez-vous ? » quand un pour / contre change
+const majPref = (s, root, ev) => {
+  const w = ev.target.closest('[data-vw]'); if (!w || !s.choix_multiples || /-pref$/.test(ev.target.name)) return false;
+  const nm = w.dataset.vw, pours = s.options.filter(x => { const r = w.querySelector(`input[name="${CSS.escape(nm + '-' + x.id)}"]:checked`); return r && r.value === 'pour'; }).map(x => x.id);
+  const old = w.querySelector(`input[name="${CSS.escape(nm + '-pref')}"]:checked`);
+  w.querySelector('[data-vpref]').innerHTML = prefVoix(s, nm, pours, old && (old.value === '=' || pours.includes(old.value)) ? old.value : null, false);
+  return true;
+};
 
 async function chargeVotes(apercu, msg) {
   const box = $('vote-club'); if (!box) return;
@@ -1472,35 +1521,42 @@ async function chargeVotes(apercu, msg) {
   try { L = await rpc('vote_club_get', { p_jeton: JETON.get() }); } catch (e) { box.hidden = true; return; }   // script pas encore lancé
   if (!L.length) { box.hidden = true; box.innerHTML = ''; return; }
   box.hidden = false;
+  const vote = v => v.choix || v.avis;
   box.innerHTML = L.map(s => {
-    const reste = s.voix.filter(v => !v.choix).length;
+    const reste = s.voix.filter(v => !vote(v)).length;
     return `<section class="card" ${s.ouvert && reste ? 'style="border:2px solid var(--accent)"' : ''} data-vs="${s.id}">
       <div class="ttl"><span class="ic" aria-hidden="true">🗳</span><div><h2>Vote : ${esc(s.titre)}</h2><div class="small muted">${s.ouvert ? (s.date_limite ? 'Date limite : ' + esc(fmtLimite(s.date_limite)) : 'Vote ouvert') : 'Vote clos'}</div></div></div>
       ${msg && msg.id === s.id ? `<div class="msg ok">${esc(msg.t)}</div>` : ''}
       ${s.description ? `<p style="white-space:pre-line;margin:0 0 12px">${esc(s.description)}</p>` : ''}
       ${optionsVote(s.options)}
       ${s.ouvert ? `<form data-vf="${s.id}" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
-          <p class="small muted" style="margin:0">Votre club dispose de <b>${s.voix.length} voix</b> (une par équipe concernée). Vous pouvez modifier votre vote jusqu'à la date limite.</p>
+          <p class="small muted" style="margin:0">Votre club dispose de <b>${s.voix.length} voix</b> (une par équipe concernée). Merci de voir avec les éducateurs de vos équipes concernées la formule qu'ils préfèrent.${s.choix_multiples ? ' Pour chaque formule, indiquez si vous êtes pour ou contre ; si plusieurs formules vous conviennent, précisez celle que vous préférez.' : ''} Vous pouvez modifier votre vote jusqu'à la date limite.</p>
           ${s.voix.map(v => `<div class="dm"><div class="t">${s.voix.length > 1 ? `Voix ${v.numero}` : 'Votre voix'}${v.equipe ? ` <span class="small muted" style="font-weight:500">· ${esc(v.equipe)}</span>` : ''}</div>
-            <div class="vch">${s.options.map(x => `<label><input type="radio" name="v${s.id}-${v.numero}" value="${esc(x.id)}" ${v.choix === x.id ? 'checked' : ''} ${apercu ? 'disabled' : ''}> Formule ${esc(x.id)}</label>`).join('')}</div>
+            ${widgetVoix(s, v, `v${s.id}-${v.numero}`, apercu)}
             ${v.vote_le ? `<div class="small muted">✓ Enregistré le ${esc(fmtJ(v.vote_le))}</div>` : ''}</div>`).join('')}
           <div class="msg err" hidden></div>
-          <div class="row"><button class="btn primary" type="submit" ${apercu ? 'disabled' : ''}>${s.voix.some(v => v.choix) ? 'Modifier mon vote' : 'Enregistrer mon vote'}</button>${reste && s.voix.some(v => v.choix) ? `<span class="small" style="color:var(--bad)">${reste} voix pas encore exprimée${reste > 1 ? 's' : ''}</span>` : ''}${apercu ? '<span class="small muted">Aperçu Comité : lecture seule.</span>' : ''}</div>
+          <div class="row"><button class="btn primary" type="submit" ${apercu ? 'disabled' : ''}>${s.voix.some(vote) ? 'Modifier mon vote' : 'Enregistrer mon vote'}</button>${reste && s.voix.some(vote) ? `<span class="small" style="color:var(--bad)">${reste} voix pas encore exprimée${reste > 1 ? 's' : ''}</span>` : ''}${apercu ? '<span class="small muted">Aperçu Comité : lecture seule.</span>' : ''}</div>
         </form>`
       : `<div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
-          <div class="small"><b>Vote de votre club :</b> ${s.voix.map(v => `${v.equipe ? esc(v.equipe) + ' : ' : ''}${v.choix ? esc(nomFormule(s.options, v.choix)) : 'pas de vote'}`).join(' · ')}</div>
-          ${s.resultats ? `<div><h3 style="margin-bottom:8px">Résultat</h3>${resultatsVote(s.options, s.resultats)}</div>` : '<p class="small muted">Le résultat vous sera communiqué par le Comité.</p>'}
+          <div class="small"><b>Vote de votre club :</b> ${s.voix.map(v => `${v.equipe ? esc(v.equipe) + ' : ' : ''}${esc(texteVoix(s, v))}`).join(' · ')}</div>
+          ${s.resultats ? `<div><h3 style="margin-bottom:8px">Résultat</h3>${resultatsVote(s, s.resultats)}</div>` : '<p class="small muted">Le résultat vous sera communiqué par le Comité.</p>'}
         </div>`}
     </section>`; }).join('');
-  box.querySelectorAll('[data-vf]').forEach(f => f.onsubmit = async ev => {
-    ev.preventDefault(); const id = +f.dataset.vf, er = f.querySelector('.msg.err'), s = L.find(x => x.id === id), ch = {};
-    s.voix.forEach(v => { const r = f.querySelector(`input[name="v${id}-${v.numero}"]:checked`); if (r) ch[v.numero] = r.value; });
-    if (!Object.keys(ch).length) { er.textContent = 'Choisissez une formule pour au moins une voix.'; er.hidden = false; return; }
-    f.querySelector('button[type=submit]').disabled = true;
-    try { await rpc('vote_club_voter', { p_jeton: JETON.get(), p_id: id, p_choix: ch });
-      const manque = s.voix.length - Object.keys(ch).length;
-      chargeVotes(apercu, { id, t: manque ? `Vote enregistré. Il reste ${manque} voix à exprimer.` : 'Vote enregistré. Merci !' }); }
-    catch (x) { er.textContent = x.message; er.hidden = false; f.querySelector('button[type=submit]').disabled = false; }
+  box.querySelectorAll('[data-vf]').forEach(f => {
+    const id = +f.dataset.vf, s = L.find(x => x.id === id);
+    f.onchange = ev => majPref(s, f, ev);
+    f.onsubmit = async ev => {
+      ev.preventDefault(); const er = f.querySelector('.msg.err'), ch = {}; er.hidden = true;
+      for (const v of s.voix) { const x = lireVoix(s, f, `v${id}-${v.numero}`);
+        if (x && x.incomplet) { er.textContent = (s.voix.length > 1 ? `Voix ${v.numero}${v.equipe ? ' (' + v.equipe + ')' : ''} : ` : '') + x.incomplet; er.hidden = false; return; }
+        ch[v.numero] = x; }
+      if (!Object.values(ch).some(Boolean)) { er.textContent = s.choix_multiples ? 'Indiquez « pour » ou « contre » sur chaque formule pour au moins une voix.' : 'Choisissez une formule pour au moins une voix.'; er.hidden = false; return; }
+      f.querySelector('button[type=submit]').disabled = true;
+      try { await rpc('vote_club_voter', { p_jeton: JETON.get(), p_id: id, p_choix: ch });
+        const manque = Object.values(ch).filter(x => !x).length;
+        chargeVotes(apercu, { id, t: manque ? `Vote enregistré. Il reste ${manque} voix à exprimer.` : 'Vote enregistré. Merci !' }); }
+      catch (x) { er.textContent = x.message; er.hidden = false; f.querySelector('button[type=submit]').disabled = false; }
+    };
   });
 }
 
@@ -1527,6 +1583,7 @@ async function vueVotesComite(msg, edit) {
           <div class="field"><label>Titre du vote</label><input name="titre" value="${esc(s.titre || '')}" required placeholder="Ex. : Formule de la 2e phase M13 féminines"></div>
           <div class="field"><label>Explication pour les clubs (facultatif)</label><textarea name="description" rows="3">${esc(s.description || '')}</textarea></div>
           <div class="grid2"><div class="field"><label>Date et heure limites</label><input type="datetime-local" name="date_limite" value="${esc(s.date_limite_locale || '')}"></div></div>
+          <label class="chk"><input type="checkbox" name="choix_multiples" ${s.choix_multiples !== false ? 'checked' : ''}> Vote « pour / contre » sur chaque formule, avec la formule préférée si une équipe est pour plusieurs (décoché : une seule formule par voix)</label>
           <label class="chk"><input type="checkbox" name="resultats_visibles" ${s.resultats_visibles ? 'checked' : ''}> Montrer le résultat aux clubs concernés après la clôture</label>
         </section>
         <section class="card"><h2>Formules proposées</h2><div id="vopts" style="display:flex;flex-direction:column;gap:12px">${s.options.map(ligneOpt).join('')}</div>
@@ -1550,7 +1607,7 @@ async function vueVotesComite(msg, edit) {
     $('vann').onclick = () => vueVotesComite();
     $('vedit').onsubmit = async ev => {
       ev.preventDefault(); const f = ev.target, er = $('verr'); er.hidden = true;
-      const p = { id: edit || null, titre: f.titre.value, description: f.description.value, date_limite: f.date_limite.value, resultats_visibles: f.resultats_visibles.checked,
+      const p = { id: edit || null, titre: f.titre.value, description: f.description.value, date_limite: f.date_limite.value, resultats_visibles: f.resultats_visibles.checked, choix_multiples: f.choix_multiples.checked,
         options: [...document.querySelectorAll('[data-op]')].map(d => ({ id: d.dataset.op, titre: d.querySelector('[name=ot]').value.trim(), detail: d.querySelector('[name=od]').value.trim() || null, lien: d.querySelector('[name=ol]').value.trim() || null })),
         clubs: [...document.querySelectorAll('[data-vc]')].map(i => ({ club: i.dataset.vc, equipes: eqDe(i.value) })).filter(c => c.equipes.length || eqs[c.club]) };
       if (!f.date_limite.value) { er.textContent = 'Indique la date et l\'heure limites du vote.'; er.hidden = false; return; }
@@ -1563,16 +1620,17 @@ async function vueVotesComite(msg, edit) {
   // ---------- liste des votes
   const STAT = s => s.statut === 'brouillon' ? '<span class="badge b-no">Brouillon (invisible des clubs)</span>' : s.ouvert ? `<span class="badge b-new">Ouvert · jusqu'au ${esc(fmtLimite(s.date_limite))}</span>` : '<span class="badge b-ok">Clos</span>';
   const carte = s => {
-    const tot = s.voix.length, faits = s.voix.filter(v => v.choix).length, clubs = {};
+    const tot = s.voix.length, faits = s.voix.filter(v => v.choix || v.avis).length, clubs = {};
     s.voix.forEach(v => (clubs[v.club] = clubs[v.club] || { nom: v.club_nom, v: [] }).v.push(v));
     return `<section class="card" style="display:flex;flex-direction:column;gap:14px">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(s.titre)}</h2>${STAT(s)}</div>
-      <div class="row small" style="gap:6px 14px"><span><b>${faits} / ${tot}</b> voix exprimées</span><span>${Object.keys(clubs).length} clubs concernés</span>${s.statut !== 'brouillon' ? `<span class="muted">${s.resultats_visibles ? 'Résultat montré aux clubs après la clôture' : 'Résultat non montré aux clubs'}</span>` : ''}</div>
-      ${resultatsVote(s.options, s.resultats)}
+      <div class="row small" style="gap:6px 14px"><span><b>${faits} / ${tot}</b> voix exprimées</span><span>${Object.keys(clubs).length} clubs concernés</span><span class="muted">${s.choix_multiples ? 'Pour / contre sur chaque formule' : 'Une seule formule par voix'}</span>${s.statut !== 'brouillon' ? `<span class="muted">${s.resultats_visibles ? 'Résultat montré aux clubs après la clôture' : 'Résultat non montré aux clubs'}</span>` : ''}</div>
+      ${resultatsVote(s, s.resultats)}
       <details><summary style="cursor:pointer;font-weight:700">Vote club par club</summary>
         <table class="tbl" style="margin-top:8px"><thead><tr><th>Club</th><th>Équipe</th><th>Choix</th><th>Voté le</th></tr></thead><tbody>
         ${Object.values(clubs).map(c => c.v.map((v, i) => `<tr><td data-l="Club">${i ? '' : `<b>${esc(c.nom)}</b>`}</td><td data-l="Équipe">${esc(v.equipe || 'voix ' + v.numero)}</td>
-          <td data-l="Choix"><select data-vx="${v.id}" aria-label="Choix – ${esc(c.nom)} ${esc(v.equipe || '')}"><option value="">— pas de vote —</option>${s.options.map(o => `<option value="${esc(o.id)}" ${v.choix === o.id ? 'selected' : ''}>${esc(o.id)} · ${esc(o.titre)}</option>`).join('')}</select></td>
+          <td data-l="Choix" data-vcell="${v.id}" data-sid="${s.id}">${s.choix_multiples ? `<div class="small" style="margin-bottom:6px">${esc(texteVoix(s, v))}</div>${widgetVoix(s, v, 'a' + v.id, false)}`
+            : `<select data-vx="${v.id}" aria-label="Choix – ${esc(c.nom)} ${esc(v.equipe || '')}"><option value="">— pas de vote —</option>${s.options.map(o => `<option value="${esc(o.id)}" ${v.choix === o.id ? 'selected' : ''}>${esc(o.id)} · ${esc(o.titre)}</option>`).join('')}</select>`}</td>
           <td data-l="Voté le" class="small">${v.vote_le ? esc(fmtJ(v.vote_le)) + (v.par_comite ? ' <span class="muted">(saisi par le Comité)</span>' : '') : '<span style="color:var(--bad)">en attente</span>'}</td></tr>`).join('')).join('')}
         </tbody></table><p class="small muted">Tu peux saisir le choix d'un club qui t'a répondu par mail ou par téléphone.</p></details>
       <div class="row" style="gap:8px">
@@ -1589,8 +1647,14 @@ async function vueVotesComite(msg, edit) {
     ${S.length ? S.map(carte).join('') : '<section class="card"><p class="muted">Aucun vote pour le moment.</p></section>'}`;
   lierSortie();
   $('vnew').onclick = () => vueVotesComite(undefined, 0);
-  $('app').onchange = async ev => { const x = ev.target.closest('[data-vx]'); if (!x) return;
-    try { await rpc('vote_admin_choix', { pwd: PWD, p_voix: +x.dataset.vx, p_choix: x.value }); vueVotesComite('Choix enregistré.'); } catch (e) { alert(e.message); } };
+  $('app').onchange = async ev => {
+    const x = ev.target.closest('[data-vx]'), cell = ev.target.closest('[data-vcell]'); if (!x && !cell) return;
+    let id, val;
+    if (x) { id = +x.dataset.vx; val = x.value || null; }
+    else { const s = S.find(z => z.id === +cell.dataset.sid); id = +cell.dataset.vcell;
+      majPref(s, cell, ev);
+      val = lireVoix(s, cell, 'a' + id); if (val && val.incomplet) return; }        // attendre que chaque formule ait pour / contre
+    try { await rpc('vote_admin_choix', { pwd: PWD, p_voix: id, p_choix: val }); vueVotesComite('Choix enregistré.'); } catch (e) { alert(e.message); } };
   $('app').onclick = async ev => {
     const st = ev.target.closest('[data-vst]'), m = ev.target.closest('[data-vm]'), ed = ev.target.closest('[data-ved]');
     try {
