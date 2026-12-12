@@ -163,6 +163,7 @@ const GROUPES = [
     { ic: '📄', nom: 'Documents', txt: 'Ajouter, remplacer ou retirer les documents à télécharger', href: '../documents/#comite' },
     { ic: '🏠', nom: 'Clubs du Var', txt: 'Fiches des clubs : envoyer les liens, valider les fiches reçues', href: '../clubs/#comite' },
     { ic: '📍', nom: 'Implantations des clubs', txt: 'Matchs aller-retour à valider, propositions d’accueil des tournois jeunes, OPEN, 4x4 et Pitchoun’', href: '../espace-club/#comite/implantations' },
+    { ic: '🛒', nom: 'Fournitures des clubs', txt: 'Demandes de fournitures des clubs (adhésif, ballons, sifflets…) à valider, articles proposés', href: '../espace-club/#comite/fournitures' },
     { ic: '🔑', nom: 'Espace club du Comité', txt: 'Demandes de modification des tournois jeunes, accès des clubs (mots de passe)', href: '../espace-club/#comite/demandes' },
     { ic: '👤', nom: 'Accès personnels', txt: 'Responsable des formations, vérificateurs RIS et OPEN, entraîneurs créés par les clubs', href: '../acces/#comite' },
     { ic: '🌐', nom: 'Accueil du site', txt: 'Voir la page d’accueil publique (actualités, à venir)', href: '../accueil/' },
@@ -200,7 +201,10 @@ let RESUME = null, SANS_SQL = false;
 async function verifier(pwd) {
   // contrôle automatique des résultats FF Volley → signalements « à vérifier » du RIS (sans effet si le script SQL n'est pas lancé)
   try { if (window.controleResultats) await controleResultats(rpc, pwd); } catch (e) {}
-  try { RESUME = await rpc('comite_resume', { pwd }); SANS_SQL = false; return true; }
+  try { RESUME = await rpc('comite_resume', { pwd }); SANS_SQL = false;
+    // demandes de fournitures des clubs en attente (sans effet si sql/espace-club/supabase-fournitures.sql n'est pas lancé)
+    try { RESUME.fournitures = await rpc('four_admin_compte', { pwd }); } catch (e) {}
+    return true; }
   catch (e) {
     if (/refus/i.test(e.message)) return false;
     // Script SQL de l'Espace Comité pas encore lancé : on vérifie le mot de passe autrement
@@ -241,6 +245,7 @@ function blocTodo(R) {
     { k: 'classements', t: 'Tournois OPEN / 4x4', s: 'classements saisis par les clubs, à valider', href: '../championnats/#admin/classements' },
     { k: 'plateaux', t: "Plateaux Pitchoun'", s: 'résultats saisis, à valider', href: '../pitchounvolley/#admin' },
     { k: 'modifications', t: 'Demandes de modification', s: 'tournois jeunes : à décider ou à saisir FF Volley', href: '../espace-club/#comite/demandes' },
+    { k: 'fournitures', t: 'Commandes de fournitures', s: 'demandes des clubs à valider', href: '../espace-club/#comite/fournitures', siBesoin: true },
     { k: 'implantations', t: 'Implantations', s: 'propositions des clubs à décider, matchs à valider', href: '../espace-club/#comite/implantations', siBesoin: true },
     { k: 'clubs_stagiaires', t: 'Clubs des stagiaires', s: 'écritures de club non reconnues, à rattacher', href: '../espace-club/#comite/stages', siBesoin: true },
     { k: 'fiches_clubs', t: 'Fiches clubs', s: 'modifiées par les clubs, à valider', href: '../clubs/#comite', siBesoin: true },   // affichée seulement s'il y a une fiche à valider (toutes les fiches reçues, 30/11/2026)

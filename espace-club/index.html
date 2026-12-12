@@ -250,6 +250,11 @@ async function vueClub(msg) {
 
     ${ORGA ? '' : '<div id="frm-club" hidden></div>'}
 
+    <section class="card" id="four">
+      <div class="ttl"><span class="ic" aria-hidden="true">🛒</span><div><h2>Commande de fournitures</h2><div class="small muted">Petit matériel proposé par le Comité, ajouté à votre prochain bordereau</div></div></div>
+      <div id="four-in" class="muted">Chargement…</div>
+    </section>
+
     <section class="card" id="factu">
       <div class="ttl"><span class="ic" aria-hidden="true">🧾</span><div><h2>Facturation</h2><div class="small muted">Bordereaux de facturation du Comité et paiements enregistrés</div></div></div>
       <div id="factu-in" class="muted">Chargement…</div>
@@ -279,6 +284,7 @@ async function vueClub(msg) {
   $('app').onclick = ev => ouvrirOrganise(ev, tournois, plateaux);
   if (ORGA) return;
   chargeFactures();
+  chargeFournitures(APERCU);
   chargeModifs();
   chargeStages();
   if (IMPL_EN_LIGNE || APERCU) chargeImplantations();
@@ -981,7 +987,7 @@ function vueLoginComite(err) {
   $('lg').onsubmit = ev => { ev.preventDefault(); entrerComite($('pwd').value); };
 }
 async function entrerComite(pwd) {
-  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : vueComite(); }
+  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : vueComite(); }
   catch (e) { try { sessionStorage.removeItem('ecl_admin'); } catch (x) {} vueLoginComite(/refus/i.test(e.message) ? 'Mot de passe incorrect.' : e.message); }
 }
 function vueComite(msg, nouveau) {
@@ -1058,7 +1064,7 @@ Vous pourrez remplacer ce mot de passe par le vôtre une fois connecté. Il est 
 }
 
 /* ---------- Accès Comité : demandes de modification ---------- */
-const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite/implantations" class="${on === 'impl' ? 'on' : ''}">📍 Implantations</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
+const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite/implantations" class="${on === 'impl' ? 'on' : ''}">📍 Implantations</a><a href="#comite/fournitures" class="${on === 'four' ? 'on' : ''}">🛒 Fournitures</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
 const lierSortie = () => { $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); if (JETON.apercu()) { sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); } } catch (e) {} location.hash = ''; route(); }; };
 let MODA = null;
 async function vueDemandesComite(msg) {
@@ -1272,10 +1278,172 @@ async function vueImplComite(msg) {
   };
 }
 
+/* =====================================================================
+   COMMANDE DE FOURNITURES (12/12/2026, script sql/espace-club/supabase-fournitures.sql)
+   Le club indique les quantités ; le Comité valide selon ses disponibilités → lignes ajoutées au bordereau brouillon le plus récent.
+   ===================================================================== */
+const STATUT_FOUR = { attente: ['b-wait', 'En attente de validation'], validee: ['b-ok', 'Validée'], refusee: ['b-bad', 'Non disponible'], annulee: ['b-no', 'Annulée'] };
+const prixFour = p => `${p.prix_barre ? `<s class="muted">${euros(p.prix_barre)}</s> ` : ''}<b>${euros(p.prix)}</b>${p.unite ? ` <span class="small muted">/ ${esc(p.unite)}</span>` : ''}`;
+const qteFour = (l, k) => k.statut === 'validee' ? (l.accordee || 0) : l.quantite;
+// Résumé d'une demande (club et Comité) : articles, total, précision du club, message du Comité, état
+function blocCmd(k, extra = '', titre = '') {
+  const [cl, tx] = STATUT_FOUR[k.statut] || ['b-no', k.statut];
+  const lignes = k.lignes.map(l => { const q = qteFour(l, k), ajuste = k.statut === 'validee' && q !== l.quantite;
+    return `<div class="row" style="justify-content:space-between;gap:4px 12px;font-size:14px"><span>${ajuste ? `<s class="muted">${l.quantite}</s> ` : ''}<b>${q}</b> × ${esc(l.nom)} <span class="small muted">(${euros(l.prix)}${l.unite ? ' / ' + esc(l.unite) : ''})</span></span><span>${euros(q * l.prix)}</span></div>`; }).join('');
+  const total = k.lignes.reduce((a, l) => a + qteFour(l, k) * l.prix, 0);
+  return `<div class="dm${k.statut === 'attente' ? ' hot' : ''}">
+    <div class="row" style="justify-content:space-between"><span class="t">${titre || 'Demande du ' + esc(fmtJ(k.created_at))}</span>
+      <span class="row" style="gap:6px"><span class="badge ${cl}">${tx}${k.statut === 'validee' && k.bordereau ? ' · bordereau n° ' + esc(k.bordereau.numero) : ''}</span>${k.remise_le ? `<span class="badge b-ok">Remise le ${esc(fmtD(k.remise_le))}</span>` : ''}</span></div>
+    ${lignes}
+    <div class="row" style="justify-content:flex-end;font-size:14px">Total : <b>${euros(total)}</b></div>
+    ${k.commentaire ? `<div class="small"><b>Précision du club :</b> ${esc(k.commentaire)}</div>` : ''}
+    ${k.reponse ? `<div class="small"><b>Message du Comité :</b> ${esc(k.reponse)}</div>` : ''}
+    ${k.statut === 'validee' && k.lignes.some(l => (l.accordee || 0) < l.quantite) ? '<div class="small muted">Quantités ajustées par le Comité selon ses disponibilités.</div>' : ''}
+    ${extra}</div>`;
+}
+
+async function chargeFournitures(apercu, msg) {
+  const box = $('four-in'), sec = $('four'); if (!box) return;
+  let R;
+  try { R = await rpc('four_club_get', { p_jeton: JETON.get() }); }
+  catch (e) { sec.hidden = true; return; }   // script SQL pas encore lancé : carte cachée
+  const P = R.produits || [], C = R.commandes || [];
+  if (!P.length && !C.length) { sec.hidden = true; return; }
+  box.classList.remove('muted');
+  box.innerHTML = `${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    ${P.length ? `<form id="four-f" style="display:flex;flex-direction:column;gap:12px">
+      <p class="small muted" style="margin:0">Indiquez les quantités souhaitées. Le Comité vérifie ses disponibilités et valide votre demande ; les quantités validées sont ajoutées à votre prochain bordereau de facturation, et le Comité vous indique comment récupérer les fournitures.</p>
+      <table class="tbl"><thead><tr><th>Article</th><th class="r">Prix</th><th class="r">Quantité</th></tr></thead><tbody>
+      ${P.map(p => `<tr><td data-l="Article"><span><b>${esc(p.nom)}</b>${p.prix_barre ? ' <span class="badge b-new">Déstockage</span>' : ''}${p.description ? `<span class="small muted" style="display:block">${esc(p.description)}</span>` : ''}${p.limite_dispo ? '<span class="small muted" style="display:block">Dans la limite des disponibilités</span>' : ''}</span></td>
+        <td data-l="Prix" class="r"><span>${prixFour(p)}</span></td>
+        <td data-l="Quantité" class="r">${p.epuise ? '<span class="badge b-no">Épuisé</span>' : `<input type="number" min="0" max="10000" step="1" inputmode="numeric" data-fp="${p.id}" data-px="${p.prix}" aria-label="Quantité – ${esc(p.nom)}" placeholder="0" style="width:96px;text-align:right">`}</td></tr>`).join('')}
+      </tbody></table>
+      <div class="row" style="justify-content:flex-end">Total estimé : <b id="four-tot">${euros(0)}</b></div>
+      <div class="field"><label for="four-c">Précision (facultatif)</label><textarea id="four-c" maxlength="1000" placeholder="Ex. : à récupérer lors du tournoi du 17 janvier, nom de la personne qui vient les chercher…"></textarea></div>
+      <div class="msg err" id="four-err" hidden></div>
+      <div class="row"><button class="btn primary" type="submit" id="four-go" ${apercu ? 'disabled' : ''}>Envoyer la demande</button>${apercu ? '<span class="small muted">Aperçu Comité : lecture seule.</span>' : ''}</div>
+    </form>` : ''}
+    ${C.length ? `<div style="display:flex;flex-direction:column;gap:10px"><h3>Vos demandes</h3>${C.map(k => blocCmd(k, k.statut === 'attente' && !apercu ? `<div class="row"><button class="btn red sm" type="button" data-fx="${k.id}">Annuler cette demande</button></div>` : '')).join('')}</div>` : ''}`;
+
+  const f = $('four-f');
+  if (f) {
+    const qs = () => [...f.querySelectorAll('[data-fp]')].map(i => ({ produit_id: +i.dataset.fp, quantite: Math.floor(num(i.value)), px: +i.dataset.px })).filter(x => x.quantite > 0);
+    f.oninput = () => { $('four-tot').textContent = euros(qs().reduce((a, x) => a + x.quantite * x.px, 0)); };
+    f.onsubmit = async ev => {
+      ev.preventDefault(); const er = $('four-err'); er.hidden = true;
+      const L = qs(); if (!L.length) { er.textContent = 'Indiquez au moins une quantité.'; er.hidden = false; return; }
+      $('four-go').disabled = true;
+      try { await rpc('four_club_commander', { p_jeton: JETON.get(), p_lignes: L.map(({ produit_id, quantite }) => ({ produit_id, quantite })), p_commentaire: $('four-c').value });
+        await chargeFournitures(apercu, 'Demande envoyée au Comité. Vous recevrez un mail dès qu\'elle sera validée.'); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch (x) { er.textContent = x.message; er.hidden = false; $('four-go').disabled = false; }
+    };
+  }
+  box.querySelectorAll('[data-fx]').forEach(b => b.onclick = async () => {
+    if (!confirm('Annuler cette demande de fournitures ?')) return;
+    try { await rpc('four_club_annuler', { p_jeton: JETON.get(), p_id: +b.dataset.fx }); chargeFournitures(apercu, 'Demande annulée.'); } catch (x) { alert(x.message); }
+  });
+}
+
+/* ---------- Comité › Fournitures : demandes des clubs à valider, articles proposés ---------- */
+async function vueFournituresComite(msg) {
+  $('app').onclick = null; $('app').onchange = null; $('app').oninput = null;
+  $('app').innerHTML = ongletsComite('four') + '<div class="muted">Chargement…</div>'; lierSortie();
+  let R;
+  try { R = await rpc('four_admin_get', { pwd: PWD }); }
+  catch (e) { $('app').innerHTML = ongletsComite('four') + `<div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Le script sql/espace-club/supabase-fournitures.sql n\'a pas encore été lancé dans Supabase.' : e.message)}</div>`; lierSortie(); return; }
+  const K = R.commandes || [], P = R.produits || [];
+  const att = K.filter(k => k.statut === 'attente'), arem = K.filter(k => k.statut === 'validee' && !k.remise_le);
+  const autres = K.filter(k => k.statut !== 'attente' && !arem.includes(k));
+  const stockDe = id => { const p = P.find(x => x.id === id); return p && p.stock != null ? p.stock : null; };
+
+  const blocAtt = k => `<div class="dm hot" data-k="${k.id}">
+    <div class="row" style="justify-content:space-between"><span class="t">${esc(k.club_nom || k.club)}</span><span class="small muted">demande du ${esc(fmtJ(k.created_at))}</span></div>
+    <table class="tbl"><thead><tr><th>Article</th><th class="r">Demandé</th><th class="r">Accordé</th><th class="r">Montant</th></tr></thead><tbody>
+      ${k.lignes.map(l => { const s = stockDe(l.produit_id), def = s == null ? l.quantite : Math.min(l.quantite, s);
+        return `<tr><td data-l="Article"><span><b>${esc(l.nom)}</b> <span class="small muted">${euros(l.prix)}${l.unite ? ' / ' + esc(l.unite) : ''}</span>${s != null ? `<span class="small" style="display:block;color:${s < l.quantite ? 'var(--bad)' : 'var(--muted)'}">Stock : ${s}</span>` : ''}</span></td>
+          <td data-l="Demandé" class="r">${l.quantite}</td>
+          <td data-l="Accordé" class="r"><input type="number" min="0" step="1" inputmode="numeric" data-acc="${l.id}" data-px="${l.prix}" value="${def}" aria-label="Quantité accordée – ${esc(l.nom)}" style="width:90px;text-align:right"></td>
+          <td data-l="Montant" class="r" data-mt>${euros(def * l.prix)}</td></tr>`; }).join('')}
+    </tbody></table>
+    <div class="row" style="justify-content:flex-end">Total : <b data-tot>${euros(k.lignes.reduce((a, l) => { const s = stockDe(l.produit_id); return a + (s == null ? l.quantite : Math.min(l.quantite, s)) * l.prix; }, 0))}</b></div>
+    ${k.commentaire ? `<div class="small"><b>Précision du club :</b> ${esc(k.commentaire)}</div>` : ''}
+    <div class="field"><label for="fm-${k.id}">Message au club (facultatif, repris dans le mail)</label><input id="fm-${k.id}" placeholder="Ex. : à récupérer à la Maison des sports, remis au prochain tournoi…"></div>
+    <div class="row"><button class="btn ok sm" data-fv="${k.id}">✓ Valider et ajouter au bordereau</button><button class="btn red sm" data-fr="${k.id}">Refuser (pas disponible)</button></div></div>`;
+  const actions = k => {
+    const b = [];
+    if (k.statut === 'validee') b.push(`<label class="chk"><input type="checkbox" data-frm="${k.id}" ${k.remise_le ? 'checked' : ''}> Fournitures remises au club</label>`);
+    if ((k.statut === 'validee' && (!k.bordereau || k.bordereau.statut === 'brouillon')) || k.statut === 'refusee')
+      b.push(`<button class="linkbtn" data-fo="${k.id}">Annuler la décision</button>`);
+    return b.length ? `<div class="row">${b.join('')}</div>` : '';
+  };
+
+  const opts = p => { const a = R.articles || [], ici = p.article_id && !a.some(x => x.id === p.article_id);
+    let cat = null, h = `${p.id ? '' : '<option value="nouveau" selected>Créer l\'article (code 708800, catégorie Divers)</option>'}<option value="" ${p.id && !p.article_id ? 'selected' : ''}>— Aucun (désignation = nom, sans code comptable) —</option>`;
+    if (ici) h += `<option value="${p.article_id}" selected>${esc(p.article ? p.article.designation : 'Article n° ' + p.article_id)}</option>`;
+    a.forEach(x => { if (x.categorie !== cat) { h += (cat === null ? '' : '</optgroup>') + `<optgroup label="${esc(x.categorie || 'Sans catégorie')}">`; cat = x.categorie; }
+      h += `<option value="${x.id}" ${x.id === p.article_id ? 'selected' : ''}>${esc(x.designation)}${x.code_compta ? ' · ' + esc(x.code_compta) : ''}</option>`; });
+    return h + (cat === null ? '' : '</optgroup>'); };
+  const formProd = p => `<form class="dm" data-pf="${p.id || ''}" ${p.actif === false ? 'style="opacity:.75"' : ''}>
+    <div class="row" style="justify-content:space-between"><span class="t">${p.id ? esc(p.nom) : '＋ Nouvel article proposé aux clubs'}</span>${p.id ? `<span class="row" style="gap:6px">${p.actif ? '<span class="badge b-ok">Proposé aux clubs</span>' : '<span class="badge b-no">Retiré</span>'}${p.stock != null ? `<span class="badge ${p.stock > 0 ? 'b-wait' : 'b-bad'}">${p.stock > 0 ? 'Stock : ' + p.stock : 'Épuisé'}</span>` : ''}</span>` : ''}</div>
+    <div class="grid2">
+      <div class="field"><label>Nom affiché aux clubs</label><input name="nom" value="${esc(p.nom || '')}" required></div>
+      <div class="field"><label>Prix (€)</label><input name="prix" inputmode="decimal" value="${p.prix != null ? esc(String(p.prix).replace('.', ',')) : ''}" required></div>
+      <div class="field"><label>Prix barré (€, facultatif)</label><input name="prix_barre" inputmode="decimal" value="${p.prix_barre != null ? esc(String(p.prix_barre).replace('.', ',')) : ''}" placeholder="Ex. : 15,90"></div>
+      <div class="field"><label>Unité</label><input name="unite" value="${esc(p.unite || '')}" placeholder="rouleau, ballon, sifflet…"></div>
+      <div class="field"><label>Stock restant</label><input name="stock" type="number" min="0" step="1" value="${p.stock != null ? p.stock : ''}" placeholder="Vide = pas de limite"></div>
+    </div>
+    <div class="field"><label>Précision affichée (facultatif)</label><input name="description" value="${esc(p.description || '')}" placeholder="Ex. : déstockage, petite quantité disponible"></div>
+    <div class="field"><label>Article de facturation (désignation et code comptable sur la facture)</label><select name="article_id">${opts(p)}</select></div>
+    <div class="row" style="gap:8px 20px"><label class="chk"><input type="checkbox" name="limite_dispo" ${p.limite_dispo ? 'checked' : ''}> Mention « dans la limite des disponibilités »</label>
+      <label class="chk"><input type="checkbox" name="actif" ${p.actif !== false ? 'checked' : ''}> Proposé aux clubs</label></div>
+    <div class="row"><button class="btn ${p.id ? 'ghost' : 'primary'} sm" type="submit">${p.id ? 'Enregistrer' : 'Ajouter'}</button>${p.id ? `<button class="linkbtn" type="button" data-fdel="${p.id}">Supprimer</button>` : ''}</div>
+  </form>`;
+
+  $('app').innerHTML = ongletsComite('four') + `<h1>Fournitures</h1>
+    ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    <section class="card"><h2>Demandes à valider ${att.length ? `<span class="badge b-new" style="vertical-align:4px">${att.length}</span>` : ''}</h2>
+      <p class="small muted">Ajuste les quantités selon tes disponibilités. « Valider » ajoute les lignes au bordereau brouillon le plus récent de la saison (créé s'il n'y en a pas), diminue le stock et envoie un mail au club (Gmail du Comité, dans les 5 minutes).</p>
+      ${att.length ? `<div style="display:flex;flex-direction:column;gap:12px">${att.map(blocAtt).join('')}</div>` : '<p class="muted">Aucune demande en attente.</p>'}</section>
+    ${arem.length ? `<section class="card"><h2>Validées, à remettre aux clubs</h2><div style="display:flex;flex-direction:column;gap:10px">${arem.map(k => blocCmd(k, actions(k), esc(k.club_nom || k.club) + ' · ' + esc(fmtJ(k.created_at)))).join('')}</div></section>` : ''}
+    ${autres.length ? `<details class="card"><summary style="cursor:pointer;font-weight:700">Demandes terminées de la saison (${autres.length})</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${autres.map(k => blocCmd(k, actions(k), esc(k.club_nom || k.club) + ' · ' + esc(fmtJ(k.created_at)))).join('')}</div></details>` : ''}
+    <details class="card" ${P.length ? '' : 'open'}><summary style="cursor:pointer;font-weight:700">Articles proposés aux clubs (${P.filter(p => p.actif).length})</summary>
+      <p class="small muted" style="margin-top:10px">Le prix affiché est celui facturé. Le prix barré sert pour un déstockage. Avec un stock, l'article passe « Épuisé » quand il n'en reste plus. Le code comptable se modifie dans Facturation › Articles.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">${P.map(formProd).join('')}${formProd({})}</div></details>`;
+  lierSortie();
+
+  $('app').oninput = ev => { const i = ev.target.closest('[data-acc]'); if (!i) return;
+    const tr = i.closest('tr'), d = i.closest('[data-k]');
+    tr.querySelector('[data-mt]').textContent = euros(Math.max(0, Math.floor(num(i.value))) * +i.dataset.px);
+    d.querySelector('[data-tot]').textContent = euros([...d.querySelectorAll('[data-acc]')].reduce((a, x) => a + Math.max(0, Math.floor(num(x.value))) * +x.dataset.px, 0)); };
+  $('app').onchange = async ev => { const c = ev.target.closest('[data-frm]'); if (!c) return;
+    try { await rpc('four_admin_remise', { pwd: PWD, p_id: +c.dataset.frm, p_remise: c.checked }); vueFournituresComite(c.checked ? 'Fournitures notées comme remises.' : ''); } catch (e) { alert(e.message); } };
+  $('app').onclick = async ev => {
+    const v = ev.target.closest('[data-fv]'), r = ev.target.closest('[data-fr]'), o = ev.target.closest('[data-fo]'), del = ev.target.closest('[data-fdel]');
+    try {
+      if (v || r) { const id = +(v || r).dataset[v ? 'fv' : 'fr'], d = (v || r).closest('[data-k]'), q = {};
+        d.querySelectorAll('[data-acc]').forEach(i => q[i.dataset.acc] = Math.max(0, Math.floor(num(i.value))));
+        if (r && !confirm('Refuser cette demande ? Le club reçoit un mail.')) return;
+        (v || r).disabled = true;
+        const x = await rpc('four_admin_decider', { pwd: PWD, p_id: id, p_decision: v ? 'validee' : 'refusee', p_quantites: q, p_message: $('fm-' + id).value });
+        return vueFournituresComite(v ? `Demande validée : ajoutée au bordereau n° ${x.bordereau}. Mail envoyé au club.` : 'Demande refusée. Mail envoyé au club.'); }
+      if (o) { if (!confirm('Annuler la décision ? Les lignes sont retirées du bordereau (encore en brouillon), le stock est rendu et la demande repasse « à valider ». Aucun mail n\'est envoyé.')) return;
+        await rpc('four_admin_rouvrir', { pwd: PWD, p_id: +o.dataset.fo }); return vueFournituresComite('Décision annulée : la demande est de nouveau à valider.'); }
+      if (del) { if (!confirm('Supprimer cet article ? S\'il a déjà été commandé, il est seulement retiré de la liste des clubs.')) return;
+        await rpc('four_admin_produit', { pwd: PWD, p: { id: +del.dataset.fdel, supprimer: true } }); return vueFournituresComite('Article supprimé.'); }
+    } catch (e) { alert(e.message); if (v || r) (v || r).disabled = false; }
+  };
+  document.querySelectorAll('[data-pf]').forEach(f => f.onsubmit = async ev => {
+    ev.preventDefault(); const g = n => f.elements[n];
+    const p = { id: f.dataset.pf || null, nom: g('nom').value, prix: g('prix').value, prix_barre: g('prix_barre').value, unite: g('unite').value, stock: g('stock').value,
+      description: g('description').value, article_id: g('article_id').value, limite_dispo: g('limite_dispo').checked, actif: g('actif').checked };
+    try { await rpc('four_admin_produit', { pwd: PWD, p }); vueFournituresComite(p.id ? 'Article enregistré.' : 'Article ajouté.'); } catch (e) { alert(e.message); }
+  });
+}
+
 /* ---------- Aiguillage ---------- */
 function route() {
-  if (['#comite', '#comite/demandes', '#comite/stages', '#comite/implantations'].includes(location.hash)) {
-    if (PWD) return location.hash === '#comite' ? vueComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : vueDemandesComite();
+  if (['#comite', '#comite/demandes', '#comite/stages', '#comite/implantations', '#comite/fournitures'].includes(location.hash)) {
+    if (PWD) return location.hash === '#comite' ? vueComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : vueDemandesComite();
     let mem = ''; try { mem = sessionStorage.getItem('ecl_admin') || ''; } catch (e) {}
     return mem ? entrerComite(mem) : vueLoginComite();
   }
