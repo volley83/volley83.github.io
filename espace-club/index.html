@@ -1282,6 +1282,8 @@ async function vueImplComite(msg) {
    COMMANDE DE FOURNITURES (12/12/2026, script sql/espace-club/supabase-fournitures.sql)
    Le club indique les quantités ; le Comité valide selon ses disponibilités → lignes ajoutées au bordereau brouillon le plus récent.
    ===================================================================== */
+const FOUR_DES = '2026-12-14T08:00:00';   // ouverture aux clubs (heure de Paris), mail d'annonce programmé à la même heure
+const fourOuvert = () => new Date() >= new Date(FOUR_DES);
 const STATUT_FOUR = { attente: ['b-wait', 'En attente de validation'], validee: ['b-ok', 'Validée'], refusee: ['b-bad', 'Non disponible'], annulee: ['b-no', 'Annulée'] };
 const prixFour = p => `${p.prix_barre ? `<s class="muted">${euros(p.prix_barre)}</s> ` : ''}<b>${euros(p.prix)}</b>${p.unite ? ` <span class="small muted">/ ${esc(p.unite)}</span>` : ''}`;
 const qteFour = (l, k) => k.statut === 'validee' ? (l.accordee || 0) : l.quantite;
@@ -1309,7 +1311,9 @@ async function chargeFournitures(apercu, msg) {
   catch (e) { sec.hidden = true; return; }   // script SQL pas encore lancé : carte cachée
   const P = R.produits || [], C = R.commandes || [];
   if (!P.length && !C.length) { sec.hidden = true; return; }
+  if (!fourOuvert() && !apercu) { sec.hidden = true; return; }   // pas encore ouvert aux clubs
   box.classList.remove('muted');
+  if (!fourOuvert()) box.insertAdjacentHTML('beforebegin', `<div class="msg warn small">Aperçu Comité : cette carte sera visible par les clubs à partir du ${esc(fmtLong(FOUR_DES))} à 8 h.</div>`);
   box.innerHTML = `${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     ${P.length ? `<form id="four-f" style="display:flex;flex-direction:column;gap:12px">
       <p class="small muted" style="margin:0">Indiquez les quantités souhaitées. Le Comité vérifie ses disponibilités et valide votre demande ; les quantités validées sont ajoutées à votre prochain bordereau de facturation, et le Comité vous indique comment récupérer les fournitures.</p>
@@ -1401,6 +1405,7 @@ async function vueFournituresComite(msg) {
 
   $('app').innerHTML = ongletsComite('four') + `<h1>Fournitures</h1>
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    ${fourOuvert() ? '' : `<div class="msg warn">Pas encore visible par les clubs : ouverture automatique le ${esc(fmtLong(FOUR_DES))} à 8 h. En attendant, la carte se voit dans l'aperçu d'un club (onglet Accès des clubs › 👁), en lecture seule.</div>`}
     <section class="card"><h2>Demandes à valider ${att.length ? `<span class="badge b-new" style="vertical-align:4px">${att.length}</span>` : ''}</h2>
       <p class="small muted">Ajuste les quantités selon tes disponibilités. « Valider » ajoute les lignes au bordereau brouillon le plus récent de la saison (créé s'il n'y en a pas), diminue le stock et envoie un mail au club (Gmail du Comité, dans les 5 minutes).</p>
       ${att.length ? `<div style="display:flex;flex-direction:column;gap:12px">${att.map(blocAtt).join('')}</div>` : '<p class="muted">Aucune demande en attente.</p>'}</section>
