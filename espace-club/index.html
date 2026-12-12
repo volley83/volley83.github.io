@@ -93,6 +93,13 @@
   .dm { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
   .dm.hot { border-color: #E7C65A; background: #FFFCF0; }
   .dm .t { font-weight: 700; color: var(--navy); }
+  .vopt { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+  .vopt > div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #FAFBFD; }
+  .vopt .l { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 800; font-size: 13px; margin-right: 6px; }
+  .vch { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vch label { display: flex; align-items: center; gap: 7px; border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-weight: 600; font-size: 14px; background: #fff; white-space: nowrap; }
+  .vch label:has(input:checked) { border-color: var(--blue); background: #EAF1FC; color: var(--navy); }
+  .vbar { height: 10px; border-radius: 6px; background: #E8EDF5; overflow: hidden; } .vbar > i { display: block; height: 100%; background: var(--blue); }
   .sx { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 6px 24px; align-items: start; }
   .dm .chg { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 14px; }
   .dm .chg span:nth-child(odd) { color: var(--muted); font-weight: 600; }
@@ -209,6 +216,8 @@ async function vueClub(msg) {
 
 
 
+    ${ORGA ? '' : '<div id="vote-club" hidden></div>'}
+
     ${ORGA ? '' : '<div id="frm-encart" hidden></div>'}
 
     ${cartesOrganises(tournois, plateaux)}
@@ -285,6 +294,7 @@ async function vueClub(msg) {
   if (ORGA) return;
   chargeFactures();
   chargeFournitures(APERCU);
+  if (!ORGA) chargeVotes(APERCU);
   chargeModifs();
   chargeStages();
   if (IMPL_EN_LIGNE || APERCU) chargeImplantations();
@@ -987,7 +997,7 @@ function vueLoginComite(err) {
   $('lg').onsubmit = ev => { ev.preventDefault(); entrerComite($('pwd').value); };
 }
 async function entrerComite(pwd) {
-  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : vueComite(); }
+  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : vueComite(); }
   catch (e) { try { sessionStorage.removeItem('ecl_admin'); } catch (x) {} vueLoginComite(/refus/i.test(e.message) ? 'Mot de passe incorrect.' : e.message); }
 }
 function vueComite(msg, nouveau) {
@@ -1064,7 +1074,7 @@ Vous pourrez remplacer ce mot de passe par le vôtre une fois connecté. Il est 
 }
 
 /* ---------- Accès Comité : demandes de modification ---------- */
-const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite/implantations" class="${on === 'impl' ? 'on' : ''}">📍 Implantations</a><a href="#comite/fournitures" class="${on === 'four' ? 'on' : ''}">🛒 Fournitures</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
+const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite/implantations" class="${on === 'impl' ? 'on' : ''}">📍 Implantations</a><a href="#comite/fournitures" class="${on === 'four' ? 'on' : ''}">🛒 Fournitures</a><a href="#comite/votes" class="${on === 'votes' ? 'on' : ''}">🗳 Votes</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
 const lierSortie = () => { $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); if (JETON.apercu()) { sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); } } catch (e) {} location.hash = ''; route(); }; };
 let MODA = null;
 async function vueDemandesComite(msg) {
@@ -1445,10 +1455,162 @@ async function vueFournituresComite(msg) {
   });
 }
 
+/* =====================================================================
+   VOTES DES CLUBS (12/12/2026, script sql/espace-club/supabase-votes.sql)
+   Carte visible seulement par les clubs concernés (une voix par équipe), tant que le vote est ouvert puis 30 jours pour le résultat.
+   ===================================================================== */
+const fmtLimite = s => s ? new Date(s).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(':', ' h ').replace(/ h 00$/, ' h') : '';
+const optionsVote = o => `<div class="vopt">${o.map(x => `<div><div><span class="l">${esc(x.id)}</span><b>${esc(x.titre)}</b></div>${x.detail ? `<div class="small" style="white-space:pre-line;margin-top:6px">${esc(x.detail)}</div>` : ''}${x.lien ? `<div class="small" style="margin-top:6px"><a href="${esc(x.lien)}" target="_blank" rel="noopener">Voir le document ›</a></div>` : ''}</div>`).join('')}</div>`;
+const resultatsVote = (o, r) => { const tot = Object.values(r || {}).reduce((a, n) => a + n, 0);
+  return `<div style="display:flex;flex-direction:column;gap:8px">${o.map(x => { const n = (r || {})[x.id] || 0, pc = tot ? Math.round(100 * n / tot) : 0;
+    return `<div><div class="row" style="justify-content:space-between;font-size:14px"><span><b>${esc(x.id)}</b> · ${esc(x.titre)}</span><span><b>${n}</b> voix${tot ? ` · ${pc} %` : ''}</span></div><div class="vbar"><i style="width:${pc}%"></i></div></div>`; }).join('')}</div>`; };
+const nomFormule = (o, id) => { const x = o.find(y => y.id === id); return x ? `${x.id} · ${x.titre}` : id; };
+
+async function chargeVotes(apercu, msg) {
+  const box = $('vote-club'); if (!box) return;
+  let L;
+  try { L = await rpc('vote_club_get', { p_jeton: JETON.get() }); } catch (e) { box.hidden = true; return; }   // script pas encore lancé
+  if (!L.length) { box.hidden = true; box.innerHTML = ''; return; }
+  box.hidden = false;
+  box.innerHTML = L.map(s => {
+    const reste = s.voix.filter(v => !v.choix).length;
+    return `<section class="card" ${s.ouvert && reste ? 'style="border:2px solid var(--accent)"' : ''} data-vs="${s.id}">
+      <div class="ttl"><span class="ic" aria-hidden="true">🗳</span><div><h2>Vote : ${esc(s.titre)}</h2><div class="small muted">${s.ouvert ? (s.date_limite ? 'Date limite : ' + esc(fmtLimite(s.date_limite)) : 'Vote ouvert') : 'Vote clos'}</div></div></div>
+      ${msg && msg.id === s.id ? `<div class="msg ok">${esc(msg.t)}</div>` : ''}
+      ${s.description ? `<p style="white-space:pre-line;margin:0 0 12px">${esc(s.description)}</p>` : ''}
+      ${optionsVote(s.options)}
+      ${s.ouvert ? `<form data-vf="${s.id}" style="display:flex;flex-direction:column;gap:12px;margin-top:16px">
+          <p class="small muted" style="margin:0">Votre club dispose de <b>${s.voix.length} voix</b> (une par équipe concernée). Vous pouvez modifier votre vote jusqu'à la date limite.</p>
+          ${s.voix.map(v => `<div class="dm"><div class="t">${s.voix.length > 1 ? `Voix ${v.numero}` : 'Votre voix'}${v.equipe ? ` <span class="small muted" style="font-weight:500">· ${esc(v.equipe)}</span>` : ''}</div>
+            <div class="vch">${s.options.map(x => `<label><input type="radio" name="v${s.id}-${v.numero}" value="${esc(x.id)}" ${v.choix === x.id ? 'checked' : ''} ${apercu ? 'disabled' : ''}> Formule ${esc(x.id)}</label>`).join('')}</div>
+            ${v.vote_le ? `<div class="small muted">✓ Enregistré le ${esc(fmtJ(v.vote_le))}</div>` : ''}</div>`).join('')}
+          <div class="msg err" hidden></div>
+          <div class="row"><button class="btn primary" type="submit" ${apercu ? 'disabled' : ''}>${s.voix.some(v => v.choix) ? 'Modifier mon vote' : 'Enregistrer mon vote'}</button>${reste && s.voix.some(v => v.choix) ? `<span class="small" style="color:var(--bad)">${reste} voix pas encore exprimée${reste > 1 ? 's' : ''}</span>` : ''}${apercu ? '<span class="small muted">Aperçu Comité : lecture seule.</span>' : ''}</div>
+        </form>`
+      : `<div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">
+          <div class="small"><b>Vote de votre club :</b> ${s.voix.map(v => `${v.equipe ? esc(v.equipe) + ' : ' : ''}${v.choix ? esc(nomFormule(s.options, v.choix)) : 'pas de vote'}`).join(' · ')}</div>
+          ${s.resultats ? `<div><h3 style="margin-bottom:8px">Résultat</h3>${resultatsVote(s.options, s.resultats)}</div>` : '<p class="small muted">Le résultat vous sera communiqué par le Comité.</p>'}
+        </div>`}
+    </section>`; }).join('');
+  box.querySelectorAll('[data-vf]').forEach(f => f.onsubmit = async ev => {
+    ev.preventDefault(); const id = +f.dataset.vf, er = f.querySelector('.msg.err'), s = L.find(x => x.id === id), ch = {};
+    s.voix.forEach(v => { const r = f.querySelector(`input[name="v${id}-${v.numero}"]:checked`); if (r) ch[v.numero] = r.value; });
+    if (!Object.keys(ch).length) { er.textContent = 'Choisissez une formule pour au moins une voix.'; er.hidden = false; return; }
+    f.querySelector('button[type=submit]').disabled = true;
+    try { await rpc('vote_club_voter', { p_jeton: JETON.get(), p_id: id, p_choix: ch });
+      const manque = s.voix.length - Object.keys(ch).length;
+      chargeVotes(apercu, { id, t: manque ? `Vote enregistré. Il reste ${manque} voix à exprimer.` : 'Vote enregistré. Merci !' }); }
+    catch (x) { er.textContent = x.message; er.hidden = false; f.querySelector('button[type=submit]').disabled = false; }
+  });
+}
+
+/* ---------- Comité › Votes ---------- */
+async function vueVotesComite(msg, edit) {
+  $('app').onclick = null; $('app').onchange = null; $('app').oninput = null;
+  $('app').innerHTML = ongletsComite('votes') + '<div class="muted">Chargement…</div>'; lierSortie();
+  let R;
+  try { R = await rpc('vote_admin_get', { pwd: PWD }); }
+  catch (e) { $('app').innerHTML = ongletsComite('votes') + `<div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Le script sql/espace-club/supabase-votes.sql n\'a pas encore été lancé dans Supabase.' : e.message)}</div>`; lierSortie(); return; }
+  const S = R.scrutins || [];
+
+  if (edit !== undefined) {   // ---------- formulaire de création / modification
+    const s = edit === 0 ? { options: [{ id: 'A', titre: '' }, { id: 'B', titre: '' }], voix: [], resultats_visibles: true } : S.find(x => x.id === edit);
+    const eqs = {}; s.voix.forEach(v => (eqs[v.club] = eqs[v.club] || []).push(v.equipe || ''));
+    const valEq = c => { const l = eqs[c]; if (!l) return ''; return l.every(x => !x) ? String(l.length) : l.join(', '); };
+    const ligneOpt = (o, i) => `<div class="dm" data-op="${esc(o.id)}"><div class="row" style="justify-content:space-between"><span class="t">Formule ${esc(o.id)}</span>${(s.resultats || {})[o.id] ? '<span class="small muted">a déjà reçu des voix</span>' : `<button class="linkbtn" type="button" data-oprm>Retirer</button>`}</div>
+      <div class="field"><label>Titre</label><input name="ot" value="${esc(o.titre || '')}" placeholder="Ex. : 2 poules de 4 puis phases finales"></div>
+      <div class="field"><label>Détail (facultatif)</label><textarea name="od" rows="3" placeholder="Nombre de tournois, dates, déplacements…">${esc(o.detail || '')}</textarea></div>
+      <div class="field"><label>Lien vers un document (facultatif)</label><input name="ol" value="${esc(o.lien || '')}" placeholder="https://volley83.fr/documents/…"></div></div>`;
+    $('app').innerHTML = ongletsComite('votes') + `<h1>${edit === 0 ? 'Nouveau vote' : 'Modifier le vote'}</h1>
+      <form id="vedit" style="display:flex;flex-direction:column;gap:16px">
+        <section class="card" style="display:flex;flex-direction:column;gap:12px">
+          <div class="field"><label>Titre du vote</label><input name="titre" value="${esc(s.titre || '')}" required placeholder="Ex. : Formule de la 2e phase M13 féminines"></div>
+          <div class="field"><label>Explication pour les clubs (facultatif)</label><textarea name="description" rows="3">${esc(s.description || '')}</textarea></div>
+          <div class="grid2"><div class="field"><label>Date et heure limites</label><input type="datetime-local" name="date_limite" value="${esc(s.date_limite_locale || '')}"></div></div>
+          <label class="chk"><input type="checkbox" name="resultats_visibles" ${s.resultats_visibles ? 'checked' : ''}> Montrer le résultat aux clubs concernés après la clôture</label>
+        </section>
+        <section class="card"><h2>Formules proposées</h2><div id="vopts" style="display:flex;flex-direction:column;gap:12px">${s.options.map(ligneOpt).join('')}</div>
+          <button class="btn ghost sm" type="button" id="vaddopt" style="margin-top:12px">＋ Ajouter une formule</button></section>
+        <section class="card"><h2>Clubs concernés</h2>
+          <p class="small muted">Une voix par équipe. Pour chaque club concerné, écris ses équipes séparées par des virgules (ex. : <i>M13 F 1, M13 F 2</i>), ou simplement le nombre de voix (ex. : <i>2</i>). Laisse vide pour les clubs non concernés.</p>
+          <table class="tbl"><thead><tr><th>Club</th><th>Équipes concernées</th><th class="r">Voix</th></tr></thead><tbody>
+          ${R.clubs.map(c => `<tr><td data-l="Club">${esc(c.nom)}</td><td data-l="Équipes"><input data-vc="${esc(c.code)}" value="${esc(valEq(c.code))}" style="width:100%" aria-label="Équipes – ${esc(c.nom)}"></td><td data-l="Voix" class="r" data-vn="${esc(c.code)}"></td></tr>`).join('')}
+          </tbody><tfoot><tr><td colspan="2" class="r">Total</td><td class="r" id="vtot"></td></tr></tfoot></table></section>
+        <div class="msg err" id="verr" hidden></div>
+        <div class="row"><button class="btn primary" type="submit">Enregistrer</button><button class="btn ghost" type="button" id="vann">Annuler</button>${s.voix.some(v => v.choix) ? '<span class="small muted">Les voix déjà exprimées sont conservées (si tu retires une équipe, c\'est la dernière de la liste du club qui part).</span>' : ''}</div>
+      </form>`;
+    lierSortie();
+    const eqDe = v => { v = v.trim(); if (!v) return []; if (/^\d+$/.test(v)) return Array(Math.min(+v, 30)).fill(''); return v.split(/[,;]/).map(x => x.trim()).filter(Boolean); };
+    const compte = () => { let t = 0; document.querySelectorAll('[data-vc]').forEach(i => { const n = eqDe(i.value).length; t += n; document.querySelector(`[data-vn="${CSS.escape(i.dataset.vc)}"]`).textContent = n || ''; }); $('vtot').textContent = t; };
+    compte(); $('vedit').oninput = ev => { if (ev.target.matches('[data-vc]')) compte(); };
+    $('vaddopt').onclick = () => { const ids = [...document.querySelectorAll('[data-op]')].map(d => d.dataset.op);
+      let c = 'A'; while (ids.includes(c)) c = String.fromCharCode(c.charCodeAt(0) + 1);
+      $('vopts').insertAdjacentHTML('beforeend', ligneOpt({ id: c, titre: '' })); };
+    $('vopts').onclick = ev => { const b = ev.target.closest('[data-oprm]'); if (b) b.closest('[data-op]').remove(); };
+    $('vann').onclick = () => vueVotesComite();
+    $('vedit').onsubmit = async ev => {
+      ev.preventDefault(); const f = ev.target, er = $('verr'); er.hidden = true;
+      const p = { id: edit || null, titre: f.titre.value, description: f.description.value, date_limite: f.date_limite.value, resultats_visibles: f.resultats_visibles.checked,
+        options: [...document.querySelectorAll('[data-op]')].map(d => ({ id: d.dataset.op, titre: d.querySelector('[name=ot]').value.trim(), detail: d.querySelector('[name=od]').value.trim() || null, lien: d.querySelector('[name=ol]').value.trim() || null })),
+        clubs: [...document.querySelectorAll('[data-vc]')].map(i => ({ club: i.dataset.vc, equipes: eqDe(i.value) })).filter(c => c.equipes.length || eqs[c.club]) };
+      if (!f.date_limite.value) { er.textContent = 'Indique la date et l\'heure limites du vote.'; er.hidden = false; return; }
+      try { const id = await rpc('vote_admin_save', { pwd: PWD, p }); vueVotesComite(edit ? 'Vote enregistré.' : 'Vote créé (brouillon) : vérifie-le puis clique sur « Ouvrir le vote ».'); }
+      catch (x) { er.textContent = x.message; er.hidden = false; }
+    };
+    return;
+  }
+
+  // ---------- liste des votes
+  const STAT = s => s.statut === 'brouillon' ? '<span class="badge b-no">Brouillon (invisible des clubs)</span>' : s.ouvert ? `<span class="badge b-new">Ouvert · jusqu'au ${esc(fmtLimite(s.date_limite))}</span>` : '<span class="badge b-ok">Clos</span>';
+  const carte = s => {
+    const tot = s.voix.length, faits = s.voix.filter(v => v.choix).length, clubs = {};
+    s.voix.forEach(v => (clubs[v.club] = clubs[v.club] || { nom: v.club_nom, v: [] }).v.push(v));
+    return `<section class="card" style="display:flex;flex-direction:column;gap:14px">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(s.titre)}</h2>${STAT(s)}</div>
+      <div class="row small" style="gap:6px 14px"><span><b>${faits} / ${tot}</b> voix exprimées</span><span>${Object.keys(clubs).length} clubs concernés</span>${s.statut !== 'brouillon' ? `<span class="muted">${s.resultats_visibles ? 'Résultat montré aux clubs après la clôture' : 'Résultat non montré aux clubs'}</span>` : ''}</div>
+      ${resultatsVote(s.options, s.resultats)}
+      <details><summary style="cursor:pointer;font-weight:700">Vote club par club</summary>
+        <table class="tbl" style="margin-top:8px"><thead><tr><th>Club</th><th>Équipe</th><th>Choix</th><th>Voté le</th></tr></thead><tbody>
+        ${Object.values(clubs).map(c => c.v.map((v, i) => `<tr><td data-l="Club">${i ? '' : `<b>${esc(c.nom)}</b>`}</td><td data-l="Équipe">${esc(v.equipe || 'voix ' + v.numero)}</td>
+          <td data-l="Choix"><select data-vx="${v.id}" aria-label="Choix – ${esc(c.nom)} ${esc(v.equipe || '')}"><option value="">— pas de vote —</option>${s.options.map(o => `<option value="${esc(o.id)}" ${v.choix === o.id ? 'selected' : ''}>${esc(o.id)} · ${esc(o.titre)}</option>`).join('')}</select></td>
+          <td data-l="Voté le" class="small">${v.vote_le ? esc(fmtJ(v.vote_le)) + (v.par_comite ? ' <span class="muted">(saisi par le Comité)</span>' : '') : '<span style="color:var(--bad)">en attente</span>'}</td></tr>`).join('')).join('')}
+        </tbody></table><p class="small muted">Tu peux saisir le choix d'un club qui t'a répondu par mail ou par téléphone.</p></details>
+      <div class="row" style="gap:8px">
+        ${s.statut === 'brouillon' ? `<button class="btn ok sm" data-vst="ouvert" data-id="${s.id}">Ouvrir le vote</button>` : ''}
+        ${s.statut === 'ouvert' ? `<button class="btn ghost sm" data-vst="clos" data-id="${s.id}">Clore maintenant</button>` : ''}
+        ${s.statut === 'clos' ? `<button class="btn ghost sm" data-vst="ouvert" data-id="${s.id}">Rouvrir</button>` : ''}
+        ${s.ouvert ? `<button class="btn ghost sm" data-vm="ouverture" data-id="${s.id}">✉ Mail aux clubs concernés</button>${faits < tot ? `<button class="btn ghost sm" data-vm="relance" data-id="${s.id}">✉ Relancer les clubs qui n'ont pas voté</button>` : ''}` : ''}
+        <button class="btn ghost sm" data-ved="${s.id}">Modifier</button>
+        <button class="linkbtn" data-vst="supprimer" data-id="${s.id}">Supprimer</button>
+      </div></section>`; };
+  $('app').innerHTML = ongletsComite('votes') + `<div class="row" style="justify-content:space-between"><h1>Votes des clubs</h1><button class="btn primary sm" id="vnew">＋ Nouveau vote</button></div>
+    ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    <p class="small muted">Chaque équipe concernée donne une voix à son club. La carte « Vote » n'apparaît que dans l'espace des clubs concernés, une fois le vote ouvert ; elle y reste 30 jours après la date limite pour le résultat. Les mails partent du Gmail du Comité dans les 5 minutes.</p>
+    ${S.length ? S.map(carte).join('') : '<section class="card"><p class="muted">Aucun vote pour le moment.</p></section>'}`;
+  lierSortie();
+  $('vnew').onclick = () => vueVotesComite(undefined, 0);
+  $('app').onchange = async ev => { const x = ev.target.closest('[data-vx]'); if (!x) return;
+    try { await rpc('vote_admin_choix', { pwd: PWD, p_voix: +x.dataset.vx, p_choix: x.value }); vueVotesComite('Choix enregistré.'); } catch (e) { alert(e.message); } };
+  $('app').onclick = async ev => {
+    const st = ev.target.closest('[data-vst]'), m = ev.target.closest('[data-vm]'), ed = ev.target.closest('[data-ved]');
+    try {
+      if (ed) return vueVotesComite(undefined, +ed.dataset.ved);
+      if (st) { const v = st.dataset.vst;
+        const q = { ouvert: 'Ouvrir le vote ? La carte apparaît tout de suite dans l\'espace des clubs concernés (pense au mail).', clos: 'Clore le vote maintenant ?', supprimer: 'Supprimer ce vote et toutes ses voix ?' }[v];
+        if (!confirm(q)) return;
+        await rpc('vote_admin_statut', { pwd: PWD, p_id: +st.dataset.id, p_statut: v });
+        return vueVotesComite({ ouvert: 'Vote ouvert : visible dans l\'espace des clubs concernés.', clos: 'Vote clos.', supprimer: 'Vote supprimé.' }[v]); }
+      if (m) { if (!confirm(m.dataset.vm === 'relance' ? 'Envoyer un rappel aux clubs qui n\'ont pas exprimé toutes leurs voix ?' : 'Envoyer le mail d\'annonce du vote à tous les clubs concernés ?')) return;
+        const n = await rpc('vote_admin_mail', { pwd: PWD, p_id: +m.dataset.id, p_type: m.dataset.vm });
+        return vueVotesComite(`${n} mail${n > 1 ? 's' : ''} mis en file d'envoi.`); }
+    } catch (e) { alert(e.message); }
+  };
+}
+
 /* ---------- Aiguillage ---------- */
 function route() {
-  if (['#comite', '#comite/demandes', '#comite/stages', '#comite/implantations', '#comite/fournitures'].includes(location.hash)) {
-    if (PWD) return location.hash === '#comite' ? vueComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : vueDemandesComite();
+  if (['#comite', '#comite/demandes', '#comite/stages', '#comite/implantations', '#comite/fournitures', '#comite/votes'].includes(location.hash)) {
+    if (PWD) return location.hash === '#comite' ? vueComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : vueDemandesComite();
     let mem = ''; try { mem = sessionStorage.getItem('ecl_admin') || ''; } catch (e) {}
     return mem ? entrerComite(mem) : vueLoginComite();
   }
