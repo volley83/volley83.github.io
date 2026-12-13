@@ -204,10 +204,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261213T180000
 DTEND;TZID=Europe/Paris:20261213T200000
 SUMMARY:SENIORS F · Volley Club Méditerranée – Fréjus Var Volley (M
- 21)
+ 21) (1-3)
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DFB
+DESCRIPTION:Résultat : 1-3 (25:16\, 13:25\, 27:29\, 22:25)\nPoule DFB 
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB017@volley83.github.io
@@ -226,10 +227,12 @@ UID:DFB018@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261213T140000
 DTEND;TZID=Europe/Paris:20261213T160000
-SUMMARY:SENIORS F · Vidauban Volley-Ball – Volley Pradétan Gardéen
+SUMMARY:SENIORS F · Vidauban Volley-Ball – Volley Pradétan Gardéen (
+ 0-3)
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DFB
+DESCRIPTION:Résultat : 0-3 (19:25\, 23:25\, 13:25)\nPoule DFB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB019@volley83.github.io

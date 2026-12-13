@@ -1002,10 +1002,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261213T140000
 DTEND;TZID=Europe/Paris:20261213T160000
 SUMMARY:SENIORS F · Volley Club Méditerranée – Volley Pradétan Gard
- éen (M21)
+ éen (M21) (3-0)
 LOCATION:Complexe Sportif des Lices
-DESCRIPTION:Poule DFA – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DFA
+DESCRIPTION:Résultat : 3-0 (25:17\, 25:21\, 25:14)\nPoule DFA – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA019@volley83.github.io
@@ -1113,10 +1114,12 @@ UID:DFB018@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261213T140000
 DTEND;TZID=Europe/Paris:20261213T160000
-SUMMARY:SENIORS F · Vidauban Volley-Ball – Volley Pradétan Gardéen
+SUMMARY:SENIORS F · Vidauban Volley-Ball – Volley Pradétan Gardéen (
+ 0-3)
 LOCATION:Collège P.E Victor
-DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DFB
+DESCRIPTION:Résultat : 0-3 (19:25\, 23:25\, 13:25)\nPoule DFB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB019@volley83.github.io
@@ -1333,10 +1336,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261213T100000
 DTEND;TZID=Europe/Paris:20261213T120000
 SUMMARY:SENIORS M · Volley Pradétan Gardéen 2 – Sud Sainte-Baume Vol
- ley Club
+ ley Club (0-3)
 LOCATION:Jacques Troin
-DESCRIPTION:Poule DMB – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DMB
+DESCRIPTION:Résultat : 0-3 (13:25\, 11:25\, 15:25)\nPoule DMB – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMB
 END:VEVENT
 BEGIN:VEVENT
 UID:DMB019@volley83.github.io

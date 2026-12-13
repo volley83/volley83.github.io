@@ -111,10 +111,11 @@ UID:DMC008@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261213T150000
 DTEND;TZID=Europe/Paris:20261213T170000
-SUMMARY:SENIORS M · Volley Club Seynois – Fréjus Var Volley
+SUMMARY:SENIORS M · Volley Club Seynois – Fréjus Var Volley (1-3)
 LOCATION:Gymnase Armand Sauvat
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DMC
+DESCRIPTION:Résultat : 1-3 (16:25\, 26:24\, 14:25\, 14:25)\nPoule DMC 
+ – classement et résultats : https://volley83.fr/championnats/#champio
+ nnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC009@volley83.github.io
