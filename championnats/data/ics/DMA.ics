@@ -203,10 +203,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T183000
 DTEND;TZID=Europe/Paris:20261212T203000
 SUMMARY:SENIORS M · Volley-Ball Ollioulais 2 – Draguignan Union Club V
- ar VB (M21)
+ ar VB (M21) (0-3)
 LOCATION:Piemontesi
-DESCRIPTION:Poule DMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DMA
+DESCRIPTION:Résultat : 0-3 (16:25\, 18:25\, 22:25)\nPoule DMA – classe
+ ment et résultats : https://volley83.fr/championnats/#championnats/seni
+ ors/DMA
 END:VEVENT
 BEGIN:VEVENT
 UID:DMA018@volley83.github.io

@@ -110,10 +110,10 @@ UID:MMA009@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T160000
 DTEND;TZID=Europe/Paris:20261212T180000
-SUMMARY:M15 M · Volley-Ball Ollioulais – Fréjus Var Volley
+SUMMARY:M15 M · Volley-Ball Ollioulais – Fréjus Var Volley (2-0)
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/MMA
+DESCRIPTION:Résultat : 2-0 (25:12\, 25:20)\nPoule MMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA010@volley83.github.io
@@ -121,29 +121,30 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T160000
 DTEND;TZID=Europe/Paris:20261212T180000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
- VB
+ VB (0-2)
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/MMA
+DESCRIPTION:Résultat : 0-2 (24:26\, 11:25)\nPoule MMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA011@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T160000
 DTEND;TZID=Europe/Paris:20261212T180000
-SUMMARY:M15 M · Draguignan Union Club Var VB – Volley-Ball Ollioulais
+SUMMARY:M15 M · Draguignan Union Club Var VB – Volley-Ball Ollioulais 
+ (0-2)
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/MMA
+DESCRIPTION:Résultat : 0-2 (12:25\, 12:25)\nPoule MMA – classement et 
+ résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
 UID:MMA012@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T160000
 DTEND;TZID=Europe/Paris:20261212T180000
-SUMMARY:M15 M · Fréjus Var Volley – Volley Pradétan Gardéen
+SUMMARY:M15 M · Fréjus Var Volley – Volley Pradétan Gardéen (2-0)
 LOCATION:Gymnase Piemontesi (Ollioules)
-DESCRIPTION:Poule MMA – classement et résultats : https://volley83.fr/
- championnats/#championnats/jeunes/MMA
+DESCRIPTION:Résultat : 2-0 (25:8\, 25:8)\nPoule MMA – classement et r
+ ésultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 END:VCALENDAR

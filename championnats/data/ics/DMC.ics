@@ -100,10 +100,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261212T170000
 DTEND;TZID=Europe/Paris:20261212T190000
 SUMMARY:SENIORS M · Volley Club Hyères / Pierrefeu La Londe – Union A
- thlétique Valettoise 2
+ thlétique Valettoise 2 (2-3)
 LOCATION:Gymnase de Costebelle
-DESCRIPTION:Poule DMC – classement et résultats : https://volley83.fr/
- championnats/#championnats/seniors/DMC
+DESCRIPTION:Résultat : 2-3 (25:22\, 25:17\, 24:26\, 14:25\, 11:15)\nPoul
+ e DMC – classement et résultats : https://volley83.fr/championnats/#c
+ hampionnats/seniors/DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC008@volley83.github.io
