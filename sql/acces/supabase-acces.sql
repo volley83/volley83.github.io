@@ -127,6 +127,24 @@ begin
   insert into mail_file (a, sujet, texte, html) values (p_a, p_sujet, t, mod_html(t));
 end $$;
 
+-- Mail d'un accès créé par un club (14/12/2026) : le pied de mail renvoie vers le club, pas vers le Comité,
+-- car c'est le club qui sait pourquoi il a ouvert cet accès à son entraîneur.
+create or replace function acc_club_contact(p_club text) returns text
+language sql stable security definer set search_path = public as $$
+  select nullif(string_agg(distinct lower(e), ' ou '), '')
+    from fac_clubs f, regexp_split_to_table(coalesce(f.email, ''), '[,;\s]+') e
+   where f.code = p_club and e ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$';
+$$;
+
+create or replace function acc_mail_club(p_a text, p_sujet text, p_texte text, p_club text) returns void
+language plpgsql security definer set search_path = public as $$
+declare k text := acc_club_contact(p_club);
+        t text := p_texte || E'\n\nSportivement,\n\nComité du Var de Volley-Ball\nhttps://volley83.fr\n\n(Mail envoyé automatiquement par le site du Comité. Pour toute question sur cet accès, adressez-vous à votre club'
+          || coalesce(' : ' || k, '') || '.)';
+begin
+  insert into mail_file (a, sujet, texte, html) values (p_a, p_sujet, t, mod_html(t));
+end $$;
+
 -- Ce à quoi la personne a accès, en clair (pour les mails)
 create or replace function acc_acces_texte(p acc_personnes) returns text
 language sql stable security definer set search_path = public as $$
@@ -155,6 +173,9 @@ begin
       s := 'Votre accès entraîneur – ' || coalesce(club, 'Comité du Var de Volley-Ball');
       t := 'Bonjour ' || p.nom || E',\n\n' || coalesce(club, 'Votre club') || ' vous a ouvert un accès entraîneur à son espace club, sur le site du Comité du Var de Volley-Ball. '
         || E'Vous y trouverez :\n- le suivi des licenciés du club en stage (Centre Départemental, beach-volley, stages d''été) et le document des points travaillés après chaque stage ;\n- les tournois du week-end, avec l''inscription de vos équipes.';
+      if exists (select 1 from acc_clubs k where k.personne_id = p.id and k.club = substr(p_contexte, 6) and k.tournois) then
+        t := left(t, -1) || E' ;\n- les tournois et plateaux organisés par le club, dont il vous a confié la gestion : équipes inscrites, documents à imprimer, saisie du classement et des résultats.';
+      end if;
     else
       s := 'Votre accès personnel au site du Comité du Var de Volley-Ball';
       t := 'Bonjour ' || p.nom || E',\n\nLe Comité du Var de Volley-Ball vous a ouvert un accès personnel sur son site :\n' || coalesce(acc_acces_texte(p), '');
@@ -169,7 +190,8 @@ begin
     t := 'Bonjour ' || p.nom || E',\n\nVous avez demandé un nouveau mot de passe pour votre accès au site du Comité du Var de Volley-Ball. Ouvrez ce lien (valable 24 heures) pour le choisir :\n'
       || u || E'\n\nSi vous n''avez rien demandé, ignorez ce mail : votre mot de passe actuel reste valable.';
   end if;
-  perform acc_mail(p.email, s, t);
+  if p_type = 'activation' and p_contexte like 'club:%' then perform acc_mail_club(p.email, s, t, substr(p_contexte, 6));
+  else perform acc_mail(p.email, s, t); end if;
   update acc_personnes set lien_envoye_le = now() where id = p.id;
 end $$;
 
@@ -183,6 +205,18 @@ begin
   perform acc_mail(p.email, 'Nouvel accès sur le site du Comité du Var de Volley-Ball',
     'Bonjour ' || p.nom || E',\n\nUn nouvel accès a été ajouté à votre compte :\n- ' || p_quoi
     || E'\n\nConnectez-vous comme d''habitude sur https://volley83.fr/acces/ avec votre adresse mail et votre mot de passe.');
+end $$;
+
+-- Même mail, quand c'est un club qui ajoute l'accès (pied de mail vers le club)
+create or replace function acc_mail_ajout(p_id bigint, p_quoi text, p_club text) returns void
+language plpgsql security definer set search_path = public as $$
+declare p acc_personnes;
+begin
+  select * into p from acc_personnes where id = p_id;
+  if p.id is null or not p.actif or p.mdp_hash is null then return; end if;
+  perform acc_mail_club(p.email, 'Nouvel accès sur le site du Comité du Var de Volley-Ball',
+    'Bonjour ' || p.nom || E',\n\nUn nouvel accès a été ajouté à votre compte :\n- ' || p_quoi
+    || E'\n\nConnectez-vous comme d''habitude sur https://volley83.fr/acces/ avec votre adresse mail et votre mot de passe.', p_club);
 end $$;
 
 -- Rôle ris : la personne a toujours une ligne dans fac_saisisseurs (ses signalements y sont rattachés)
@@ -360,7 +394,7 @@ begin
     insert into acc_clubs (personne_id, club) values (pr.id, c);
     insert into acc_essais (cle, ok) values ('club:' || c, true);
     if pr.mdp_hash is null then perform acc_envoyer_lien(pr.id, 'activation', 'club:' || c);
-    else perform acc_mail_ajout(pr.id, 'Espace club du Comité de ' || f.nom || ' (accès entraîneur : suivi des licenciés en stage, tournois du week-end)'); end if;
+    else perform acc_mail_ajout(pr.id, 'Espace club du Comité de ' || f.nom || ' (accès entraîneur : suivi des licenciés en stage, tournois du week-end)', c); end if;
     return jsonb_build_object('id', pr.id, 'deja_active', pr.mdp_hash is not null);
   end if;
   if not exists (select 1 from acc_clubs where personne_id = pid and club = c) then raise exception 'Entraîneur introuvable'; end if;
@@ -371,6 +405,15 @@ begin
     perform acc_envoyer_lien(pid, 'activation', 'club:' || c);
     return '{}'::jsonb;
   elsif a = 'tournois' then
+    -- mail à l'entraîneur quand le club lui confie la gestion des tournois reçus (case cochée, pas décochée)
+    if coalesce((p->>'valeur')::boolean, false) and pr.actif
+       and exists (select 1 from acc_clubs where personne_id = pid and club = c and not tournois) then
+      perform acc_mail_club(pr.email, 'Gestion des tournois reçus – ' || f.nom,
+        'Bonjour ' || pr.nom || E',\n\n' || f.nom || E' vous a confié la gestion des tournois et plateaux qu''il organise. Dans son espace club du Comité, vous trouverez désormais pour chacun :\n- les équipes inscrites ;\n- les documents à imprimer ;\n- la saisie du classement et des résultats.\n\n'
+        || case when pr.mdp_hash is null
+             then 'Activez d''abord votre accès avec le lien reçu par mail. S''il n''est plus valable, demandez à votre club de vous le renvoyer.'
+             else 'Connectez-vous comme d''habitude sur https://volley83.fr/acces/ avec votre adresse mail et votre mot de passe.' end, c);
+    end if;
     update acc_clubs set tournois = coalesce((p->>'valeur')::boolean, false) where personne_id = pid and club = c;
     return '{}'::jsonb;
   elsif a = 'retirer' then
@@ -548,7 +591,7 @@ end $$;
 
 -- ---------- Droits ----------
 revoke execute on function acc_is_admin(text), acc_personne(text), acc_a_role(text, text), acc_mail(text, text, text), acc_acces_texte(acc_personnes),
-  acc_envoyer_lien(bigint, text, text), acc_mail_ajout(bigint, text), acc_lier_saisisseur(bigint), acc_ouvrir_session(bigint),
+  acc_envoyer_lien(bigint, text, text), acc_mail_ajout(bigint, text), acc_mail_ajout(bigint, text, text), acc_club_contact(text), acc_mail_club(text, text, text, text), acc_lier_saisisseur(bigint), acc_ouvrir_session(bigint),
   fac_signal_qui(text), frm_is_resp(text)
   from public, anon, authenticated;
 grant execute on function
