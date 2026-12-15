@@ -84,9 +84,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261214T203000
 DTEND;TZID=Europe/Paris:20261214T223000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Sainte-Maxime Cogolin Volley 1 – Club S
- portif Brignolais
+ portif Brignolais (3-0)
 LOCATION:Omnisports Pastorelli
-DESCRIPTION:Poule M4D – classement et résultats : https://volley83.fr/
- championnats/#championnats/competlib/M4D
+DESCRIPTION:Résultat : 3-0 (25:6\, 25:14\, 25:8)\nPoule M4D – classeme
+ nt et résultats : https://volley83.fr/championnats/#championnats/compet
+ lib/M4D
 END:VEVENT
 END:VCALENDAR
