@@ -1372,7 +1372,7 @@ function texteDocs(s, enfants) {
   const nbJ = s.date_debut ? Math.round((parseD(s.date_debut) - parseD(today())) / 86400000) : null;
   const sujet = `Document${plD ? 's' : ''} manquant${plD ? 's' : ''} – ${s.titre} – ${prenoms}`;
   const texte = `Bonjour,\n\n`
-    + `Pour la participation de ${prenoms} au ${s.titre} (${fmtDates(s.date_debut, s.date_fin)}${s.lieu ? ', ' + s.lieu : ''}), il nous manque encore ${plD ? 'les documents suivants' : 'le document suivant'} :\n${liste}\n\n`
+    + `Pour la participation de ${prenoms} au ${s.titre} (${fmtDates(s.date_debut, s.date_fin)}${s.lieu ? ', ' + s.lieu : ''}), sauf erreur de notre part, il nous manque encore ${plD ? 'les documents suivants' : 'le document suivant'} :\n${liste}\n\n`
     + `Vous pouvez récupérer ${plD ? 'les documents à remplir' : 'le document à remplir'} dans votre espace parents :\n${SITE_URL}#parents\n\n`
     + (nbJ !== null && nbJ <= 10
       ? `Le stage approchant, merci de ${plD ? 'les' : 'le'} remplir et de ${plD ? 'les' : 'le'} remettre à l'encadrement à l'ouverture du stage, ${nbJ <= 0 ? 'dès votre arrivée' : 'le ' + fmtD(s.date_debut, true)}.\n\n`
