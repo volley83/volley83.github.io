@@ -429,6 +429,14 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - Script `sql/stages/supabase-mode-paiement.sql` (colonnes `mode_prevu`, `mode_prevu_le`, `relances_paiement`).
 - Valable pour tous les stages, sur convocation (CDE) comme sur inscription (beach de janvier déjà en ligne, futurs stages beach et d'été) : même bloc Paiement de l'espace parents ; le mail de confirmation d'inscription invite à indiquer le mode de paiement. À garder pour les prochains stages beach / été.
 
+## Stages : mail « documents manquants » (15/12/2026)
+- Bouton « ✉ Documents manquants (n) » dans l'admin d'un stage (à côté des exports), visible s'il reste des familles à relancer : présents (CDE) ou inscrits non désistés (stages sur inscription), hors liste d'attente, selon l'onglet Filles / Garçons affiché, avec au moins un document du stage non coché.
+- Un mail par famille (même adresse = frères et sœurs regroupés) : documents manquants (par enfant si différents), lien de l'espace parents, identifiants (nom, année, code). À 10 jours ou moins du début du stage : « remettre à l'encadrement à l'ouverture du stage » ; sinon : renvoyer par mail avant le stage, ou au plus tard à l'ouverture. Texte préparé par la page (`texteDocs`), confirmation avec un exemple et la liste des familles sans adresse.
+- Envoi par la file `mail_file` (Gmail du Comité, dans les 5 minutes) : `stg_admin_mail_docs`, signature « Centre Départemental d'Entraînement » ajoutée côté SQL. Dates gardées dans `stg_convocations.relances_docs` (`stg_admin_relances_docs`), affichées « Mail envoyé le … » sous les documents tant que le dossier est incomplet. Script `sql/stages/supabase-docs-manquants.sql` (après `supabase-modifications.sql`).
+
+## Accueil : lien « Accès personnel » (15/12/2026)
+- Bandeau du bas, colonne « Accès réservés » : lien vers `/acces/` (entraîneurs des clubs, vérificateurs RIS et OPEN, responsable des formations d'officiels). La page d'accès affiche ensuite les tuiles selon les droits de la personne.
+
 ## Stages : paiement en plusieurs fois (08/12/2026)
 - Admin, colonne Paiement : « ＋ Noter un versement » (date, mode, montant ; mode prérempli d'après le mode prévu). Tant que le total < montant dû : pastille orange « Paiement partiel : X € sur Y € · reste Z € » + liste des versements (✕ pour supprimer). Total atteint → « Payé » coché automatiquement (montant = total, mode = modes des versements, date = dernier versement) ; reçu PDF comme avant.
 - Espace parents : « Paiement partiel », versements reçus et « Reste à régler ». Export du suivi : colonnes « Versements » et Payé = Oui / Partiel / Non.

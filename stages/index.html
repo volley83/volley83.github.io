@@ -1035,6 +1035,7 @@ let NR = new Set();
 // Convoqués après la date limite (remplaçants) : pas encore « délai dépassé »
 let VERS = {};   // id de convocation → versements reçus [{date, mode, montant}]
 const recuVers = cid => (VERS[cid] || []).reduce((t, v) => t + Number(v.montant || 0), 0);
+let RD = {};   // id de convocation → dates des mails « documents manquants »
 let MP = {};   // id de convocation → {mode prévu par les parents, le, relances de paiement}
 let TARD = new Map();   // id de convocation → date limite personnelle (convocation + 7 jours)
 const limiteConv = (c, s) => TARD.get(c.id) || s.date_limite;
@@ -1043,6 +1044,7 @@ async function loadAdmin() {
   ADMIN = await rpc('stg_admin_get', { pwd: ADMIN_PWD });
   try { NR = new Set(await rpc('stg_admin_non_reponses', { pwd: ADMIN_PWD }) || []); } catch (e) { NR = new Set(); }
   try { MP = await rpc('stg_admin_modes_prevus', { pwd: ADMIN_PWD }) || {}; } catch (e) { MP = {}; }
+  try { RD = await rpc('stg_admin_relances_docs', { pwd: ADMIN_PWD }) || {}; } catch (e) { RD = {}; }
   try { VERS = await rpc('stg_admin_versements', { pwd: ADMIN_PWD }) || {}; } catch (e) { VERS = {}; }
   try { const t = await rpc('stg_admin_convoques_tard', { pwd: ADMIN_PWD }) || {}; TARD = Array.isArray(t) ? new Map(t.map(i => [i, null])) : new Map(Object.entries(t).map(([k, v]) => [+k, v])); } catch (e) { TARD = new Map(); }
   ADMIN.stages.sort((a, b) => String(a.date_debut).localeCompare(String(b.date_debut)));   // ordre chronologique
@@ -1093,6 +1095,7 @@ function renderAdmin() {
       <button class="btn primary" onclick="exportCodes(${s.id})">⬇ Export pour les convocations (codes)</button>
       <button class="btn ghost" onclick="exportFamilles(${s.id})">⬇ Export par famille (publipostage)</button>
       <button class="btn ghost" onclick="exportSuivi(${s.id})">⬇ Export du suivi</button>
+      ${docs.length && aRelancerDocs(s).length ? `<button class="btn ghost" style="color:var(--bad);border-color:var(--bad)" onclick="mailDocs(${s.id})" title="Un mail par famille avec les documents manquants, le lien de l'espace parents et les identifiants">✉ Documents manquants (${new Set(aRelancerDocs(s).map(c => (c.email_parent || '?' + c.id).trim().toLowerCase())).size})</button>` : ''}
     </div>
     <div class="btnrow" style="margin:0">
       <button class="btn accent" onclick="docListe(${s.id}, 'pdf')">📄 Liste des convoqués à diffuser (PDF)</button>
@@ -1153,7 +1156,7 @@ function rowAdmin(c, s) {
       ${c.reponse_le ? `<div class="small muted">le ${fmtShort(String(c.reponse_le).slice(0,10))}</div>` : ''}
       ${TARD.has(c.id) ? `<div class="small" style="color:#1E3F7A;font-weight:600">Convoqué(e) après la date limite${TARD.get(c.id) ? ' · réponse avant le ' + fmtShort(TARD.get(c.id)) : ''}</div>` : ''}
       ${(c.rappels || []).length ? `<div class="small" style="color:var(--bad);font-weight:600">${c.rappels.length > 1 ? c.rappels.length + ' rappels' : 'Rappel'} : ${c.rappels.map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</div>` : ''}</td>
-    <td class="${docs.length && docs.every(d => (c.docs_recus || []).includes(d)) ? 'cell-ok' : (c.docs_recus || []).some(d => docs.includes(d)) ? 'cell-part' : ''}">${docs.map((d, i) => `<label class="chk"><input type="checkbox" ${(c.docs_recus || []).includes(d) ? 'checked' : ''} onchange="toggleDoc(${c.id},${i},this.checked)">${esc(d)}</label>`).join('') || '<span class="muted small">—</span>'}</td>
+    <td class="${docs.length && docs.every(d => (c.docs_recus || []).includes(d)) ? 'cell-ok' : (c.docs_recus || []).some(d => docs.includes(d)) ? 'cell-part' : ''}">${docs.map((d, i) => `<label class="chk"><input type="checkbox" ${(c.docs_recus || []).includes(d) ? 'checked' : ''} onchange="toggleDoc(${c.id},${i},this.checked)">${esc(d)}</label>`).join('') || '<span class="muted small">—</span>'}${(RD[c.id] || []).length && docs.some(d => !(c.docs_recus || []).includes(d)) ? `<div class="small" style="color:var(--bad);font-weight:600">Mail envoyé le ${RD[c.id].map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</div>` : ''}</td>
     <td class="${c.paye ? 'cell-ok' : ''}"><div class="pay">
       <input type="checkbox" style="width:18px;height:18px;padding:0;accent-color:var(--ok)" ${c.paye ? 'checked' : ''} aria-label="Payé" onchange="togglePaye(${c.id},this.checked)"><b class="small">${c.paye ? 'Payé' : 'Non payé'}</b>
       ${!c.paye && MP[c.id] && prevu(MP[c.id].mode) ? `<span class="mp ${prevu(MP[c.id].mode)[3] ? 'mp-dist' : 'mp-place'}" title="Mode de paiement prévu par les parents${MP[c.id].le ? ', le ' + fmtShort(String(MP[c.id].le).slice(0, 10)) : ''}">Prévu : ${esc(prevu(MP[c.id].mode)[1])}</span>
@@ -1349,6 +1352,55 @@ async function mailRappel(cid) {
     enfants.forEach(x => { x.rappels = (r || {})[x.id] || x.rappels; });
     renderAdmin();
   } catch(e) { alert('Le brouillon est ouvert, mais la date du rappel n\'a pas pu être enregistrée (script SQL « supabase-rappels.sql » lancé dans Supabase ?) : ' + e.message); }
+}
+// Mail aux familles dont le dossier est incomplet (15/12/2026) : présents (ou inscrits) avec au moins un document manquant,
+// selon l'onglet Filles / Garçons affiché. Un mail par famille, envoyé par la file mail_file (sql/stages/supabase-docs-manquants.sql).
+// À 10 jours ou moins du stage, on demande d'apporter les documents à l'ouverture du stage.
+function aRelancerDocs(s) {
+  const docs = s.documents || [];
+  return ADMIN.convocations.filter(c => c.stage_id === s.id && !enAttente(c) && (s.inscription ? c.reponse !== 'absent' : c.reponse === 'present')
+    && (SEXE === 'tous' || (c.sexe || '?') === SEXE) && docs.some(d => !(c.docs_recus || []).includes(d)));
+}
+function texteDocs(s, enfants) {
+  const docs = s.documents || [];
+  const prenoms = enfants.map(x => x.prenom).join(', ').replace(/, ([^,]*)$/, ' et $1');
+  const manque = x => docs.filter(d => !(x.docs_recus || []).includes(d));
+  const memes = enfants.every(x => manque(x).join('|') === manque(enfants[0]).join('|'));
+  const liste = memes ? manque(enfants[0]).map(d => `- ${d}`).join('\n')
+    : enfants.map(x => `- pour ${x.prenom} : ${manque(x).join(', ')}`).join('\n');
+  const nbDocs = new Set(enfants.flatMap(manque)).size, plD = nbDocs > 1;
+  const nbJ = s.date_debut ? Math.round((parseD(s.date_debut) - parseD(today())) / 86400000) : null;
+  const sujet = `Document${plD ? 's' : ''} manquant${plD ? 's' : ''} – ${s.titre} – ${prenoms}`;
+  const texte = `Bonjour,\n\n`
+    + `Pour la participation de ${prenoms} au ${s.titre} (${fmtDates(s.date_debut, s.date_fin)}${s.lieu ? ', ' + s.lieu : ''}), il nous manque encore ${plD ? 'les documents suivants' : 'le document suivant'} :\n${liste}\n\n`
+    + `Vous pouvez récupérer ${plD ? 'les documents à remplir' : 'le document à remplir'} dans votre espace parents :\n${SITE_URL}#parents\n\n`
+    + (nbJ !== null && nbJ <= 10
+      ? `Le stage approchant, merci de ${plD ? 'les' : 'le'} remplir et de ${plD ? 'les' : 'le'} remettre à l'encadrement à l'ouverture du stage, ${nbJ <= 0 ? 'dès votre arrivée' : 'le ' + fmtD(s.date_debut, true)}.\n\n`
+      : `Merci de ${plD ? 'les' : 'le'} renvoyer rempli${plD ? 's' : ''} par mail avant le stage, ou au plus tard de ${plD ? 'les' : 'le'} remettre à l'encadrement à l'ouverture du stage.\n\n`)
+    + `Vos identifiants de connexion :\n`
+    + enfants.map(x => `${x.prenom} — Nom : ${x.nom} · Année de naissance : ${x.annee_naissance} · Code : ${x.code}`).join('\n')
+    + `\n\nSi vous nous avez déjà transmis ${plD ? 'ces documents' : 'ce document'}, merci de ne pas tenir compte de ce message.`;
+  return { sujet, texte };
+}
+async function mailDocs(sid) {
+  const s = ADMIN.stages.find(x => x.id === sid), liste = aRelancerDocs(s);
+  const familles = new Map(), sansMail = [];
+  liste.forEach(c => { const m = (c.email_parent || '').trim().toLowerCase();
+    if (!m) { sansMail.push(c); return; }
+    if (!familles.has(m)) familles.set(m, []); familles.get(m).push(c); });
+  if (!familles.size) { alert('Aucune famille à relancer avec une adresse mail.' + (sansMail.length ? '\n\nSans adresse mail : ' + sansMail.map(x => x.prenom + ' ' + x.nom).join(', ') : '')); return; }
+  const mails = [...familles].map(([a, enfants]) => ({ a, cids: enfants.map(x => x.id), ...texteDocs(s, enfants) }));
+  const deja = mails.filter(m => m.cids.some(id => (RD[id] || []).length)).length;
+  const ex = mails[0];
+  if (!confirm(`Envoyer le mail « documents manquants » à ${mails.length} famille${mails.length > 1 ? 's' : ''}${SEXE !== 'tous' ? ' (onglet affiché seulement)' : ''} ?`
+    + (deja ? `\n${deja} d'entre elles ont déjà reçu ce mail.` : '')
+    + (sansMail.length ? `\n\nSans adresse mail (à prévenir autrement) : ${sansMail.map(x => x.prenom + ' ' + x.nom).join(', ')}` : '')
+    + `\n\nLes mails partent du Gmail du Comité dans les 5 minutes.\n\n— Exemple (${ex.a}) —\nObjet : ${ex.sujet}\n\n${ex.texte}`)) return;
+  try {
+    const r = await rpc('stg_admin_mail_docs', { pwd: ADMIN_PWD, p: mails.map(({ a, sujet, texte, cids }) => ({ a, sujet, texte, cids })) });
+    RD = r.relances || RD; renderAdmin();
+    alert(`${r.envoyes} mail${r.envoyes > 1 ? 's' : ''} mis en file d'envoi.`);
+  } catch (e) { alert('Envoi impossible (script supabase-docs-manquants.sql lancé dans Supabase ?) : ' + e.message); }
 }
 // Relance d'un paiement à distance annoncé (virement, HelloAsso) mais pas encore reçu
 async function mailRelancePaiement(cid) {
