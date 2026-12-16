@@ -1,0 +1,321 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Comite du Var de Volley-Ball//Championnats//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:M11 M – M11 Masculin - Championnat Du Var Excellence
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VTIMEZONE
+TZID:Europe/Paris
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:PME001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Pradétan Gard
+ éen
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME002@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:M11 M · Fréjus Var Volley – Draguignan Union Club Var VB 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME003@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Cl
+ ub Hyères / Pierrefeu La Londe 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME004@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:M11 M · Volley Pradétan Gardéen – Volley Club Hyères / Pier
+ refeu La Londe 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME005@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Fréjus V
+ ar Volley
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME006@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:M11 M · Draguignan Union Club Var VB 2 – Draguignan Union Club
+  Var VB 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:M11 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
+ VB 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME008@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Club Hyères /
+  Pierrefeu La Londe 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:M11 M · Fréjus Var Volley – Volley Club Hyères / Pierrefeu L
+ a Londe 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:M11 M · Fréjus Var Volley – Volley Pradétan Gardéen
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME011@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Draguigna
+ n Union Club Var VB 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME012@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Draguigna
+ n Union Club Var VB 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME013@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M11 M · Volley Pradétan Gardéen – Volley Club Hyères / Pier
+ refeu La Londe 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M11 M · Draguignan Union Club Var VB 2 – Volley Club Hyères /
+  Pierrefeu La Londe 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Fréjus Var Volley
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME016@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M11 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
+ VB 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M11 M · Draguignan Union Club Var VB 2 – Fréjus Var Volley
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Volley Cl
+ ub Hyères / Pierrefeu La Londe 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Pr
+ adétan Gardéen
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME020@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:M11 M · Fréjus Var Volley – Volley Club Hyères / Pierrefeu L
+ a Londe 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME021@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Draguignan Union Club
+  Var VB 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME022@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:M11 M · Draguignan Union Club Var VB 2 – Volley Pradétan Gard
+ éen
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME023@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Draguigna
+ n Union Club Var VB 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME024@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Fréjus V
+ ar Volley
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME025@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:M11 M · Volley Pradétan Gardéen – Fréjus Var Volley
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME026@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Club Hyères /
+  Pierrefeu La Londe 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME027@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:M11 M · Draguignan Union Club Var VB 2 – Volley Club Hyères /
+  Pierrefeu La Londe 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME028@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Volley Pr
+ adétan Gardéen
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME029@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Draguigna
+ n Union Club Var VB 2
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+BEGIN:VEVENT
+UID:PME030@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:M11 M · Fréjus Var Volley – Draguignan Union Club Var VB 1
+DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/PME
+END:VEVENT
+END:VCALENDAR
