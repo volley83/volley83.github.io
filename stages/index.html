@@ -1163,7 +1163,7 @@ function rowAdmin(c, s) {
         ${prevu(MP[c.id].mode)[3] && c.email_parent ? `<div style="grid-column:1/-1"><button class="linkbtn small red" onclick="mailRelancePaiement(${c.id})">⏰ Relancer le paiement</button>${(MP[c.id].relances || []).length ? ` <span class="small" style="color:var(--bad)">· relancé le ${MP[c.id].relances.map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</span>` : ''}</div>` : ''}` : ''}
       ${blocVersements(c, s)}
       <span class="small muted">Mode</span><select aria-label="Mode de paiement" onchange="upd(${c.id},{paiement_mode:this.value})"><option value="">—</option>${MODES.map(m => `<option ${c.paiement_mode === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
-      <span class="small muted">Date</span><input type="date" value="${esc(c.paiement_date || '')}" aria-label="Date du paiement" onchange="upd(${c.id},{paiement_date:this.value})">
+      <span class="small muted">Date</span><input type="date" value="${esc(c.paiement_date || '')}" aria-label="Date du paiement" onblur="if (this.value !== this.defaultValue) upd(${c.id},{paiement_date:this.value})" onkeydown="if (event.key === 'Enter') this.blur()">
       <span class="small muted">Montant</span><input type="number" step="0.01" min="0" value="${c.montant != null ? c.montant : ''}" placeholder="${duConv(c, s)}" aria-label="Montant" onchange="upd(${c.id},{montant:this.value})">
     </div></td>
     <td>${!c.paye ? '<span class="muted small">—</span>'
