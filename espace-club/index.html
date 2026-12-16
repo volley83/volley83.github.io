@@ -76,6 +76,7 @@
   .impl-f { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
   .impl-f label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 700; color: var(--muted); min-width: 110px; }
   .impl-f label.g { flex: 1 1 220px; } .impl-f select, .impl-f input { font-weight: 500; }
+  .impl-f label.impl-rq { flex: 1 1 340px; } .impl-f label.impl-rq input { border-color: #B9C7E0; background: #FBFCFF; }
   .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
   .tbl th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); padding: 6px 8px; border-bottom: 2px solid var(--line); }
   .tbl td { padding: 10px 8px; border-bottom: 1px solid #EDF0F5; vertical-align: middle; }
@@ -756,7 +757,9 @@ async function chargeImplantations(msg) {
       <label>Jour${o.jourFixe ? `<select data-k="jour" disabled><option value="${o.date}">${esc(jLongE(o.date))}</option></select>` : `<select data-k="jour">${weekend(o.date).filter((d, i) => !o.jours || o.jours.includes(i ? 'dimanche' : 'samedi') || d === o.jour).map(d => `<option value="${d}" ${d === o.jour ? 'selected' : ''}>${esc(jLongE(d))}</option>`).join('')}</select>`}</label>
       <label>Heure<select data-k="heure"><option value="">—</option>${[...new Set([...o.hs, ...(o.h && !o.hs.includes(o.h) ? [o.h] : [])])].map(v => `<option ${v === o.h ? 'selected' : ''}>${v}</option>`).join('')}${o.mode === 'tournoi' ? '<option value="__autre">Autre horaire…</option>' : ''}</select></label>
       <label class="g">Gymnase<select data-k="gymnase">${optGym(o.gsel)}</select></label>
-      <label class="g">Remarque<input data-k="remarque" value="${esc(o.remarque || '')}" placeholder="Facultatif"></label>
+    </div>
+    <div class="impl-f" style="margin-top:8px">
+      <label class="g impl-rq">Remarque (facultatif) — quelque chose de particulier à signaler au Comité ?<input data-k="remarque" maxlength="300" value="${esc(o.remarque || '')}" placeholder="${o.mode === 'match' ? 'Ex. : gymnase partagé ce jour-là, horaire imposé par la mairie…' : 'Ex. : gymnase dispo seulement l\'après-midi, 2 terrains seulement, tournoi couplé avec une autre catégorie…'}"></label>
       <button class="btn primary sm" data-isave>${o.btn}</button>${o.retirer ? '<button class="linkbtn" style="color:var(--bad)" data-iretirer>Retirer</button>' : ''}</div>
     ${o.mode === 'tournoi' ? `<div data-z="autre" hidden class="msg warn small" style="margin-top:6px">Un horaire en dehors de la plage (ex. midi au lieu de 13 h) est possible <b>avec l'accord des autres clubs de la poule</b>. Proposez ici un horaire dans la plage ; une fois le tournoi implanté par le Comité, faites une <a href="#modifs">demande de modification</a> dans votre espace club (rubrique « Demandes de modification ») : les clubs de la poule y donnent leur accord, puis le Comité valide.</div>` : ''}
     <div data-z="ajout" hidden class="impl-f" style="margin-top:6px"><label class="g">Nom du nouveau gymnase<input data-k="g-nom" placeholder="Gymnase …"></label><label>Ville<input data-k="g-ville"></label><label class="g">Adresse<input data-k="g-adr" placeholder="Facultatif"></label><button class="btn ghost sm" data-gajout>Ajouter ce gymnase</button></div>`}</div>`;
