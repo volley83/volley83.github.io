@@ -239,6 +239,78 @@ DESCRIPTION:Résultat : 0-2 (12:25\, 12:25)\nPoule MMA – classement et
  résultats : https://volley83.fr/championnats/#championnats/jeunes/MMA
 END:VEVENT
 BEGIN:VEVENT
+UID:MME002@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:M15 M · Volley Pradétan Gardéen – Volley-Ball Ollioulais
+DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MME
+END:VEVENT
+BEGIN:VEVENT
+UID:MME005@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:M15 M · Volley-Ball Ollioulais – Draguignan Union Club Var VB
+DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MME
+END:VEVENT
+BEGIN:VEVENT
+UID:MME008@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:M15 M · Fréjus Var Volley – Volley-Ball Ollioulais
+DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MME
+END:VEVENT
+BEGIN:VEVENT
+UID:MME010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:M15 M · Volley-Ball Ollioulais – Union Athlétique Valettoise
+DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MME
+END:VEVENT
+BEGIN:VEVENT
+UID:MME012@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:M15 M · Volley-Ball Ollioulais – Volley Pradétan Gardéen
+DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MME
+END:VEVENT
+BEGIN:VEVENT
+UID:MME015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:M15 M · Draguignan Union Club Var VB – Volley-Ball Ollioulais
+DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MME
+END:VEVENT
+BEGIN:VEVENT
+UID:MME018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:M15 M · Volley-Ball Ollioulais – Fréjus Var Volley
+DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MME
+END:VEVENT
+BEGIN:VEVENT
+UID:MME020@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+SUMMARY:M15 M · Union Athlétique Valettoise – Volley-Ball Ollioulais
+DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MME
+END:VEVENT
+BEGIN:VEVENT
 UID:CFA002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T130000

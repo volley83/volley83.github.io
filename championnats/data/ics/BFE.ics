@@ -29,7 +29,8 @@ UID:BFE001@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Sainte-Ma
+ xime Cogolin Volley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -38,7 +39,7 @@ UID:BFE002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Fréjus Var Volley 1 – Vidauban Volley-Ball
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -47,7 +48,8 @@ UID:BFE003@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Volley Pradétan Gard
+ éen 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -56,7 +58,8 @@ UID:BFE004@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Draguignan Union Club
+  Var VB 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -65,7 +68,7 @@ UID:BFE005@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Fréjus Var Volley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -74,7 +77,8 @@ UID:BFE006@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Vidauban Volley-Ball – Volley Club Hyères / Pierrefeu
+  La Londe 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -83,7 +87,7 @@ UID:BFE007@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Vidauban Volley-Ball
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -92,7 +96,8 @@ UID:BFE008@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Pr
+ adétan Gardéen 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -101,7 +106,7 @@ UID:BFE009@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Fréjus Var Volley 1 – Draguignan Union Club Var VB 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -110,7 +115,7 @@ UID:BFE010@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Fréjus Var Volley 1 – Sainte-Maxime Cogolin Volley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -119,7 +124,8 @@ UID:BFE011@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Volley Club Hyères /
+  Pierrefeu La Londe 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -128,7 +134,7 @@ UID:BFE012@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Vidauban Volley-Ball
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -137,7 +143,8 @@ UID:BFE013@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Volley Pradétan Gard
+ éen 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -146,7 +153,7 @@ UID:BFE014@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Vidauban Volley-Ball – Draguignan Union Club Var VB 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -155,7 +162,8 @@ UID:BFE015@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Fréjus V
+ ar Volley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -164,7 +172,8 @@ UID:BFE016@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Volley Club Hyères /
+  Pierrefeu La Londe 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -173,7 +182,7 @@ UID:BFE017@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Vidauban Volley-Ball – Fréjus Var Volley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -182,7 +191,8 @@ UID:BFE018@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Draguignan Union Club Va
+ r VB 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -191,7 +201,8 @@ UID:BFE019@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Sainte-Maxime Cogolin
+  Volley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -200,7 +211,7 @@ UID:BFE020@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Fréjus Var Volley 1 – Volley Pradétan Gardéen 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -209,7 +220,8 @@ UID:BFE021@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Vidauban 
+ Volley-Ball
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -218,7 +230,7 @@ UID:BFE022@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -227,7 +239,8 @@ UID:BFE023@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Volley Club Hyères / Pi
+ errefeu La Londe 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -236,7 +249,7 @@ UID:BFE024@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Fréjus Var Volley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -245,7 +258,7 @@ UID:BFE025@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Fréjus Var Volley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -254,7 +267,8 @@ UID:BFE026@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Draguigna
+ n Union Club Var VB 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -263,7 +277,7 @@ UID:BFE027@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Vidauban Volley-Ball – Volley Pradétan Gardéen 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -272,7 +286,8 @@ UID:BFE028@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Sainte-Maxime Cogolin Vo
+ lley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -281,7 +296,7 @@ UID:BFE029@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Vidauban Volley-Ball
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -290,7 +305,8 @@ UID:BFE030@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
-SUMMARY:M13 F · Exempt – Exempt
+SUMMARY:M13 F · Fréjus Var Volley 1 – Volley Club Hyères / Pierrefeu
+  La Londe 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT

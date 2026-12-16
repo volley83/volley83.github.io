@@ -624,6 +624,102 @@ DESCRIPTION:Résultat : 0-2 (14:25\, 13:25)\nPoule BFB – classement et
  résultats : https://volley83.fr/championnats/#championnats/jeunes/BFB
 END:VEVENT
 BEGIN:VEVENT
+UID:BFE001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Sainte-Ma
+ xime Cogolin Volley 1
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BFE004@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Draguignan Union Club
+  Var VB 1
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BFE007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Vidauban Volley-Ball
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BFE010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+SUMMARY:M13 F · Fréjus Var Volley 1 – Sainte-Maxime Cogolin Volley 1
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BFE013@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Volley Pradétan Gard
+ éen 1
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BFE016@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Volley Club Hyères /
+  Pierrefeu La Londe 1
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BFE019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Sainte-Maxime Cogolin
+  Volley 1
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BFE022@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 1
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BFE025@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 1 – Fréjus Var Volley 1
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BFE028@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Sainte-Maxime Cogolin Vo
+ lley 1
+DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
 UID:MFA002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T133000
