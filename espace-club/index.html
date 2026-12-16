@@ -294,6 +294,7 @@ async function vueClub(msg) {
   if (ORGA) return;
   chargeFactures();
   chargeFournitures(APERCU);
+  if (!APERCU && !ORGA) rpc('ecl_vu', { p_jeton: JETON.get() }).catch(() => {});   // dernière visite du club (supabase-derniere-visite.sql)
   if (!ORGA) chargeVotes(APERCU);
   chargeModifs();
   chargeStages();

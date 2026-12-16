@@ -459,3 +459,7 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - `poulesOrdre(c)` : la phase la plus récente à gauche (2e phase, 1re phase, brassage, qualification régionale), et c'est sa première poule qui s'ouvre au clic sur la catégorie. Un lien direct vers une poule (#championnats/jeunes/BFA) ouvre toujours cette poule.
 - **Journées jouées en tournoi** (16/12/2026) : `estTournoiJ(j)` (espace-club et championnats) reconnaît un tournoi par son titre « Tournoi … », ou une « Journée … » où au moins une équipe joue plusieurs matchs le même jour (M15 masculin 2e phase, MME, créée en journées sur le site fédéral). Utilisé pour les saisies d'implantations « Tournois jeunes » et le contrôle des implantations (Championnats › Admin). Le barème affiché sous le classement reste basé sur le titre « Tournoi ».
 
+## Espace club : dernière visite (16/12/2026)
+- La « dernière connexion » de l'Accès des clubs n'était mise à jour qu'à la saisie du mot de passe (`ecl_login`) ; une connexion dure 90 jours, d'où des dates anciennes pour des clubs actifs. `ecl_vu(jeton)` (script `sql/espace-club/supabase-derniere-visite.sql`) est appelé à chaque ouverture de l'espace club (hors aperçu Comité, organisateur, entraîneur) et met la date à jour au plus une fois par heure.
+- Implantations : pas de mail au Comité quand un club propose ; le compteur « Implantations » des tâches « À traiter » de l'Espace Comité (`comite_resume`) compte les tournois avec proposition non décidée + les matchs saisis non reportés.
+
