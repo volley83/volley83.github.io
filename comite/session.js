@@ -67,4 +67,43 @@
     remembered: function () { try { return !!get.call(ls, SHARED); } catch (e) { return false; } },
     logout: forgetAll
   };
+
+  // 4) Compteur de fréquentation (16/12/2026) — sans cookie, sans adresse IP ni identifiant.
+  //    Une page vue = +1 dans le total du jour (page, appareil, provenance) : RPC stats_vue (sql/comite/supabase-statistiques.sql).
+  //    Ne compte pas : le Comité connecté, les pages d'administration (#admin, #comite), les robots, les tests hors volley83.
+  function compter() {
+    try {
+      if (!/(^|\.)volley83\.(fr|github\.io)$/.test(location.hostname)) return;
+      if (window.V83Session.get() || /^#\/?(admin|comite)/i.test(location.hash)) return;
+      var ua = navigator.userAgent || '';
+      if (navigator.webdriver || /bot|crawl|spider|slurp|preview|facebookexternalhit|lighthouse|headless/i.test(ua)) return;
+      var page = decodeURIComponent(location.pathname).toLowerCase().replace(/index\.html?$/, '')
+        .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9/_.-]/g, '').split('/').slice(0, 3).join('/');
+      if (page.charAt(page.length - 1) !== '/' && page.indexOf('.') < 0) page += '/';
+      if (page.length > 80) page = page.slice(0, 80);
+      var tactile = window.matchMedia && matchMedia('(pointer: coarse)').matches, l = Math.min(screen.width, screen.height);
+      var appareil = tactile && l < 600 ? 'telephone' : tactile && l < 1100 ? 'tablette' : 'ordinateur';
+      var visite = false, visiteur = false, mois = new Date().toISOString().slice(0, 7);
+      try { if (!get.call(ss, 'v83_s')) { visite = true; set.call(ss, 'v83_s', '1'); } } catch (e) { visite = true; }
+      try { if (get.call(ls, 'v83_m') !== mois) { visiteur = true; set.call(ls, 'v83_m', mois); } } catch (e) {}
+      var src = 'interne';
+      if (visite) {
+        var h = ''; try { h = new URL(document.referrer).hostname.toLowerCase(); } catch (e) {}
+        src = !h ? 'direct'
+          : /(^|\.)volley83\.(fr|github\.io)$/.test(h) ? 'interne'
+          : /facebook|fb\.|messenger/.test(h) ? 'facebook'
+          : /instagram/.test(h) ? 'instagram'
+          : /^mail\.|webmail|outlook|live\.com|laposte|orange\.fr|sfr\.fr|free\.fr|yahoo/.test(h) ? 'mail'
+          : /google|bing|qwant|duckduckgo|ecosia|yahoo|lilo|brave/.test(h) ? 'moteur'
+          : /ffvb|ffvolley/.test(h) ? 'ffvolley' : 'autre';
+      }
+      var K = 'sb_publishable_GeMMc45mQbDOq-ZkU5vXZw_lYJe9KXf';
+      fetch('https://nssdhgpvkdbgdewsnlgl.supabase.co/rest/v1/rpc/stats_vue', {
+        method: 'POST', keepalive: true,
+        headers: { apikey: K, Authorization: 'Bearer ' + K, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_page: page, p_appareil: appareil, p_source: src, p_visite: visite, p_visiteur: visiteur })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  if (document.readyState === 'complete') setTimeout(compter, 0); else window.addEventListener('load', function () { setTimeout(compter, 0); });
 })();

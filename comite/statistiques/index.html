@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistiques du site – Espace Comité</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<script src="/comite/session.js?v=20261216"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B2149; --navy2: #14305F; --blue: #1E4FA3; --accent: #F6C21B;
+    --bg: #F4F6FA; --card: #FFFFFF; --line: #E2E7F0; --line2: #EDF0F5;
+    --text: #14203A; --muted: #56627A; --pale: #C9D4EA;
+    --red: #B42318; --redbg: #FDECEA; --green: #1A7F45; --greenbg: #E6F4EC;
+    --bar: #1E4FA3; --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+  [hidden] { display: none !important; }
+  a { color: var(--blue); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--navy); font-weight: 800; }
+  .muted { color: var(--muted); } .small { font-size: 13.5px; }
+  main { flex: 1 0 auto; padding: 28px 0 48px; }
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; }
+  .head img { height: 56px; display: block; }
+  .head .t { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 800; text-transform: uppercase; color: var(--navy); line-height: 1.02; font-size: 22px; }
+  .head .t span { display: block; font-size: 15px; color: var(--muted); font-weight: 700; letter-spacing: 1px; }
+  .head .r { margin-left: auto; display: flex; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #C5CEDD; background: #fff; color: var(--navy); font: 700 14px Inter, system-ui, sans-serif; cursor: pointer; text-decoration: none; }
+  .btn:hover { border-color: var(--navy); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; margin-bottom: 20px; }
+  .top h1 { font-size: 40px; line-height: 1; }
+  .ctrl { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select { height: 40px; border: 1px solid #C5CEDD; border-radius: 10px; padding: 0 10px; font: 600 14px Inter, system-ui, sans-serif; color: var(--navy); background: #fff; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .kpi .l { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  .kpi .v { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; color: var(--navy); line-height: 1.05; }
+  .kpi .d { font-size: 13px; color: var(--muted); }
+  .up { color: var(--green); font-weight: 700; } .down { color: var(--red); font-weight: 700; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 14px; margin-top: 14px; }
+  .card h2 { font-size: 22px; margin-bottom: 4px; }
+  .card .sub { font-size: 13.5px; color: var(--muted); margin-bottom: 12px; }
+  .seg { display: inline-flex; border: 1px solid #C5CEDD; border-radius: 10px; overflow: hidden; }
+  .seg button { border: 0; background: #fff; padding: 7px 12px; font: 600 13.5px Inter, system-ui, sans-serif; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed=true] { background: var(--navy); color: #fff; }
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .chart text { font: 12px Inter, system-ui, sans-serif; fill: var(--muted); }
+  .chart .val { fill: var(--text); font-weight: 600; }
+  .chart .hit { fill: transparent; cursor: default; }
+  .chart .hit:hover + .b, .chart rect.b.on { fill: var(--navy); }
+  .tip { position: absolute; pointer-events: none; background: var(--navy); color: #fff; font-size: 13px; padding: 7px 10px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -100%); margin-top: -8px; box-shadow: 0 2px 8px rgba(0,0,0,.2); z-index: 3; }
+  .tip b { font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 7px 8px; border-bottom: 1px solid var(--line2); vertical-align: middle; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hb { height: 10px; border-radius: 0 4px 4px 0; background: var(--bar); min-width: 2px; }
+  .hbw { width: 38%; }
+  .msg { padding: 12px 14px; border-radius: 10px; font-size: 14.5px; background: #EAF0FB; color: var(--navy); margin-bottom: 14px; }
+  .msg.err { background: var(--redbg); color: var(--red); }
+  details { margin-top: 18px; font-size: 14px; }
+  details summary { cursor: pointer; font-weight: 600; color: var(--navy); }
+  details ul { margin: 8px 0 0 20px; color: var(--muted); }
+  footer { background: var(--navy); color: var(--pale); font-size: 14px; }
+  footer .wrap { padding-top: 18px; padding-bottom: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer a { color: #fff; }
+  @media (max-width: 640px) { .wrap { padding: 0 16px; } .top h1 { font-size: 32px; } .grid2 { grid-template-columns: 1fr; } .head img { height: 44px; } .head .r .btn span { display: none; } .hbw { width: 30%; } }
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <a href="/" aria-label="Accueil du site"><img src="/accueil/logo-comite-var.jpg" alt=""></a>
+  <div class="t">Espace Comité<span>Comité du Var de Volley-Ball</span></div>
+  <div class="r"><a class="btn" href="/comite/">◂ <span>Espace Comité</span></a></div>
+</div></header>
+
+<main><div class="wrap" id="app"><p class="muted">Chargement…</p></div></main>
+
+<footer><div class="wrap"><span>Comité du Var de Volley-Ball · Espace réservé</span><a href="/">Retour au site</a></div></footer>
+
+<script>
+const SUPABASE_URL = 'https://nssdhgpvkdbgdewsnlgl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_GeMMc45mQbDOq-ZkU5vXZw_lYJe9KXf';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nf = n => (+n || 0).toLocaleString('fr-FR');
+const pct = (a, b) => b ? Math.round(a * 100 / b) + ' %' : '–';
+async function rpc(fn, args) {
+  const res = await fetch(SUPABASE_URL + '/rest/v1/rpc/' + fn, { method: 'POST',
+    headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(args || {}) });
+  const txt = await res.text();
+  if (!res.ok) { let m = txt; try { m = JSON.parse(txt).message || txt; } catch (e) {} const err = new Error(m); err.status = res.status; throw err; }
+  return txt ? JSON.parse(txt) : null;
+}
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const MOISL = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const moisLib = (m, long) => (long ? MOISL : MOIS)[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4);
+
+/* Rubriques du site (1er dossier de l'adresse) */
+const RUB = { '': 'Accueil', championnats: 'Championnats et OPEN', stages: 'Stages', pitchounvolley: "Pitchoun' Volley", tip: 'Tournoi International (TIP)',
+  documents: 'Documents', clubs: 'Clubs du Var', 'espace-club': 'Espace club du Comité', acces: 'Accès personnels', formations: 'Formations',
+  frais: 'Frais de déplacement', facturation: 'Facturation', ris: 'Signalement RIS', comite: 'Espace Comité', accueil: 'Accueil' };
+const rubOf = p => { const s = (p || '/').split('/')[1] || ''; return RUB[s] || ('Autre (' + s + ')'); };
+const pageLib = p => { const r = rubOf(p), rest = p.split('/').slice(2).join('/'); return rest ? r + ' › ' + rest : r; };
+const APP = { telephone: 'Téléphone', tablette: 'Tablette', ordinateur: 'Ordinateur' };
+const SRC = { direct: 'Accès direct (favori, adresse tapée, appli)', facebook: 'Facebook', instagram: 'Instagram', moteur: 'Moteur de recherche (Google…)',
+  mail: 'Messagerie web', ffvolley: 'Site FF Volley', autre: 'Autre site', interne: 'Navigation interne' };
+const MET = { vues: 'Pages vues', visites: 'Visites', visiteurs: 'Visiteurs' };
+
+/* Saisons de septembre à août */
+const saisonDe = d => d.getMonth() >= 8 ? d.getFullYear() : d.getFullYear() - 1;
+let PWD = '', SAISON = saisonDe(new Date()), METRIQUE = 'visites', DATA = null, JOURS = null;
+
+async function charger() {
+  const debut = SAISON + '-09-01', fin = (SAISON + 1) + '-08-31';
+  const auj = new Date(), d30 = new Date(); d30.setDate(d30.getDate() - 29);
+  [DATA, JOURS] = await Promise.all([rpc('stats_lire', { pwd: PWD, p_debut: debut, p_fin: fin }),
+    rpc('stats_lire', { pwd: PWD, p_debut: iso(d30), p_fin: iso(auj) })]);
+  afficher();
+}
+
+const somme = (rows, k) => rows.reduce((a, r) => a + (+r[k] || 0), 0);
+function grouper(rows, keyFn) {
+  const m = new Map();
+  rows.forEach(r => { const k = keyFn(r); const o = m.get(k) || { k, vues: 0, visites: 0, visiteurs: 0 }; o.vues += r.vues; o.visites += r.visites; o.visiteurs += r.visiteurs; m.set(k, o); });
+  return [...m.values()];
+}
+const moisSaison = () => Array.from({ length: 12 }, (_, i) => { const y = SAISON + (i >= 4 ? 1 : 0), m = (i + 8) % 12 + 1; return y + '-' + String(m).padStart(2, '0'); });
+
+/* Histogramme vertical, une seule série, survol = infobulle */
+function barres(id, pts, fmtLabel, fmtTip) {
+  const W = Math.max(330, Math.round($(id).clientWidth || 760)), H = W < 600 ? 220 : 240, L = 40, B = 30, T = 18, R = 4;
+  const max = Math.max(1, ...pts.map(p => p.v)), step = Math.pow(10, Math.floor(Math.log10(max))) * (max / Math.pow(10, Math.floor(Math.log10(max))) > 5 ? 2 : max / Math.pow(10, Math.floor(Math.log10(max))) > 2 ? 1 : .5);
+  const top = Math.ceil(max / step) * step, y = v => T + (H - T - B) * (1 - v / top);
+  const bw = (W - L - R) / pts.length, gap = Math.max(2, bw * .25);
+  let g = '';
+  for (let v = 0; v <= top + 1e-9; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#EDF0F5' : '#C5CEDD'}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${nf(v)}</text>`;
+  const every = Math.max(1, Math.ceil(pts.length / Math.floor((W - L) / (pts.length > 16 ? 48 : 34))));
+  pts.forEach((p, i) => {
+    const x = L + i * bw + gap / 2, w = bw - gap, h = Math.max(0, y(0) - y(p.v)), r = Math.min(4, w / 2, h);
+    const path = h ? `M${x},${y(0)}V${y(p.v) + r}Q${x},${y(p.v)} ${x + r},${y(p.v)}H${x + w - r}Q${x + w},${y(p.v)} ${x + w},${y(p.v) + r}V${y(0)}Z` : '';
+    g += `<rect class="hit" x="${L + i * bw}" y="${T}" width="${bw}" height="${H - T - B}" data-i="${i}"/>`;
+    if (path) g += `<path d="${path}" fill="${p.futur ? '#C9D4EA' : 'var(--bar)'}" pointer-events="none" data-b="${i}"/>`;
+    if (i % every === 0) g += `<text x="${L + i * bw + bw / 2}" y="${H - 10}" text-anchor="middle">${esc(fmtLabel(p))}</text>`;
+    if (pts.length <= 12 && p.v && bw >= 30) g += `<text class="val" x="${L + i * bw + bw / 2}" y="${y(p.v) - 5}" text-anchor="middle">${nf(p.v)}</text>`;
+  });
+  const el = $(id);
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="tip" hidden></div>`;
+  const tip = el.querySelector('.tip');
+  el.querySelectorAll('.hit').forEach(h => {
+    h.addEventListener('mouseenter', () => { const i = +h.dataset.i, b = el.querySelector(`[data-b="${i}"]`); if (b) b.setAttribute('fill', '#0B2149');
+      const box = el.getBoundingClientRect(), hb = h.getBoundingClientRect();
+      tip.innerHTML = fmtTip(pts[i]); tip.hidden = false;
+      tip.style.left = Math.min(box.width - 80, Math.max(80, hb.left - box.left + hb.width / 2)) + 'px';
+      tip.style.top = Math.max(24, (b ? b.getBoundingClientRect().top : hb.bottom - 30) - box.top) + 'px'; });
+    h.addEventListener('mouseleave', () => { const b = el.querySelector(`[data-b="${h.dataset.i}"]`); if (b) b.setAttribute('fill', pts[+h.dataset.i].futur ? '#C9D4EA' : 'var(--bar)'); tip.hidden = true; });
+  });
+}
+
+/* Tableau avec barre horizontale proportionnelle */
+function tableau(lignes, cols, total) {
+  const max = Math.max(1, ...lignes.map(l => l[cols[0].k]));
+  return `<table><thead><tr><th>${esc(cols.lib)}</th><th class="hbw"></th>${cols.map(c => `<th class="n">${esc(c.t)}</th>`).join('')}<th class="n">Part</th></tr></thead><tbody>
+    ${lignes.map(l => `<tr><td>${esc(l.lib)}</td><td><div class="hb" style="width:${(l[cols[0].k] / max * 100).toFixed(1)}%"></div></td>${cols.map(c => `<td class="n">${nf(l[c.k])}</td>`).join('')}<td class="n">${pct(l[cols[0].k], total)}</td></tr>`).join('')}
+  </tbody></table>`;
+}
+
+function afficher() {
+  const rows = DATA.mois || [], ms = moisSaison(), auj = new Date();
+  const courant = iso(auj).slice(0, 7), prec = iso(new Date(auj.getFullYear(), auj.getMonth() - 1, 15)).slice(0, 7);
+  const parMois = Object.fromEntries(grouper(rows, r => r.mois).map(o => [o.k, o]));
+  const z = { vues: 0, visites: 0, visiteurs: 0 };
+  const saisonCourante = SAISON === saisonDe(auj);
+  const ref = saisonCourante ? courant : ms.filter(m => parMois[m]).pop() || ms[11];
+  const refPrec = saisonCourante ? prec : ms[Math.max(0, ms.indexOf(ref) - 1)];
+  const cM = parMois[ref] || z, pM = parMois[refPrec] || null;
+  // le mois précédent vient de la même requête si on est dans la saison (sinon pas de comparaison au 1er septembre)
+  const evol = k => { if (!pM || !pM[k]) return '';
+    const jEcoules = saisonCourante ? auj.getDate() : 0, jMois = new Date(+ref.slice(0, 4), +ref.slice(5, 7), 0).getDate();
+    const e = Math.round((cM[k] / pM[k] - 1) * 100);
+    return saisonCourante && jEcoules < jMois
+      ? `${moisLib(refPrec, true)} : ${nf(pM[k])} (mois en cours, ${jEcoules} j sur ${jMois})`
+      : `<span class="${e >= 0 ? 'up' : 'down'}">${e >= 0 ? '▲ +' : '▼ '}${e} %</span> par rapport à ${moisLib(refPrec, true)}`; };
+  const tot = { vues: somme(rows, 'vues'), visites: somme(rows, 'visites'), visiteurs: somme(rows, 'visiteurs') };
+  const premier = DATA.premier_jour;
+  const saisons = []; for (let s = saisonDe(premier ? new Date(premier + 'T12:00') : auj); s <= saisonDe(auj); s++) saisons.push(s);
+  if (!saisons.includes(SAISON)) saisons.push(SAISON);
+
+  const rub = grouper(rows, r => rubOf(r.page)).map(o => ({ ...o, lib: o.k })).sort((a, b) => b.vues - a.vues);
+  const pages = grouper(rows, r => r.page).map(o => ({ ...o, lib: pageLib(o.k) })).sort((a, b) => b.vues - a.vues).slice(0, 15);
+  const app = grouper(rows, r => r.appareil).map(o => ({ ...o, lib: APP[o.k] || o.k })).sort((a, b) => b.visites - a.visites);
+  const src = grouper(rows.filter(r => r.source !== 'interne'), r => r.source).map(o => ({ ...o, lib: SRC[o.k] || o.k })).sort((a, b) => b.visites - a.visites);
+  const totVisSrc = somme(src, 'visites');
+
+  $('app').innerHTML = `
+  <div class="top"><div><h1>Statistiques du site</h1><p class="muted">Fréquentation de volley83.fr, TIP et Pitchoun' compris. Sans cookie ni donnée personnelle ; vos propres visites (Comité connecté) ne comptent pas.</p></div>
+    <div class="ctrl"><label class="small muted" for="saison">Saison</label>
+      <select id="saison">${saisons.map(s => `<option value="${s}" ${s === SAISON ? 'selected' : ''}>${s}-${s + 1}</option>`).join('')}</select>
+      <button class="btn" type="button" id="export">⬇ Export Excel</button></div></div>
+  ${!premier ? `<div class="msg">Le compteur est en place : les premiers chiffres apparaîtront dès les prochaines visites du site.</div>` : premier > SAISON + '-09-01' && premier <= (SAISON + 1) + '-08-31' ? `<div class="msg">Compteur en service depuis le ${new Date(premier + 'T12:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} : les mois précédents sont vides.</div>` : ''}
+  <div class="kpis">
+    ${['visiteurs', 'visites', 'vues'].map(k => `<div class="card kpi"><div class="l">${MET[k]} · ${moisLib(ref, true)}</div><div class="v">${nf(cM[k])}</div><div class="d">${evol(k)}</div></div>`).join('')}
+    <div class="card kpi"><div class="l">Saison ${SAISON}-${SAISON + 1}</div><div class="v">${nf(tot.visites)}</div><div class="d">visites · ${nf(tot.vues)} pages vues · ${tot.visites ? (tot.vues / tot.visites).toFixed(1).replace('.', ',') : '–'} pages par visite</div></div>
+  </div>
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:flex-start">
+      <div><h2>Par mois</h2><div class="sub">Saison ${SAISON}-${SAISON + 1}, de septembre à août</div></div>
+      <div class="seg" role="group" aria-label="Mesure">${Object.keys(MET).map(k => `<button type="button" data-m="${k}" aria-pressed="${k === METRIQUE}">${MET[k]}</button>`).join('')}</div>
+    </div>
+    <div class="chart" id="ch-mois"></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>30 derniers jours</h2><div class="sub">Visites par jour</div><div class="chart" id="ch-jours"></div></div>
+  <div class="grid2">
+    <div class="card"><h2>Par rubrique</h2><div class="sub">Saison ${SAISON}-${SAISON + 1}</div>${rub.length ? tableau(rub, Object.assign([{ k: 'vues', t: 'Pages vues' }, { k: 'visites', t: 'Visites' }], { lib: 'Rubrique' }), tot.vues) : '<p class="muted small">Pas encore de données.</p>'}</div>
+    <div class="card"><h2>Pages les plus consultées</h2><div class="sub">15 premières de la saison</div>${pages.length ? tableau(pages, Object.assign([{ k: 'vues', t: 'Pages vues' }], { lib: 'Page' }), tot.vues) : '<p class="muted small">Pas encore de données.</p>'}</div>
+    <div class="card"><h2>Appareils</h2><div class="sub">Part des visites</div>${app.length ? tableau(app, Object.assign([{ k: 'visites', t: 'Visites' }], { lib: 'Appareil' }), tot.visites) : '<p class="muted small">Pas encore de données.</p>'}</div>
+    <div class="card"><h2>Provenance</h2><div class="sub">D'où arrivent les visiteurs (page d'entrée de chaque visite)</div>${src.length ? tableau(src, Object.assign([{ k: 'visites', t: 'Visites' }], { lib: 'Source' }), totVisSrc) : '<p class="muted small">Pas encore de données.</p>'}</div>
+  </div>
+  <details><summary>Comment sont comptés les chiffres ?</summary><ul>
+    <li><b>Pages vues</b> : chaque affichage d'une page du site (TIP et Pitchoun' compris).</li>
+    <li><b>Visites</b> : une visite commence à la première page ouverte dans un onglet et dure tant que l'onglet reste ouvert.</li>
+    <li><b>Visiteurs</b> : premier passage du mois sur un téléphone ou un ordinateur. Une même personne sur son téléphone et sur son ordinateur compte deux fois, et une navigation privée compte à chaque fois : c'est une estimation. Le total de la saison additionne les visiteurs de chaque mois.</li>
+    <li><b>Ne comptent pas</b> : vos visites quand vous êtes connecté à l'Espace Comité, les pages d'administration et les robots des moteurs de recherche.</li>
+    <li><b>Provenance</b> : « Accès direct » regroupe les favoris, les adresses tapées et la plupart des liens ouverts depuis une application (Gmail sur téléphone, Messenger, WhatsApp…), qui ne disent pas d'où ils viennent.</li>
+    <li>Aucune adresse IP, aucun identifiant ni cookie : le site ne garde que des totaux par jour. Pas besoin de bandeau cookies.</li>
+  </ul></details>`;
+
+  $('saison').onchange = async e => { SAISON = +e.target.value; $('app').insertAdjacentHTML('afterbegin', '<p class="muted">Chargement…</p>'); try { await charger(); } catch (er) { erreur(er); } };
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { METRIQUE = b.dataset.m; afficher(); });
+  $('export').onclick = exporter;
+
+  barres('ch-mois', ms.map(m => ({ m, v: (parMois[m] || z)[METRIQUE], futur: m > courant })), p => MOIS[+p.m.slice(5) - 1],
+    p => { const o = parMois[p.m] || z; return `<b>${esc(moisLib(p.m, true))}</b><br>${nf(o.visiteurs)} visiteurs · ${nf(o.visites)} visites · ${nf(o.vues)} pages vues`; });
+  const jmap = Object.fromEntries((JOURS.jours || []).map(j => [j.jour, j]));
+  const jours = Array.from({ length: 30 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 29 + i); const k = iso(d); return { d, v: (jmap[k] || z).visites, o: jmap[k] || z }; });
+  barres('ch-jours', jours, p => p.d.getDate() + (p.d.getDate() === 1 || p === jours[0] ? ' ' + MOIS[p.d.getMonth()] : ''),
+    p => `<b>${esc(p.d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }))}</b><br>${nf(p.o.visites)} visites · ${nf(p.o.vues)} pages vues`);
+}
+
+/* Export pour Excel (CSV ; séparateur point-virgule, accents conservés) */
+function exporter() {
+  const rows = DATA.mois || [], ms = moisSaison();
+  const L = [];
+  const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+  L.push(['Statistiques du site volley83.fr — saison ' + SAISON + '-' + (SAISON + 1)].map(q).join(';'), '');
+  L.push(['Mois', 'Visiteurs', 'Visites', 'Pages vues'].map(q).join(';'));
+  const pm = Object.fromEntries(grouper(rows, r => r.mois).map(o => [o.k, o]));
+  ms.forEach(m => { const o = pm[m] || { visiteurs: 0, visites: 0, vues: 0 }; L.push([q(moisLib(m, true)), o.visiteurs, o.visites, o.vues].join(';')); });
+  L.push([q('Total saison'), somme(rows, 'visiteurs'), somme(rows, 'visites'), somme(rows, 'vues')].join(';'), '');
+  L.push([q('Pages vues par rubrique et par mois'), ...ms.map(m => q(moisLib(m)))].join(';'));
+  const rubs = [...new Set(rows.map(r => rubOf(r.page)))].sort();
+  rubs.forEach(rb => L.push([q(rb), ...ms.map(m => somme(rows.filter(r => r.mois === m && rubOf(r.page) === rb), 'vues'))].join(';')));
+  L.push('', [q('Visites par appareil'), q('Visites')].join(';'));
+  grouper(rows, r => r.appareil).forEach(o => L.push([q(APP[o.k] || o.k), o.visites].join(';')));
+  L.push('', [q('Visites par provenance'), q('Visites')].join(';'));
+  grouper(rows.filter(r => r.source !== 'interne'), r => r.source).sort((a, b) => b.visites - a.visites).forEach(o => L.push([q(SRC[o.k] || o.k), o.visites].join(';')));
+  L.push('', ['Mois', 'Page', 'Appareil', 'Provenance', 'Pages vues', 'Visites', 'Visiteurs'].map(q).join(';'));
+  rows.slice().sort((a, b) => a.mois.localeCompare(b.mois) || a.page.localeCompare(b.page)).forEach(r =>
+    L.push([q(moisLib(r.mois, true)), q(r.page), q(r.appareil), q(SRC[r.source] || r.source), r.vues, r.visites, r.visiteurs].join(';')));
+  const blob = new Blob(['﻿' + L.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Statistiques site volley83 ${SAISON}-${SAISON + 1}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function erreur(e) {
+  $('app').innerHTML = (e.status === 404 || /stats_lire|function/i.test(e.message))
+    ? `<div class="msg">Les statistiques apparaîtront après le lancement du script <b>sql/comite/supabase-statistiques.sql</b> dans Supabase (SQL Editor › Run).</div>`
+    : /refus/i.test(e.message) ? `<div class="msg err">Le mot de passe du Comité a changé : <a href="/comite/">reconnectez-vous</a>.</div>`
+    : `<div class="msg err">Chargement impossible : ${esc(e.message)}</div>`;
+}
+
+(async () => {
+  PWD = V83Session.get();
+  if (!PWD) { location.replace('/comite/'); return; }
+  try { await charger(); } catch (e) { erreur(e); }
+})();
+</script>
+</body>
+</html>
