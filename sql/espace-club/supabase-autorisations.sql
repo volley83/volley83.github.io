@@ -354,6 +354,23 @@ begin
   update fac_saisisseurs set aut_categories = nullif(p_cats, '{}') where id = p_id;
 end $$;
 
+-- Catégories des vérificateurs depuis la page Accès personnels (par personne : rôle ris)
+create or replace function aut_admin_verif_personnes(pwd text) returns jsonb
+language plpgsql security definer set search_path = public as $$
+begin
+  if not ecl_is_admin(pwd) then raise exception 'Accès refusé'; end if;
+  return (select coalesce(jsonb_object_agg(personne_id::text, coalesce(to_jsonb(aut_categories), '[]')), '{}')
+            from (select distinct on (personne_id) personne_id, aut_categories from fac_saisisseurs
+                   where personne_id is not null order by personne_id, actif desc, id) s);
+end $$;
+
+create or replace function aut_admin_verif_cats_personne(pwd text, p_personne bigint, p_cats text[]) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not ecl_is_admin(pwd) then raise exception 'Accès refusé'; end if;
+  update fac_saisisseurs set aut_categories = nullif(p_cats, '{}') where personne_id = p_personne;
+end $$;
+
 -- ---------- Droits ----------
 revoke execute on function aut_saison(), aut_janvier(text), aut_en_cours(aut_demandes), aut_cat_base(text), aut_libelle(aut_demandes),
   aut_mail(text, text, text), aut_mails_clubs(bigint), aut_json(aut_demandes), aut_lire(jsonb, text, boolean)
@@ -361,5 +378,6 @@ revoke execute on function aut_saison(), aut_janvier(text), aut_en_cours(aut_dem
 grant execute on function
   aut_club_get(text), aut_club_demander(text, jsonb), aut_club_repondre(text, bigint, boolean, text), aut_club_annuler(text, bigint),
   aut_verif_get(text),
-  aut_admin_get(text), aut_admin_compte(text), aut_admin_saisir(text, jsonb), aut_admin_decider(text, bigint, text, text), aut_admin_verif_cats(text, bigint, text[])
+  aut_admin_get(text), aut_admin_compte(text), aut_admin_saisir(text, jsonb), aut_admin_decider(text, bigint, text, text), aut_admin_verif_cats(text, bigint, text[]),
+  aut_admin_verif_personnes(text), aut_admin_verif_cats_personne(text, bigint, text[])
 to anon;

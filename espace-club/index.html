@@ -1507,7 +1507,6 @@ const AUT_CATS_RL = ['M21', 'M18', 'M18 4x4', 'M15', 'M15 4x4', 'M13', 'M11'];  
 const AUT_AGES = ['M7', 'M9', 'M11', 'M13', 'M15', 'M18', 'M21', 'Senior'];
 const AUT_CHAMPS = ['Championnat du Var jeunes', 'M15 · M18 4x4', 'Compétitions OPEN (2x2 / 4x4)', 'Pitchoun\' Volley', 'Senior Accession', 'Compet\'Lib', 'Championnat régional', 'Coupe de France'];
 const AUT_MOTIFS = ['Pas d\'équipe dans sa catégorie', 'Très débutant(e)', 'Niveau physique inadapté à la catégorie'];
-const AUT_BASES = ['M11', 'M13', 'M15', 'M18', 'M21', 'Senior', 'Compet\'Lib'];   // catégories suivies par les vérificateurs
 const GENRE = { F: 'féminin', M: 'masculin', X: 'mixte' };
 const PHASE = { p1: '1re phase', p2: '2e phase', saison: 'Toute la saison' };
 const autSaisonFin = j => new Date() >= new Date(j + 'T00:00:00');   // 1re phase terminée (à partir du 1er janvier)
@@ -1720,10 +1719,9 @@ async function vueAutComite(msg) {
       <div id="aut-form"></div>
       ${val.length ? Object.keys(parClub).sort().map(c => `<h3 style="margin-top:6px">${esc(c)}</h3><div style="display:flex;flex-direction:column;gap:10px">${parClub[c].map(d => blocAut(d, actions(d), true)).join('')}</div>`).join('') : '<p class="muted">Aucune autorisation validée cette saison.</p>'}</section>
     ${fin.length ? `<details class="card"><summary style="cursor:pointer;font-weight:700">Refusées et annulées (${fin.length})</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${fin.map(d => blocAut(d, actions(d), true)).join('')}</div></details>` : ''}
-    <details class="card"><summary style="cursor:pointer;font-weight:700">Catégories suivies par chaque vérificateur (${V.length})</summary>
-      <p class="small muted" style="margin-top:10px">Le cadre « Autorisations exceptionnelles » de la page des vérificateurs ne montre que les catégories cochées. Rien de coché = toutes les catégories. Les catégories 4x4 suivent M15 et M18.</p>
-      <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">${V.length ? V.map(v => `<div class="dm" data-vc="${v.id}"><span class="t">${esc(v.nom)}</span>
-        <div class="vch">${AUT_BASES.map(c => `<label><input type="checkbox" value="${esc(c)}" ${(v.categories || []).includes(c) ? 'checked' : ''}> ${esc(c)}</label>`).join('')}</div></div>`).join('') : '<p class="muted">Aucun vérificateur actif.</p>'}</div></details>`;
+    <section class="card"><div class="row" style="justify-content:space-between"><h2>Catégories des vérificateurs</h2><a class="btn ghost sm" href="/acces/#comite">Modifier dans Accès personnels</a></div>
+      <p class="small muted">Chaque vérificateur ne voit que les autorisations des catégories cochées dans son accès personnel (rien de coché = toutes).</p>
+      ${V.length ? `<div class="rep">${V.map(v => `<span class="badge b-no">${esc(v.nom)} : ${esc((v.categories || []).length ? v.categories.join(', ') : 'toutes')}</span>`).join('')}</div>` : '<p class="muted">Aucun vérificateur actif.</p>'}</section>`;
   lierSortie();
 
   const ouvrir = (type, d) => {
@@ -1731,8 +1729,6 @@ async function vueAutComite(msg) {
     lierFormAut({ comite: true, d }, async p => { await rpc('aut_admin_saisir', { pwd: PWD, p }); vueAutComite(p.id ? 'Modification enregistrée.' : 'Autorisation enregistrée.'); });
     $('aut-f').scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
-  $('app').onchange = async ev => { const c = ev.target.closest('[data-vc] input'); if (!c) return; const box = c.closest('[data-vc]');
-    try { await rpc('aut_admin_verif_cats', { pwd: PWD, p_id: +box.dataset.vc, p_cats: [...box.querySelectorAll('input:checked')].map(i => i.value) }); } catch (e) { alert(e.message); } };
   $('app').onclick = async ev => {
     const n = ev.target.closest('[data-an]'), m = ev.target.closest('[data-am]'), a = ev.target.closest('[data-ad]');
     if (n) return ouvrir(n.dataset.an, null);

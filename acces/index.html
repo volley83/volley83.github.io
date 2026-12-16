@@ -234,10 +234,16 @@ function vueLoginComite(err) {
   $('pw').focus(); $('lc').onsubmit = ev => { ev.preventDefault(); entrerComite($('pw').value); };
 }
 async function entrerComite(pwd, msg) {
-  try { ADM = await rpc('acc_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('acc_admin', pwd); } catch (e) {} vueComite(msg); }
+  try { ADM = await rpc('acc_admin_get', { pwd }); PWD = pwd;
+    // catégories suivies par les vérificateurs RIS (sql/espace-club/supabase-autorisations.sql ; sans ce script, pas de choix de catégories)
+    try { VCATS = await rpc('aut_admin_verif_personnes', { pwd }); } catch (e) { VCATS = null; } try { sessionStorage.setItem('acc_admin', pwd); } catch (e) {} vueComite(msg); }
   catch (e) { try { sessionStorage.removeItem('acc_admin'); } catch (x) {} vueLoginComite(/refus/i.test(e.message) ? 'Mot de passe incorrect.' : e.message); }
 }
 const recharger = msg => entrerComite(PWD, msg);
+// Catégories des vérificateurs RIS : le cadre « Autorisations exceptionnelles » de leur page ne montre que ces catégories (rien de coché = toutes)
+let VCATS = null;
+const CATS_VERIF = ['M11', 'M13', 'M15', 'M18', 'M21', 'Senior', 'Compet\'Lib'];
+const catsDe = p => (VCATS && VCATS[p.id]) || [];
 const libRole = c => (ADM.roles.find(r => r.code === c) || { libelle: c }).libelle;
 const etat = p => !p.actif ? '<span class="badge b-bad">Accès coupé</span>'
   : p.active_le ? `<span class="badge b-ok">Activé le ${esc(fmtJ(p.active_le))}</span>`
@@ -257,12 +263,15 @@ function vueComite(msg) {
       <div class="grid3"><div class="field"><label for="fp-n">Prénom NOM</label><input id="fp-n" value="${esc(p ? p.nom : '')}" required></div>
         <div class="field"><label for="fp-m">Adresse mail</label><input id="fp-m" type="email" value="${esc(p ? p.email : '')}" required></div></div>
       <div class="field"><span class="lab">Accès</span>${ADM.roles.map(r => `<label class="chk"><input type="checkbox" name="role" value="${r.code}" ${p && p.roles.includes(r.code) ? 'checked' : ''}> ${esc(r.libelle)}${r.code === 'verif_open' ? ' <span class="badge b-new">en construction</span>' : ''}</label>`).join('')}</div>
+      ${VCATS ? `<div class="field" id="fp-cats" ${p && p.roles.includes('ris') ? '' : 'hidden'}><span class="lab">Catégories suivies par ce vérificateur RIS</span>
+        <div class="row" style="gap:6px 16px">${CATS_VERIF.map(c => `<label class="chk"><input type="checkbox" name="cat" value="${esc(c)}" ${p && catsDe(p).includes(c) ? 'checked' : ''}> ${esc(c)}</label>`).join('')}</div>
+        <span class="small muted">Il ne verra que les dérogations hors catégorie et les regroupements de ces catégories (M15 et M18 comprennent les 4x4). Rien de coché = toutes les catégories.</span></div>` : ''}
       <div class="msg err" id="fp-err" hidden></div>
       <div class="row"><button class="btn primary" type="submit">${p ? 'Enregistrer' : 'Créer et envoyer le lien'}</button>${p ? '<button class="btn ghost" type="button" id="fp-x">Annuler</button>' : ''}</div>
       <p class="small muted">${p ? 'Un accès ajouté à une personne déjà activée lui est signalé par un mail d\'information.' : 'La personne reçoit un mail avec un lien (valable 7 jours) pour choisir son mot de passe. Aucun mot de passe n\'est écrit dans le mail.'}</p></form>`;
   const lignePers = p => `<div class="pers ${p.actif ? '' : 'off'}">
       <div><div class="nm">${esc(p.nom)}</div><div class="small muted">${esc(p.email)}</div>
-        <div class="row" style="gap:6px;margin-top:4px">${p.roles.map(r => `<span class="badge b-role">${esc(libRole(r))}</span>`).join('')}${(p.clubs || []).map(c => `<span class="badge b-role">Entraîneur · ${esc(c.code)}</span>`).join('')}</div>
+        <div class="row" style="gap:6px;margin-top:4px">${p.roles.map(r => `<span class="badge b-role">${esc(libRole(r))}${r === 'ris' && VCATS ? ' · ' + esc(catsDe(p).length ? catsDe(p).join(', ') : 'toutes catégories') : ''}</span>`).join('')}${(p.clubs || []).map(c => `<span class="badge b-role">Entraîneur · ${esc(c.code)}</span>`).join('')}</div>
         <div class="row" style="gap:6px;margin-top:4px">${etat(p)}${p.derniere_connexion ? `<span class="small muted">Dernière connexion : ${esc(fmtJH(p.derniere_connexion))}</span>` : ''}</div></div>
       <div class="act"><button class="btn ghost sm" data-a="modifier" data-id="${p.id}">Modifier</button>
         ${p.actif ? `<button class="btn ghost sm" data-a="envoyer" data-id="${p.id}">${p.active_le ? 'Lien nouveau mot de passe' : p.lien_envoye_le ? 'Renvoyer le lien' : 'Envoyer le lien'}</button>` : ''}
@@ -296,12 +305,14 @@ function vueComite(msg) {
   $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('acc_admin'); } catch (e) {} location.hash = '#connexion'; };
   const lierForm = p => { const f = $('fp'); if (!f) return;
     if ($('fp-x')) $('fp-x').onclick = () => { EDIT = null; vueComite(); };
+    f.onchange = ev => { if (ev.target.name === 'role' && ev.target.value === 'ris' && $('fp-cats')) $('fp-cats').hidden = !ev.target.checked; };
     f.onsubmit = async ev => { ev.preventDefault(); const e = $('fp-err'); e.hidden = true;
       const roles = [...f.querySelectorAll('[name=role]:checked')].map(x => x.value);
       if (!roles.length) { e.textContent = 'Cochez au moins un accès.'; e.hidden = false; return; }
       try {
         const r = await rpc('acc_admin_personne', { pwd: PWD, p: { id: p ? p.id : null, nom: $('fp-n').value, email: $('fp-m').value, roles } });
         if (!p) await rpc('acc_admin_personne', { pwd: PWD, p: { id: r.id, action: 'envoyer' } });
+        if (VCATS && roles.includes('ris')) await rpc('aut_admin_verif_cats_personne', { pwd: PWD, p_personne: r.id || p.id, p_cats: [...f.querySelectorAll('[name=cat]:checked')].map(x => x.value) });
         EDIT = null; recharger(p ? 'Accès modifié.' : 'Accès créé : le lien d\'activation part dans les 5 minutes.');
       } catch (x) { e.textContent = x.message; e.hidden = false; } };
   };
