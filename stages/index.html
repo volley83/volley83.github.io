@@ -1162,7 +1162,7 @@ function rowAdmin(c, s) {
       <select class="sx" aria-label="Fille ou garçon" onchange="setSexe(${c.enfant_id}, this.value)"><option value="">?</option><option value="F" ${c.sexe === 'F' ? 'selected' : ''}>Fille</option><option value="M" ${c.sexe === 'M' ? 'selected' : ''}>Garçon</option></select>
       <div class="small muted">${esc(c.club || '')}${c.annee_naissance ? ' · ' + c.annee_naissance : ''}</div>
       ${s.inscription ? infosInsc(c, s) + (c.reponse !== 'absent' ? (valideConv(c, s) ? '<span class="status ok" style="font-size:12px;padding:3px 9px;margin-top:4px">✓ Validée</span>' : '<span class="status warn" style="font-size:12px;padding:3px 9px;margin-top:4px">À valider</span>') : '') : ''}
-      ${c.email_parent ? `<div class="small"><a href="mailto:${esc(c.email_parent)}">${esc(c.email_parent)}</a> · <button class="linkbtn small" onclick="mailCode(${c.id})" title="Ouvre un brouillon Gmail avec le code, pour cette famille uniquement">✉ Envoyer le code</button>${!s.inscription && c.reponse === 'attente' ? ` · <button class="linkbtn small red" onclick="mailRappel(${c.id})" title="Ouvre un brouillon Gmail de relance : la famille n'a pas encore répondu">⏰ Envoyer ${(c.rappels || []).length ? ((c.rappels.length + 1) + 'e rappel') : 'rappel'}</button>` : ''}</div>` : ''}
+      ${c.email_parent ? `<div class="small"><a href="mailto:${esc(c.email_parent)}">${esc(c.email_parent)}</a> <button class="linkbtn small" onclick="modifierMail(${c.id})" title="Corriger l'adresse mail des parents" aria-label="Corriger l'adresse mail">✏️</button> · <button class="linkbtn small" onclick="mailCode(${c.id})" title="Ouvre un brouillon Gmail avec le code, pour cette famille uniquement">✉ Envoyer le code</button>${!s.inscription && c.reponse === 'attente' ? ` · <button class="linkbtn small red" onclick="mailRappel(${c.id})" title="Ouvre un brouillon Gmail de relance : la famille n'a pas encore répondu">⏰ Envoyer ${(c.rappels || []).length ? ((c.rappels.length + 1) + 'e rappel') : 'rappel'}</button>` : ''}</div>` : ''}
       ${c.tel_parent ? `<div class="small">📞 <a href="tel:${esc(c.tel_parent.replace(/\s/g, ''))}">${esc(c.tel_parent)}</a></div>` : ''}
       ${c.commentaire ? `<div class="small muted">« ${esc(c.commentaire)} »</div>` : ''}</td>
     <td><span class="code">${esc(c.code)}</span></td>
@@ -1171,7 +1171,7 @@ function rowAdmin(c, s) {
       ${c.reponse_le ? `<div class="small muted">le ${fmtShort(String(c.reponse_le).slice(0,10))}</div>` : ''}
       ${TARD.has(c.id) ? `<div class="small" style="color:#1E3F7A;font-weight:600">Convoqué(e) après la date limite${TARD.get(c.id) ? ' · réponse avant le ' + fmtShort(TARD.get(c.id)) : ''}</div>` : ''}
       ${(c.rappels || []).length ? `<div class="small" style="color:var(--bad);font-weight:600">${c.rappels.length > 1 ? c.rappels.length + ' rappels' : 'Rappel'} : ${c.rappels.map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</div>` : ''}</td>
-    <td class="${docs.length && docs.every(d => (c.docs_recus || []).includes(d)) ? 'cell-ok' : (c.docs_recus || []).some(d => docs.includes(d)) ? 'cell-part' : ''}">${docs.map((d, i) => `<label class="chk"><input type="checkbox" ${(c.docs_recus || []).includes(d) ? 'checked' : ''} onchange="toggleDoc(${c.id},${i},this.checked)">${esc(d)}</label>`).join('') || '<span class="muted small">—</span>'}${(RD[c.id] || []).length && docs.some(d => !(c.docs_recus || []).includes(d)) ? `<div class="small" style="color:var(--bad);font-weight:600">Mail envoyé le ${RD[c.id].map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</div>` : ''}</td>
+    <td class="${docs.length && docs.every(d => (c.docs_recus || []).includes(d)) ? 'cell-ok' : (c.docs_recus || []).some(d => docs.includes(d)) ? 'cell-part' : ''}">${docs.map((d, i) => `<label class="chk"><input type="checkbox" ${(c.docs_recus || []).includes(d) ? 'checked' : ''} onchange="toggleDoc(${c.id},${i},this.checked)">${esc(d)}</label>`).join('') || '<span class="muted small">—</span>'}${(RD[c.id] || []).length && docs.some(d => !(c.docs_recus || []).includes(d)) ? `<div class="small" style="color:var(--bad);font-weight:600">Mail envoyé le ${RD[c.id].map(d => fmtShort(String(d).slice(0, 10))).join(', ')}</div>` : ''}${docsARelancer(c, s) ? `<button class="linkbtn small red" onclick="mailDocs(${s.id}, ${c.id})" title="Mail « documents manquants » à cette famille uniquement">✉ Documents manquants</button>` : ''}</td>
     <td class="${c.paye ? 'cell-ok' : ''}"><div class="pay">
       <input type="checkbox" style="width:18px;height:18px;padding:0;accent-color:var(--ok)" ${c.paye ? 'checked' : ''} aria-label="Payé" onchange="togglePaye(${c.id},this.checked)"><b class="small">${c.paye ? 'Payé' : 'Non payé'}</b>
       ${!c.paye && MP[c.id] && prevu(MP[c.id].mode) ? `<span class="mp ${prevu(MP[c.id].mode)[3] ? 'mp-dist' : 'mp-place'}" title="Mode de paiement prévu par les parents${MP[c.id].le ? ', le ' + fmtShort(String(MP[c.id].le).slice(0, 10)) : ''}">Prévu : ${esc(prevu(MP[c.id].mode)[1])}</span>
@@ -1273,6 +1273,17 @@ function togglePaye(cid, on) {
   if (on && !c.paiement_mode && MP[cid] && prevu(MP[cid].mode)) p.paiement_mode = prevu(MP[cid].mode)[2];   // mode prévu par les parents, modifiable
   upd(cid, p);
 }
+// Correction de l'adresse mail des parents (16/12/2026) : fiche de l'enfant, donc tous ses stages
+async function modifierMail(cid) {
+  const c = ADMIN.convocations.find(x => x.id === cid);
+  const v = prompt(`Adresse mail des parents de ${c.prenom} ${c.nom} :`, c.email_parent || '');
+  if (v === null) return;
+  const m = v.trim();
+  if (m && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { alert('Cette adresse mail ne semble pas valide.'); return; }
+  try { await rpc('stg_admin_update_enfant', { pwd: ADMIN_PWD, eid: c.enfant_id, p: { email_parent: m } });
+    ADMIN.convocations.filter(x => x.enfant_id === c.enfant_id).forEach(x => { x.email_parent = m || null; }); renderAdmin(); }
+  catch(e) { alert('Enregistrement impossible : ' + e.message); }
+}
 async function setSexe(eid, v) {
   try { await rpc('stg_admin_update_enfant', { pwd: ADMIN_PWD, eid, p: { sexe: v } });
     ADMIN.convocations.filter(x => x.enfant_id === eid).forEach(x => { x.sexe = v || null; }); renderAdmin(); loadPublic(); }
@@ -1371,10 +1382,10 @@ async function mailRappel(cid) {
 // Mail aux familles dont le dossier est incomplet (15/12/2026) : présents (ou inscrits) avec au moins un document manquant,
 // selon l'onglet Filles / Garçons affiché. Un mail par famille, envoyé par la file mail_file (sql/stages/supabase-docs-manquants.sql).
 // À 10 jours ou moins du stage, on demande d'apporter les documents à l'ouverture du stage.
+const docsARelancer = (c, s) => c.stage_id === s.id && !enAttente(c) && (s.inscription ? c.reponse !== 'absent' : c.reponse === 'present')
+  && (s.documents || []).some(d => !(c.docs_recus || []).includes(d));
 function aRelancerDocs(s) {
-  const docs = s.documents || [];
-  return ADMIN.convocations.filter(c => c.stage_id === s.id && !enAttente(c) && (s.inscription ? c.reponse !== 'absent' : c.reponse === 'present')
-    && (SEXE === 'tous' || (c.sexe || '?') === SEXE) && docs.some(d => !(c.docs_recus || []).includes(d)));
+  return ADMIN.convocations.filter(c => docsARelancer(c, s) && (SEXE === 'tous' || (c.sexe || '?') === SEXE));
 }
 function texteDocs(s, enfants) {
   const docs = s.documents || [];
@@ -1397,8 +1408,10 @@ function texteDocs(s, enfants) {
     + `\n\nSi vous nous avez déjà transmis ${plD ? 'ces documents' : 'ce document'}, merci de ne pas tenir compte de ce message.`;
   return { sujet, texte };
 }
-async function mailDocs(sid) {
-  const s = ADMIN.stages.find(x => x.id === sid), liste = aRelancerDocs(s);
+async function mailDocs(sid, cid) {
+  // cid : une seule famille (bouton de la ligne) ; sinon toutes les familles de l'onglet affiché
+  const s = ADMIN.stages.find(x => x.id === sid), un = cid && ADMIN.convocations.find(x => x.id === cid);
+  const liste = un ? ADMIN.convocations.filter(x => docsARelancer(x, s) && (x.email_parent || '').trim().toLowerCase() === (un.email_parent || '').trim().toLowerCase()) : aRelancerDocs(s);
   const familles = new Map(), sansMail = [];
   liste.forEach(c => { const m = (c.email_parent || '').trim().toLowerCase();
     if (!m) { sansMail.push(c); return; }
@@ -1407,8 +1420,8 @@ async function mailDocs(sid) {
   const mails = [...familles].map(([a, enfants]) => ({ a, cids: enfants.map(x => x.id), ...texteDocs(s, enfants) }));
   const deja = mails.filter(m => m.cids.some(id => (RD[id] || []).length)).length;
   const ex = mails[0];
-  if (!confirm(`Envoyer le mail « documents manquants » à ${mails.length} famille${mails.length > 1 ? 's' : ''}${SEXE !== 'tous' ? ' (onglet affiché seulement)' : ''} ?`
-    + (deja ? `\n${deja} d'entre elles ont déjà reçu ce mail.` : '')
+  if (!confirm((un ? `Envoyer le mail « documents manquants » à ${ex.a} ?` : `Envoyer le mail « documents manquants » à ${mails.length} famille${mails.length > 1 ? 's' : ''}${SEXE !== 'tous' ? ' (onglet affiché seulement)' : ''} ?`)
+    + (deja ? (un ? `\nCette famille a déjà reçu ce mail (${[...new Set(mails[0].cids.flatMap(id => RD[id] || []))].map(d => fmtShort(String(d).slice(0, 10))).join(', ')}).` : `\n${deja} d'entre elles ont déjà reçu ce mail.`) : '')
     + (sansMail.length ? `\n\nSans adresse mail (à prévenir autrement) : ${sansMail.map(x => x.prenom + ' ' + x.nom).join(', ')}` : '')
     + `\n\nLes mails partent du Gmail du Comité dans les 5 minutes.\n\n— Exemple (${ex.a}) —\nObjet : ${ex.sujet}\n\n${ex.texte}`)) return;
   try {

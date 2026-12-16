@@ -435,6 +435,8 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - Un mail par famille (même adresse = frères et sœurs regroupés) : documents manquants (par enfant si différents), lien de l'espace parents, identifiants (nom, année, code). À 10 jours ou moins du début du stage : « remettre à l'encadrement à l'ouverture du stage » ; sinon : renvoyer par mail avant le stage, ou au plus tard à l'ouverture. Texte préparé par la page (`texteDocs`), confirmation avec un exemple et la liste des familles sans adresse.
 - Envoi par la file `mail_file` (Gmail du Comité, dans les 5 minutes) : `stg_admin_mail_docs`, signature « Centre Départemental d'Entraînement » ajoutée côté SQL. Dates gardées dans `stg_convocations.relances_docs` (`stg_admin_relances_docs`), affichées « Mail envoyé le … » sous les documents tant que le dossier est incomplet. Script `sql/stages/supabase-docs-manquants.sql` (après `supabase-modifications.sql`).
 
+- 16/12/2026 : bouton « ✉ Documents manquants » aussi sur chaque ligne (une seule famille, frères et sœurs compris, sans tenir compte de l'onglet Filles / Garçons). Bouton ✏️ à côté du mail des parents pour le corriger (`stg_admin_update_enfant`, fiche de l'enfant, vaut pour tous ses stages ; pour un stage sur inscription, le mail saisi à l'inscription reste affiché en priorité).
+
 ## Accueil : lien « Accès personnel » (15/12/2026)
 - Bandeau du bas, colonne « Accès réservés » : lien vers `/acces/` (entraîneurs des clubs, vérificateurs RIS et OPEN, responsable des formations d'officiels). La page d'accès affiche ensuite les tuiles selon les droits de la personne.
 
