@@ -670,6 +670,13 @@ function coupeHTML() {
     </section>`; }).join('')}</div>`;
 }
 
+// Journée jouée en tournoi (16/12/2026) : titre « Tournoi … », ou « Journée … » où au moins une équipe joue
+// plusieurs matchs le même jour (ex. M15 masculin 2e phase : 5 équipes, 5 matchs par journée). En aller-retour,
+// chaque équipe ne joue qu'une fois par journée.
+const estTournoiJ = j => { if (/^TOURNOI/i.test(j.titre)) return true; if (!/^JOURN/i.test(normTitreJ(j.titre))) return false;
+  const n = {}; (j.matchs || []).forEach(m => [m.dom, m.ext].forEach(e => { if (e && !/^X{3,}$/i.test(String(e).trim())) n[e] = (n[e] || 0) + 1; }));
+  return Object.values(n).some(v => v > 1); };
+const normTitreJ = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // Barème des RPE du Comité (art. 4 – Classements)
 function baremeHTML(c, p) {
   const t = normN(c.titre), tournoi = p.journees.some(j => /^TOURNOI/i.test(j.titre));
@@ -1843,7 +1850,7 @@ async function controleImplantations() {
   FED.categories.forEach(c => c.poules.forEach(p => p.journees.forEach(j => {
     const ms = (j.matchs || []).filter(m => m.date && m.date >= auj && !exemptN(m.dom) && !exemptN(m.ext));
     if (!ms.length) return;
-    if (c.groupe === 'jeunes' && /^TOURNOI/i.test(j.titre)) {
+    if (c.groupe === 'jeunes' && estTournoiJ(j)) {
       const sansLieu = ms.every(m => !m.lieu), sansHeure = ms.every(m => !m.heure);
       if (!sansLieu && !sansHeure) return;
       const date = ms.map(m => m.date).sort()[0], clubs = {};

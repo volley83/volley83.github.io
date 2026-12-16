@@ -708,10 +708,17 @@ const matchsCampagne = cp => { const ms = [];
     p.journees.forEach(j => j.matchs.forEach(m => { if (!exemptE(m.dom) && !exemptE(m.ext) && m.date) ms.push({ ...m, poule: p.code, cat: c.titre, journee: j.titre }); })); }));
   return ms; };
 // Tournois (journées « Tournoi NN ») des poules d'une saisie jeunes : date, équipes, implantation éventuelle
+// Journée jouée en tournoi (16/12/2026) : titre « Tournoi … », ou « Journée … » où au moins une équipe joue
+// plusieurs matchs le même jour (ex. M15 masculin 2e phase : 5 équipes, 5 matchs par journée). En aller-retour,
+// chaque équipe ne joue qu'une fois par journée.
+const estTournoiJ = j => { if (/^TOURNOI/i.test(j.titre)) return true; if (!/^JOURN/i.test(normTitreJ(j.titre))) return false;
+  const n = {}; (j.matchs || []).forEach(m => [m.dom, m.ext].forEach(e => { if (e && !/^X{3,}$/i.test(String(e).trim())) n[e] = (n[e] || 0) + 1; }));
+  return Object.values(n).some(v => v > 1); };
+const normTitreJ = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const tournoisCampagne = cp => { const ts = [];
   (FFVB.categories || []).forEach(c => c.poules.forEach(p => { if (!(cp.poules || []).includes(p.code)) return;
     const eqs = new Set([...(p.classement || []).map(x => x.equipe), ...p.journees.flatMap(j => j.matchs.flatMap(m => [m.dom, m.ext]))].filter(n => !exemptE(n)));
-    p.journees.forEach(j => { if (!/^TOURNOI/i.test(j.titre)) return;
+    p.journees.forEach(j => { if (!estTournoiJ(j)) return;
       const ms = j.matchs.filter(m => m.date && !exemptE(m.dom) && !exemptE(m.ext)); if (!ms.length) return;
       ts.push({ cle: p.code + '|' + j.titre, poule: p.code, cat: c.titre, titre: j.titre, date: ms.map(m => m.date).sort()[0],
         heure: ms.map(m => m.heure).filter(Boolean).sort()[0] || '', lieu: (ms.find(m => m.lieu) || {}).lieu || '', equipes: [...eqs] }); }); }));

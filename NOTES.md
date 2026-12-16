@@ -457,4 +457,5 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 ## Championnats : 2e phase des jeunes (16/12/2026)
 - `phaseCat(c, poule)` : en jeunes, une poule sans mot de phase (ex. « M13 FEMININ - CHAMPIONNAT DU VAR EXCELLENCE ») dans une catégorie qui a déjà un brassage ou une 1re phase est classée « 2e phase ». Seniors / Compet'Lib sans mot de phase : « 1re phase » (comme avant).
 - `poulesOrdre(c)` : la phase la plus récente à gauche (2e phase, 1re phase, brassage, qualification régionale), et c'est sa première poule qui s'ouvre au clic sur la catégorie. Un lien direct vers une poule (#championnats/jeunes/BFA) ouvre toujours cette poule.
+- **Journées jouées en tournoi** (16/12/2026) : `estTournoiJ(j)` (espace-club et championnats) reconnaît un tournoi par son titre « Tournoi … », ou une « Journée … » où au moins une équipe joue plusieurs matchs le même jour (M15 masculin 2e phase, MME, créée en journées sur le site fédéral). Utilisé pour les saisies d'implantations « Tournois jeunes » et le contrôle des implantations (Championnats › Admin). Le barème affiché sous le classement reste basé sur le titre « Tournoi ».
 
