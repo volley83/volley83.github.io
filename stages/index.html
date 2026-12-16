@@ -422,6 +422,11 @@ const PREVUS = [['virement', 'Virement bancaire', 'Virement', true], ['helloasso
   ['cb', 'Carte bancaire sur place', 'Carte bancaire / HelloAsso', false], ['especes', 'Espèces sur place', 'Espèces', false],
   ['cheque', 'Chèque sur place', 'Chèque', false], ['ancv', 'Chèques vacances (ANCV) sur place', 'Chèques vacances', false]];
 const prevu = k => PREVUS.find(x => x[0] === k);
+// Mode de paiement prévu obligatoire (16/12/2026) : pour les stages payants qui commencent après le stage CDE de Noël 2026.
+// Demandé avec la réponse « présent » (convocation) ou dans le formulaire d'inscription ; avant, la question reste facultative.
+const MODE_OBLIG_DES = '2026-12-24';
+const modeOblig = (debut, tarif) => (debut || '') >= MODE_OBLIG_DES && Number(tarif || 0) > 0;
+const radiosModes = (name, choisi) => `<div class="modes-prevus">${PREVUS.map(([k, l]) => `<label class="chk"><input type="radio" name="${name}" value="${k}" ${choisi === k ? 'checked' : ''}> ${l}</label>`).join('')}</div>`;
 const sansRecu = m => /^autre/i.test(m || '');
 const DOCS_DEFAUT = ['Fiche de renseignements et autorisation parentale', 'Fiche sanitaire', 'Code de vie'];
 
@@ -668,6 +673,7 @@ function ouvrirInscription(sid) {
         <div class="field"><label for="i-mail-${sid}">Mail <span class="req">*</span></label><input id="i-mail-${sid}" name="email" type="email" autocomplete="email" required></div>
         <div class="field"><label for="i-tel-${sid}">Téléphone <span class="req">*</span></label><input id="i-tel-${sid}" name="tel" type="tel" autocomplete="tel" required></div>
       </div>
+      ${modeOblig(s.date_debut, s.tarif) ? `<div class="field"><label>Comment prévoyez-vous de payer ? <span class="req">*</span></label>${radiosModes('mode_prevu', '')}</div>` : ''}
       <div class="field"><label for="i-com-${sid}">Commentaire</label><input id="i-com-${sid}" name="commentaire" maxlength="500" placeholder="Allergie, information à signaler… (facultatif)"></div>
       <div class="hp" aria-hidden="true"><label>Site web<input name="site" tabindex="-1" autocomplete="off"></label></div>
       <label class="chk" style="white-space:normal;font-size:14px;align-items:flex-start"><input type="checkbox" name="accord" style="margin-top:2px">Je suis le parent ou le représentant légal et j'inscris mon enfant à ce stage.</label>
@@ -702,6 +708,8 @@ async function envoyerInscription(ev, sid) {
   if (!p.niveau) manque.push('le niveau');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) manque.push('un mail valide');
   if (p.tel.replace(/\D/g, '').length < 9) manque.push('le téléphone');
+  const modeP = (f.querySelector('input[name=mode_prevu]:checked') || {}).value || '';
+  if (modeOblig(s.date_debut, s.tarif) && !modeP) manque.push('le mode de paiement prévu');
   if (!g('accord').checked) manque.push('la case de confirmation');
   if (manque.length) { msg.textContent = 'Merci de compléter : ' + manque.join(', ') + '.'; msg.hidden = false; return; }
   msg.hidden = true; $('i-btn-' + sid).disabled = true;
@@ -718,6 +726,7 @@ async function envoyerInscription(ev, sid) {
       })[r && r.erreur] || 'L\'inscription n\'a pas pu être enregistrée.';
       msg.hidden = false; return;
     }
+    if (modeP && r.code) { try { await rpc('stg_parent_mode', { p_nom: r.nom, p_annee: +r.annee, p_code: r.code, p_stage: sid, p_mode: modeP }); } catch(e) {} }
     try { await loadPublic(); } catch(e) {}             // places restantes à jour
     afficherConfirmation(PUBLIC.find(x => x.id === sid) || s, p, r);
   } catch(e) {
@@ -865,6 +874,7 @@ function renderConv(c) {
         <button type="button" class="${rep === 'present' ? 'sel-present' : ''}" onclick="pick(${c.stage_id},'present')">✓ ${c.inscription ? 'Participera' : 'Sera présent(e)'}</button>
         <button type="button" class="${rep === 'absent' ? 'sel-absent' : ''}" onclick="pick(${c.stage_id},'absent')">✗ ${c.inscription ? 'Se désiste' : 'Sera absent(e)'}</button>
       </div>
+      ${!c.paye && modeOblig(c.date_debut, du) ? `<div id="mpr-${c.stage_id}" style="margin-top:14px${rep === 'present' ? '' : ';display:none'}"><p style="font-weight:700;margin-bottom:8px">Comment prévoyez-vous de payer ? <span class="req">*</span></p>${radiosModes('mpr-' + c.stage_id, (PARENT.modes || {})[c.stage_id])}</div>` : ''}
       <div class="field" style="margin-top:12px"><label for="com-${c.stage_id}">Commentaire (facultatif)</label><input id="com-${c.stage_id}" value="${esc(c.commentaire || '')}" maxlength="500" placeholder="Arrivée tardive, covoiturage, information à signaler…"></div>
       <input type="hidden" id="rep-${c.stage_id}" value="${rep === 'attente' ? '' : rep}">
       <div class="btnrow"><button class="btn primary" id="save-${c.stage_id}" onclick="saveReponse(${c.stage_id})">Enregistrer ma réponse</button></div>
@@ -918,13 +928,18 @@ function pick(sid, val) {
   const btns = document.querySelectorAll('#conv-' + sid + ' .choice button');
   btns[0].className = val === 'present' ? 'sel-present' : '';
   btns[1].className = val === 'absent' ? 'sel-absent' : '';
+  const mp = $('mpr-' + sid); if (mp) mp.style.display = val === 'present' ? '' : 'none';
 }
 
 async function saveReponse(sid) {
   const rep = $('rep-' + sid).value, msg = $('msg-' + sid);
   if (!rep) { msg.className = 'msg err'; msg.textContent = 'Indiquez si votre enfant sera présent ou absent.'; msg.hidden = false; return; }
+  const mpBox = $('mpr-' + sid), mode = mpBox && rep === 'present' ? (mpBox.querySelector('input:checked') || {}).value : null;
+  if (mpBox && rep === 'present' && !mode) { msg.className = 'msg err'; msg.textContent = 'Indiquez comment vous prévoyez de payer.'; msg.hidden = false; return; }
   const btn = $('save-' + sid); btn.disabled = true;
   try {
+    if (mode) { await rpc('stg_parent_mode', { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code, p_stage: sid, p_mode: mode });
+      PARENT.modes = { ...(PARENT.modes || {}), [sid]: mode }; }
     const ok = await rpc('stg_parent_repondre', { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code,
       p_stage: sid, p_reponse: rep, p_tel: '', p_commentaire: $('com-' + sid).value });
     if (!ok) throw new Error('refus');
