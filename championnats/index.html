@@ -559,6 +559,12 @@ const clubDe = nom => { const k = clubTrouve(nom); return k ? k.code : ''; };
 const estMien = nom => FEDCLUB && clubDe(nom) === FEDCLUB;
 const pouleCourt = p => { const m = p.titre.match(/POULE\s+([A-Z0-9]+)/i); return m ? 'Poule ' + m[1].toUpperCase() : joli(p.titre.split(/\s+-\s+/).slice(1).join(' – ') || p.code); };
 const phase = p => { const t = p.titre.toUpperCase(); return /BRASSAGE/.test(t) ? 'Brassage' : /QUALIFICATION/.test(t) ? 'Qualification régionale' : /(1ERE|PREMI[EÈ]RE) PHASE/.test(t) ? '1re phase' : /(2EME|DEUXI[EÈ]ME) PHASE/.test(t) ? '2e phase' : ''; };
+// Phase d'une poule dans sa catégorie (16/12/2026) : en jeunes, une poule sans mot de phase (ex. « Championnat du Var
+// Excellence ») dans une catégorie qui a déjà un brassage ou une 1re phase est la 2e phase. Seniors / Compet'Lib : 1re phase.
+const RANG_PH = { 'Qualification régionale': 0, 'Brassage': 1, '1re phase': 2, '2e phase': 3 };
+const phaseCat = (c, x) => phase(x) || (['seniors', 'competlib'].includes(c.groupe) ? '1re phase' : c.poules.some(y => phase(y)) ? '2e phase' : '');
+// Poules dans l'ordre d'affichage : la phase la plus récente d'abord (à gauche, et ouverte au clic sur la catégorie)
+const poulesOrdre = c => c.poules.map((x, i) => ({ x, i, r: RANG_PH[phaseCat(c, x)] ?? -1 })).sort((a, b) => b.r - a.r || a.i - b.i).map(o => o.x);
 function catCourt(c) { return cap(joli(c.titre).replace(/^Départemental accession /, '').replace(/ qualification au championnat régional$/, ' · qualif. régionale').replace(/^Compet'Lib /, '')); }
 
 // ----- Gymnases : liste de référence (Admin › Gymnases), nom cliquable avec adresse et itinéraire -----
@@ -615,7 +621,7 @@ async function renderFederal(gr, code) {
   if (g === 'coupe') COUPE = await loadCoupe();
   const cats = FED.categories.filter(c => c.groupe === g);
   const all = FED.categories.flatMap(c => c.poules.map(p => ({ c, p })));
-  let sel = all.find(x => x.p.code === code && x.c.groupe === g) || (cats[0] && { c: cats[0], p: cats[0].poules[0] });
+  let sel = all.find(x => x.p.code === code && x.c.groupe === g) || (cats[0] && { c: cats[0], p: poulesOrdre(cats[0])[0] });
   const maj = FED.maj ? new Date(FED.maj) : null;
   const nb = gg => FED.categories.filter(c => c.groupe === gg).reduce((s, c) => s + c.poules.length, 0);
   $('app').innerHTML = `
@@ -627,7 +633,7 @@ async function renderFederal(gr, code) {
   <main class="wrap stack">
     <div class="seg" role="tablist">${GROUPES.map(([k, l]) => `<a class="seg-b ${k === g ? 'on' : ''}" href="#championnats/${k}" role="tab">${l}<span>${k === 'coupe' ? 'calendrier des tours' : nb(k) + ' poule' + (nb(k) > 1 ? 's' : '')}</span></a>`).join('')}</div>
     ${g === 'coupe' ? coupeHTML() : `<div class="fed-bar">
-      <div class="cats">${cats.map(c => `<a class="cat ${sel && sel.c === c ? 'on' : ''}" href="#championnats/${g}/${c.poules[0].code}">${esc(catCourt(c))}</a>`).join('')}</div>
+      <div class="cats">${cats.map(c => `<a class="cat ${sel && sel.c === c ? 'on' : ''}" href="#championnats/${g}/${poulesOrdre(c)[0].code}">${esc(catCourt(c))}</a>`).join('')}</div>
       <label class="monclub">⭐ Suivre un club <select id="fed-club"><option value="">—</option>${clubsFed().slice().sort((a, b) => coll.compare(a.nom, b.nom)).map(k => `<option value="${esc(k.code)}" ${FEDCLUB === k.code ? 'selected' : ''}>${esc(k.nom)}</option>`).join('')}</select></label>
     </div>
     <div id="fed-poule"></div>`}
@@ -728,7 +734,7 @@ function drawPoule(sel) {
   const box = $('fed-poule');
   if (!sel) { box.innerHTML = '<div class="card muted">Aucune poule dans cette catégorie pour le moment.</div>'; return; }
   const { c, p } = sel, g = c.groupe, auj = today();
-  const phaseG = x => phase(x) || (['seniors', 'competlib'].includes(g) ? '1re phase' : '');
+  const phaseG = x => phaseCat(c, x);
   const filt = j => FEDSEUL && FEDCLUB ? j.matchs.filter(m => estMien(m.dom) || estMien(m.ext)) : j.matchs;
   // Un match joué à plus de 10 jours de la date de sa journée (reporté ou avancé) forme son propre bloc, placé à sa date.
   const blocs = [];
@@ -753,7 +759,7 @@ function drawPoule(sel) {
   const aBlocs = avenir.map(j => { const ms = filt(j); return ms.length ? blocAvenir(j, ms) : ''; }).filter(Boolean);
   const aHTML = aBlocs.slice(0, 2).join('') + (aBlocs.length > 2 ? `<details class="plus"><summary>${(() => { const n = aBlocs.length - 2, jn = /^Journ/i.test(avenir[0].titre); return n === 1 ? (jn ? 'Voir la journée suivante' : 'Voir le tournoi suivant') : `Voir les ${n} ${jn ? 'journées suivantes' : 'tournois suivants'}`; })()}</summary>${aBlocs.slice(2).join('')}</details>` : '');
   box.innerHTML = `
-  ${c.poules.length > 1 ? `<div class="pgroups">${(() => { const gr = []; c.poules.forEach(x => { const ph = phaseG(x), l = gr.find(e => e[0] === ph); l ? l[1].push(x) : gr.push([ph, [x]]); }); return gr; })().map(([ph, ps]) => `<div class="pgroup">${ph ? `<div class="pg-t">${esc(ph)}</div>` : ''}<div class="tabs">${ps.map(x => `<a class="tab ${x === p ? 'on' : ''}" style="${x === p ? 'background:var(--navy);color:#fff' : ''}" href="#championnats/${g}/${x.code}">${esc(pouleCourt(x))}</a>`).join('')}</div></div>`).join('')}</div>` : ''}
+  ${c.poules.length > 1 ? `<div class="pgroups">${(() => { const gr = []; poulesOrdre(c).forEach(x => { const ph = phaseG(x), l = gr.find(e => e[0] === ph); l ? l[1].push(x) : gr.push([ph, [x]]); }); return gr; })().map(([ph, ps]) => `<div class="pgroup">${ph ? `<div class="pg-t">${esc(ph)}</div>` : ''}<div class="tabs">${ps.map(x => `<a class="tab ${x === p ? 'on' : ''}" style="${x === p ? 'background:var(--navy);color:#fff' : ''}" href="#championnats/${g}/${x.code}">${esc(pouleCourt(x))}</a>`).join('')}</div></div>`).join('')}</div>` : ''}
   <div class="fedgrid">
     <section class="card fg-rank">
       <div class="rank-head"><div><div class="ph">${esc(phaseG(p))}</div><h2>${esc(joli(c.titre))}</h2></div><span class="muted small">${esc(c.poules.length > 1 ? pouleCourt(p) + ' · ' : '')}${p.code}</span></div>
