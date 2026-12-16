@@ -530,14 +530,14 @@ const GROUPES = [['jeunes', 'Championnats jeunes'], ['seniors', 'Championnats se
 let COUPE = null;
 async function loadCoupe() { if (!COUPE) { try { COUPE = await rpc('chp_coupe_public'); } catch(e) { COUPE = []; } } return COUPE; }
 const normN = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-const MOTS = { FEMININ: 'féminin', MASCULIN: 'masculin', MIXTE: 'mixte', PREMIERE: 'première', DEPARTEMENTAL: 'départemental', DEPARTEMENTALE: 'départementale', REGIONAL: 'régional', ACCESSION: 'accession', QUALIFICATION: 'qualification', CHAMPIONNAT: 'championnat', BRASSAGE: 'brassage', PHASE: 'phase', SENIOR: 'senior', AU: 'au', POULE: 'poule', '1ERE': '1re', COMPETLIB: "Compet'Lib", VAR: 'Var', EXCELLENCE: 'Excellence', HONNEUR: 'Honneur' };
+const MOTS = { FEMININ: 'féminin', MASCULIN: 'masculin', MIXTE: 'mixte', PREMIERE: 'première', DEPARTEMENTAL: 'départemental', DEPARTEMENTALE: 'départementale', REGIONAL: 'régional', ACCESSION: 'accession', QUALIFICATION: 'qualification', CHAMPIONNAT: 'championnat', BRASSAGE: 'brassage', PHASE: 'phase', SENIOR: 'senior', AU: 'au', POULE: 'poule', '1ERE': '1re', COMPETLIB: "Compet'Lib", VAR: 'Var', EXCELLENCE: 'Excellence', HONNEUR: 'Honneur', PRE: 'Pré' };
 function joli(s) {
-  return String(s || '').split(/\s+/).map((w, i) => {
-    const k = w.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  // mot composé (« PRÉ-EXCELLENCE ») : chaque partie est traitée, le trait d'union reste ; « - » entouré d'espaces → « – »
+  const mot = w => { const k = w.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
     if (/^(M\d+|\d+X\d+)$/.test(k)) return k.replace('X', 'x');
-    if (MOTS[k]) return MOTS[k];
-    return w.toLowerCase();
-  }).join(' ').replace(/^./, c => c.toUpperCase()).replace(/\s*-\s*/g, ' – ');
+    return MOTS[k] || w.toLowerCase(); };
+  return String(s || '').split(/\s+/).map(w => w.split('-').map(mot).join('-'))
+    .join(' ').replace(/^./, c => c.toUpperCase()).replace(/\s+-\s*|\s*-\s+|-$/g, ' – ').replace(/\s+–\s+/g, ' – ').replace(/Pré Excellence/g, 'Pré-Excellence').trim();
 }
 // Nom d'équipe FF Volley (« VOLLEY BALL OLLIOULAIS 2 ») -> nom du club de la liste du Comité (« Volley-Ball Ollioulais 2 »)
 const CLUBS_DEFAUT = [['CSB', 'Club Sportif Brignolais'], ['DVVB', 'Draguignan Union Club Var VB'], ['FVV', 'Fréjus Var Volley'], ['LLVB', 'Le Luc Volley-Ball'], ['SMCV', 'Sainte-Maxime Cogolin Volley'], ['2SBVC', 'Sud Sainte-Baume Volley Club'], ['UAV', 'Union Athlétique Valettoise'], ['VVB', 'Vidauban Volley-Ball'], ['VBO', 'Volley-Ball Ollioulais'], ['VCHPL', 'Volley Club Hyères / Pierrefeu La Londe'], ['VCM', 'Volley Club Méditerranée'], ['VCS', 'Volley Club Seynois'], ['VPG', 'Volley Pradétan Gardéen']].map(([code, nom]) => ({ code, nom }));
