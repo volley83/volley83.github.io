@@ -199,10 +199,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261215T210000
 DTEND;TZID=Europe/Paris:20261215T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 1 – Volley-Ba
- ll Ollioulais 2
+ ll Ollioulais 2 (2-3)
 LOCATION:Gymnase Gassendi
-DESCRIPTION:Poule M4B – classement et résultats : https://volley83.fr/
- championnats/#championnats/competlib/M4B
+DESCRIPTION:Résultat : 2-3 (26:24\, 25:21\, 20:25\, 20:25\, 8:15)\nPoule
+  M4B – classement et résultats : https://volley83.fr/championnats/#ch
+ ampionnats/competlib/M4B
 END:VEVENT
 BEGIN:VEVENT
 UID:M4E001@volley83.github.io
