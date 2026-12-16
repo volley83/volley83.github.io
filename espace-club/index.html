@@ -236,6 +236,11 @@ async function vueClub(msg) {
     ${ORGA ? '' : `<section class="card" id="modifs">
       <div class="ttl"><span class="ic" aria-hidden="true">📅</span><div><h2>Demandes de modification</h2><div class="small muted">Championnats jeunes M11 à M18 en tournoi : date, horaire ou gymnase</div></div></div>
       <div id="modifs-in" class="muted">Chargement…</div>
+    </section>
+
+    <section class="card" id="aut" hidden>
+      <div class="ttl"><span class="ic" aria-hidden="true">📝</span><div><h2>Dérogations et regroupements</h2><div class="small muted">Demandes exceptionnelles hors catégorie et regroupements de licenciés, validés par le Comité</div></div></div>
+      <div id="aut-in" class="muted">Chargement…</div>
     </section>`}
 
     ${ORGA ? '' : `    
@@ -298,6 +303,7 @@ async function vueClub(msg) {
   if (!APERCU && !ORGA) rpc('ecl_vu', { p_jeton: JETON.get() }).catch(() => {});   // dernière visite du club (supabase-derniere-visite.sql)
   if (!ORGA) chargeVotes(APERCU);
   chargeModifs();
+  chargeAut(APERCU);
   chargeStages();
   if (IMPL_EN_LIGNE || APERCU) chargeImplantations();
   chargeWeekend();
@@ -1008,7 +1014,7 @@ function vueLoginComite(err) {
   $('lg').onsubmit = ev => { ev.preventDefault(); entrerComite($('pwd').value); };
 }
 async function entrerComite(pwd) {
-  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : vueComite(); }
+  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : location.hash === '#comite/autorisations' ? vueAutComite() : vueComite(); }
   catch (e) { try { sessionStorage.removeItem('ecl_admin'); } catch (x) {} vueLoginComite(/refus/i.test(e.message) ? 'Mot de passe incorrect.' : e.message); }
 }
 function vueComite(msg, nouveau) {
@@ -1085,7 +1091,7 @@ Vous pourrez remplacer ce mot de passe par le vôtre une fois connecté. Il est 
 }
 
 /* ---------- Accès Comité : demandes de modification ---------- */
-const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite/implantations" class="${on === 'impl' ? 'on' : ''}">📍 Implantations</a><a href="#comite/fournitures" class="${on === 'four' ? 'on' : ''}">🛒 Fournitures</a><a href="#comite/votes" class="${on === 'votes' ? 'on' : ''}">🗳 Votes</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
+const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite/implantations" class="${on === 'impl' ? 'on' : ''}">📍 Implantations</a><a href="#comite/fournitures" class="${on === 'four' ? 'on' : ''}">🛒 Fournitures</a><a href="#comite/votes" class="${on === 'votes' ? 'on' : ''}">🗳 Votes</a><a href="#comite/autorisations" class="${on === 'aut' ? 'on' : ''}">📝 Dérogations</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
 const lierSortie = () => { $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); if (JETON.apercu()) { sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); } } catch (e) {} location.hash = ''; route(); }; };
 let MODA = null;
 async function vueDemandesComite(msg) {
@@ -1492,6 +1498,257 @@ async function vueFournituresComite(msg) {
 }
 
 /* =====================================================================
+   DÉROGATIONS ET REGROUPEMENTS (16/12/2026, script sql/espace-club/supabase-autorisations.sql)
+   « hc » = demande exceptionnelle hors catégorie ; « rl » = regroupement de licenciés (accord des autres clubs, puis visa du Comité).
+   Une autorisation validée et en cours s'affiche dans le cadre « Autorisations exceptionnelles » de la page des vérificateurs (/ris/).
+   ===================================================================== */
+const AUT_CATS = ['M11', 'M13', 'M15', 'M15 4x4', 'M18', 'M18 4x4', 'M21', 'Senior', 'Compet\'Lib'];
+const AUT_CATS_RL = ['M21', 'M18', 'M18 4x4', 'M15', 'M15 4x4', 'M13', 'M11'];   // liste du formulaire papier
+const AUT_AGES = ['M7', 'M9', 'M11', 'M13', 'M15', 'M18', 'M21', 'Senior'];
+const AUT_CHAMPS = ['Championnat du Var jeunes', 'M15 · M18 4x4', 'Compétitions OPEN (2x2 / 4x4)', 'Pitchoun\' Volley', 'Senior Accession', 'Compet\'Lib', 'Championnat régional', 'Coupe de France'];
+const AUT_MOTIFS = ['Pas d\'équipe dans sa catégorie', 'Très débutant(e)', 'Niveau physique inadapté à la catégorie'];
+const AUT_BASES = ['M11', 'M13', 'M15', 'M18', 'M21', 'Senior', 'Compet\'Lib'];   // catégories suivies par les vérificateurs
+const GENRE = { F: 'féminin', M: 'masculin', X: 'mixte' };
+const PHASE = { p1: '1re phase', p2: '2e phase', saison: 'Toute la saison' };
+const autSaisonFin = j => new Date() >= new Date(j + 'T00:00:00');   // 1re phase terminée (à partir du 1er janvier)
+function etatAut(d, pourComite) {
+  const refus = (d.accords || []).some(a => a.accord === false);
+  const S = { clubs: refus ? ['b-bad', 'Refusée par un club'] : ['b-wait', 'En attente de l\'accord des clubs'],
+    attente: pourComite ? ['b-new', 'À valider'] : ['b-new', 'En attente de validation du Comité'],
+    validee: ['b-ok', 'Validée'], refusee: ['b-bad', 'Refusée par le Comité'], annulee: ['b-no', 'Annulée'] }[d.statut] || ['b-no', d.statut];
+  let v = '';
+  if (d.statut === 'validee') v = d.en_cours ? '<span class="badge b-ok">En cours</span>'
+    : d.phase === 'p2' ? '<span class="badge b-wait">À partir du 1er janvier</span>' : d.phase === 'p1' ? '<span class="badge b-no">1re phase terminée</span>' : '';
+  return `<span class="badge ${S[0]}">${S[1]}</span>${v}`;
+}
+// Résumé d'une demande (club et Comité)
+function blocAut(d, extra = '', pourComite = false) {
+  const L = d.licencie || {}, cat = `${esc(d.categorie)} ${esc(GENRE[d.genre] || '')}`;
+  const titre = d.type === 'hc' ? `Hors catégorie · ${esc(L.nom)} ${esc(L.prenom)}` : `Regroupement · ${cat}`;
+  const corps = d.type === 'hc'
+    ? `<div class="chg"><span>Licencié(e)</span><span>${esc(L.nom)} ${esc(L.prenom)} · licence ${esc(L.licence)}${L.cat_age ? ' · catégorie ' + esc(L.cat_age) : ''}${L.creation ? ` · 1re licence le ${esc(fmtJ(L.creation))}` : ''}</span>
+        <span>Club</span><span>${esc(d.club_nom || d.club)}</span>
+        <span>Équipe</span><span>${cat}${d.championnat ? ' · ' + esc(d.championnat) : ''}${L.nb_cat != null ? ` · ${L.nb_cat} licencié(s) de cette catégorie au club` : ''}</span>
+        ${(L.motifs || []).length || L.justification ? `<span>Raisons</span><span>${esc([...(L.motifs || []), L.justification].filter(Boolean).join(' · '))}</span>` : ''}</div>`
+    : `<div class="chg"><span>Clubs</span><span>${esc([d.club_nom, ...(d.accords || []).map(a => a.club_nom)].join(', '))}</span>
+        <span>Club support</span><span><b>${esc(d.support_nom || d.support)}</b> (les licenciés jouent dans son équipe)</span></div>
+      <table class="tbl"><thead><tr><th>Nom prénom</th><th>Club d'origine</th><th>N° de licence</th></tr></thead><tbody>
+        ${(d.licencies || []).map(l => `<tr><td data-l="Nom">${esc(l.nom)} ${esc(l.prenom)}</td><td data-l="Club">${esc(l.club === d.club ? d.club_nom : ((d.accords || []).find(a => a.club === l.club) || {}).club_nom || l.club)}</td><td data-l="Licence">${esc(l.licence)}</td></tr>`).join('')}</tbody></table>
+      ${d.par_comite ? '' : `<div class="rep">${(d.accords || []).map(a => `<span class="badge ${a.accord ? 'b-ok' : a.accord === false ? 'b-bad' : 'b-no'}">${esc(a.club_nom)} : ${a.accord ? 'd\'accord' : a.accord === false ? 'refus' : 'pas encore répondu'}</span>`).join('')}</div>
+        ${(d.accords || []).filter(a => a.accord === false && a.raison).map(a => `<div class="small"><b>Refus de ${esc(a.club_nom)} :</b> ${esc(a.raison)}</div>`).join('')}`}`;
+  return `<div class="dm${d.statut === 'attente' || (d.statut === 'clubs' && extra) ? ' hot' : ''}">
+    <div class="row" style="justify-content:space-between"><span class="t">${titre}</span><span class="row" style="gap:6px">${etatAut(d, pourComite)}</span></div>
+    <div class="small muted">${esc(PHASE[d.phase] || d.phase)} ${esc(d.saison)}${d.phase === 'p1' ? ' (à renouveler en janvier si besoin)' : ''} · ${d.par_comite ? 'saisie par le Comité' : 'demandée par ' + esc(d.club_nom) + ' le ' + esc(fmtJ(d.created_at))}</div>
+    ${corps}
+    ${d.commentaire ? `<div class="small"><b>Précision :</b> ${esc(d.commentaire)}</div>` : ''}
+    ${d.reponse ? `<div class="small"><b>Message du Comité :</b> ${esc(d.reponse)}</div>` : ''}
+    ${extra}</div>`;
+}
+
+// Formulaire commun (club et Comité). o = { comite, clubs: [{code, nom}], monClub: {code, nom}, janvier, d (pré-rempli) }
+function formAut(type, o) {
+  const d = o.d || {}, L = d.licencie || {}, apresJanvier = autSaisonFin(o.janvier);
+  const opt = (v, t, sel) => `<option value="${esc(v)}" ${sel ? 'selected' : ''}>${esc(t)}</option>`;
+  const phases = (o.comite ? ['saison', 'p1', 'p2'] : apresJanvier ? ['p2'] : ['p1', 'p2']);
+  const ph = d.phase || phases[0];
+  const champAutre = d.championnat && !AUT_CHAMPS.includes(d.championnat);
+  const phase = `<div class="field"><span class="lab">Phase <span style="color:var(--bad)">*</span></span><div class="vch">
+      ${phases.map(p => `<label><input type="radio" name="phase" value="${p}" ${p === ph ? 'checked' : ''}> ${PHASE[p]}</label>`).join('')}</div>
+      ${phases.includes('p1') ? '<span class="small muted">Une demande pour la 1re phase vaut jusqu\'au 31 décembre : elle est à renouveler en janvier si besoin pour la 2e phase.</span>' : ''}
+      ${!o.comite && apresJanvier ? '<span class="small muted">La 1re phase est terminée : la demande vaut pour la 2e phase.</span>' : ''}</div>`;
+  const equipe = cats => `<div class="grid2">
+      <div class="field"><label>Catégorie de l'équipe <span style="color:var(--bad)">*</span></label><select name="categorie" required><option value="">Choisir…</option>${cats.map(c => opt(c, c, c === d.categorie)).join('')}</select></div>
+      <div class="field"><label>Féminin / masculin <span style="color:var(--bad)">*</span></label><select name="genre" required><option value="">Choisir…</option>${Object.entries(GENRE).map(([k, v]) => opt(k, v[0].toUpperCase() + v.slice(1), k === d.genre)).join('')}</select></div>`;
+  const clubSel = o.comite ? `<div class="field"><label>Club ${type === 'hc' ? 'du licencié' : ''} <span style="color:var(--bad)">*</span></label><select name="club" required><option value="">Choisir…</option>${o.clubs.map(c => opt(c.code, c.nom, c.code === d.club)).join('')}</select></div>` : '';
+
+  if (type === 'hc') return `<form class="dm" id="aut-f" data-type="hc" ${d.id ? `data-id="${d.id}"` : ''} style="background:#FAFBFD">
+    <div class="row" style="justify-content:space-between"><h3>${d.id ? 'Modifier la demande' : 'Demande exceptionnelle hors catégorie'}</h3><button type="button" class="linkbtn" data-aut-x>Fermer</button></div>
+    ${phase}
+    <h3 style="font-size:16px">1 – Le licencié</h3>
+    ${clubSel}
+    <div class="grid2">
+      <div class="field"><label>Nom <span style="color:var(--bad)">*</span></label><input name="nom" value="${esc(L.nom || '')}" autocomplete="off" required style="text-transform:uppercase"></div>
+      <div class="field"><label>Prénom <span style="color:var(--bad)">*</span></label><input name="prenom" value="${esc(L.prenom || '')}" autocomplete="off" required></div>
+      <div class="field"><label>N° de licence (7 chiffres) <span style="color:var(--bad)">*</span></label><input name="licence" value="${esc(L.licence || '')}" inputmode="numeric" maxlength="9" required></div>
+      <div class="field"><label>1re création de licence le ${o.comite ? '' : '<span style="color:var(--bad)">*</span>'}</label><input name="creation" type="date" value="${esc(L.creation || '')}" ${o.comite ? '' : 'required'}></div>
+      <div class="field"><label>Catégorie d'âge du licencié <span style="color:var(--bad)">*</span></label><select name="cat_age" required><option value="">Choisir…</option>${AUT_AGES.map(c => opt(c, c, c === L.cat_age)).join('')}</select></div>
+    </div>
+    <h3 style="font-size:16px">2 – L'équipe à intégrer</h3>
+    ${equipe(AUT_CATS)}
+      <div class="field"><label>Championnat ${o.comite ? '' : '<span style="color:var(--bad)">*</span>'}</label><select name="champ"><option value="">Choisir…</option>${AUT_CHAMPS.map(c => opt(c, c, c === d.championnat)).join('')}${opt('autre', 'Autre…', champAutre)}</select>
+        <input name="champ_autre" placeholder="Précisez le championnat" value="${champAutre ? esc(d.championnat) : ''}" ${champAutre ? '' : 'hidden'} style="margin-top:6px"></div>
+      <div class="field"><label>Nombre de licenciés du club dans cette catégorie</label><input name="nb_cat" type="number" min="0" step="1" inputmode="numeric" value="${L.nb_cat != null ? L.nb_cat : ''}"></div>
+    </div>
+    <h3 style="font-size:16px">3 – Justification de la demande</h3>
+    <div class="vch">${AUT_MOTIFS.map(m => `<label><input type="checkbox" name="motif" value="${esc(m)}" ${(L.motifs || []).includes(m) ? 'checked' : ''}> ${esc(m)}</label>`).join('')}</div>
+    <div class="field"><label>Informations complémentaires</label><textarea name="justification" maxlength="2000" placeholder="Précisez les raisons de cette demande de jouer hors catégorie.">${esc(L.justification || '')}</textarea></div>
+    ${o.comite ? '' : `<div class="msg err small" style="font-weight:700">ATTENTION : les équipes autorisées à intégrer des joueurs hors catégorie peuvent se voir refuser la qualification en Excellence ou en DAF selon les cas.</div>
+    <label class="chk"><input type="checkbox" name="avertissement" required> J'ai pris connaissance de cet avertissement</label>`}
+    <div class="msg err" id="aut-err" hidden></div>
+    <div class="row"><button class="btn primary" type="submit" ${o.apercu ? 'disabled' : ''}>${o.comite ? (d.id ? 'Enregistrer' : 'Enregistrer l\'autorisation validée') : 'Envoyer la demande au Comité'}</button>${o.apercu ? '<span class="small muted">Aperçu Comité : lecture seule.</span>' : ''}</div>
+  </form>`;
+
+  // Regroupement de licenciés
+  const autres = new Set((d.accords || []).map(a => a.club));
+  if (o.comite && d.club) autres.add(d.club);
+  const lics = (d.licencies || []).length ? d.licencies : [{}, {}, {}];
+  return `<form class="dm" id="aut-f" data-type="rl" ${d.id ? `data-id="${d.id}"` : ''} style="background:#FAFBFD">
+    <div class="row" style="justify-content:space-between"><h3>${d.id ? 'Modifier le regroupement' : 'Regroupement de licenciés'}</h3><button type="button" class="linkbtn" data-aut-x>Fermer</button></div>
+    ${phase}
+    ${equipe(AUT_CATS_RL)}</div>
+    <div class="field"><span class="lab">${o.comite ? 'Clubs du regroupement' : `Clubs regroupés avec ${esc(o.monClub.nom)}`} <span style="color:var(--bad)">*</span></span>
+      <div class="vch" style="max-height:220px;overflow:auto">${o.clubs.map(c => `<label><input type="checkbox" name="clubs" value="${esc(c.code)}" data-nom="${esc(c.nom)}" ${autres.has(c.code) ? 'checked' : ''}> ${esc(c.nom)}</label>`).join('')}</div>
+      ${o.comite ? '' : '<span class="small muted">Chaque club coché donnera son accord dans son espace club du Comité (il reçoit un mail).</span>'}</div>
+    <div class="field"><label>Club support (équipe dans laquelle jouent les licenciés) <span style="color:var(--bad)">*</span></label><select name="support" required data-sup="${esc(d.support || '')}"></select></div>
+    <div class="field"><span class="lab">Licenciés autorisés à évoluer dans l'équipe du regroupement <span style="color:var(--bad)">*</span></span>
+      <div id="aut-lics" style="display:flex;flex-direction:column;gap:8px">${lics.map(ligneLic).join('')}</div>
+      <div><button type="button" class="btn ghost sm" data-aut-plus>＋ Ajouter un licencié</button></div></div>
+    <div class="field"><label>Précision (facultatif)</label><textarea name="commentaire" maxlength="1000">${esc(d.commentaire || '')}</textarea></div>
+    <div class="msg err" id="aut-err" hidden></div>
+    <div class="row"><button class="btn primary" type="submit" ${o.apercu ? 'disabled' : ''}>${o.comite ? (d.id ? 'Enregistrer' : 'Enregistrer l\'autorisation validée') : 'Envoyer aux clubs et au Comité'}</button>${o.apercu ? '<span class="small muted">Aperçu Comité : lecture seule.</span>' : ''}</div>
+  </form>`;
+}
+const ligneLic = (l = {}) => `<div class="grid2 aut-l" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));border-top:1px dashed var(--line);padding-top:8px">
+  <input data-k="nom" placeholder="NOM" value="${esc(l.nom || '')}" aria-label="Nom" style="text-transform:uppercase"><input data-k="prenom" placeholder="Prénom" value="${esc(l.prenom || '')}" aria-label="Prénom">
+  <select data-k="club" aria-label="Club d'origine" data-v="${esc(l.club || '')}"></select><input data-k="licence" placeholder="N° de licence" inputmode="numeric" maxlength="9" value="${esc(l.licence || '')}" aria-label="N° de licence"></div>`;
+
+// Branche le formulaire : listes de clubs du regroupement, championnat « Autre… », envoi
+function lierFormAut(o, envoyer) {
+  const f = $('aut-f'); if (!f) return;
+  const g = n => f.elements[n];
+  const majClubs = () => {
+    if (f.dataset.type !== 'rl') return;
+    const choisis = [...f.querySelectorAll('[name=clubs]:checked')].map(i => ({ code: i.value, nom: i.dataset.nom }));
+    const L = o.comite ? choisis : [o.monClub, ...choisis];
+    const opts = (v, vide) => `<option value="">${vide}</option>` + L.map(c => `<option value="${esc(c.code)}" ${c.code === v ? 'selected' : ''}>${esc(c.nom)}</option>`).join('');
+    const s = g('support'); const sv = s.value || s.dataset.sup; s.innerHTML = opts(sv, 'Choisir…');
+    f.querySelectorAll('[data-k=club]').forEach(x => { const v = x.value || x.dataset.v; x.innerHTML = opts(v, 'Club d\'origine…'); });
+  };
+  majClubs();
+  f.onchange = ev => { if (ev.target.name === 'clubs') majClubs(); if (ev.target.name === 'champ') { g('champ_autre').hidden = ev.target.value !== 'autre'; if (ev.target.value === 'autre') g('champ_autre').focus(); } };
+  f.onclick = ev => {
+    if (ev.target.closest('[data-aut-plus]')) { $('aut-lics').insertAdjacentHTML('beforeend', ligneLic()); majClubs(); $('aut-lics').lastElementChild.querySelector('input').focus(); }
+    if (ev.target.closest('[data-aut-x]')) { f.remove(); }
+  };
+  f.onsubmit = async ev => {
+    ev.preventDefault(); const er = $('aut-err'); er.hidden = true;
+    const p = { type: f.dataset.type, id: f.dataset.id || null, phase: (f.querySelector('[name=phase]:checked') || {}).value, categorie: g('categorie').value, genre: g('genre').value };
+    if (o.comite) p.club = g('club') ? g('club').value : null;
+    if (p.type === 'hc') {
+      p.licencie = { nom: g('nom').value, prenom: g('prenom').value, licence: g('licence').value, creation: g('creation').value, cat_age: g('cat_age').value, nb_cat: g('nb_cat').value,
+        motifs: [...f.querySelectorAll('[name=motif]:checked')].map(i => i.value), justification: g('justification').value };
+      p.championnat = g('champ').value === 'autre' ? g('champ_autre').value : g('champ').value;
+      p.avertissement = g('avertissement') ? g('avertissement').checked : true;
+    } else {
+      const ch = [...f.querySelectorAll('[name=clubs]:checked')].map(i => i.value);
+      p.support = g('support').value; p.commentaire = g('commentaire').value;
+      if (o.comite) { const base = o.d && ch.includes(o.d.club) ? o.d.club : p.support; p.club = base; p.clubs = ch.filter(c => c !== base); } else p.clubs = ch;
+      p.licencies = [...f.querySelectorAll('.aut-l')].map(r => { const v = k => r.querySelector(`[data-k=${k}]`).value; return { nom: v('nom'), prenom: v('prenom'), club: v('club'), licence: v('licence') }; });
+    }
+    const b = f.querySelector('[type=submit]'); b.disabled = true;
+    try { await envoyer(p); } catch (x) { er.textContent = x.message; er.hidden = false; b.disabled = false; er.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  };
+}
+
+async function chargeAut(apercu, msg) {
+  const box = $('aut-in'), sec = $('aut'); if (!box) return;
+  let R;
+  try { R = await rpc('aut_club_get', { p_jeton: JETON.get() }); }
+  catch (e) { sec.hidden = true; return; }   // script SQL pas encore lancé : carte cachée
+  sec.hidden = false; box.classList.remove('muted');
+  const D = R.demandes || [], moi = R.club;
+  const monClub = { code: moi, nom: CLUB.club.nom };
+  const aRep = D.filter(d => ['clubs', 'attente'].includes(d.statut) && d.club !== moi && (d.accords || []).some(a => a.club === moi));
+  const miennes = D.filter(d => !aRep.includes(d));
+  const repondre = d => { const a = d.accords.find(x => x.club === moi);
+    return `<div class="row" style="gap:8px">${a.accord != null ? `<span class="small">Votre réponse : <b>${a.accord ? 'd\'accord' : 'refus'}</b> (modifiable tant que le Comité n'a pas décidé)</span>` : ''}
+      ${apercu ? '<span class="small muted">Aperçu Comité : lecture seule.</span>' : `${a.accord === true ? '' : `<button class="btn ok sm" data-aut-ok="${d.id}">✓ Notre club est d'accord</button>`}${a.accord === false ? '' : `<button class="btn red sm" data-aut-non="${d.id}">Refuser</button>`}`}</div>`; };
+  box.innerHTML = `${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    ${aRep.length ? `<div style="display:flex;flex-direction:column;gap:10px"><h3>À vous de répondre</h3>${aRep.map(d => blocAut(d, repondre(d))).join('')}</div>` : ''}
+    <p class="small muted" style="margin:0">Demandes validées par le Comité, comme les formulaires papier. Une fois validées, elles sont transmises aux vérificateurs des feuilles de match de la catégorie, pour que l'anomalie signalée par le logiciel fédéral ne soit pas comptée comme une infraction. Pour un regroupement, chaque club concerné donne d'abord son accord ici.</p>
+    <div class="row"><button class="btn primary" data-aut-new="hc">＋ Demande hors catégorie</button><button class="btn ghost" data-aut-new="rl">＋ Regroupement de licenciés</button></div>
+    <div id="aut-form"></div>
+    ${miennes.length ? `<div style="display:flex;flex-direction:column;gap:10px"><h3>Vos demandes et autorisations de la saison</h3>${miennes.map(d => blocAut(d,
+      ['clubs', 'attente'].includes(d.statut) && d.club === moi && !d.par_comite && !apercu ? `<div class="row"><button class="btn red sm" data-aut-annul="${d.id}">Annuler cette demande</button></div>` : '')).join('')}</div>` : ''}`;
+  box.onclick = async ev => {
+    const n = ev.target.closest('[data-aut-new]'), ok = ev.target.closest('[data-aut-ok]'), non = ev.target.closest('[data-aut-non]'), an = ev.target.closest('[data-aut-annul]');
+    if (n) {
+      $('aut-form').innerHTML = formAut(n.dataset.autNew, { comite: false, clubs: R.clubs || [], monClub, janvier: R.janvier, apercu });
+      lierFormAut({ comite: false, monClub }, async p => {
+        await rpc('aut_club_demander', { p_jeton: JETON.get(), p });
+        await chargeAut(apercu, p.type === 'hc' ? 'Demande envoyée au Comité. Vous recevrez un mail dès qu\'elle sera validée.' : 'Demande envoyée : les autres clubs ont reçu un mail pour donner leur accord, puis le Comité la validera.');
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      $('aut-f').scrollIntoView({ behavior: 'smooth', block: 'start' }); return;
+    }
+    try {
+      if (ok) { await rpc('aut_club_repondre', { p_jeton: JETON.get(), p_id: +ok.dataset.autOk, p_accord: true, p_raison: null }); return chargeAut(apercu, 'Accord enregistré.'); }
+      if (non) { const r = prompt('Raison du refus (transmise au club demandeur et au Comité) :'); if (r == null) return;
+        await rpc('aut_club_repondre', { p_jeton: JETON.get(), p_id: +non.dataset.autNon, p_accord: false, p_raison: r }); return chargeAut(apercu, 'Refus enregistré : le club demandeur et le Comité sont prévenus.'); }
+      if (an) { if (!confirm('Annuler cette demande ?')) return; await rpc('aut_club_annuler', { p_jeton: JETON.get(), p_id: +an.dataset.autAnnul }); return chargeAut(apercu, 'Demande annulée.'); }
+    } catch (x) { alert(x.message); }
+  };
+  if (location.hash === '#aut') sec.scrollIntoView({ block: 'start' });
+}
+
+/* ---------- Comité › Autorisations : demandes à valider, autorisations déjà validées, catégories des vérificateurs ---------- */
+async function vueAutComite(msg) {
+  $('app').onclick = null; $('app').onchange = null; $('app').oninput = null;
+  $('app').innerHTML = ongletsComite('aut') + '<div class="muted">Chargement…</div>'; lierSortie();
+  let R;
+  try { R = await rpc('aut_admin_get', { pwd: PWD }); }
+  catch (e) { $('app').innerHTML = ongletsComite('aut') + `<div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Le script sql/espace-club/supabase-autorisations.sql n\'a pas encore été lancé dans Supabase.' : e.message)}</div>`; lierSortie(); return; }
+  const D = R.demandes || [], V = R.verificateurs || [];
+  const att = D.filter(d => d.statut === 'attente' || (d.statut === 'clubs' && d.accords.some(a => a.accord === false)));
+  const clubs = D.filter(d => d.statut === 'clubs' && !att.includes(d));
+  const val = D.filter(d => d.statut === 'validee'), fin = D.filter(d => ['refusee', 'annulee'].includes(d.statut));
+  const decider = d => `<div class="field"><label for="am-${d.id}">Message aux clubs (facultatif, repris dans le mail)</label><input id="am-${d.id}"></div>
+    <div class="row"><button class="btn ok sm" data-ad="validee" data-id="${d.id}">✓ Valider (visa du Comité)</button><button class="btn red sm" data-ad="refusee" data-id="${d.id}">Refuser</button><button class="linkbtn" data-am="${d.id}">Modifier</button></div>`;
+  const actions = d => `<div class="row">${d.statut === 'validee' || d.statut === 'refusee' ? `<button class="linkbtn" data-ad="rouvrir" data-id="${d.id}">Annuler la décision</button>` : ''}<button class="linkbtn" data-am="${d.id}">Modifier</button><button class="linkbtn" data-ad="supprimer" data-id="${d.id}">Supprimer</button></div>`;
+  const parClub = {};   // autorisations validées regroupées par club (comme dans le cadre des vérificateurs)
+  val.forEach(d => (parClub[d.support_nom || d.support] = parClub[d.support_nom || d.support] || []).push(d));
+
+  $('app').innerHTML = ongletsComite('aut') + `<h1>Dérogations et regroupements</h1>
+    ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    <section class="card"><h2>À valider ${att.length ? `<span class="badge b-new" style="vertical-align:4px">${att.length}</span>` : ''}</h2>
+      <p class="small muted">Ta validation remplace le visa du Comité : un mail part aux clubs concernés (Gmail du Comité, dans les 5 minutes) et l'autorisation s'affiche chez les vérificateurs de la catégorie pendant sa phase. Un regroupement refusé par un club arrive aussi ici : tu peux quand même trancher.</p>
+      ${att.length ? `<div style="display:flex;flex-direction:column;gap:12px">${att.map(d => blocAut(d, decider(d), true)).join('')}</div>` : '<p class="muted">Aucune demande à valider.</p>'}</section>
+    ${clubs.length ? `<section class="card"><h2>En attente de l'accord des clubs</h2><div style="display:flex;flex-direction:column;gap:10px">${clubs.map(d => blocAut(d, decider(d), true)).join('')}</div></section>` : ''}
+    <section class="card"><div class="row" style="justify-content:space-between"><h2>Autorisations validées ${esc(R.saison)} (${val.length})</h2>
+        <div class="row"><button class="btn ghost sm" data-an="hc">＋ Hors catégorie déjà validée</button><button class="btn ghost sm" data-an="rl">＋ Regroupement déjà validé</button></div></div>
+      <p class="small muted">Pour les formulaires papier déjà validés : saisis-les ici, ils sont enregistrés « toute la saison », sans mail. Les clubs concernés les voient dans leur espace club.</p>
+      <div id="aut-form"></div>
+      ${val.length ? Object.keys(parClub).sort().map(c => `<h3 style="margin-top:6px">${esc(c)}</h3><div style="display:flex;flex-direction:column;gap:10px">${parClub[c].map(d => blocAut(d, actions(d), true)).join('')}</div>`).join('') : '<p class="muted">Aucune autorisation validée cette saison.</p>'}</section>
+    ${fin.length ? `<details class="card"><summary style="cursor:pointer;font-weight:700">Refusées et annulées (${fin.length})</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${fin.map(d => blocAut(d, actions(d), true)).join('')}</div></details>` : ''}
+    <details class="card"><summary style="cursor:pointer;font-weight:700">Catégories suivies par chaque vérificateur (${V.length})</summary>
+      <p class="small muted" style="margin-top:10px">Le cadre « Autorisations exceptionnelles » de la page des vérificateurs ne montre que les catégories cochées. Rien de coché = toutes les catégories. Les catégories 4x4 suivent M15 et M18.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">${V.length ? V.map(v => `<div class="dm" data-vc="${v.id}"><span class="t">${esc(v.nom)}</span>
+        <div class="vch">${AUT_BASES.map(c => `<label><input type="checkbox" value="${esc(c)}" ${(v.categories || []).includes(c) ? 'checked' : ''}> ${esc(c)}</label>`).join('')}</div></div>`).join('') : '<p class="muted">Aucun vérificateur actif.</p>'}</div></details>`;
+  lierSortie();
+
+  const ouvrir = (type, d) => {
+    $('aut-form').innerHTML = formAut(type, { comite: true, clubs: R.clubs || [], janvier: R.janvier, d });
+    lierFormAut({ comite: true, d }, async p => { await rpc('aut_admin_saisir', { pwd: PWD, p }); vueAutComite(p.id ? 'Modification enregistrée.' : 'Autorisation enregistrée.'); });
+    $('aut-f').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  $('app').onchange = async ev => { const c = ev.target.closest('[data-vc] input'); if (!c) return; const box = c.closest('[data-vc]');
+    try { await rpc('aut_admin_verif_cats', { pwd: PWD, p_id: +box.dataset.vc, p_cats: [...box.querySelectorAll('input:checked')].map(i => i.value) }); } catch (e) { alert(e.message); } };
+  $('app').onclick = async ev => {
+    const n = ev.target.closest('[data-an]'), m = ev.target.closest('[data-am]'), a = ev.target.closest('[data-ad]');
+    if (n) return ouvrir(n.dataset.an, null);
+    if (m) { const d = D.find(x => x.id === +m.dataset.am); const autre = $('aut-form'); if (!autre) return; return ouvrir(d.type, d); }
+    if (!a) return;
+    const id = +a.dataset.id, dec = a.dataset.ad;
+    const q = { refusee: 'Refuser cette demande ? Les clubs concernés reçoivent un mail.', rouvrir: 'Annuler la décision ? La demande repasse « à valider » (aucun mail).', supprimer: 'Supprimer définitivement cette demande ?' }[dec];
+    if (q && !confirm(q)) return;
+    a.disabled = true;
+    try { await rpc('aut_admin_decider', { pwd: PWD, p_id: id, p_decision: dec, p_message: ($('am-' + id) || {}).value || null });
+      vueAutComite({ validee: 'Autorisation validée : mail envoyé aux clubs, visible par les vérificateurs.', refusee: 'Demande refusée : mail envoyé aux clubs.', rouvrir: 'Décision annulée.', supprimer: 'Demande supprimée.' }[dec]); }
+    catch (e) { alert(e.message); a.disabled = false; }
+  };
+}
+
+/* =====================================================================
    VOTES DES CLUBS (12/12/2026, script sql/espace-club/supabase-votes.sql)
    Carte visible seulement par les clubs concernés (une voix par équipe), tant que le vote est ouvert puis 30 jours pour le résultat.
    ===================================================================== */
@@ -1709,8 +1966,8 @@ async function vueVotesComite(msg, edit) {
 
 /* ---------- Aiguillage ---------- */
 function route() {
-  if (['#comite', '#comite/demandes', '#comite/stages', '#comite/implantations', '#comite/fournitures', '#comite/votes'].includes(location.hash)) {
-    if (PWD) return location.hash === '#comite' ? vueComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : vueDemandesComite();
+  if (['#comite', '#comite/demandes', '#comite/stages', '#comite/implantations', '#comite/fournitures', '#comite/votes', '#comite/autorisations'].includes(location.hash)) {
+    if (PWD) return location.hash === '#comite' ? vueComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : location.hash === '#comite/autorisations' ? vueAutComite() : vueDemandesComite();
     let mem = ''; try { mem = sessionStorage.getItem('ecl_admin') || ''; } catch (e) {}
     return mem ? entrerComite(mem) : vueLoginComite();
   }

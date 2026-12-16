@@ -52,6 +52,9 @@
   .b-new { background: var(--warn-bg); color: var(--warn); } .b-ok { background: var(--ok-bg); color: var(--ok); } .b-no { background: #EEF1F5; color: var(--muted); }
   .chk { display: flex; gap: 8px; align-items: center; font-weight: 500; font-size: 14px; }
   .chk input { width: 18px; height: 18px; }
+  .autv details { border-top: 1px solid var(--line); padding: 9px 0; } .autv details:first-of-type { border-top: 0; padding-top: 0; }
+  .autv summary { cursor: pointer; font-weight: 600; font-size: 15px; } .autv summary .small { font-weight: 500; }
+  .autv ul { margin: 8px 0 0 20px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -106,14 +109,31 @@ function renderLogin(err) {
   if ($('lg')) $('lg').onsubmit = async ev => { ev.preventDefault(); await login($('code').value.trim(), $('mem').checked); };
 }
 async function login(code, mem, perso) {
-  try { D = await rpc('fac_signal_login', { p_code: code }); CODE = code; PERSO = !!perso; if (!perso) store.set('ris_code', mem ? code : null); if (location.search) history.replaceState(null, '', location.pathname); render(); }
+  try { D = await rpc('fac_signal_login', { p_code: code }); CODE = code; PERSO = !!perso; if (!perso) store.set('ris_code', mem ? code : null); if (location.search) history.replaceState(null, '', location.pathname); render(); chargeAutV(); }
   catch(e) { if (!perso) store.set('ris_code', null);
     renderLogin(perso ? (/code/i.test(e.message) ? 'Votre accès personnel ne comprend pas le signalement des infractions. Contactez le Comité : contact@volley83.fr.' : e.message)
                       : /code/i.test(e.message) ? (new Date() < FIN_CODES ? 'Code incorrect.' : 'Les anciens codes ne sont plus acceptés depuis le 1er janvier 2027 : connectez-vous avec votre accès personnel.') : e.message); }
 }
+/* Autorisations exceptionnelles validées par le Comité (dérogations hors catégorie, regroupements de licenciés),
+   pour les catégories suivies par le vérificateur (script sql/espace-club/supabase-autorisations.sql, 16/12/2026) */
+let AUTV = null;
+const GENRE_V = { F: 'féminin', M: 'masculin', X: 'mixte' };
+async function chargeAutV() { try { AUTV = await rpc('aut_verif_get', { p_code: CODE }); } catch (e) { AUTV = null; } majAutV(); }
+function majAutV() {
+  const b = $('aut-v'); if (!b) return;
+  const A = (AUTV && AUTV.autorisations) || [];
+  if (!A.length) { b.innerHTML = ''; return; }
+  const clubs = [...new Set(A.map(a => a.club_nom))];
+  b.innerHTML = `<div class="card autv" style="gap:10px"><h2>Autorisations exceptionnelles</h2>
+    <p class="small muted">Accordées par le Comité pour la phase en cours${AUTV.categories && AUTV.categories.length ? ' (vos catégories : ' + esc(AUTV.categories.join(', ')) + ')' : ''}. Le logiciel fédéral peut signaler ces licenciés en anomalie : ce n'est pas une infraction. Touchez une ligne pour voir les noms.</p>
+    ${clubs.map(c => A.filter(a => a.club_nom === c).map(a => `<details><summary>${esc(c)} · ${esc(a.categorie)} ${esc(GENRE_V[a.genre] || '')} <span class="small muted">· ${a.type === 'hc' ? 'hors catégorie' : 'regroupement'}${a.phase === 'p1' ? ' · 1re phase' : a.phase === 'p2' ? ' · 2e phase' : ''}</span></summary>
+      <ul>${a.licencies.map(l => `<li><b>${esc(l.nom)} ${esc(l.prenom)}</b> <span class="small muted">licence ${esc(l.licence)}</span><br><span class="small">${a.type === 'hc'
+        ? `catégorie ${esc(l.cat_age || '?')}, autorisé(e) à jouer en ${esc(a.categorie)} ${esc(GENRE_V[a.genre] || '')}${a.championnat ? ' (' + esc(a.championnat) + ')' : ''}`
+        : `licencié(e) à ${esc(l.club_nom || l.club)}, autorisé(e) à jouer pour ${esc(c)}`}</span></li>`).join('') || '<li class="muted">Aucun licencié d\'un autre club.</li>'}</ul></details>`).join('')).join('')}</div>`;
+}
 async function logout() {
   if (PERSO) { try { await rpc('acc_logout', { p_jeton: CODE }); } catch(e) {} ACC.off(); }
-  store.set('ris_code', null); CODE = ''; D = null; PERSO = false; renderLogin();
+  store.set('ris_code', null); CODE = ''; D = null; AUTV = null; PERSO = false; renderLogin();
 }
 
 function optionsNature() {
@@ -187,6 +207,7 @@ function render(okMsg) {
   const etat = g => g.statut === 'integre' ? '<span class="badge b-ok">Pris en compte</span>' : g.statut === 'rejete' ? '<span class="badge b-no">Non retenu</span>' : '<span class="badge b-new">En attente de validation</span>';
   $('app').innerHTML = `
   ${avert}
+  <div id="aut-v"></div>
   ${okMsg ? `<div class="msg ok">${esc(okMsg)}</div>` : ''}
   <form class="card" id="f">
     <h2>${EDIT ? 'Modifier le signalement' : 'Nouveau signalement'}</h2>
@@ -209,6 +230,7 @@ function render(okMsg) {
       ${g.statut === 'rejete' && g.motif_rejet ? `<span class="small muted">Motif : ${esc(g.motif_rejet)}</span>` : ''}
       ${g.statut === 'nouveau' ? `<div style="display:flex;gap:16px"><button class="linkbtn" onclick="modifier(${g.id})">Modifier</button><button class="linkbtn red" onclick="suppr(${g.id})">Supprimer ce signalement</button></div>` : ''}</div>`).join('')
     : '<p class="muted">Aucun signalement pour le moment.</p>'}</div>`;
+  majAutV();
   ligneInf(EDIT);
   if (EDIT) { document.querySelector('.inf .x').hidden = true; $('f-annul').onclick = () => { EDIT = null; render(); }; }
   $('f-plus').onclick = () => ligneInf().querySelector('[data-k=nat]').focus();
