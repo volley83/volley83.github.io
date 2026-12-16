@@ -530,7 +530,7 @@ const GROUPES = [['jeunes', 'Championnats jeunes'], ['seniors', 'Championnats se
 let COUPE = null;
 async function loadCoupe() { if (!COUPE) { try { COUPE = await rpc('chp_coupe_public'); } catch(e) { COUPE = []; } } return COUPE; }
 const normN = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-const MOTS = { FEMININ: 'féminin', MASCULIN: 'masculin', MIXTE: 'mixte', PREMIERE: 'première', DEPARTEMENTAL: 'départemental', DEPARTEMENTALE: 'départementale', REGIONAL: 'régional', ACCESSION: 'accession', QUALIFICATION: 'qualification', CHAMPIONNAT: 'championnat', BRASSAGE: 'brassage', PHASE: 'phase', SENIOR: 'senior', AU: 'au', POULE: 'poule', '1ERE': '1re', COMPETLIB: "Compet'Lib" };
+const MOTS = { FEMININ: 'féminin', MASCULIN: 'masculin', MIXTE: 'mixte', PREMIERE: 'première', DEPARTEMENTAL: 'départemental', DEPARTEMENTALE: 'départementale', REGIONAL: 'régional', ACCESSION: 'accession', QUALIFICATION: 'qualification', CHAMPIONNAT: 'championnat', BRASSAGE: 'brassage', PHASE: 'phase', SENIOR: 'senior', AU: 'au', POULE: 'poule', '1ERE': '1re', COMPETLIB: "Compet'Lib", VAR: 'Var', EXCELLENCE: 'Excellence', HONNEUR: 'Honneur' };
 function joli(s) {
   return String(s || '').split(/\s+/).map((w, i) => {
     const k = w.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
