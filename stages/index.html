@@ -1541,8 +1541,11 @@ function previewImport() {
   const lines = $('imp-text').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   IMPORT_ROWS = [];
   const rows = lines.map(l => {
+    const isYear = x => /^(\d{4}|\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}|\d{4}-\d{2}-\d{2})$/.test(String(x || '').trim());
     let c = l.split(/\t|;/).map(x => x.trim());
-    if (c.length < 3) {
+    // Ligne tapée ou collée avec un mélange de tabulations et d'espaces (« IVA⇥Mataumatagi⇥DVVB 2014 mail ») :
+    // si aucune colonne n'est une année, on relit toute la ligne mot par mot
+    if (c.length < 3 || !c.some(x => isYear(x) || parseDate(x))) {
       // Ligne tapée à la main (espaces) : NOM [NOM…] Prénom ANNÉE [Club…] [mail]
       const t = l.split(/\s+/), iy = t.findIndex(x => /^(\d{4}|\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4})$/.test(x));
       if (iy >= 3) {   // NOM [NOM…] Prénom Club… Année mail
@@ -1555,7 +1558,6 @@ function previewImport() {
       }
     }
     // Ordre attendu : Nom, Prénom, Club, Année, Mail (l'ancien ordre Nom, Prénom, Année, Club reste accepté)
-    const isYear = x => /^(\d{4}|\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}|\d{4}-\d{2}-\d{2})$/.test(String(x || '').trim());
     if (!isYear(c[3]) && isYear(c[2])) c = [c[0], c[1], c[3], c[2], ...c.slice(4)];
     if (/^nom$/i.test(c[0])) return null;
     const mail = c.find(x => /^\S+@\S+\.\S+$/.test(String(x || '').trim())) || '';   // le mail peut être dans n'importe quelle colonne
