@@ -499,3 +499,4 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - Les tournois du Comité (OPEN, 4x4) et Pitchoun' ne sont pas concernés : « Retenir » y remplit directement le calendrier volley83.fr.
 - 17/12/2026 : une saisie « Tournois jeunes » dont tous les tournois à venir ont un gymnase sur le site fédéral est « complète » : onglet vert « ✓ … » rangé après les autres (avant « Nouvelle saisie »), badge « ✓ Tous les tournois implantés » dans son cadre.
 - 17/12/2026 : tuile « Votes terminés » dans « À traiter » de l'Espace Comité (`comite_resume` → `votes`) : votes encore ouverts dont toutes les voix sont exprimées ou dont la date limite est passée ; disparaît après « Clore maintenant ». Badge « ✓ Toutes les voix exprimées » sur la carte du vote.
+- 17/12/2026 : onglet Votes : ordre brouillons / ouverts, puis « Date limite passée · à traiter » (bouton « ✓ Marquer comme traité » = statut clos), puis « Clos · traité » en bas de liste.
