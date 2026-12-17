@@ -135,20 +135,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME001@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T133000
+DTEND;TZID=Europe/Paris:20270116T153000
 SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Pradétan Gard
  éen
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME004@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T133000
+DTEND;TZID=Europe/Paris:20270116T153000
 SUMMARY:M11 M · Volley Pradétan Gardéen – Volley Club Hyères / Pier
  refeu La Londe 1
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
@@ -214,19 +216,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME025@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T130000
+DTEND;TZID=Europe/Paris:20270410T150000
 SUMMARY:M11 M · Volley Pradétan Gardéen – Fréjus Var Volley
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME028@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T130000
+DTEND;TZID=Europe/Paris:20270410T150000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Volley Pr
  adétan Gardéen
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
@@ -342,38 +346,42 @@ END:VEVENT
 BEGIN:VEVENT
 UID:BFE003@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
+DTSTART;TZID=Europe/Paris:20270117T093000
+DTEND;TZID=Europe/Paris:20270117T113000
 SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Volley Pradétan Gard
  éen 1
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
+DTSTART;TZID=Europe/Paris:20270117T093000
+DTEND;TZID=Europe/Paris:20270117T113000
 SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Fréjus Var Volley 1
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE008@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
+DTSTART;TZID=Europe/Paris:20270131T093000
+DTEND;TZID=Europe/Paris:20270131T113000
 SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Pr
  adétan Gardéen 1
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE012@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
+DTSTART;TZID=Europe/Paris:20270131T093000
+DTEND;TZID=Europe/Paris:20270131T113000
 SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Vidauban Volley-Ball
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -400,19 +408,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:BFE020@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
+DTSTART;TZID=Europe/Paris:20270404T093000
+DTEND;TZID=Europe/Paris:20270404T113000
 SUMMARY:M13 F · Fréjus Var Volley 1 – Volley Pradétan Gardéen 1
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE023@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
+DTSTART;TZID=Europe/Paris:20270404T093000
+DTEND;TZID=Europe/Paris:20270404T113000
 SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Volley Club Hyères / Pi
  errefeu La Londe 1
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -434,6 +444,82 @@ SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Sainte-Maxime Cogolin Vo
  lley 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE003@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 2 – Volley Pradétan Gard
+ éen 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE005@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:M13 F · Fréjus Var Volley 2 – Volley Pradétan Gardéen 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Volley-Ball Ollioulais
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Draguignan Union Club Va
+ r VB 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE013@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Sainte-Maxime Cogolin Vo
+ lley 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Fréjus Var Volley 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:M13 F · Volley-Ball Ollioulais – Volley Pradétan Gardéen 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Volley Pradétan Gard
+ éen 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
 UID:MFA001@volley83.github.io
@@ -585,38 +671,42 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MME002@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T140000
+DTEND;TZID=Europe/Paris:20270116T160000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Volley-Ball Ollioulais
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME004@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T140000
+DTEND;TZID=Europe/Paris:20270116T160000
 SUMMARY:M15 M · Fréjus Var Volley – Volley Pradétan Gardéen
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME006@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTART;TZID=Europe/Paris:20270206T133000
+DTEND;TZID=Europe/Paris:20270206T153000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Union Athlétique Valettoi
  se
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME009@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTART;TZID=Europe/Paris:20270206T133000
+DTEND;TZID=Europe/Paris:20270206T153000
 SUMMARY:M15 M · Draguignan Union Club Var VB – Volley Pradétan Gardé
  en
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
@@ -643,20 +733,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MME016@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T140000
+DTEND;TZID=Europe/Paris:20270410T160000
 SUMMARY:M15 M · Union Athlétique Valettoise – Volley Pradétan Gardé
  en
+LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME019@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T140000
+DTEND;TZID=Europe/Paris:20270410T160000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
  VB
+LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
@@ -977,8 +1069,8 @@ END:VEVENT
 BEGIN:VEVENT
 UID:4FA020@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;TZID=Europe/Paris:20261208T210000
-DTEND;TZID=Europe/Paris:20261208T230000
+DTSTART;TZID=Europe/Paris:20270119T210000
+DTEND;TZID=Europe/Paris:20270119T230000
 SUMMARY:COMPET'LIB 4X4 F · Volley Pradétan Gardéen 2 – Six-Fours Bea
  ch Volley
 LOCATION:Guy Moquet 1

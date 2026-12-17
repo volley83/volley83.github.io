@@ -91,6 +91,78 @@ DESCRIPTION:Résultat : 1-2 (25:17\, 20:25\, 10:15)\nPoule BFA – classe
  es/BFA
 END:VEVENT
 BEGIN:VEVENT
+UID:BPE001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 2 – Volley-Ball Ollioulais
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE004@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:M13 F · Volley-Ball Ollioulais – Draguignan Union Club Var VB 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Volley-Ball Ollioulais
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE008@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:M13 F · Volley-Ball Ollioulais – Fréjus Var Volley 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE011@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:M13 F · Volley-Ball Ollioulais – Sainte-Maxime Cogolin Volley 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Volley-Ball Ollioulais
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:M13 F · Volley-Ball Ollioulais – Volley Pradétan Gardéen 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:M13 F · Fréjus Var Volley 2 – Volley-Ball Ollioulais
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
 UID:MFA003@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T133000
@@ -241,36 +313,40 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MME002@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T140000
+DTEND;TZID=Europe/Paris:20270116T160000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Volley-Ball Ollioulais
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T140000
+DTEND;TZID=Europe/Paris:20270116T160000
 SUMMARY:M15 M · Volley-Ball Ollioulais – Draguignan Union Club Var VB
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME008@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTART;TZID=Europe/Paris:20270206T133000
+DTEND;TZID=Europe/Paris:20270206T153000
 SUMMARY:M15 M · Fréjus Var Volley – Volley-Ball Ollioulais
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME010@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTART;TZID=Europe/Paris:20270206T133000
+DTEND;TZID=Europe/Paris:20270206T153000
 SUMMARY:M15 M · Volley-Ball Ollioulais – Union Athlétique Valettoise
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
@@ -297,18 +373,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MME018@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T140000
+DTEND;TZID=Europe/Paris:20270410T160000
 SUMMARY:M15 M · Volley-Ball Ollioulais – Fréjus Var Volley
+LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME020@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T140000
+DTEND;TZID=Europe/Paris:20270410T160000
 SUMMARY:M15 M · Union Athlétique Valettoise – Volley-Ball Ollioulais
+LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT

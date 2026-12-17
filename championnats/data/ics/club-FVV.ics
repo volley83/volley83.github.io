@@ -135,19 +135,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME002@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T133000
+DTEND;TZID=Europe/Paris:20270116T153000
 SUMMARY:M11 M · Fréjus Var Volley – Draguignan Union Club Var VB 2
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T133000
+DTEND;TZID=Europe/Paris:20270116T153000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Fréjus V
  ar Volley
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
@@ -211,18 +213,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME025@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T130000
+DTEND;TZID=Europe/Paris:20270410T150000
 SUMMARY:M11 M · Volley Pradétan Gardéen – Fréjus Var Volley
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME030@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T130000
+DTEND;TZID=Europe/Paris:20270410T150000
 SUMMARY:M11 M · Fréjus Var Volley – Draguignan Union Club Var VB 1
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
@@ -334,36 +338,40 @@ END:VEVENT
 BEGIN:VEVENT
 UID:BFE002@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
+DTSTART;TZID=Europe/Paris:20270117T093000
+DTEND;TZID=Europe/Paris:20270117T113000
 SUMMARY:M13 F · Fréjus Var Volley 1 – Vidauban Volley-Ball
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
+DTSTART;TZID=Europe/Paris:20270117T093000
+DTEND;TZID=Europe/Paris:20270117T113000
 SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Fréjus Var Volley 1
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE009@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
+DTSTART;TZID=Europe/Paris:20270131T093000
+DTEND;TZID=Europe/Paris:20270131T113000
 SUMMARY:M13 F · Fréjus Var Volley 1 – Draguignan Union Club Var VB 1
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE010@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
+DTSTART;TZID=Europe/Paris:20270131T093000
+DTEND;TZID=Europe/Paris:20270131T113000
 SUMMARY:M13 F · Fréjus Var Volley 1 – Sainte-Maxime Cogolin Volley 1
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -389,18 +397,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:BFE020@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
+DTSTART;TZID=Europe/Paris:20270404T093000
+DTEND;TZID=Europe/Paris:20270404T113000
 SUMMARY:M13 F · Fréjus Var Volley 1 – Volley Pradétan Gardéen 1
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE024@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
+DTSTART;TZID=Europe/Paris:20270404T093000
+DTEND;TZID=Europe/Paris:20270404T113000
 SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Fréjus Var Volley 1
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -422,6 +432,78 @@ SUMMARY:M13 F · Fréjus Var Volley 1 – Volley Club Hyères / Pierrefeu
   La Londe 1
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE002@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Fréjus Var Volley 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE005@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:M13 F · Fréjus Var Volley 2 – Volley Pradétan Gardéen 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE008@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:M13 F · Volley-Ball Ollioulais – Fréjus Var Volley 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:M13 F · Fréjus Var Volley 2 – Sainte-Maxime Cogolin Volley 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE012@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:M13 F · Fréjus Var Volley 2 – Draguignan Union Club Var VB 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Fréjus Var Volley 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:M13 F · Fréjus Var Volley 2 – Volley-Ball Ollioulais
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
+END:VEVENT
+BEGIN:VEVENT
+UID:BPE020@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270517
+SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 2 – Fréjus Var Volley 2
+DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
 UID:BMB001@volley83.github.io
@@ -656,36 +738,40 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MME001@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T140000
+DTEND;TZID=Europe/Paris:20270116T160000
 SUMMARY:M15 M · Union Athlétique Valettoise – Fréjus Var Volley
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME004@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T140000
+DTEND;TZID=Europe/Paris:20270116T160000
 SUMMARY:M15 M · Fréjus Var Volley – Volley Pradétan Gardéen
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME007@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTART;TZID=Europe/Paris:20270206T133000
+DTEND;TZID=Europe/Paris:20270206T153000
 SUMMARY:M15 M · Draguignan Union Club Var VB – Fréjus Var Volley
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME008@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTART;TZID=Europe/Paris:20270206T133000
+DTEND;TZID=Europe/Paris:20270206T153000
 SUMMARY:M15 M · Fréjus Var Volley – Volley-Ball Ollioulais
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
@@ -712,18 +798,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MME017@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T140000
+DTEND;TZID=Europe/Paris:20270410T160000
 SUMMARY:M15 M · Fréjus Var Volley – Draguignan Union Club Var VB
+LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME018@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T140000
+DTEND;TZID=Europe/Paris:20270410T160000
 SUMMARY:M15 M · Volley-Ball Ollioulais – Fréjus Var Volley
+LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT

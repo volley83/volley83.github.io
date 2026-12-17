@@ -27,38 +27,42 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:MME001@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T140000
+DTEND;TZID=Europe/Paris:20270116T160000
 SUMMARY:M15 M · Union Athlétique Valettoise – Fréjus Var Volley
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME003@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T140000
+DTEND;TZID=Europe/Paris:20270116T160000
 SUMMARY:M15 M · Union Athlétique Valettoise – Draguignan Union Club V
  ar VB
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME006@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTART;TZID=Europe/Paris:20270206T133000
+DTEND;TZID=Europe/Paris:20270206T153000
 SUMMARY:M15 M · Volley Pradétan Gardéen – Union Athlétique Valettoi
  se
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME010@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270206
-DTEND;VALUE=DATE:20270207
+DTSTART;TZID=Europe/Paris:20270206T133000
+DTEND;TZID=Europe/Paris:20270206T153000
 SUMMARY:M15 M · Volley-Ball Ollioulais – Union Athlétique Valettoise
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
@@ -86,19 +90,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MME016@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T140000
+DTEND;TZID=Europe/Paris:20270410T160000
 SUMMARY:M15 M · Union Athlétique Valettoise – Volley Pradétan Gardé
  en
+LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT
 BEGIN:VEVENT
 UID:MME020@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T140000
+DTEND;TZID=Europe/Paris:20270410T160000
 SUMMARY:M15 M · Union Athlétique Valettoise – Volley-Ball Ollioulais
+LOCATION:Gymnase Santoni (La Valette)
 DESCRIPTION:Poule MME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MME
 END:VEVENT

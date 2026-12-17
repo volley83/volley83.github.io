@@ -225,30 +225,33 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME003@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T133000
+DTEND;TZID=Europe/Paris:20270116T153000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Cl
  ub Hyères / Pierrefeu La Londe 2
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME004@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T133000
+DTEND;TZID=Europe/Paris:20270116T153000
 SUMMARY:M11 M · Volley Pradétan Gardéen – Volley Club Hyères / Pier
  refeu La Londe 1
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270116
-DTEND;VALUE=DATE:20270117
+DTSTART;TZID=Europe/Paris:20270116T133000
+DTEND;TZID=Europe/Paris:20270116T153000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Fréjus V
  ar Volley
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
@@ -365,40 +368,44 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME026@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T130000
+DTEND;TZID=Europe/Paris:20270410T150000
 SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Club Hyères /
   Pierrefeu La Londe 1
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME027@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T130000
+DTEND;TZID=Europe/Paris:20270410T150000
 SUMMARY:M11 M · Draguignan Union Club Var VB 2 – Volley Club Hyères /
   Pierrefeu La Londe 2
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME028@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T130000
+DTEND;TZID=Europe/Paris:20270410T150000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Volley Pr
  adétan Gardéen
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME029@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270410
-DTEND;VALUE=DATE:20270411
+DTSTART;TZID=Europe/Paris:20270410T130000
+DTEND;TZID=Europe/Paris:20270410T150000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Draguigna
  n Union Club Var VB 2
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
@@ -469,40 +476,44 @@ END:VEVENT
 BEGIN:VEVENT
 UID:BFE001@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
+DTSTART;TZID=Europe/Paris:20270117T093000
+DTEND;TZID=Europe/Paris:20270117T113000
 SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Sainte-Ma
  xime Cogolin Volley 1
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE006@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270117
-DTEND;VALUE=DATE:20270118
+DTSTART;TZID=Europe/Paris:20270117T093000
+DTEND;TZID=Europe/Paris:20270117T113000
 SUMMARY:M13 F · Vidauban Volley-Ball – Volley Club Hyères / Pierrefeu
   La Londe 1
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE008@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
+DTSTART;TZID=Europe/Paris:20270131T093000
+DTEND;TZID=Europe/Paris:20270131T113000
 SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Pr
  adétan Gardéen 1
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE011@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270131
-DTEND;VALUE=DATE:20270201
+DTSTART;TZID=Europe/Paris:20270131T093000
+DTEND;TZID=Europe/Paris:20270131T113000
 SUMMARY:M13 F · Draguignan Union Club Var VB 1 – Volley Club Hyères /
   Pierrefeu La Londe 1
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
@@ -529,20 +540,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:BFE021@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
+DTSTART;TZID=Europe/Paris:20270404T093000
+DTEND;TZID=Europe/Paris:20270404T113000
 SUMMARY:M13 F · Volley Club Hyères / Pierrefeu La Londe 1 – Vidauban 
  Volley-Ball
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
 BEGIN:VEVENT
 UID:BFE023@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270404
-DTEND;VALUE=DATE:20270405
+DTSTART;TZID=Europe/Paris:20270404T093000
+DTEND;TZID=Europe/Paris:20270404T113000
 SUMMARY:M13 F · Volley Pradétan Gardéen 1 – Volley Club Hyères / Pi
  errefeu La Londe 1
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule BFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BFE
 END:VEVENT
