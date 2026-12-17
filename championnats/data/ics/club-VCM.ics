@@ -179,6 +179,104 @@ DESCRIPTION:Résultat : 1-2 (25:18\, 16:25\, 6:15)\nPoule CFA – classem
  s/CFA
 END:VEVENT
 BEGIN:VEVENT
+UID:CFE001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M18 F · Volley Club Méditerranée 1 – Sainte-Maxime Cogolin V
+ olley
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE006@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M18 F · Union Athlétique Valettoise – Volley Club Méditerran
+ ée 1
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE008@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M18 F · Volley Club Méditerranée 1 – Fréjus Var Volley
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE011@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M18 F · Volley Club Hyères / Pierrefeu La Londe – Volley Club
+  Méditerranée 1
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M18 F · Volley Club Méditerranée 1 – Draguignan Union Club V
+ ar VB
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE016@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M18 F · Sainte-Maxime Cogolin Volley – Volley Club Méditerran
+ ée 1
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE021@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M18 F · Volley Club Méditerranée 1 – Union Athlétique Valet
+ toise
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE023@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M18 F · Fréjus Var Volley – Volley Club Méditerranée 1
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE026@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M18 F · Volley Club Méditerranée 1 – Volley Club Hyères / P
+ ierrefeu La Londe
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE030@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M18 F · Draguignan Union Club Var VB – Volley Club Méditerran
+ ée 1
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
 UID:CMA001@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T140000

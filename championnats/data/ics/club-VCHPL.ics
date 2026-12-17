@@ -769,6 +769,106 @@ DESCRIPTION:Résultat : 1-2 (25:18\, 16:25\, 6:15)\nPoule CFA – classem
  s/CFA
 END:VEVENT
 BEGIN:VEVENT
+UID:CFE003@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M18 F · Volley Club Hyères / Pierrefeu La Londe – Fréjus Var
+  Volley
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE004@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M18 F · Sainte-Maxime Cogolin Volley – Volley Club Hyères / P
+ ierrefeu La Londe
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M18 F · Draguignan Union Club Var VB – Volley Club Hyères / P
+ ierrefeu La Londe
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE011@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M18 F · Volley Club Hyères / Pierrefeu La Londe – Volley Club
+  Méditerranée 1
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M18 F · Union Athlétique Valettoise – Volley Club Hyères / P
+ ierrefeu La Londe
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M18 F · Fréjus Var Volley – Volley Club Hyères / Pierrefeu L
+ a Londe
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M18 F · Volley Club Hyères / Pierrefeu La Londe – Sainte-Maxi
+ me Cogolin Volley
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE024@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M18 F · Volley Club Hyères / Pierrefeu La Londe – Draguignan 
+ Union Club Var VB
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE026@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M18 F · Volley Club Méditerranée 1 – Volley Club Hyères / P
+ ierrefeu La Londe
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
+UID:CFE029@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M18 F · Volley Club Hyères / Pierrefeu La Londe – Union Athl
+ étique Valettoise
+DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CFE
+END:VEVENT
+BEGIN:VEVENT
 UID:CMA001@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T140000
