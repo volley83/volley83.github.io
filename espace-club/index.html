@@ -1917,7 +1917,7 @@ async function vueVotesComite(msg, edit) {
     s.voix.forEach(v => (clubs[v.club] = clubs[v.club] || { nom: v.club_nom, v: [] }).v.push(v));
     return `<section class="card" style="display:flex;flex-direction:column;gap:14px">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(s.titre)}</h2>${STAT(s)}</div>
-      <div class="row small" style="gap:6px 14px"><span><b>${faits} / ${tot}</b> voix exprimées</span><span>${Object.keys(clubs).length} clubs concernés</span><span class="muted">${s.choix_multiples ? 'Pour / contre sur chaque formule' : 'Une seule formule par voix'}</span>${s.statut !== 'brouillon' ? `<span class="muted">${s.resultats_visibles ? 'Résultat montré aux clubs après la clôture' : 'Résultat non montré aux clubs'}</span>` : ''}</div>
+      <div class="row small" style="gap:6px 14px"><span><b>${faits} / ${tot}</b> voix exprimées</span>${s.statut === 'ouvert' && tot && faits === tot ? '<span class="badge b-ok">✓ Toutes les voix exprimées : vous pouvez clore le vote</span>' : ''}<span>${Object.keys(clubs).length} clubs concernés</span><span class="muted">${s.choix_multiples ? 'Pour / contre sur chaque formule' : 'Une seule formule par voix'}</span>${s.statut !== 'brouillon' ? `<span class="muted">${s.resultats_visibles ? 'Résultat montré aux clubs après la clôture' : 'Résultat non montré aux clubs'}</span>` : ''}</div>
       ${resultatsVote(s, s.resultats)}
       <details><summary style="cursor:pointer;font-weight:700">Vote club par club</summary>
         <table class="tbl" style="margin-top:8px"><thead><tr><th>Club</th><th>Équipe</th><th>Choix</th><th>Voté le</th></tr></thead><tbody>

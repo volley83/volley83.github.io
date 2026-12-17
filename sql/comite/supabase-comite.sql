@@ -80,6 +80,15 @@ begin
       + (select count(*) from impl_propositions where statut = 'retenue' and campagne_id is not null and saisie_le is null));
   exception when others then null; end;
 
+  -- Votes des clubs terminés (17/12/2026) : vote encore ouvert dont toutes les voix sont exprimées, ou dont la date limite
+  -- est passée. Disparaît quand le Comité clique sur « Clore maintenant ».
+  begin
+    r := r || jsonb_build_object('votes', (select count(*) from vote_scrutins s where s.statut = 'ouvert'
+      and ((s.date_limite is not null and s.date_limite <= now())
+        or (exists (select 1 from vote_voix v where v.scrutin_id = s.id)
+            and not exists (select 1 from vote_voix v where v.scrutin_id = s.id and v.choix is null and v.avis is null)))));
+  exception when others then null; end;
+
   -- Stagiaires dont le club n'est pas reconnu (suivi des licenciés en stage de l'espace club du Comité)
   begin
     r := r || jsonb_build_object('clubs_stagiaires', (select count(*) from (
