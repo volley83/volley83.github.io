@@ -287,6 +287,9 @@ begin
     'clubs', coalesce((select jsonb_agg(jsonb_build_object('code', code, 'nom', nom, 'email', email) order by nom) from fac_clubs), '[]'));
 end $$;
 
+-- 17/12/2026 : étape « saisie au calendrier fédéral » après « retenue » (tournois des championnats jeunes)
+alter table impl_propositions add column if not exists saisie_le timestamptz;
+
 -- Comité : retenir une proposition (les autres du même tournoi passent « non retenue »), la refuser, ou revenir à « proposée »
 create or replace function impl_admin_decider(pwd text, p_id bigint, p_statut text) returns void
 language plpgsql security definer set search_path = public as $$
@@ -314,7 +317,8 @@ begin
     update impl_propositions set statut = 'proposee', decide_le = null
      where coalesce(campagne_id, 0) = coalesce(x.campagne_id, 0) and cle = x.cle and id <> x.id and statut = 'non_retenue';
   end if;
-  update impl_propositions set statut = p_statut, decide_le = case when p_statut = 'proposee' then null else now() end where id = x.id;
+  update impl_propositions set statut = p_statut, decide_le = case when p_statut = 'proposee' then null else now() end,
+         saisie_le = case when p_statut = 'retenue' and x.statut = 'retenue' then x.saisie_le end where id = x.id;
 end $$;
 
 -- Comité : créer / modifier / supprimer une campagne
@@ -340,6 +344,14 @@ begin
   return i;
 end $$;
 
+-- Comité : implantations de tournois jeunes retenues, cochées « saisie faite » sur le site fédéral (ou décochées)
+create or replace function impl_admin_saisie(pwd text, p_ids bigint[], p_val boolean) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if not ecl_is_admin(pwd) then raise exception 'Accès refusé'; end if;
+  update impl_propositions set saisie_le = case when p_val then coalesce(saisie_le, now()) end where id = any(p_ids) and statut = 'retenue';
+end $$;
+
 -- Comité : cocher / décocher « validé » (reporté dans l'espace fédéral)
 create or replace function impl_admin_reporte(pwd text, p_codes text[], p_val boolean) returns void
 language plpgsql security definer set search_path = public as $$
@@ -352,4 +364,4 @@ revoke execute on function impl_club(text) from public, anon, authenticated;
 revoke execute on function impl_proposer_comite(text, boolean, jsonb), impl_tournois_comite(text) from public, anon, authenticated;
 grant execute on function ecl_impl_get(text), ecl_impl_equipes(text, text[]), ecl_impl_saisir(text, jsonb), ecl_impl_gymnase(text, text, text, text),
   ecl_impl_proposer(text, jsonb), impl_admin_decider(text, bigint, text),
-  impl_admin_get(text), impl_admin_campagne(text, jsonb), impl_admin_reporte(text, text[], boolean) to anon, authenticated;
+  impl_admin_get(text), impl_admin_campagne(text, jsonb), impl_admin_reporte(text, text[], boolean), impl_admin_saisie(text, bigint[], boolean) to anon, authenticated;

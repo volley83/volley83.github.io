@@ -75,7 +75,9 @@ begin
     r := r || jsonb_build_object('implantations',
       (select count(*) from (select 1 from impl_propositions x group by coalesce(x.campagne_id, 0), x.cle
          having bool_or(x.statut = 'proposee') and not bool_or(x.statut = 'retenue')) t)
-      + (select count(*) from impl_saisies where reporte_le is null));
+      + (select count(*) from impl_saisies where reporte_le is null)
+      -- 17/12/2026 : tournois jeunes retenus, pas encore saisis sur le site fédéral
+      + (select count(*) from impl_propositions where statut = 'retenue' and campagne_id is not null and saisie_le is null));
   exception when others then null; end;
 
   -- Stagiaires dont le club n'est pas reconnu (suivi des licenciés en stage de l'espace club du Comité)

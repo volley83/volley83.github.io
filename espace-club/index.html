@@ -763,7 +763,7 @@ async function chargeImplantations(msg) {
       <button class="btn primary sm" data-isave>${o.btn}</button>${o.retirer ? '<button class="linkbtn" style="color:var(--bad)" data-iretirer>Retirer</button>' : ''}</div>
     ${o.mode === 'tournoi' ? `<div data-z="autre" hidden class="msg warn small" style="margin-top:6px">Un horaire en dehors de la plage (ex. midi au lieu de 13 h) est possible <b>avec l'accord des autres clubs de la poule</b>. Proposez ici un horaire dans la plage ; une fois le tournoi implanté par le Comité, faites une <a href="#modifs">demande de modification</a> dans votre espace club (rubrique « Demandes de modification ») : les clubs de la poule y donnent leur accord, puis le Comité valide.</div>` : ''}
     <div data-z="ajout" hidden class="impl-f" style="margin-top:6px"><label class="g">Nom du nouveau gymnase<input data-k="g-nom" placeholder="Gymnase …"></label><label>Ville<input data-k="g-ville"></label><label class="g">Adresse<input data-k="g-adr" placeholder="Facultatif"></label><button class="btn ghost sm" data-gajout>Ajouter ce gymnase</button></div>`}</div>`;
-  const etatProp = (x, att) => x && x.statut === 'retenue' ? '<span style="color:var(--ok);font-weight:700">✓ Retenue par le Comité : vous recevez ce tournoi</span>'
+  const etatProp = (x, att) => x && x.statut === 'retenue' ? `<span style="color:var(--ok);font-weight:700">✓ Retenue par le Comité : vous recevez ce tournoi${x.campagne_id ? (x.saisie_le ? ' (inscrit au calendrier fédéral)' : '. Le calendrier fédéral sera mis à jour prochainement.') : ''}</span>`
     : x && x.statut === 'non_retenue' ? '<span class="muted" style="font-weight:700">Non retenue (tournoi attribué à un autre club)</span>'
     : x ? `<span style="color:#1E3F7A;font-weight:700">⏳ Proposition envoyée le ${esc(fmtJ(x.saisi_le))}${x.par_comite ? ' (par le Comité)' : ''} · en attente du Comité</span>`
     : att ? '<span class="muted">Déjà attribué à un autre club</span>' : '<span class="muted">Sans organisateur</span>';
@@ -1210,20 +1210,41 @@ async function vueImplComite(msg) {
         <p class="small muted">Laisser vide = pas de tournoi ce jour-là pour la catégorie.</p></details>
       <div class="row" style="gap:6px"><button class="btn primary sm" data-csave>${c.id ? 'Enregistrer' : 'Créer la saisie'}</button>${c.id ? '<button class="linkbtn" style="color:var(--bad)" data-csuppr>Supprimer</button>' : ''}</div></div>`; };
   // Propositions d'un tournoi, avec les boutons de décision
-  const blocProps = (ps = []) => ps.length ? ps.map(x => `<div class="row" style="gap:8px;padding:6px 0;border-top:1px dashed #E3E7EE">
-      <span class="badge ${x.statut === 'retenue' ? 'b-ok' : x.statut === 'non_retenue' ? 'b-no' : 'b-wait'}">${x.statut === 'retenue' ? 'Retenue' : x.statut === 'non_retenue' ? 'Non retenue' : 'Proposée'}</span>
+  // ffvb : tournoi des championnats jeunes (calendrier fédéral) → après « Retenue », étape « saisie faite sur le site fédéral »
+  const badgeProp = (x, ffvb) => x.statut === 'retenue' && ffvb
+      ? (x.saisie_le ? `<span class="badge b-ok" title="Saisie sur le site fédéral le ${esc(fmtJ(x.saisie_le))}">Retenue · saisie FF Volley ✓</span>` : '<span class="badge" style="background:#FFF1D6;color:#8A5A00">Retenue · à saisir FF Volley</span>')
+    : `<span class="badge ${x.statut === 'retenue' ? 'b-ok' : x.statut === 'non_retenue' ? 'b-no' : 'b-wait'}">${x.statut === 'retenue' ? 'Retenue' : x.statut === 'non_retenue' ? 'Non retenue' : 'Proposée'}</span>`;
+  const blocProps = (ps = [], ffvb = false) => ps.length ? ps.map(x => `<div class="row" style="gap:8px;padding:6px 0;border-top:1px dashed #E3E7EE">
+      ${badgeProp(x, ffvb)}
       <b>${esc(x.club_nom || x.club)}</b><span>${esc(jC(x.jour))} · ${esc(x.heure)} · ${esc(x.gymnase_nom || x.gymnase)}${x.gymnase_ville ? ' (' + esc(x.gymnase_ville) + ')' : ''}</span>
       ${x.remarque ? `<span class="small muted">« ${esc(x.remarque)} »</span>` : ''}<span class="small muted">le ${esc(fmtJ(x.saisi_le))}${x.par_comite ? ' · par le Comité' : ''}</span>
-      <span style="margin-left:auto" class="row">${x.statut !== 'retenue' ? `<button class="btn ok sm" data-dec="${x.id}" data-st="retenue">✓ Retenir</button>` : ''}${x.statut === 'proposee' ? `<button class="btn ghost sm" data-dec="${x.id}" data-st="non_retenue">Non retenue</button>` : `<button class="linkbtn" data-dec="${x.id}" data-st="proposee">↺ Annuler la décision</button>`}</span></div>`).join('')
+      <span style="margin-left:auto" class="row">${x.statut === 'retenue' && ffvb ? (x.saisie_le ? `<button class="linkbtn" data-sais="${x.id}" data-v="0">↺ Pas encore saisie</button>` : `<button class="btn ok sm" data-sais="${x.id}" data-v="1">✓ Saisie faite</button>`) : ''}${x.statut !== 'retenue' ? `<button class="btn ok sm" data-dec="${x.id}" data-st="retenue">✓ Retenir</button>` : ''}${x.statut === 'proposee' ? `<button class="btn ghost sm" data-dec="${x.id}" data-st="non_retenue">Non retenue</button>` : `<button class="linkbtn" data-dec="${x.id}" data-st="proposee">↺ Annuler la décision</button>`}</span></div>`).join('')
     : '<div class="small muted">Aucune proposition pour l\'instant.</div>';
+  // Implantations retenues à reporter sur le site fédéral (17/12/2026). Un tournoi qui a déjà un gymnase dans les données
+  // FF Volley est considéré comme saisi : il est coché automatiquement au chargement.
+  const ASAISIR = [], AUTO = [];
+  camps.filter(c => c.type === 'tournois').forEach(c => tournoisCampagne(c).forEach(t => (PP[c.id + '#' + t.cle] || [])
+    .filter(x => x.statut === 'retenue' && !x.saisie_le).forEach(x => t.lieu ? AUTO.push(x.id) : t.date >= auj() && ASAISIR.push({ c, t, x }))));
+  if (AUTO.length && !vueImplComite.auto) { vueImplComite.auto = true;
+    try { await rpc('impl_admin_saisie', { pwd: PWD, p_ids: AUTO, p_val: true }); return vueImplComite(msg); } catch (e) {} }
+  vueImplComite.auto = false;
+  ASAISIR.sort((a, b) => a.t.date.localeCompare(b.t.date) || a.t.poule.localeCompare(b.t.poule));
   const ongs = [];
+  if (ASAISIR.length) ongs.push({ k: 'asaisir', t: '📝 À saisir FF Volley', n: ASAISIR.length, html: `<div class="card" style="margin-bottom:14px">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">À saisir sur le site fédéral</h2><button class="btn ok sm" data-saisall>✓ Tout marquer comme saisi (${ASAISIR.length})</button></div>
+      <p class="small muted">Implantations retenues pas encore reportées dans le calendrier fédéral. Après la mise à jour du site fédéral, cliquez sur « ✓ Saisie faite » (ou « Tout marquer »). Les tournois qui ont déjà un gymnase sur le site fédéral sont cochés tout seuls au prochain passage du robot.</p>
+      <table class="tbl"><thead><tr><th>Poule · tournoi</th><th>Date</th><th>Club recevant</th><th>Heure · gymnase</th><th></th></tr></thead><tbody>
+      ${ASAISIR.map(({ t, x }) => `<tr><td><b>${esc(t.poule)}</b> · ${esc(t.cat)}<div class="small muted">${esc(t.titre)}</div></td><td>${esc(jC(x.jour || t.date))}</td>
+        <td><b>${esc(x.club_nom || x.club)}</b></td><td>${esc(x.heure)} · ${esc(x.gymnase_nom || x.gymnase)}${x.gymnase_ville ? ' (' + esc(x.gymnase_ville) + ')' : ''}${x.remarque ? `<div class="small muted">« ${esc(x.remarque)} »</div>` : ''}</td>
+        <td><button class="btn ok sm" data-sais="${x.id}" data-v="1">✓ Saisie faite</button></td></tr>`).join('')}
+      </tbody></table></div>` });
   camps.forEach(c => {
     let corps, resume;
     if (c.type === 'tournois') {
       const ts = tournoisCampagne(c).filter(t => t.date >= auj() && (!t.lieu || PP[c.id + '#' + t.cle])).sort((a, b) => a.date.localeCompare(b.date) || a.poule.localeCompare(b.poule));
       const avec = ts.filter(t => PP[c.id + '#' + t.cle]), aDec = avec.filter(t => !PP[c.id + '#' + t.cle].some(x => x.statut === 'retenue'));
       resume = `${ts.length} tournoi(s) sans implantation · ${avec.length} avec proposition(s) · ${aDec.length} à décider`;
-      corps = ts.map(t => `<div class="impl-l"><div class="impl-h"><span><b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · ${esc(jC(t.date))}${t.lieu ? ' · ' + esc(t.lieu) : ''}</span>${(PP[c.id + '#' + t.cle] || []).some(x => x.statut === 'retenue') ? '<span class="badge b-ok">Attribué</span>' : ''}</div>${blocProps(PP[c.id + '#' + t.cle])}</div>`).join('') || '<p class="muted">Aucun tournoi sans implantation dans ces poules.</p>';
+      corps = ts.map(t => `<div class="impl-l"><div class="impl-h"><span><b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · ${esc(jC(t.date))}${t.lieu ? ' · ' + esc(t.lieu) : ''}</span>${(PP[c.id + '#' + t.cle] || []).some(x => x.statut === 'retenue') ? '<span class="badge b-ok">Attribué</span>' : ''}</div>${blocProps(PP[c.id + '#' + t.cle], true)}</div>`).join('') || '<p class="muted">Aucun tournoi sans implantation dans ces poules.</p>';
     } else {
       const ms = matchsCampagne(c).sort((a, b) => a.date.localeCompare(b.date) || a.code.localeCompare(b.code));
       const faits = ms.filter(m => S[m.code]), aVal = faits.filter(m => !S[m.code].reporte_le);
@@ -1238,7 +1259,7 @@ async function vueImplComite(msg) {
         <td>${x ? `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-rep="${esc(m.code)}" ${x.reporte_le ? 'checked' : ''} style="width:auto">${x.reporte_le ? '<span class="small muted">' + esc(fmtJ(x.reporte_le)) + '</span>' : ''}</label>` : ''}</td></tr>`; }).join('')}
       </tbody></table>`;
     }
-    ongs.push({ k: 'c' + c.id, t: c.titre, n: c.type === 'tournois' ? Object.entries(PP).filter(([k, ps]) => k.startsWith(c.id + '#') && !ps.some(x => x.statut === 'retenue') && ps.some(x => x.statut === 'proposee')).length : (R.saisies || []).filter(x => x.campagne_id === c.id && !x.reporte_le).length,
+    ongs.push({ k: 'c' + c.id, t: c.titre, n: c.type === 'tournois' ? Object.entries(PP).filter(([k, ps]) => k.startsWith(c.id + '#') && !ps.some(x => x.statut === 'retenue') && ps.some(x => x.statut === 'proposee')).length + ASAISIR.filter(a => a.c.id === c.id).length : (R.saisies || []).filter(x => x.campagne_id === c.id && !x.reporte_le).length,
       html: `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(c.titre)}</h2><span class="badge ${c.ouverte ? 'b-ok' : 'b-no'}">${c.ouverte ? 'Ouverte' : 'Fermée'}</span></div>
         <p class="small muted">${c.type === 'tournois' ? 'Tournois jeunes' : 'Matchs aller-retour'} · poules ${esc((c.poules || []).join(', '))} · ${resume}</p>
         <details><summary class="small" style="cursor:pointer;font-weight:700">Réglages de la saisie</summary><div style="margin-top:8px">${formC(c)}</div></details>${corps}</div>` });
@@ -1261,6 +1282,10 @@ async function vueImplComite(msg) {
   // Plages par défaut selon le type choisi (nouvelle saisie)
   $('app').onclick = async ev => {
     const og = ev.target.closest('[data-aong]'); if (og) { IMPL_ADM_ONG = og.dataset.aong; vueImplComite(); return; }
+    const sa = ev.target.closest('[data-sais]'), sall = ev.target.closest('[data-saisall]');
+    if (sa || sall) { try { await rpc('impl_admin_saisie', { pwd: PWD, p_ids: sall ? ASAISIR.map(a => a.x.id) : [+sa.dataset.sais], p_val: sall || sa.dataset.v === '1' });
+      vueImplComite(sall ? 'Implantations marquées comme saisies sur le site fédéral.' : sa.dataset.v === '1' ? 'Saisie sur le site fédéral notée.' : 'Remise « à saisir ».'); }
+      catch (e) { alert(/impl_admin_saisie|function/i.test(e.message) ? 'Relancez d\'abord sql/espace-club/supabase-implantations.sql dans Supabase.' : e.message); } return; }
     const dc = ev.target.closest('[data-dec]');
     if (dc) { try { await rpc('impl_admin_decider', { pwd: PWD, p_id: +dc.dataset.dec, p_statut: dc.dataset.st }); vueImplComite(dc.dataset.st === 'retenue' ? 'Proposition retenue.' : 'Décision enregistrée.'); } catch (e) { alert(e.message); } return; }
     const f = ev.target.closest('[data-cform]');
