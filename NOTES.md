@@ -301,6 +301,11 @@ Ces notes servent à reprendre le projet dans une nouvelle conversation avec Cla
 
 - **Stages d'été (demande de Clément du 13/11)** : présentation illustrée avec des photos montrant ce qu'on y fait (vérifier l'autorisation de droit à l'image pour les enfants reconnaissables ; le dépôt est public) et un renvoi vers la page Facebook des stages d'été (lien à demander ; possibilité d'afficher ses publications avec le robot `scripts/facebook.py` en ajoutant une 3e clé de Page).
 
+- **Implantations, saison 2027-2028 (idée de Clément du 17/12/2026)** : ouvrir la saisie des implantations dès la préparation de la saison, à partir du **calendrier prévisionnel** (page « Calendrier prévisionnel », issue de l'Excel du CD 83), avant la publication des calendriers fédéraux, pour que les clubs pré-réservent leurs gymnases tôt. Pistes notées :
+  - tournois (jeunes, OPEN, 4x4, Pitchoun') : pour chaque date du prévisionnel et chaque catégorie, le club propose « je peux recevoir » (heure dans la plage du RPE, gymnase de sa liste) ; le Comité retient comme aujourd'hui (onglet par catégorie) ;
+  - quand les calendriers fédéraux sortent : rattacher automatiquement chaque proposition retenue au tournoi de la même catégorie et du même week-end (proposition « pré-retenue » → retenue → « à saisir FF Volley ») ; signaler celles qui ne trouvent pas de tournoi (date déplacée) ;
+  - matchs aller-retour (seniors, Compet'Lib) : le club indique pour chaque équipe son créneau habituel (jour, heure, gymnase), repris par défaut dans la saisie des matchs quand le calendrier sort ;
+  - côté Comité : tableau des dates du prévisionnel avec les clubs candidats, pour repérer tôt les dates sans organisateur.
 - **Stages d'été** : le type `ete` est déjà prévu, avec l'inscription en ligne comme pour le beach.
 - **Stages** : documents des points travaillés (lien `points_url`, déjà géré).
 - **Possible** : un mail automatique avec le code après une inscription en ligne. Il faudrait une fonction edge Supabase et un service d'envoi (Brevo ou Resend).
