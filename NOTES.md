@@ -497,4 +497,4 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - Admin (espace-club › Implantations) : onglet « 📝 À saisir FF Volley (n) » en premier, tableau de toutes les implantations retenues à reporter (poule, tournoi, date, club, heure, gymnase), boutons « ✓ Saisie faite » et « Tout marquer comme saisi ». Sur chaque proposition retenue : « ✓ Saisie faite » / « ↺ Pas encore saisie ». Un tournoi qui a déjà un gymnase dans les données FF Volley est coché automatiquement au chargement. Compteur des onglets et de « À traiter » (`comite_resume`) : + retenues non saisies.
 - Club : « ✓ Retenue par le Comité : vous recevez ce tournoi. Le calendrier fédéral sera mis à jour prochainement. », puis « (inscrit au calendrier fédéral) ».
 - Les tournois du Comité (OPEN, 4x4) et Pitchoun' ne sont pas concernés : « Retenir » y remplit directement le calendrier volley83.fr.
-
+- 17/12/2026 : une saisie « Tournois jeunes » dont tous les tournois à venir ont un gymnase sur le site fédéral est « complète » : onglet vert « ✓ … » rangé après les autres (avant « Nouvelle saisie »), badge « ✓ Tous les tournois implantés » dans son cadre.

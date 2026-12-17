@@ -1265,8 +1265,10 @@ async function vueImplComite(msg) {
         <td>${x ? `<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-rep="${esc(m.code)}" ${x.reporte_le ? 'checked' : ''} style="width:auto">${x.reporte_le ? '<span class="small muted">' + esc(fmtJ(x.reporte_le)) + '</span>' : ''}</label>` : ''}</td></tr>`; }).join('')}
       </tbody></table>`;
     }
-    ongs.push({ k: 'c' + c.id, t: c.titre, n: c.type === 'tournois' ? Object.entries(PP).filter(([k, ps]) => k.startsWith(c.id + '#') && !ps.some(x => x.statut === 'retenue') && ps.some(x => x.statut === 'proposee')).length + ASAISIR.filter(a => a.c.id === c.id).length : (R.saisies || []).filter(x => x.campagne_id === c.id && !x.reporte_le).length,
-      html: `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(c.titre)}</h2><span class="badge ${c.ouverte ? 'b-ok' : 'b-no'}">${c.ouverte ? 'Ouverte' : 'Fermée'}</span></div>
+    // 17/12/2026 : tous les tournois à venir ont un gymnase sur le site fédéral → onglet vert, rangé en fin de liste
+    const complet = c.type === 'tournois' && (() => { const v = tournoisCampagne(c).filter(t => t.date >= auj()); return v.length > 0 && v.every(t => t.lieu); })();
+    ongs.push({ k: 'c' + c.id, complet, t: c.titre, n: c.type === 'tournois' ? Object.entries(PP).filter(([k, ps]) => k.startsWith(c.id + '#') && !ps.some(x => x.statut === 'retenue') && ps.some(x => x.statut === 'proposee')).length + ASAISIR.filter(a => a.c.id === c.id).length : (R.saisies || []).filter(x => x.campagne_id === c.id && !x.reporte_le).length,
+      html: `<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(c.titre)}</h2><span class="row" style="gap:6px">${complet ? '<span class="badge b-ok">✓ Tous les tournois implantés</span>' : ''}<span class="badge ${c.ouverte ? 'b-ok' : 'b-no'}">${c.ouverte ? 'Ouverte' : 'Fermée'}</span></span></div>
         <p class="small muted">${c.type === 'tournois' ? 'Tournois jeunes' : 'Matchs aller-retour'} · poules ${esc((c.poules || []).join(', '))} · ${resume}</p>
         <details><summary class="small" style="cursor:pointer;font-weight:700">Réglages de la saisie</summary><div style="margin-top:8px">${formC(c)}</div></details>${corps}</div>` });
   });
@@ -1277,12 +1279,14 @@ async function vueImplComite(msg) {
       <p class="small muted">Tournois à venir sans organisateur dans le calendrier volley83.fr. « Retenir » remplit le calendrier (organisateur, gymnase, ville, heure s'ils sont vides) : le tournoi disparaît alors de la liste des clubs.</p>
       ${ts.map(t => `<div class="impl-l"><div class="impl-h"><span><b>${esc(t.comp_nom)}</b>${t.numero ? ' · Tournoi ' + t.numero : ''} · ${esc(jC(t.date))}${t.ville ? ' · ' + esc(t.ville) : ''}</span>${t.libre ? '' : '<span class="badge b-ok">Organisateur saisi</span>'}</div>${blocProps(PP['0#' + t.cle])}</div>`).join('') || '<p class="muted">Aucun tournoi sans organisateur.</p>'}</div>` });
   });
+  // saisies complètes après les autres (avant « Nouvelle saisie »)
+  ongs.sort((a, b) => (a.complet ? 1 : 0) - (b.complet ? 1 : 0));
   ongs.push({ k: 'new', t: '＋ Nouvelle saisie', n: 0, html: `<div class="card" style="margin-bottom:14px"><h2 style="margin-top:0">Nouvelle saisie FF Volley</h2><p class="small muted">Choisissez les poules du calendrier FF Volley. <b>Matchs aller-retour</b> (ex. DMA, DMB, DFA pour la Senior Accession) : chaque club indique jour, heure et gymnase de ses matchs à domicile. <b>Tournois jeunes</b> (ex. BFA, BMA, MFA, CFA…) : chaque club voit les tournois sans implantation de ses poules et propose d'en recevoir.</p>${formC({ type: 'matchs' })}</div>` });
-  if (!ongs.some(o => o.k === IMPL_ADM_ONG)) IMPL_ADM_ONG = (ongs.find(o => o.n) || ongs[0]).k;
+  if (!ongs.some(o => o.k === IMPL_ADM_ONG)) IMPL_ADM_ONG = (ongs.find(o => o.n) || ongs.find(o => !o.complet) || ongs[0]).k;
   $('app').innerHTML = ongletsComite('impl') + `<h1>Implantations des clubs</h1>
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     ${IMPL_EN_LIGNE ? '' : `<div class="msg warn">Pas encore visible par les clubs : mise en ligne automatique le ${esc(fmtLong(IMPL_DES, false))} à 12 h. Pour tester, ouvrez l'espace d'un club en aperçu (onglet Accès des clubs › 👁) : la carte « Vos implantations » y fonctionne, les saisies sont notées « par le Comité ».</div>`}
-    <div class="row" style="gap:6px;margin:12px 0">${ongs.map(x => `<button class="btn ${x.k === IMPL_ADM_ONG ? 'primary' : 'ghost'} sm" data-aong="${x.k}">${esc(x.t)}${x.n ? ` <span class="badge b-bad" style="margin-left:6px">${x.n}</span>` : ''}</button>`).join('')}</div>
+    <div class="row" style="gap:6px;margin:12px 0">${ongs.map(x => `<button class="btn ${x.k === IMPL_ADM_ONG ? 'primary' : 'ghost'} sm" data-aong="${x.k}"${x.complet && x.k !== IMPL_ADM_ONG ? ' style="border-color:var(--ok);color:var(--ok);background:#EAF7EF"' : ''}${x.complet ? ' title="Tous les tournois sont implantés"' : ''}>${x.complet ? '✓ ' : ''}${esc(x.t)}${x.n ? ` <span class="badge b-bad" style="margin-left:6px">${x.n}</span>` : ''}</button>`).join('')}</div>
     ${ongs.find(o => o.k === IMPL_ADM_ONG).html}`;
   lierSortie();
   // Plages par défaut selon le type choisi (nouvelle saisie)
