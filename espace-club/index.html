@@ -1228,7 +1228,7 @@ async function vueImplComite(msg) {
   if (AUTO.length && !vueImplComite.auto) { vueImplComite.auto = true;
     try { await rpc('impl_admin_saisie', { pwd: PWD, p_ids: AUTO, p_val: true }); return vueImplComite(msg); } catch (e) {} }
   vueImplComite.auto = false;
-  ASAISIR.sort((a, b) => a.t.date.localeCompare(b.t.date) || a.t.poule.localeCompare(b.t.poule));
+  ASAISIR.sort((a, b) => a.t.poule.localeCompare(b.t.poule) || a.t.date.localeCompare(b.t.date));   // par poule, puis par date
   const ongs = [];
   if (ASAISIR.length) ongs.push({ k: 'asaisir', t: '📝 À saisir FF Volley', n: ASAISIR.length, html: `<div class="card" style="margin-bottom:14px">
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">À saisir sur le site fédéral</h2><button class="btn ok sm" data-saisall>✓ Tout marquer comme saisi (${ASAISIR.length})</button></div>
