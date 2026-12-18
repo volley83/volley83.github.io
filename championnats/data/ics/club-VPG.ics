@@ -448,57 +448,63 @@ END:VEVENT
 BEGIN:VEVENT
 UID:BPE003@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
+DTSTART;TZID=Europe/Paris:20270124T093000
+DTEND;TZID=Europe/Paris:20270124T113000
 SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 2 – Volley Pradétan Gard
  éen 2
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
 UID:BPE005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270124
-DTEND;VALUE=DATE:20270125
+DTSTART;TZID=Europe/Paris:20270124T093000
+DTEND;TZID=Europe/Paris:20270124T113000
 SUMMARY:M13 F · Fréjus Var Volley 2 – Volley Pradétan Gardéen 2
+LOCATION:Gymnase Rostand (Draguignan)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
 UID:BPE007@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
+DTSTART;TZID=Europe/Paris:20270214T100000
+DTEND;TZID=Europe/Paris:20270214T120000
 SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Volley-Ball Ollioulais
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
 UID:BPE009@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270214
-DTEND;VALUE=DATE:20270215
+DTSTART;TZID=Europe/Paris:20270214T100000
+DTEND;TZID=Europe/Paris:20270214T120000
 SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Draguignan Union Club Va
  r VB 2
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
 UID:BPE013@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
+DTSTART;TZID=Europe/Paris:20270321T093000
+DTEND;TZID=Europe/Paris:20270321T113000
 SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Sainte-Maxime Cogolin Vo
  lley 2
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
 UID:BPE015@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270321
-DTEND;VALUE=DATE:20270322
+DTSTART;TZID=Europe/Paris:20270321T093000
+DTEND;TZID=Europe/Paris:20270321T113000
 SUMMARY:M13 F · Volley Pradétan Gardéen 2 – Fréjus Var Volley 2
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
