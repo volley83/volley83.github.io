@@ -501,3 +501,9 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - 17/12/2026 : tuile « Votes terminés » dans « À traiter » de l'Espace Comité (`comite_resume` → `votes`) : votes encore ouverts dont toutes les voix sont exprimées ou dont la date limite est passée ; disparaît après « Clore maintenant ». Badge « ✓ Toutes les voix exprimées » sur la carte du vote.
 - 17/12/2026 : onglet Votes : ordre brouillons / ouverts, puis « Date limite passée · à traiter » (bouton « ✓ Marquer comme traité » = statut clos), puis « Clos · traité » en bas de liste.
 - 17/12/2026 : même repère côté club (« Vos implantations ») : onglet vert « ✓ … » en fin de liste et message « Tous les tournois de cette poule sont implantés » quand tous les tournois à venir des poules du club ont un gymnase.
+
+## Poule en plateaux de 3 (MCF, M15 / M18 féminin 2e phase, 18/12/2026)
+- Formule à 9 équipes : 8 journées de 3 plateaux de 3 équipes. Le site fédéral donne une seule liste de 72 matchs sans journées ; chaque suite de 3 matchs (A-B, B-C, C-A) le même jour est un plateau. Le club recevant = celui de l'équipe placée en premier dans le 1er match du plateau.
+- Robot (`scripts/ffvb.py`, `plateaux()`) : découpe en journées « Journée n · Plateau k » avec `hote` (nom FF Volley de l'équipe qui reçoit). Ne touche que les poules à une seule liste sans titre dont chaque groupe de 3 matchs réunit exactement 3 équipes le même jour.
+- Championnats : en-tête du bloc « Journée n · Plateau k · reçu par … » ; barème des tournois.
+

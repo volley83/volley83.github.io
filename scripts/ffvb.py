@@ -172,8 +172,31 @@ def poule(code, html):
                     if e and e not in vus:
                         vus.append(e)
         equipes = sorted(vus)
-    journees = [j for j in journees if j['matchs']]
+    journees = plateaux([j for j in journees if j['matchs']])
     return {'classement': classement, 'journees': journees, 'equipes': equipes}
+
+
+def plateaux(journees):
+    """Poule en plateaux de 3 équipes (ex. MCF, M15 / M18 féminin 2e phase, formule à 9 équipes, 18/12/2026) :
+    le site fédéral donne une seule liste de matchs sans journées. Chaque suite de 3 matchs du même jour entre
+    3 équipes (A-B, B-C, C-A) est un plateau ; le club qui le reçoit est celui de l'équipe placée en premier
+    dans son premier match. On découpe en « Journée n · Plateau k », avec 'hote' = cette équipe."""
+    if len(journees) != 1 or journees[0]['titre'] or len(journees[0]['matchs']) < 3 or len(journees[0]['matchs']) % 3:
+        return journees
+    ms, tri = journees[0]['matchs'], []
+    for i in range(0, len(ms), 3):
+        t = ms[i:i + 3]
+        eq = {e for m in t for e in (m['dom'], m['ext'])}
+        if len(eq) != 3 or len({m.get('date') for m in t}) != 1 or not t[0].get('date'):
+            return journees
+        tri.append(t)
+    dates = sorted({t[0]['date'] for t in tri})
+    out, vus = [], {}
+    for t in tri:
+        k = dates.index(t[0]['date']) + 1
+        vus[k] = vus.get(k, 0) + 1
+        out.append({'titre': f'Journée {k} · Plateau {vus[k]}', 'matchs': t, 'hote': t[0]['dom']})
+    return out
 
 
 # ---------------------------------------------------------------------------

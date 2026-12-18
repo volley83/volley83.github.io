@@ -679,7 +679,7 @@ const estTournoiJ = j => { if (/^TOURNOI/i.test(j.titre)) return true; if (!/^JO
 const normTitreJ = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 // Barème des RPE du Comité (art. 4 – Classements)
 function baremeHTML(c, p) {
-  const t = normN(c.titre), tournoi = p.journees.some(j => /^TOURNOI/i.test(j.titre));
+  const t = normN(c.titre), tournoi = p.journees.some(j => /^TOURNOI/i.test(j.titre) || j.hote);   // plateaux de 3 (MCF) : barème des tournois
   const lignes = /COMPETLIB/.test(t)
     ? [['Victoire', 5], ['Défaite 2/3', 3], ['Défaite 1/3 ou 0/3', 2], ['Défaite par pénalité', 0], ['Défaite par forfait', -2]]
     : tournoi
@@ -696,7 +696,7 @@ function infosJournee(j) {
 }
 function enteteJournee(j, inf) {
   const quand = !inf.dates.length ? 'Date à venir' : inf.unJour ? cap(fmtD(inf.dates[0], true, false)) : 'Du ' + fmtD(inf.dates[0], false, false) + ' au ' + fmtD(inf.dates[inf.dates.length - 1], false, false);
-  return `<div class="jh"><b>${esc(joli(j.titre) || 'Rencontres')}${j.decale ? ' · match ' + j.decale : ''}</b><span>${esc(quand)}${inf.uneHeure && inf.heures[0] ? ' · ' + esc(fmtH(inf.heures[0])) : ''}${inf.unLieu && inf.lieux[0] ? ' · ' + gymHTML(inf.lieux[0], true) : ''}</span></div>`;
+  return `<div class="jh"><b>${esc(joli(j.titre) || 'Rencontres')}${j.decale ? ' · match ' + j.decale : ''}${j.hote ? ` <span style="font-weight:600">· reçu par ${esc(equipeFed(j.hote))}</span>` : ''}</b><span>${esc(quand)}${inf.uneHeure && inf.heures[0] ? ' · ' + esc(fmtH(inf.heures[0])) : ''}${inf.unLieu && inf.lieux[0] ? ' · ' + gymHTML(inf.lieux[0], true) : ''}</span></div>`;
 }
 function detailMatch(m, inf) {   // ce qui diffère de l'en-tête du tournoi (journées seniors étalées sur plusieurs jours)
   const d = parseD(m.date);
