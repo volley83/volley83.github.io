@@ -169,6 +169,302 @@ DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
+UID:MCF001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Volley-Ball Ollio
+ ulais - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF002@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Volley Pradétan Gardé
+ en - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF008@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Vidauban Volley-Ball - M18 – Volley-Ball Ollioulais - 
+ M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Draguignan Union Club V
+ ar VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Fréjus Var Volley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF012@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Vidauban Volley-Ball - M18 – Volley-Ball Ollioulais - 
+ M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Volley Pradétan Gardéen - M15 – Volley-Ball Ollioula
+ is - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Volley Pradétan Gardé
+ en - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley-Ball Ollio
+ ulais - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF020@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Volley Pradétan Gardé
+ en - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF025@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Sainte-Maxime Cogolin V
+ olley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF027@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF028@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Volley Club Méditerran
+ ée - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF029@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M15 F · Volley Club Méditerranée - M18 – Volley-Ball Ollioul
+ ais - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF030@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Volley-Ball Ollioulais 
+ - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF038@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley-Ball Ollio
+ ulais - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF039@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Sainte-Maxime Cogolin V
+ olley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF040@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Volley Pradétan Gardéen - M18 – Volley-Ball Ollioula
+ is - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF041@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Volley Pradétan Gardé
+ en - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF046@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Sainte-Maxime Cogolin V
+ olley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF048@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Volley Club Méditerranée - M18 – Volley-Ball Ollioul
+ ais - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF053@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF054@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Volley Pradétan Gardé
+ en - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF058@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF059@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Draguignan Union Club V
+ ar VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF061@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Volley Pradétan Gardé
+ en - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF063@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Volley Club Méditerranée - M18 – Volley-Ball Ollioul
+ ais - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF070@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:M15 F · Vidauban Volley-Ball - M18 – Volley-Ball Ollioulais - 
+ M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF071@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Volley-Ball Ollioulais 
+ - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF072@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Vidauban Volley-Ball - 
+ M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
 UID:MFA003@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T133000

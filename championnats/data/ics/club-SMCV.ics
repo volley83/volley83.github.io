@@ -817,6 +817,166 @@ DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
+UID:MCF001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Volley-Ball Ollio
+ ulais - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF003@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Volley Pradétan Gardéen - M15 – Sainte-Maxime Cogoli
+ n Volley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF016@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Volley Club Méditerranée - M18 – Sainte-Maxime Cogol
+ in Volley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Draguignan Union 
+ Club Var VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF025@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Sainte-Maxime Cogolin V
+ olley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF026@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Fréjus Var Volle
+ y - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF034@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M15 F · Vidauban Volley-Ball - M18 – Sainte-Maxime Cogolin Vol
+ ley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF035@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Volley Pradétan 
+ Gardéen - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF037@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Draguignan Union 
+ Club Var VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF039@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Sainte-Maxime Cogolin V
+ olley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF046@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Sainte-Maxime Cogolin V
+ olley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF047@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Volley Club Médi
+ terranée - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF055@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Vidauban Volley-B
+ all - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF057@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Volley Pradétan Gardéen - M15 – Sainte-Maxime Cogoli
+ n Volley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF064@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:M15 F · Volley Pradétan Gardéen - M18 – Sainte-Maxime Cogoli
+ n Volley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF065@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Fréjus Var Volle
+ y - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
 UID:MFA002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T133000

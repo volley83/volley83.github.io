@@ -960,6 +960,166 @@ DESCRIPTION:Résultat : 2-0 (25:10\, 25:7)\nPoule BMB – classement et r
  ésultats : https://volley83.fr/championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
+UID:MCF007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Vidauban Volley-B
+ all - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Draguignan Union Club V
+ ar VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Draguignan Union 
+ Club Var VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley Club Médi
+ terranée - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley-Ball Ollio
+ ulais - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF021@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Volley Pradétan Gardéen - M18 – Draguignan Union Clu
+ b Var VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF031@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Draguignan Union Club Var V
+ B - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF032@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley Pradétan 
+ Gardéen - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF037@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Draguignan Union 
+ Club Var VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF038@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley-Ball Ollio
+ ulais - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF050@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Volley Pradétan Gardéen - M18 – Draguignan Union Clu
+ b Var VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF051@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Vidauban Volley-B
+ all - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF059@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Draguignan Union Club V
+ ar VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF060@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Fréjus Var Volle
+ y - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF067@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley Pradétan 
+ Gardéen - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF069@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:M15 F · Volley Club Méditerranée - M18 – Draguignan Union Cl
+ ub Var VB - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
 UID:MFA001@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T133000

@@ -605,6 +605,160 @@ DESCRIPTION:Résultat : 2-0 (25:10\, 25:7)\nPoule BMB – classement et r
  ésultats : https://volley83.fr/championnats/#championnats/jeunes/BMB
 END:VEVENT
 BEGIN:VEVENT
+UID:MCF004@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley Pradétan Gardéen -
+  M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF006@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+SUMMARY:M15 F · Volley Club Méditerranée - M18 – Fréjus Var Volley 
+ - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Fréjus Var Volley - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF011@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Vidauban Volley-Ball - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF026@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Fréjus Var Volle
+ y - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF027@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF031@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Draguignan Union Club Var V
+ B - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF033@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M15 F · Volley Pradétan Gardéen - M15 – Fréjus Var Volley -
+  M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF043@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Volley Club Méditerranée - M18 – Fréjus Var Volley 
+ - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF044@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Vidauban Volley-Ball - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF052@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Volley Pradétan Gardéen - M15 – Fréjus Var Volley -
+  M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF053@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF058@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF060@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Fréjus Var Volle
+ y - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF065@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Fréjus Var Volle
+ y - M15
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
+UID:MCF066@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley Pradétan Gardéen -
+  M18
+DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/MCF
+END:VEVENT
+BEGIN:VEVENT
 UID:MFA002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T133000
