@@ -513,19 +513,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:BPE017@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
+DTSTART;TZID=Europe/Paris:20270516T093000
+DTEND;TZID=Europe/Paris:20270516T113000
 SUMMARY:M13 F · Volley-Ball Ollioulais – Volley Pradétan Gardéen 2
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
 UID:BPE019@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
+DTSTART;TZID=Europe/Paris:20270516T093000
+DTEND;TZID=Europe/Paris:20270516T113000
 SUMMARY:M13 F · Draguignan Union Club Var VB 2 – Volley Pradétan Gard
  éen 2
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT

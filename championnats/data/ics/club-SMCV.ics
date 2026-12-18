@@ -434,47 +434,52 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PFE020@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 1 – Sainte-Maxime Cogolin
   Volley 2
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE021@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 3
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE022@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 3 – Le Luc Volley-Ball
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE023@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Vidauban Volley-Ball
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE024@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Draguignan Union Club Var VB – Sainte-Maxime Cogolin V
  olley 1
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
@@ -802,19 +807,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:BPE016@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
+DTSTART;TZID=Europe/Paris:20270516T093000
+DTEND;TZID=Europe/Paris:20270516T113000
 SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 2 – Draguignan Union Club
   Var VB 2
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
 UID:BPE020@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270516
-DTEND;VALUE=DATE:20270517
+DTSTART;TZID=Europe/Paris:20270516T093000
+DTEND;TZID=Europe/Paris:20270516T113000
 SUMMARY:M13 F · Sainte-Maxime Cogolin Volley 2 – Fréjus Var Volley 2
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
@@ -1172,19 +1179,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:CFE013@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270314T100000
+DTEND;TZID=Europe/Paris:20270314T120000
 SUMMARY:M18 F · Sainte-Maxime Cogolin Volley – Fréjus Var Volley
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
 BEGIN:VEVENT
 UID:CFE016@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270314T100000
+DTEND;TZID=Europe/Paris:20270314T120000
 SUMMARY:M18 F · Sainte-Maxime Cogolin Volley – Volley Club Méditerran
  ée 1
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT

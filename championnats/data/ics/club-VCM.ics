@@ -382,20 +382,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:CFE015@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270314T100000
+DTEND;TZID=Europe/Paris:20270314T120000
 SUMMARY:M18 F · Volley Club Méditerranée 1 – Draguignan Union Club V
  ar VB
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
 BEGIN:VEVENT
 UID:CFE016@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270314T100000
+DTEND;TZID=Europe/Paris:20270314T120000
 SUMMARY:M18 F · Sainte-Maxime Cogolin Volley – Volley Club Méditerran
  ée 1
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT

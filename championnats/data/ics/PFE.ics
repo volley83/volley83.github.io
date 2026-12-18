@@ -209,56 +209,62 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PFE019@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Draguignan Union Club Var VB – Le Luc Volley-Ball
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE020@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 1 – Sainte-Maxime Cogolin
   Volley 2
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE021@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Vidauban Volley-Ball – Sainte-Maxime Cogolin Volley 3
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE022@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 3 – Le Luc Volley-Ball
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE023@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Sainte-Maxime Cogolin Volley 2 – Vidauban Volley-Ball
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
 BEGIN:VEVENT
 UID:PFE024@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270320
-DTEND;VALUE=DATE:20270321
+DTSTART;TZID=Europe/Paris:20270320T130000
+DTEND;TZID=Europe/Paris:20270320T150000
 SUMMARY:M11 F · Draguignan Union Club Var VB – Sainte-Maxime Cogolin V
  olley 1
+LOCATION:Les Bosquettes (Sainte-Maxime)
 DESCRIPTION:Poule PFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PFE
 END:VEVENT
