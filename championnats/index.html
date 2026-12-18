@@ -1854,7 +1854,7 @@ async function controleImplantations() {
       const sansLieu = ms.every(m => !m.lieu), sansHeure = ms.every(m => !m.heure);
       if (!sansLieu && !sansHeure) return;
       const date = ms.map(m => m.date).sort()[0], clubs = {};
-      equipesPoule(p).forEach(n => { const k = clubTrouve(n); if (k) clubs[k.code] = k; });
+      (j.hote ? [j.hote] : equipesPoule(p)).forEach(n => { const k = clubTrouve(n); if (k) clubs[k.code] = k; });   // plateau : seul le club recevant
       R.tournois.push({ cle: 'impl:j:' + p.code + '|' + j.titre, cat: joli(c.titre), poule: p.code, titre: j.titre, date, lieu: (ms.find(m => m.lieu) || {}).lieu || '',
         heure: ms.map(m => m.heure).filter(Boolean).sort()[0] || '', sansLieu, sansHeure, clubs: Object.values(clubs).sort((a, b) => coll.compare(a.nom, b.nom)) });
     } else {

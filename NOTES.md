@@ -505,5 +505,6 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 ## Poule en plateaux de 3 (MCF, M15 / M18 féminin 2e phase, 18/12/2026)
 - Formule à 9 équipes : 8 journées de 3 plateaux de 3 équipes. Le site fédéral donne une seule liste de 72 matchs sans journées ; chaque suite de 3 matchs (A-B, B-C, C-A) le même jour est un plateau. Le club recevant = celui de l'équipe placée en premier dans le 1er match du plateau.
 - Robot (`scripts/ffvb.py`, `plateaux()`) : découpe en journées « Journée n · Plateau k » avec `hote` (nom FF Volley de l'équipe qui reçoit). Ne touche que les poules à une seule liste sans titre dont chaque groupe de 3 matchs réunit exactement 3 équipes le même jour.
-- Championnats : en-tête du bloc « Journée n · Plateau k · reçu par … » ; barème des tournois.
+- Championnats : en-tête du bloc « Journée n · Plateau k · reçu par … » ; barème des tournois.- Implantations (saisie « Tournois jeunes » avec la poule MCF) : `tournoisCampagne` donne un tournoi par plateau, avec `hote` et `equipes = [hote]` : chaque club ne voit que les plateaux qu'il reçoit, présentés comme « Plateaux à recevoir » (texte d'explication, état « ⚠ implantation à indiquer », bouton « Enregistrer », pas de retrait), compteur rouge. Côté Comité : « reçu par … » dans la liste et dans « À saisir FF Volley ». Contrôle des implantations (Championnats › Admin) : le rappel d'un plateau va au seul club recevant.
+- Plages horaires : la lettre de la poule (M) donne celles des M15.
 

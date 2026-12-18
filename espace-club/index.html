@@ -728,8 +728,9 @@ const tournoisCampagne = cp => { const ts = [];
     const eqs = new Set([...(p.classement || []).map(x => x.equipe), ...p.journees.flatMap(j => j.matchs.flatMap(m => [m.dom, m.ext]))].filter(n => !exemptE(n)));
     p.journees.forEach(j => { if (!estTournoiJ(j)) return;
       const ms = j.matchs.filter(m => m.date && !exemptE(m.dom) && !exemptE(m.ext)); if (!ms.length) return;
-      ts.push({ cle: p.code + '|' + j.titre, poule: p.code, cat: c.titre, titre: j.titre, date: ms.map(m => m.date).sort()[0],
-        heure: ms.map(m => m.heure).filter(Boolean).sort()[0] || '', lieu: (ms.find(m => m.lieu) || {}).lieu || '', equipes: [...eqs] }); }); }));
+      // plateau de 3 (poule MCF, 18/12/2026) : seul le club de l'équipe qui reçoit (1re du 1er match) est concerné
+      ts.push({ cle: p.code + '|' + j.titre, poule: p.code, cat: c.titre, titre: j.titre, date: ms.map(m => m.date).sort()[0], hote: j.hote || null,
+        heure: ms.map(m => m.heure).filter(Boolean).sort()[0] || '', lieu: (ms.find(m => m.lieu) || {}).lieu || '', equipes: j.hote ? [j.hote] : [...eqs] }); }); }));
   return ts; };
 const GROUPES_COMITE = [
   { k: 'O11', t: 'OPEN 2 contre 2', f: x => x.competition === 'O11' },
@@ -787,16 +788,20 @@ async function chargeImplantations(msg) {
       const ts = tournoisCampagne(cp).filter(t => t.date >= auj() && t.equipes.some(n => miens.includes(n)) && (!t.lieu || P[cp.id + '#' + t.cle]))
         .sort((a, b) => a.date.localeCompare(b.date) || a.poule.localeCompare(b.poule));
       const n = ts.filter(t => !P[cp.id + '#' + t.cle] && !ATT[cp.id + '#' + t.cle]).length;
+      const plat = ts.some(t => t.hote) || tournoisCampagne(cp).some(t => t.hote);   // poule en plateaux : implantation obligatoire du club recevant
       // 17/12/2026 : tous les tournois à venir de vos poules ont un gymnase au calendrier fédéral → onglet vert, en fin de liste
       const vis = tournoisCampagne(cp).filter(t => t.date >= auj() && t.equipes.some(e => miens.includes(e)));
       const complet = vis.length > 0 && vis.every(t => t.lieu);
-      ongs.push({ k: 'c' + cp.id, t: cp.titre, n, complet, offre: true, html: bandeau + (complet ? '<div class="msg ok" style="margin:8px 0">✓ Tous les tournois de cette poule sont implantés.</div>' : '') + `<p class="small muted" style="margin:6px 0">Tournois actuellement sans implantation dans les poules où vous avez une équipe. Proposez d'en recevoir un ou plusieurs : le Comité choisit si plusieurs clubs proposent le même. Pour un autre week-end, contactez le Comité.</p>`
+      ongs.push({ k: 'c' + cp.id, t: cp.titre, n, complet, offre: !plat, html: bandeau + (complet ? '<div class="msg ok" style="margin:8px 0">✓ Tous les tournois de cette poule sont implantés.</div>' : '')
+        + (plat ? `<p class="small" style="margin:6px 0"><b>Plateaux à recevoir.</b> Chaque journée se joue en 3 plateaux de 3 équipes ; le plateau est reçu par le club de l'équipe placée en premier dans son premier match. Vous trouverez ci-dessous les plateaux que reçoit votre club : <b>indiquez obligatoirement le jour, l'horaire et le gymnase de chacun</b>, puis le Comité valide. Pour un autre week-end, contactez le Comité.</p>`
+          : `<p class="small muted" style="margin:6px 0">Tournois actuellement sans implantation dans les poules où vous avez une équipe. Proposez d'en recevoir un ou plusieurs : le Comité choisit si plusieurs clubs proposent le même. Pour un autre week-end, contactez le Comité.</p>`)
         + (ts.map(t => { const x = P[cp.id + '#' + t.cle], att = ATT[cp.id + '#' + t.cle], [sam, dim] = weekend(t.date);
             const jour = x ? x.jour : jourDef(t.poule, t.date), hs = hsJ(t.poule, jour === dim ? 'dimanche' : 'samedi');
             return ligne({ mode: 'tournoi', cle: t.cle, camp: cp.id, poule: t.poule, titre: t.titre, date: t.date, jour, hs, jours: Object.keys(plagesDe(cp, t.poule)), h: x ? x.heure : (hs.includes(t.heure) ? t.heure : ''),
               gsel: x ? x.gymnase : gymDefaut(''), remarque: x && x.remarque, fige: (x && x.statut !== 'proposee') || (!x && att),
-              entete: `<b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · week-end du ${esc(fmtLong(sam, false))}`, etat: etatProp(x, att),
-              btn: x ? 'Modifier' : 'Proposer', retirer: !!x }); }).join('') || '<p class="muted small">Aucun tournoi sans implantation dans vos poules.</p>') });
+              entete: `<b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · week-end du ${esc(fmtLong(sam, false))}`,
+              etat: t.hote && !x ? '<span style="color:var(--bad);font-weight:700">⚠ Plateau reçu par votre club : implantation à indiquer</span>' : etatProp(x, att),
+              btn: x ? 'Modifier' : t.hote ? 'Enregistrer' : 'Proposer', retirer: !!x && !t.hote }); }).join('') || `<p class="muted small">${plat ? 'Votre club ne reçoit aucun plateau à venir dans cette poule.' : 'Aucun tournoi sans implantation dans vos poules.'}</p>`) });
     } else {
       const mes = matchsCampagne(cp).filter(m => miens.includes(m.dom) && m.date >= auj()).sort((a, b) => a.date.localeCompare(b.date));
       ongs.push({ k: 'c' + cp.id, t: cp.titre, n: mes.filter(m => !S[m.code]).length, html: bandeau + `<p class="small muted" style="margin:6px 0">Vos matchs à domicile. Pour un autre horaire (dérogation) ou un autre week-end, faites une demande de modification dans votre espace fédéral.</p>`
@@ -1244,7 +1249,7 @@ async function vueImplComite(msg) {
       <div class="row" style="justify-content:space-between"><h2 style="margin:0">À saisir sur le site fédéral</h2><button class="btn ok sm" data-saisall>✓ Tout marquer comme saisi (${ASAISIR.length})</button></div>
       <p class="small muted">Implantations retenues pas encore reportées dans le calendrier fédéral. Après la mise à jour du site fédéral, cliquez sur « ✓ Saisie faite » (ou « Tout marquer »). Les tournois qui ont déjà un gymnase sur le site fédéral sont cochés tout seuls au prochain passage du robot.</p>
       <table class="tbl"><thead><tr><th>Poule · tournoi</th><th>Date</th><th>Club recevant</th><th>Heure · gymnase</th><th></th></tr></thead><tbody>
-      ${ASAISIR.map(({ t, x }) => `<tr><td><b>${esc(t.poule)}</b> · ${esc(t.cat)}<div class="small muted">${esc(t.titre)}</div></td><td>${esc(jC(x.jour || t.date))}</td>
+      ${ASAISIR.map(({ t, x }) => `<tr><td><b>${esc(t.poule)}</b> · ${esc(t.cat)}<div class="small muted">${esc(t.titre)}${t.hote ? ' · reçu par ' + esc(t.hote) : ''}</div></td><td>${esc(jC(x.jour || t.date))}</td>
         <td><b>${esc(x.club_nom || x.club)}</b></td><td>${esc(x.heure)} · ${esc(x.gymnase_nom || x.gymnase)}${x.gymnase_ville ? ' (' + esc(x.gymnase_ville) + ')' : ''}${x.remarque ? `<div class="small muted">« ${esc(x.remarque)} »</div>` : ''}</td>
         <td><button class="btn ok sm" data-sais="${x.id}" data-v="1">✓ Saisie faite</button></td></tr>`).join('')}
       </tbody></table></div>` });
@@ -1254,7 +1259,7 @@ async function vueImplComite(msg) {
       const ts = tournoisCampagne(c).filter(t => t.date >= auj() && (!t.lieu || PP[c.id + '#' + t.cle])).sort((a, b) => a.date.localeCompare(b.date) || a.poule.localeCompare(b.poule));
       const avec = ts.filter(t => PP[c.id + '#' + t.cle]), aDec = avec.filter(t => !PP[c.id + '#' + t.cle].some(x => x.statut === 'retenue'));
       resume = `${ts.length} tournoi(s) sans implantation · ${avec.length} avec proposition(s) · ${aDec.length} à décider`;
-      corps = ts.map(t => `<div class="impl-l"><div class="impl-h"><span><b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · ${esc(jC(t.date))}${t.lieu ? ' · ' + esc(t.lieu) : ''}</span>${(PP[c.id + '#' + t.cle] || []).some(x => x.statut === 'retenue') ? '<span class="badge b-ok">Attribué</span>' : ''}</div>${blocProps(PP[c.id + '#' + t.cle], true)}</div>`).join('') || '<p class="muted">Aucun tournoi sans implantation dans ces poules.</p>';
+      corps = ts.map(t => `<div class="impl-l"><div class="impl-h"><span><b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)}${t.hote ? ' · reçu par ' + esc(t.hote) : ''} · ${esc(jC(t.date))}${t.lieu ? ' · ' + esc(t.lieu) : ''}</span>${(PP[c.id + '#' + t.cle] || []).some(x => x.statut === 'retenue') ? '<span class="badge b-ok">Attribué</span>' : ''}</div>${blocProps(PP[c.id + '#' + t.cle], true)}</div>`).join('') || '<p class="muted">Aucun tournoi sans implantation dans ces poules.</p>';
     } else {
       const ms = matchsCampagne(c).sort((a, b) => a.date.localeCompare(b.date) || a.code.localeCompare(b.code));
       const faits = ms.filter(m => S[m.code]), aVal = faits.filter(m => !S[m.code].reporte_le);
