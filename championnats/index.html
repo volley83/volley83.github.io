@@ -750,6 +750,16 @@ function blocAvenir(j, ms) {
     </div>`; }).join('')}${noteDecales(j, true)}</div>`;
 }
 
+// Plateau de 3 (poule MCF) en version compacte : en-tête (club recevant, date, lieu), les 3 équipes, rencontres à déplier
+function blocPlateau(j, ms) {
+  const inf = infosJournee(j), eqs = [...new Set(ms.flatMap(m => [m.dom, m.ext]))];
+  return `<div class="jb">${enteteJournee(j, inf)}
+    <div style="padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 14px">${eqs.map(e => `<span class="${estMien(e) ? 'mine' : ''}" style="${estMien(e) ? 'font-weight:700' : ''}">${esc(equipeFed(e))}</span>`).join('')}</div>
+    <details style="padding:0 14px 8px"><summary class="small" style="cursor:pointer;color:var(--blue);font-weight:700">Voir les 3 rencontres</summary>
+    ${tri(ms).map(m => { const det = detailMatch(m, inf); return `<div class="um ${estMien(m.dom) || estMien(m.ext) ? 'mine' : ''}"><span class="rm-code">${esc(m.code)}</span>
+      <span class="um-t"><span>${esc(equipeFed(m.dom))}</span><span>${esc(equipeFed(m.ext))}</span>${det ? `<small>${det}</small>` : ''}</span></div>`; }).join('')}</details>${noteDecales(j, true)}</div>`;
+}
+
 function drawPoule(sel) {
   const box = $('fed-poule');
   if (!sel) { box.innerHTML = '<div class="card muted">Aucune poule dans cette catégorie pour le moment.</div>'; return; }
@@ -777,7 +787,10 @@ function drawPoule(sel) {
   const agenda = agendaBtn([[p.code + '.ics', `${catCourt(c)}${c.poules.length > 1 ? ' – ' + pouleCourt(p) : ''} (tous les matchs de la poule)`]].concat(FEDCLUB ? [['club-' + FEDCLUB + '.ics', `Tous les matchs de ${(clubsFed().find(k => k.code === FEDCLUB) || {}).nom || FEDCLUB}`]] : []).sort((a, b) => FEDCLUB ? (a[0].startsWith('club') ? -1 : 1) : 0));
   const rHTML = resultats.map(j => { const ms = filt({ matchs: j.rmatchs }).filter(m => m.sd != null || (m.date && m.date < auj)); return ms.length ? blocResultats(j, ms) : ''; }).join('');
   const aBlocs = avenir.map(j => { const ms = filt(j); return ms.length ? blocAvenir(j, ms) : ''; }).filter(Boolean);
-  const aHTML = aBlocs.slice(0, 2).join('') + (aBlocs.length > 2 ? `<details class="plus"><summary>${(() => { const n = aBlocs.length - 2, pl = !!avenir[0].hote, jn = !pl && /^Journ/i.test(avenir[0].titre); return n === 1 ? (pl ? 'Voir le plateau suivant' : jn ? 'Voir la journée suivante' : 'Voir le tournoi suivant') : `Voir les ${n} ${pl ? 'plateaux suivants' : jn ? 'journées suivantes' : 'tournois suivants'}`; })()}</summary>${aBlocs.slice(2).join('')}</details>` : '');
+  // Plateaux (MCF) : les 3 plateaux de la prochaine journée en version compacte, les journées suivantes à déplier
+  const jours = []; if (avenir.length && avenir[0].hote) avenir.forEach(j => { const ms = filt(j); if (!ms.length) return; const k = (j.titre.match(/^Journée \d+/) || [j.titre])[0];
+    const g = jours.find(x => x.k === k); g ? g.b.push(blocPlateau(j, ms)) : jours.push({ k, b: [blocPlateau(j, ms)] }); });
+  const aHTML = jours.length ? jours[0].b.join('') + (jours.length > 1 ? `<details class="plus"><summary>${jours.length === 2 ? 'Voir la journée suivante' : `Voir les ${jours.length - 1} journées suivantes`}</summary>${jours.slice(1).map(x => x.b.join('')).join('')}</details>` : '') : aBlocs.slice(0, 2).join('') + (aBlocs.length > 2 ? `<details class="plus"><summary>${(() => { const n = aBlocs.length - 2, pl = !!avenir[0].hote, jn = !pl && /^Journ/i.test(avenir[0].titre); return n === 1 ? (pl ? 'Voir le plateau suivant' : jn ? 'Voir la journée suivante' : 'Voir le tournoi suivant') : `Voir les ${n} ${pl ? 'plateaux suivants' : jn ? 'journées suivantes' : 'tournois suivants'}`; })()}</summary>${aBlocs.slice(2).join('')}</details>` : '');
   box.innerHTML = `
   ${c.poules.length > 1 ? `<div class="pgroups">${(() => { const gr = []; poulesOrdre(c).forEach(x => { const ph = phaseG(x), l = gr.find(e => e[0] === ph); l ? l[1].push(x) : gr.push([ph, [x]]); }); return gr; })().map(([ph, ps]) => `<div class="pgroup">${ph ? `<div class="pg-t">${esc(ph)}</div>` : ''}<div class="tabs">${ps.map(x => `<a class="tab ${x === p ? 'on' : ''}" style="${x === p ? 'background:var(--navy);color:#fff' : ''}" href="#championnats/${g}/${lienPoule(c, x)}">${esc(pouleCourt(x))}</a>`).join('')}</div></div>`).join('')}</div>` : ''}
   <div class="fedgrid">
