@@ -84,9 +84,10 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261218T210000
 DTEND;TZID=Europe/Paris:20261218T230000
 SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
- 1 – Volley Club de Saint-Maximin
+ 1 – Volley Club de Saint-Maximin (3-0)
 LOCATION:Complexe du Pas de la Garenne
-DESCRIPTION:Poule M4C – classement et résultats : https://volley83.fr/
- championnats/#championnats/competlib/M4C
+DESCRIPTION:Résultat : 3-0 (25:22\, 25:6\, 25:12)\nPoule M4C – classem
+ ent et résultats : https://volley83.fr/championnats/#championnats/compe
+ tlib/M4C
 END:VEVENT
 END:VCALENDAR
