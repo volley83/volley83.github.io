@@ -247,7 +247,7 @@ async function vueClub(msg) {
 
 
 
-    <section class="card">
+    <section class="card" id="impl-card">
       <div class="ttl"><span class="ic" aria-hidden="true">📍</span><div><h2>Vos implantations</h2><div class="small muted">Jours, horaires et gymnases de vos matchs et tournois à domicile</div></div></div>
       ${IMPL_EN_LIGNE || APERCU ? `${APERCU && !IMPL_EN_LIGNE ? '<div class="msg warn small">En construction : visible seulement par le Comité (aperçu). Les saisies faites ici sont notées « saisi par le Comité ».</div>' : ''}<div id="impl-in" class="muted">Chargement…</div>` : `<div class="soon"><div><b>Saisie de vos implantations</b> <span class="badge b-new">Bientôt disponible</span><p class="small muted">À la création des calendriers, vous indiquerez ici l'horaire, le gymnase et le jour (samedi ou dimanche) de vos matchs à domicile, et vous pourrez proposer de recevoir des tournois jeunes. Plus besoin de mail ou de SMS.</p></div></div>`}
     </section>
@@ -822,8 +822,13 @@ async function chargeImplantations(msg) {
             entete: `<b>${esc(t.comp_nom)}</b>${t.numero ? ' · Tournoi ' + t.numero : ''} · ${esc(fmtLong(t.date, false))}`, etat: etatProp(x, !t.libre), btn: x ? 'Modifier' : 'Proposer', retirer: !!x }); }).join('')
         || '<p class="muted small">Aucun tournoi sans organisateur pour l\'instant.</p>') });
   });
-  ongs.sort((a, b) => (a.complet ? 1 : 0) - (b.complet ? 1 : 0));   // poules complètes en fin de liste
-  if (!ongs.some(o => o.k === IMPL_ONG)) IMPL_ONG = (ongs.find(o => o.n) || ongs.find(o => !o.complet) || ongs[0]).k;
+  // 19/12/2026 : implantations à donner obligatoirement (plateaux reçus, matchs à domicile) en premier, poules complètes en dernier ;
+  // dans ce cas la carte remonte en haut de l'espace club (juste sous les votes) et s'ouvre sur cet onglet
+  const prio = x => x.n > 0 && !x.offre;
+  ongs.sort((a, b) => (prio(a) ? 0 : a.complet ? 2 : 1) - (prio(b) ? 0 : b.complet ? 2 : 1));
+  if (!ongs.some(o => o.k === IMPL_ONG)) IMPL_ONG = (ongs.find(prio) || ongs.find(o => o.n) || ongs.find(o => !o.complet) || ongs[0]).k;
+  if (ongs.some(prio)) { const card = $('impl-card'), vc = $('vote-club');
+    if (card && vc) vc.after(card); else if (card && card.parentNode) card.parentNode.prepend(card); }
   const o = ongs.find(x => x.k === IMPL_ONG);
   box.innerHTML = (msg ? `<div class="msg ok">${esc(msg)}</div>` : '')
     + `<div class="row" style="gap:6px;margin-bottom:10px">${ongs.map(x => `<button class="btn ${x.k === IMPL_ONG ? 'primary' : 'ghost'} sm" data-iong="${x.k}"${x.complet && x.k !== IMPL_ONG ? ' style="border-color:var(--ok);color:var(--ok);background:#EAF7EF"' : ''}${x.complet ? ' title="Tous les tournois de cette poule sont implantés"' : ''}>${x.complet ? '✓ ' : ''}${esc(x.t)}${x.n ? ` <span class="badge ${x.offre ? 'b-wait' : 'b-bad'}" style="margin-left:6px" title="${x.offre ? 'tournoi(s) sans organisateur' : 'match(s) à saisir'}">${x.n}</span>` : ''}</button>`).join('')}</div>`
