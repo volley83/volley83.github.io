@@ -601,6 +601,13 @@ function formDemande(box, tournois, opts) {
 
 // ----- Côté club -----
 let MODC = null;
+// 19/12/2026 : cartes remontées en haut de l'espace club (juste sous les votes) quand le club a quelque chose en cours :
+// d'abord les demandes de modification, puis les implantations à donner. Ordre fixe quel que soit l'ordre de chargement.
+const PRIO_CARTES = {};
+function remonterCartes() {
+  let ref = $('vote-club'); if (!ref) return;
+  ['modifs', 'impl-card'].forEach(id => { const el = $(id); if (el && PRIO_CARTES[id]) { ref.after(el); ref = el; } });
+}
 async function chargeModifs(msg) {
   const box = $('modifs-in'); if (!box) return;
   try { [MODC] = await Promise.all([rpc('mod_club_get', { p_jeton: JETON.get() }), modDonnees()]); }
@@ -610,6 +617,10 @@ async function chargeModifs(msg) {
   const aRepondre = ds.filter(d => d.statut === 'attente' && d.demandeur !== moi && !d.reponses.some(r => r.club === moi && r.reponse));
   const autres = ds.filter(d => !aRepondre.includes(d));
   const tournois = tournoisJeunes(MODC.clubs || []).filter(t => t.clubs.includes(moi));
+  // demande en cours (à laquelle répondre, ou du club en attente de réponse) → carte en haut, encadrée s'il faut répondre
+  PRIO_CARTES.modifs = aRepondre.length > 0 || ds.some(d => d.statut === 'attente');
+  const carteM = $('modifs'); if (carteM) carteM.style.border = aRepondre.length ? '2px solid var(--accent)' : '';
+  remonterCartes();
   box.className = '';
   box.innerHTML = `${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
     ${aRepondre.length ? `<h3 style="margin-top:4px">À vous de répondre (${aRepondre.length})</h3>${aRepondre.map(d => blocDemande(d, { club: moi, hot: true })).join('')}` : ''}
@@ -827,8 +838,7 @@ async function chargeImplantations(msg) {
   const prio = x => x.n > 0 && !x.offre;
   ongs.sort((a, b) => (prio(a) ? 0 : a.complet ? 2 : 1) - (prio(b) ? 0 : b.complet ? 2 : 1));
   if (!ongs.some(o => o.k === IMPL_ONG)) IMPL_ONG = (ongs.find(prio) || ongs.find(o => o.n) || ongs.find(o => !o.complet) || ongs[0]).k;
-  if (ongs.some(prio)) { const card = $('impl-card'), vc = $('vote-club');
-    if (card && vc) vc.after(card); else if (card && card.parentNode) card.parentNode.prepend(card); }
+  PRIO_CARTES['impl-card'] = ongs.some(prio); remonterCartes();
   const o = ongs.find(x => x.k === IMPL_ONG);
   box.innerHTML = (msg ? `<div class="msg ok">${esc(msg)}</div>` : '')
     + `<div class="row" style="gap:6px;margin-bottom:10px">${ongs.map(x => `<button class="btn ${x.k === IMPL_ONG ? 'primary' : 'ghost'} sm" data-iong="${x.k}"${x.complet && x.k !== IMPL_ONG ? ' style="border-color:var(--ok);color:var(--ok);background:#EAF7EF"' : ''}${x.complet ? ' title="Tous les tournois de cette poule sont implantés"' : ''}>${x.complet ? '✓ ' : ''}${esc(x.t)}${x.n ? ` <span class="badge ${x.offre ? 'b-wait' : 'b-bad'}" style="margin-left:6px" title="${x.offre ? 'tournoi(s) sans organisateur' : 'match(s) à saisir'}">${x.n}</span>` : ''}</button>`).join('')}</div>`
