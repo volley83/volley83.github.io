@@ -1826,8 +1826,10 @@ async function chargeVotes(apercu, msg) {
   const vote = v => v.choix || v.avis;
   box.innerHTML = L.map(s => {
     const reste = s.voix.filter(v => !vote(v)).length;
-    return `<section class="card" ${s.ouvert && reste ? 'style="border:2px solid var(--accent)"' : ''} data-vs="${s.id}">
-      <div class="ttl"><span class="ic" aria-hidden="true">🗳</span><div><h2>Vote : ${esc(s.titre)}</h2><div class="small muted">${s.ouvert ? (s.date_limite ? 'Date limite : ' + esc(fmtLimite(s.date_limite)) : 'Vote ouvert') : 'Vote clos'}</div></div></div>
+    // 19/12/2026 : vote clos replié (titre seul), détail et résultat à déplier
+    const ferme = !s.ouvert, tete = `<div class="ttl"${ferme ? ' style="margin:0"' : ''}><span class="ic" aria-hidden="true">🗳</span><div><h2>Vote : ${esc(s.titre)}</h2><div class="small muted">${s.ouvert ? (s.date_limite ? 'Date limite : ' + esc(fmtLimite(s.date_limite)) : 'Vote ouvert') : 'Vote clos · <span style="color:var(--blue);font-weight:700">voir le détail et le résultat</span>'}</div></div></div>`;
+    return `<${ferme ? 'details' : 'section'} class="card" ${s.ouvert && reste ? 'style="border:2px solid var(--accent)"' : ''} data-vs="${s.id}"${ferme && msg && msg.id === s.id ? ' open' : ''}>
+      ${ferme ? `<summary style="cursor:pointer;list-style:none">${tete}</summary><div style="margin-top:14px"></div>` : tete}
       ${msg && msg.id === s.id ? `<div class="msg ok">${esc(msg.t)}</div>` : ''}
       ${s.description ? `<p style="white-space:pre-line;margin:0 0 12px">${esc(s.description)}</p>` : ''}
       ${optionsVote(s.options)}
@@ -1843,7 +1845,7 @@ async function chargeVotes(apercu, msg) {
           <div class="small"><b>Vote de votre club :</b> ${s.voix.map(v => `${v.equipe ? esc(v.equipe) + ' : ' : ''}${esc(texteVoix(s, v))}`).join(' · ')}</div>
           ${s.resultats ? `<div><h3 style="margin-bottom:8px">Résultat</h3>${resultatsVote(s, s.resultats)}</div>` : '<p class="small muted">Le résultat vous sera communiqué par le Comité.</p>'}
         </div>`}
-    </section>`; }).join('');
+    </${ferme ? 'details' : 'section'}>`; }).join('');
   box.querySelectorAll('[data-vf]').forEach(f => {
     const id = +f.dataset.vf, s = L.find(x => x.id === id);
     f.onchange = ev => majPref(s, f, ev);
