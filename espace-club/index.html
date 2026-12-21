@@ -1218,7 +1218,8 @@ async function vueStagesComite(msg) {
 let IMPL_ADM_ONG = null;
 async function vueImplComite(msg) {
   $('app').onclick = null; $('app').onchange = null;
-  $('app').innerHTML = ongletsComite('impl') + '<div class="muted">Chargement…</div>'; lierSortie();
+  if (vueImplComite.y != null && Date.now() - (vueImplComite.t || 0) >= 20000) vueImplComite.y = null;
+  if (vueImplComite.y == null) $('app').innerHTML = ongletsComite('impl') + '<div class="muted">Chargement…</div>'; lierSortie();
   let R;
   try { R = await rpc('impl_admin_get', { pwd: PWD }); await chargeFfvb(); }
   catch (e) { $('app').innerHTML = ongletsComite('impl') + `<div class="msg err">${esc(/function|schema cache/i.test(e.message) ? 'Le script sql/espace-club/supabase-implantations.sql n\'a pas encore été lancé dans Supabase.' : e.message)}</div>`; lierSortie(); return; }
@@ -1317,8 +1318,14 @@ async function vueImplComite(msg) {
     <div class="row" style="gap:6px;margin:12px 0">${ongs.map(x => `<button class="btn ${x.k === IMPL_ADM_ONG ? 'primary' : 'ghost'} sm" data-aong="${x.k}"${x.complet && x.k !== IMPL_ADM_ONG ? ' style="border-color:var(--ok);color:var(--ok);background:#EAF7EF"' : ''}${x.complet ? ' title="Tous les tournois sont implantés"' : ''}>${x.complet ? '✓ ' : ''}${esc(x.t)}${x.n ? ` <span class="badge b-bad" style="margin-left:6px">${x.n}</span>` : ''}</button>`).join('')}</div>
     ${ongs.find(o => o.k === IMPL_ADM_ONG).html}`;
   lierSortie();
+  // 21/12/2026 : après une action (retenir, saisie faite…), on reste au même endroit de la page ; le message s'affiche en bas
+  if (vueImplComite.y != null && Date.now() - (vueImplComite.t || 0) < 20000) { window.scrollTo(0, vueImplComite.y); vueImplComite.y = null;
+    if (msg) { const t = document.createElement('div'); t.className = 'msg ok'; t.textContent = msg;
+      t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.18)';
+      document.body.appendChild(t); setTimeout(() => t.remove(), 3000); } }
   // Plages par défaut selon le type choisi (nouvelle saisie)
   $('app').onclick = async ev => {
+    if (!ev.target.closest('[data-aong]')) { vueImplComite.y = window.scrollY; vueImplComite.t = Date.now(); }   // position gardée (sauf changement d'onglet)
     const og = ev.target.closest('[data-aong]'); if (og) { IMPL_ADM_ONG = og.dataset.aong; vueImplComite(); return; }
     const sa = ev.target.closest('[data-sais]'), sall = ev.target.closest('[data-saisall]');
     if (sa || sall) { try { await rpc('impl_admin_saisie', { pwd: PWD, p_ids: sall ? ASAISIR.map(a => a.x.id) : [+sa.dataset.sais], p_val: sall || sa.dataset.v === '1' });
@@ -1357,6 +1364,7 @@ async function vueImplComite(msg) {
       return; }
   };
   $('app').onchange = async ev => {
+    vueImplComite.y = window.scrollY; vueImplComite.t = Date.now();
     const cb = ev.target.closest('[data-rep]'); if (!cb) return;
     try { await rpc('impl_admin_reporte', { pwd: PWD, p_codes: [cb.dataset.rep], p_val: cb.checked }); vueImplComite(); } catch (e) { alert(e.message); }
   };
