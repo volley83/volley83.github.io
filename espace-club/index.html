@@ -601,6 +601,8 @@ function formDemande(box, tournois, opts) {
 
 // ----- Côté club -----
 let MODC = null;
+// Nom d'équipe FF Volley en minuscules accentuées lisibles (« VOLLEY-BALL OLLIOULAIS - M18 » → « Volley-Ball Ollioulais - M18 »)
+const nomEquipeJoli = n => String(n || '').toLowerCase().replace(/(^|[\s\-'’(])(\S)/g, (m, a, b) => a + b.toUpperCase()).replace(/\bM(\d+)\b/gi, 'M$1').replace(/\bVb\b/g, 'VB');
 // 19/12/2026 : cartes remontées en haut de l'espace club (juste sous les votes) quand le club a quelque chose en cours :
 // d'abord les demandes de modification, puis les implantations à donner. Ordre fixe quel que soit l'ordre de chargement.
 const PRIO_CARTES = {};
@@ -740,7 +742,8 @@ const tournoisCampagne = cp => { const ts = [];
     p.journees.forEach(j => { if (!estTournoiJ(j)) return;
       const ms = j.matchs.filter(m => m.date && !exemptE(m.dom) && !exemptE(m.ext)); if (!ms.length) return;
       // plateau de 3 (poule MCF, 18/12/2026) : seul le club de l'équipe qui reçoit (1re du 1er match) est concerné
-      ts.push({ cle: p.code + '|' + j.titre, poule: p.code, cat: c.titre, titre: j.titre, date: ms.map(m => m.date).sort()[0], hote: j.hote || null,
+      // poule commune à deux catégories (MCF) : « M15 / M18 FÉMININ » plutôt que la catégorie où le site fédéral la range
+      ts.push({ cle: p.code + '|' + j.titre, poule: p.code, cat: /M15\s*\/\s*M18/i.test(p.titre) ? p.titre.split(/\s+-\s+/)[0] : c.titre, titre: j.titre, date: ms.map(m => m.date).sort()[0], hote: j.hote || null,
         heure: ms.map(m => m.heure).filter(Boolean).sort()[0] || '', lieu: (ms.find(m => m.lieu) || {}).lieu || '', equipes: j.hote ? [j.hote] : [...eqs] }); }); }));
   return ts; };
 const GROUPES_COMITE = [
@@ -810,7 +813,7 @@ async function chargeImplantations(msg) {
             const jour = x ? x.jour : jourDef(t.poule, t.date), hs = hsJ(t.poule, jour === dim ? 'dimanche' : 'samedi');
             return ligne({ mode: 'tournoi', cle: t.cle, camp: cp.id, poule: t.poule, titre: t.titre, date: t.date, jour, hs, jours: Object.keys(plagesDe(cp, t.poule)), h: x ? x.heure : (hs.includes(t.heure) ? t.heure : ''),
               gsel: x ? x.gymnase : gymDefaut(''), remarque: x && x.remarque, fige: (x && x.statut !== 'proposee') || (!x && att),
-              entete: `<b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · week-end du ${esc(fmtLong(sam, false))}`,
+              entete: `<b>${esc(t.poule)}</b> · ${esc(t.cat)} · ${esc(t.titre)} · week-end du ${esc(fmtLong(sam, false))}${t.hote ? ` · reçu par votre équipe <b>${esc(nomEquipeJoli(t.hote))}</b>` : ''}`,
               etat: t.hote && !x ? '<span style="color:var(--bad);font-weight:700">⚠ Plateau reçu par votre club : implantation à indiquer</span>' : etatProp(x, att),
               btn: x ? 'Modifier' : t.hote ? 'Enregistrer' : 'Proposer', retirer: !!x && !t.hote }); }).join('') || `<p class="muted small">${plat ? 'Votre club ne reçoit aucun plateau à venir dans cette poule.' : 'Aucun tournoi sans implantation dans vos poules.'}</p>`) });
     } else {
