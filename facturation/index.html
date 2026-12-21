@@ -1124,7 +1124,9 @@ function renderRis(r) {
     if (!club) return alert('Choisissez le club.');
     const dFr = x => x ? fmtD(x) : '';
     for (const d of document.querySelectorAll('.ri-row')) { if (!estLnpArt(art(d.querySelector('[data-r="art"]').value))) continue;
-      const js = joueursRis(d); if (!js.length || js.some(j => !j.nom || !j.prenom || !j.lic || !j.dho)) return alert('Licence non présentée : indiquez le nom, le prénom, le n° de licence et la DHO de chaque joueur.'); }
+      const js = joueursRis(d); if (!js.length || js.some(j => !j.nom || !j.prenom || !j.lic || !j.dho)) return alert('Licence non présentée : indiquez le nom, le prénom, le n° de licence et la DHO de chaque joueur.');
+      const tol = js.filter(j => joursDHO(j.dho, date_match) <= 15);
+      if (tol.length && !confirm(`Licence non présentée : ${tol.map(j => `${j.nom} ${j.prenom} (${joursDHO(j.dho, date_match)} j après la DHO)`).join(', ')} ${tol.length > 1 ? 'sont' : 'est'} dans le délai toléré de 15 jours.\n\nAjouter quand même ?`)) return; }
     const rows = [...document.querySelectorAll('.ri-row')].map(d => { const q = k => d.querySelector(`[data-r="${k}"]`), a = art(q('art').value), cal = estCalRis(a), nbq = besoinNbqRis(q('int').value);
       const dates = cal ? [q('dd').value && 'Demande du ' + dFr(q('dd').value), q('di').value && 'date initiale ' + dFr(q('di').value), q('dr').value && 'nouvelle date ' + dFr(q('dr').value)].filter(Boolean).join(' · ') : '';
       return { rubrique: +q('rub').value || 5, article_id: a ? String(a.id) : null, intitule: q('int').value.trim(), montant: String(num(q('mt').value)), note: q('note').value.trim(),
@@ -1217,7 +1219,10 @@ const ligneJoueurRis = () => `<div class="jr" style="display:grid;grid-template-
   <button type="button" class="x" data-jx title="Retirer ce joueur" style="height:40px">✕</button></div>`;
 const joueursRis = d => [...d.querySelectorAll('.jr')].map(r => { const g = k => r.querySelector(`[data-j=${k}]`).value.trim(); return { nom: g('nom').toUpperCase(), prenom: g('prenom'), lic: g('lic'), dho: g('dho') }; })
   .filter(j => j.nom || j.prenom || j.lic || j.dho);
-const texteJoueursRis = (js, dm) => js.map(j => `${j.nom} ${j.prenom} – licence n° ${j.lic}${j.dho ? ' – DHO ' + fmtD(j.dho) : ''}${dm ? ' – match du ' + fmtD(dm) : ''}`).join(' ; ');
+const texteJoueursRis = (js, dm) => js.map(j => `${j.nom} ${j.prenom} – licence n° ${j.lic}${j.dho ? ' – DHO ' + fmtD(j.dho) : ''}${dm ? ' – match du ' + fmtD(dm) + delaiDHO(j.dho, dm) : ''}`).join(' ; ');
+// Délai entre la DHO et le match (tolérance de 15 jours, règle du Comité)
+const joursDHO = (dho, dm) => dho && dm ? Math.round((Date.parse(dm) - Date.parse(dho)) / 864e5) : null;
+const delaiDHO = (dho, dm) => { const n = joursDHO(dho, dm); return n == null ? '' : ` (${n} jour${Math.abs(n) > 1 ? 's' : ''} après la DHO, délai toléré 15 jours)`; };
 // 21/12/2026 : PDF du RIS téléchargé une seule fois (génération puis mail aux clubs)
 const RIS_DL = { get(id) { try { return sessionStorage.getItem('ris_dl_' + id); } catch(e) { return null; } }, set(id, v) { try { sessionStorage.setItem('ris_dl_' + id, v); } catch(e) {} } };
 const cleRis = id => { const r = risDe(id) || {}; return [r.date, ...itemsDe(id).map(i => [i.id, i.club, i.match, i.intitule, i.montant, i.note].join('/'))].join('|'); };

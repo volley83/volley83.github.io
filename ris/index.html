@@ -164,7 +164,10 @@ const ligneJoueur = (j = {}) => `<div class="jr" style="display:grid;grid-templa
   <button type="button" class="linkbtn red" data-jx title="Retirer ce joueur">✕</button></div>`;
 const joueursDe = d => [...d.querySelectorAll('.jr')].map(r => { const g = k => r.querySelector(`[data-j=${k}]`).value.trim(); return { nom: g('nom').toUpperCase(), prenom: g('prenom'), lic: g('lic'), dho: g('dho') }; })
   .filter(j => j.nom || j.prenom || j.lic || j.dho);
-const texteJoueurs = (js, dm) => js.map(j => `${j.nom} ${j.prenom} – licence n° ${j.lic}${j.dho ? ' – DHO ' + dFr(j.dho) : ''}${dm ? ' – match du ' + dFr(dm) : ''}`).join(' ; ');
+const texteJoueurs = (js, dm) => js.map(j => `${j.nom} ${j.prenom} – licence n° ${j.lic}${j.dho ? ' – DHO ' + dFr(j.dho) : ''}${dm ? ' – match du ' + dFr(dm) + delaiDHO(j.dho, dm) : ''}`).join(' ; ');
+// Délai entre la DHO et le match (tolérance de 15 jours, règle du Comité)
+const joursDHO = (dho, dm) => dho && dm ? Math.round((Date.parse(dm) - Date.parse(dho)) / 864e5) : null;
+const delaiDHO = (dho, dm) => { const n = joursDHO(dho, dm); return n == null ? '' : ` (${n} jour${Math.abs(n) > 1 ? 's' : ''} après la DHO, délai toléré 15 jours)`; };
 const lireJoueurs = t => String(t || '').split(/\s*;\s*/).filter(Boolean).map(x => { const m = x.match(/^(.*?)\s+–\s+licence n°\s*(\S+)(?:\s+–\s+DHO\s+([\d/]+))?/);
   if (!m) return { nom: x }; const t = m[1].trim().split(/\s+/), i = t.findIndex(w => /[a-zà-ÿ]/.test(w));   // NOM en capitales, puis le prénom
   return { nom: (i > 0 ? t.slice(0, i) : t).join(' '), prenom: i > 0 ? t.slice(i).join(' ') : '', lic: m[2], dho: isoDe(m[3]) }; });
@@ -275,6 +278,8 @@ function render(okMsg) {
       const g = x => d.querySelector(`[data-k=${x}]`).value.trim(), nat = g('nat'), cal = estCalendrier(nat), lnp = estLNP(nat), js = lnp ? joueursDe(d) : [];
       if (lnp && !js.length) return err(`Infraction ${k + 1} : indiquez au moins un joueur (nom, prénom, n° de licence, DHO).`);
       if (lnp && js.some(j => !j.nom || !j.prenom || !j.lic || !j.dho)) return err(`Infraction ${k + 1} : pour chaque joueur, remplissez le nom, le prénom, le n° de licence et la DHO.`);
+      const tol = lnp ? js.filter(j => joursDHO(j.dho, date_match) <= 15) : [];
+      if (tol.length) return err(`Infraction ${k + 1} : ${tol.map(j => j.nom + ' ' + j.prenom).join(', ')} ${tol.length > 1 ? 'sont' : 'est'} dans le délai toléré de 15 jours après la DHO (${tol.map(j => joursDHO(j.dho, date_match) + ' j').join(', ')}) : pas d'infraction à signaler${tol.length < js.length ? ' pour ' + (tol.length > 1 ? 'eux' : 'ce joueur') + ', retirez-' + (tol.length > 1 ? 'les' : 'le') : ''}.`);
       const p = { date_match, match, club: g('club'), article_id: /^\d+$/.test(nat) ? nat : null, nature: g('int'), details: cal ? detailsCalendrier(d) : lnp ? texteJoueurs(js, date_match) : g('det'), commentaire: g('com'), _row: k,
         nb_qualifies: besoinNbq(nat) ? g('nbq') : '', nb_genre: besoinNbq(nat) ? g('genre') : '' };
       if (!p.club) return err(`Infraction ${k + 1} : choisissez le club concerné.`);
