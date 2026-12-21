@@ -1191,13 +1191,17 @@ async function logoFF() {
 // Envoi du RIS à tous les clubs : PDF téléchargé (à joindre) + brouillon Gmail en copie cachée
 async function mailRisClubs(id) {
   const r = risDe(id); if (!r) return;
-  await pdfRis(id);
+  const deja = RIS_DL.get(r.id) === cleRis(id);   // PDF déjà téléchargé (ex. à la génération) et RIS inchangé depuis
+  if (!deja) await pdfRis(id);
   const adr = [...new Set(clubsVisibles().flatMap(c => [c.email]).flatMap(x => String(x || '').split(/[,;\s]+/)).map(x => x.trim()).filter(x => x.includes('@')))];
   const su = `Relevé des Infractions Sportives n° ${r.numero} – saison ${SAISON.replace('-', '/')}`;
   const corps = `Bonjour à tous,\n\nVeuillez trouver ci-joint le Relevé des Infractions Sportives n° ${r.numero}, arrêté au ${fmtD(r.date)}. Il est aussi consultable dans la rubrique Documents du site : https://volley83.fr/documents/\n\n${reglage('ris_mention', '') || RIS_MENTION_DEF}\n\n${SIG_CS}`;
   window.open('https://mail.google.com/mail/?view=cm&fs=1&bcc=' + encodeURIComponent(adr.join(',')) + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(corps), '_blank');
-  toast('✓ PDF téléchargé : pensez à le joindre au mail');
+  toast(deja ? '✓ Joignez au mail le PDF déjà téléchargé (RIS-' + r.numero + '-' + SAISON + '.pdf)' : '✓ PDF téléchargé : pensez à le joindre au mail');
 }
+// 21/12/2026 : PDF du RIS téléchargé une seule fois (génération puis mail aux clubs)
+const RIS_DL = { get(id) { try { return sessionStorage.getItem('ris_dl_' + id); } catch(e) { return null; } }, set(id, v) { try { sessionStorage.setItem('ris_dl_' + id, v); } catch(e) {} } };
+const cleRis = id => { const r = risDe(id) || {}; return [r.date, ...itemsDe(id).map(i => [i.id, i.club, i.match, i.intitule, i.montant, i.note].join('/'))].join('|'); };
 async function pdfRis(id, sansTelecharger) {
   if (!window.jspdf) { alert('Le module PDF n\'a pas pu se charger. Vérifiez votre connexion et réessayez.'); return; }
   const r = risDe(id), its = itemsDe(id), { jsPDF } = window.jspdf, doc = new jsPDF({ unit: 'mm', format: 'a4' });
@@ -1301,7 +1305,7 @@ async function pdfRis(id, sansTelecharger) {
     doc.setFont('helvetica', 'normal'); doc.text(`${p} / ${n}`, W - M, 282, { align: 'right' });
   }
   if (sansTelecharger) return doc;
-  doc.save(`RIS-${r.numero}-${SAISON}.pdf`);
+  doc.save(`RIS-${r.numero}-${SAISON}.pdf`); RIS_DL.set(r.id, cleRis(r.id));
 }
 // Publication du RIS dans la rubrique Documents du site (catégorie « ris ») : faite à la génération, ou à la main.
 // Un même RIS garde la même adresse (slug ris-<saison>-n<numero>) : une nouvelle publication remplace le fichier.

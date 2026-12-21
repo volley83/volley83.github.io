@@ -515,3 +515,4 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - `ris/` : choix « Licence non présentée » → une ligne par joueur (nom, prénom, n° de licence, DHO), « ＋ Ajouter un joueur ». La date du match est celle de la rencontre. Précisions enregistrées dans `details` (« NOM Prénom – licence n° X – DHO jj/mm/aaaa ; … »), intitulé « Licence non présentée (n joueurs) ».
 - `facturation/` (validation des signalements) : montant = prix de l'article × nombre de n° de licence différents (6 € × n) ; intitulé du RIS « Licence non présentée (n joueurs) ».
 - `facturation/` RIS : « Arrêté au » obligatoire ; à la génération, si la date n'est pas celle du jour et qu'il reste des infractions à facturer, la date du jour est proposée.
+- `facturation/` RIS : le PDF n'est plus retéléchargé par « Mail aux clubs » s'il l'a déjà été dans la session (génération) et que le RIS n'a pas changé depuis.
