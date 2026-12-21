@@ -316,6 +316,11 @@ begin
              ville = coalesce(nullif(ville, ''), gv), heure = coalesce(nullif(heure, ''), x.heure)
        where id = split_part(x.cle, ':', 2)::bigint;
     elsif x.cle like 'pit:%' and to_regclass('public.pitchoun_plateaux') is not null then
+      -- 21/12/2026 : jour proposé (samedi ou dimanche du même week-end) = date du plateau
+      if x.jour is not null then
+        execute 'update pitchoun_plateaux set date = $2 where id = $1 and date <> $2 and $2 between date - 1 and date + 1'
+          using split_part(x.cle, ':', 2)::bigint, x.jour;
+      end if;
       execute 'update pitchoun_plateaux set organisateur = coalesce(nullif(organisateur, ''''), $2), lieu = coalesce(nullif(lieu, ''''), $3),
                ville = coalesce(nullif(ville, ''''), $4), heure = coalesce(nullif(heure, ''''), $5) where id = $1'
         using split_part(x.cle, ':', 2)::bigint, (select nom from fac_clubs where code = x.club), gn, gv, x.heure;
