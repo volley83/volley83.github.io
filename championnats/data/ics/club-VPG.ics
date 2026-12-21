@@ -157,19 +157,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME007@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
  VB 2
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME010@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Fréjus Var Volley – Volley Pradétan Gardéen
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
@@ -554,20 +556,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF004@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTART;TZID=Europe/Paris:20270109T130000
+DTEND;TZID=Europe/Paris:20270109T150000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley Pradétan Gardéen -
   M18
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTART;TZID=Europe/Paris:20270109T130000
+DTEND;TZID=Europe/Paris:20270109T150000
 SUMMARY:M15 F · Volley Pradétan Gardéen - M18 – Volley Club Méditer
  ranée - M18
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -644,20 +648,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF032@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270313T140000
+DTEND;TZID=Europe/Paris:20270313T160000
 SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley Pradétan 
  Gardéen - M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF033@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270313T140000
+DTEND;TZID=Europe/Paris:20270313T160000
 SUMMARY:M15 F · Volley Pradétan Gardéen - M15 – Fréjus Var Volley -
   M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -1622,7 +1628,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261011T150000
 DTEND;TZID=Europe/Paris:20261011T170000
 SUMMARY:SENIORS F · Volley Pradétan Gardéen (M21) – Volley Club Méd
- iterranée (0-3)
+ iterranée 1 (0-3)
 DESCRIPTION:Résultat : 0-3 (22:25\, 22:25\, 24:26)\nPoule DFA – classe
  ment et résultats : https://volley83.fr/championnats/#championnats/seni
  ors/DFA
@@ -1679,8 +1685,8 @@ UID:DFA018@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261213T140000
 DTEND;TZID=Europe/Paris:20261213T160000
-SUMMARY:SENIORS F · Volley Club Méditerranée – Volley Pradétan Gard
- éen (M21) (3-0)
+SUMMARY:SENIORS F · Volley Club Méditerranée 1 – Volley Pradétan Ga
+ rdéen (M21) (3-0)
 LOCATION:Complexe Sportif des Lices
 DESCRIPTION:Résultat : 3-0 (25:17\, 25:21\, 25:14)\nPoule DFA – classe
  ment et résultats : https://volley83.fr/championnats/#championnats/seni
@@ -1746,8 +1752,8 @@ UID:DFB004@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261018T180000
 DTEND;TZID=Europe/Paris:20261018T200000
-SUMMARY:SENIORS F · Volley Club Méditerranée – Volley Pradétan Gard
- éen (3-2)
+SUMMARY:SENIORS F · Volley Club Méditerranée 2 – Volley Pradétan Ga
+ rdéen (3-2)
 DESCRIPTION:Résultat : 3-2 (25:17\, 14:25\, 25:19\, 19:25\, 15:13)\nPoul
  e DFB – classement et résultats : https://volley83.fr/championnats/#c
  hampionnats/seniors/DFB
@@ -1770,11 +1776,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261121T160000
 DTEND;TZID=Europe/Paris:20261121T180000
 SUMMARY:SENIORS F · Volley Pradétan Gardéen – Fréjus Var Volley (M2
- 1) (0-3)
+ 1) (3-0)
 LOCATION:Jacques Troin
-DESCRIPTION:Résultat : 0-3 (17:25\, 14:25\, 9:25)\nPoule DFB – classem
- ent et résultats : https://volley83.fr/championnats/#championnats/senio
- rs/DFB
+DESCRIPTION:Résultat : 3-0 (25:0\, 25:0\, 25:0)\nPoule DFB – classemen
+ t et résultats : https://volley83.fr/championnats/#championnats/seniors
+ /DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB014@volley83.github.io
@@ -1805,7 +1811,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20270110T160000
 DTEND;TZID=Europe/Paris:20270110T180000
 SUMMARY:SENIORS F · Volley Pradétan Gardéen – Volley Club Méditerra
- née
+ née 2
 LOCATION:Jacques Troin
 DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
  championnats/#championnats/seniors/DFB

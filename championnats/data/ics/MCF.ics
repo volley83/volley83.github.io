@@ -57,30 +57,33 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF004@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTART;TZID=Europe/Paris:20270109T130000
+DTEND;TZID=Europe/Paris:20270109T150000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley Pradétan Gardéen -
   M18
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTART;TZID=Europe/Paris:20270109T130000
+DTEND;TZID=Europe/Paris:20270109T150000
 SUMMARY:M15 F · Volley Pradétan Gardéen - M18 – Volley Club Méditer
  ranée - M18
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF006@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTART;TZID=Europe/Paris:20270109T130000
+DTEND;TZID=Europe/Paris:20270109T150000
 SUMMARY:M15 F · Volley Club Méditerranée - M18 – Fréjus Var Volley 
  - M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -117,28 +120,31 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF010@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270123T143000
+DTEND;TZID=Europe/Paris:20270123T163000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Fréjus Var Volley - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF011@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270123T143000
+DTEND;TZID=Europe/Paris:20270123T163000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Vidauban Volley-Ball - M18
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF012@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270123T143000
+DTEND;TZID=Europe/Paris:20270123T163000
 SUMMARY:M15 F · Vidauban Volley-Ball - M18 – Volley-Ball Ollioulais - 
  M18
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -265,89 +271,98 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF025@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
+DTSTART;TZID=Europe/Paris:20270213T140000
+DTEND;TZID=Europe/Paris:20270213T160000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Sainte-Maxime Cogolin V
  olley - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF026@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
+DTSTART;TZID=Europe/Paris:20270213T140000
+DTEND;TZID=Europe/Paris:20270213T160000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Fréjus Var Volle
  y - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF027@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
+DTSTART;TZID=Europe/Paris:20270213T140000
+DTEND;TZID=Europe/Paris:20270213T160000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF028@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270314T100000
+DTEND;TZID=Europe/Paris:20270314T120000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Volley Club Méditerran
  ée - M18
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF029@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270314T100000
+DTEND;TZID=Europe/Paris:20270314T120000
 SUMMARY:M15 F · Volley Club Méditerranée - M18 – Volley-Ball Ollioul
  ais - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF030@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270314T100000
+DTEND;TZID=Europe/Paris:20270314T120000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Volley-Ball Ollioulais 
  - M18
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF031@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270313T140000
+DTEND;TZID=Europe/Paris:20270313T160000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Draguignan Union Club Var V
  B - M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF032@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270313T140000
+DTEND;TZID=Europe/Paris:20270313T160000
 SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley Pradétan 
  Gardéen - M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF033@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270313T140000
+DTEND;TZID=Europe/Paris:20270313T160000
 SUMMARY:M15 F · Volley Pradétan Gardéen - M15 – Fréjus Var Volley -
   M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -473,30 +488,33 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF046@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
+DTSTART;TZID=Europe/Paris:20270403T163000
+DTEND;TZID=Europe/Paris:20270403T183000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Sainte-Maxime Cogolin V
  olley - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF047@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
+DTSTART;TZID=Europe/Paris:20270403T163000
+DTEND;TZID=Europe/Paris:20270403T183000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Volley Club Médi
  terranée - M18
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF048@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
+DTSTART;TZID=Europe/Paris:20270403T163000
+DTEND;TZID=Europe/Paris:20270403T183000
 SUMMARY:M15 F · Volley Club Méditerranée - M18 – Volley-Ball Ollioul
  ais - M18
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -592,29 +610,32 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF058@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
+DTSTART;TZID=Europe/Paris:20270508T160000
+DTEND;TZID=Europe/Paris:20270508T180000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M18
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF059@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
+DTSTART;TZID=Europe/Paris:20270508T160000
+DTEND;TZID=Europe/Paris:20270508T180000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Draguignan Union Club V
  ar VB - M15
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF060@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
+DTSTART;TZID=Europe/Paris:20270508T160000
+DTEND;TZID=Europe/Paris:20270508T180000
 SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Fréjus Var Volle
  y - M15
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT

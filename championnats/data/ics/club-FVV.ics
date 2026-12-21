@@ -156,19 +156,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME009@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Fréjus Var Volley – Volley Club Hyères / Pierrefeu L
  a Londe 1
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME010@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Fréjus Var Volley – Volley Pradétan Gardéen
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
@@ -611,77 +613,85 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF004@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTART;TZID=Europe/Paris:20270109T130000
+DTEND;TZID=Europe/Paris:20270109T150000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley Pradétan Gardéen -
   M18
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF006@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
+DTSTART;TZID=Europe/Paris:20270109T130000
+DTEND;TZID=Europe/Paris:20270109T150000
 SUMMARY:M15 F · Volley Club Méditerranée - M18 – Fréjus Var Volley 
  - M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF010@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270123T143000
+DTEND;TZID=Europe/Paris:20270123T163000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Fréjus Var Volley - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF011@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270123T143000
+DTEND;TZID=Europe/Paris:20270123T163000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Vidauban Volley-Ball - M18
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF026@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
+DTSTART;TZID=Europe/Paris:20270213T140000
+DTEND;TZID=Europe/Paris:20270213T160000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Fréjus Var Volle
  y - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF027@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
+DTSTART;TZID=Europe/Paris:20270213T140000
+DTEND;TZID=Europe/Paris:20270213T160000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF031@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270313T140000
+DTEND;TZID=Europe/Paris:20270313T160000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Draguignan Union Club Var V
  B - M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF033@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270313T140000
+DTEND;TZID=Europe/Paris:20270313T160000
 SUMMARY:M15 F · Volley Pradétan Gardéen - M15 – Fréjus Var Volley -
   M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -726,19 +736,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF058@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
+DTSTART;TZID=Europe/Paris:20270508T160000
+DTEND;TZID=Europe/Paris:20270508T180000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Volley-Ball Ollioulais - M18
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF060@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
+DTSTART;TZID=Europe/Paris:20270508T160000
+DTEND;TZID=Europe/Paris:20270508T180000
 SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Fréjus Var Volle
  y - M15
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -1044,19 +1056,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:CFE003@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T140000
+DTEND;TZID=Europe/Paris:20270124T160000
 SUMMARY:M18 F · Volley Club Hyères / Pierrefeu La Londe – Fréjus Var
   Volley
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
 BEGIN:VEVENT
 UID:CFE005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T140000
+DTEND;TZID=Europe/Paris:20270124T160000
 SUMMARY:M18 F · Fréjus Var Volley – Draguignan Union Club Var VB
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
@@ -1226,7 +1240,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T203000
 DTEND;TZID=Europe/Paris:20261010T223000
 SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Volley Club Méditerran
- ée (3-2)
+ ée 2 (3-2)
 DESCRIPTION:Résultat : 3-2 (24:26\, 26:24\, 20:25\, 25:20\, 15:5)\nPoule
   DFB – classement et résultats : https://volley83.fr/championnats/#ch
  ampionnats/seniors/DFB
@@ -1247,12 +1261,12 @@ UID:DFB008@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261205T150000
 DTEND;TZID=Europe/Paris:20261205T170000
-SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Vidauban Volley-Ball (3
- -0)
+SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Vidauban Volley-Ball (0
+ -3)
 LOCATION:Halle St Croix
-DESCRIPTION:Résultat : 3-0 (25:21\, 25:16\, 25:15)\nPoule DFB – classe
- ment et résultats : https://volley83.fr/championnats/#championnats/seni
- ors/DFB
+DESCRIPTION:Résultat : 0-3 (0:25\, 0:25\, 0:25)\nPoule DFB – classemen
+ t et résultats : https://volley83.fr/championnats/#championnats/seniors
+ /DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB011@volley83.github.io
@@ -1260,11 +1274,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261121T160000
 DTEND;TZID=Europe/Paris:20261121T180000
 SUMMARY:SENIORS F · Volley Pradétan Gardéen – Fréjus Var Volley (M2
- 1) (0-3)
+ 1) (3-0)
 LOCATION:Jacques Troin
-DESCRIPTION:Résultat : 0-3 (17:25\, 14:25\, 9:25)\nPoule DFB – classem
- ent et résultats : https://volley83.fr/championnats/#championnats/senio
- rs/DFB
+DESCRIPTION:Résultat : 3-0 (25:0\, 25:0\, 25:0)\nPoule DFB – classemen
+ t et résultats : https://volley83.fr/championnats/#championnats/seniors
+ /DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB015@volley83.github.io
@@ -1272,19 +1286,19 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T190000
 DTEND;TZID=Europe/Paris:20261128T210000
 SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Union Athlétique Valet
- toise (3-2)
+ toise (0-3)
 LOCATION:Pierre Clère
-DESCRIPTION:Résultat : 3-2 (23:25\, 25:19\, 23:25\, 25:12\, 15:10)\nPoul
- e DFB – classement et résultats : https://volley83.fr/championnats/#c
- hampionnats/seniors/DFB
+DESCRIPTION:Résultat : 0-3 (0:25\, 0:25\, 0:25)\nPoule DFB – classemen
+ t et résultats : https://volley83.fr/championnats/#championnats/seniors
+ /DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB016@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261213T180000
 DTEND;TZID=Europe/Paris:20261213T200000
-SUMMARY:SENIORS F · Volley Club Méditerranée – Fréjus Var Volley (M
- 21) (1-3)
+SUMMARY:SENIORS F · Volley Club Méditerranée 2 – Fréjus Var Volley 
+ (M21) (1-3)
 LOCATION:Complexe Sportif des Lices
 DESCRIPTION:Résultat : 1-3 (25:16\, 13:25\, 27:29\, 22:25)\nPoule DFB 
  – classement et résultats : https://volley83.fr/championnats/#champio
@@ -1351,9 +1365,9 @@ DTSTART;TZID=Europe/Paris:20261115T150000
 DTEND;TZID=Europe/Paris:20261115T170000
 SUMMARY:SENIORS M · Fréjus Var Volley – Volley Club Seynois (3-0)
 LOCATION:Halle St Croix
-DESCRIPTION:Résultat : 3-0 (25:16\, 25:18\, 25:17)\nPoule DMC – classe
- ment et résultats : https://volley83.fr/championnats/#championnats/seni
- ors/DMC
+DESCRIPTION:Résultat : 3-0 (25:0\, 25:0\, 25:0)\nPoule DMC – classemen
+ t et résultats : https://volley83.fr/championnats/#championnats/seniors
+ /DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC006@volley83.github.io

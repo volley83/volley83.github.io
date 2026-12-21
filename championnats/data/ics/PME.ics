@@ -92,59 +92,65 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME007@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
  VB 2
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME008@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Club Hyères /
   Pierrefeu La Londe 2
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME009@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Fréjus Var Volley – Volley Club Hyères / Pierrefeu L
  a Londe 1
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME010@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Fréjus Var Volley – Volley Pradétan Gardéen
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME011@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Draguigna
  n Union Club Var VB 1
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME012@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Draguigna
  n Union Club Var VB 2
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT

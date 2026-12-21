@@ -27,56 +27,62 @@ END:VTIMEZONE
 BEGIN:VEVENT
 UID:CME001@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T100000
+DTEND;TZID=Europe/Paris:20270124T120000
 SUMMARY:M18 M · Volley Club Méditerranée – Vidauban Volley-Ball
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT
 BEGIN:VEVENT
 UID:CME002@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T100000
+DTEND;TZID=Europe/Paris:20270124T120000
 SUMMARY:M18 M · Le Luc Volley-Ball – Volley Club Hyères / Pierrefeu L
  a Londe
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT
 BEGIN:VEVENT
 UID:CME003@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T100000
+DTEND;TZID=Europe/Paris:20270124T120000
 SUMMARY:M18 M · Volley-Ball Ollioulais – Draguignan Union Club Var VB
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT
 BEGIN:VEVENT
 UID:CME004@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T100000
+DTEND;TZID=Europe/Paris:20270124T120000
 SUMMARY:M18 M · Vidauban Volley-Ball – Volley-Ball Ollioulais
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT
 BEGIN:VEVENT
 UID:CME005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T100000
+DTEND;TZID=Europe/Paris:20270124T120000
 SUMMARY:M18 M · Draguignan Union Club Var VB – Le Luc Volley-Ball
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT
 BEGIN:VEVENT
 UID:CME006@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T100000
+DTEND;TZID=Europe/Paris:20270124T120000
 SUMMARY:M18 M · Volley Club Hyères / Pierrefeu La Londe – Volley Club
   Méditerranée
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT

@@ -178,9 +178,9 @@ DTSTART;TZID=Europe/Paris:20261115T150000
 DTEND;TZID=Europe/Paris:20261115T170000
 SUMMARY:SENIORS M · Fréjus Var Volley – Volley Club Seynois (3-0)
 LOCATION:Halle St Croix
-DESCRIPTION:Résultat : 3-0 (25:16\, 25:18\, 25:17)\nPoule DMC – classe
- ment et résultats : https://volley83.fr/championnats/#championnats/seni
- ors/DMC
+DESCRIPTION:Résultat : 3-0 (25:0\, 25:0\, 25:0)\nPoule DMC – classemen
+ t et résultats : https://volley83.fr/championnats/#championnats/seniors
+ /DMC
 END:VEVENT
 BEGIN:VEVENT
 UID:DMC005@volley83.github.io

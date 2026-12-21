@@ -469,40 +469,44 @@ END:VEVENT
 BEGIN:VEVENT
 UID:PME007@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
  VB 2
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME008@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Draguignan Union Club Var VB 1 – Volley Club Hyères /
   Pierrefeu La Londe 2
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME011@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 1 – Draguigna
  n Union Club Var VB 1
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
 BEGIN:VEVENT
 UID:PME012@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270130
-DTEND;VALUE=DATE:20270131
+DTSTART;TZID=Europe/Paris:20270130T170000
+DTEND;TZID=Europe/Paris:20270130T190000
 SUMMARY:M11 M · Volley Club Hyères / Pierrefeu La Londe 2 – Draguigna
  n Union Club Var VB 2
+LOCATION:Gymnase Costebelle (Hyeres)
 DESCRIPTION:Poule PME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/PME
 END:VEVENT
@@ -1030,20 +1034,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF031@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270313T140000
+DTEND;TZID=Europe/Paris:20270313T160000
 SUMMARY:M15 F · Fréjus Var Volley - M15 – Draguignan Union Club Var V
  B - M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF032@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270313
-DTEND;VALUE=DATE:20270314
+DTSTART;TZID=Europe/Paris:20270313T140000
+DTEND;TZID=Europe/Paris:20270313T160000
 SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Volley Pradétan 
  Gardéen - M15
+LOCATION:Salle Sainte-Croix (Frejus)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -1090,20 +1096,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF059@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
+DTSTART;TZID=Europe/Paris:20270508T160000
+DTEND;TZID=Europe/Paris:20270508T180000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Draguignan Union Club V
  ar VB - M15
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF060@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270508
-DTEND;VALUE=DATE:20270509
+DTSTART;TZID=Europe/Paris:20270508T160000
+DTEND;TZID=Europe/Paris:20270508T180000
 SUMMARY:M15 F · Draguignan Union Club Var VB - M15 – Fréjus Var Volle
  y - M15
+LOCATION:Salle Pierre Clere (St Raphael
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -1429,19 +1437,21 @@ END:VEVENT
 BEGIN:VEVENT
 UID:CFE002@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T140000
+DTEND;TZID=Europe/Paris:20270124T160000
 SUMMARY:M18 F · Draguignan Union Club Var VB – Union Athlétique Valet
  toise
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
 BEGIN:VEVENT
 UID:CFE005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T140000
+DTEND;TZID=Europe/Paris:20270124T160000
 SUMMARY:M18 F · Fréjus Var Volley – Draguignan Union Club Var VB
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
@@ -1618,18 +1628,20 @@ END:VEVENT
 BEGIN:VEVENT
 UID:CME003@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T100000
+DTEND;TZID=Europe/Paris:20270124T120000
 SUMMARY:M18 M · Volley-Ball Ollioulais – Draguignan Union Club Var VB
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT
 BEGIN:VEVENT
 UID:CME005@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T100000
+DTEND;TZID=Europe/Paris:20270124T120000
 SUMMARY:M18 M · Draguignan Union Club Var VB – Le Luc Volley-Ball
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT

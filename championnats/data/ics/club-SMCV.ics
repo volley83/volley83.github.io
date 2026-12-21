@@ -873,20 +873,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF025@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
+DTSTART;TZID=Europe/Paris:20270213T140000
+DTEND;TZID=Europe/Paris:20270213T160000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M15 – Sainte-Maxime Cogolin V
  olley - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF026@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270213
-DTEND;VALUE=DATE:20270214
+DTSTART;TZID=Europe/Paris:20270213T140000
+DTEND;TZID=Europe/Paris:20270213T160000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Fréjus Var Volle
  y - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -933,20 +935,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:MCF046@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
+DTSTART;TZID=Europe/Paris:20270403T163000
+DTEND;TZID=Europe/Paris:20270403T183000
 SUMMARY:M15 F · Volley-Ball Ollioulais - M18 – Sainte-Maxime Cogolin V
  olley - M15
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
 BEGIN:VEVENT
 UID:MCF047@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270403
-DTEND;VALUE=DATE:20270404
+DTSTART;TZID=Europe/Paris:20270403T163000
+DTEND;TZID=Europe/Paris:20270403T183000
 SUMMARY:M15 F · Sainte-Maxime Cogolin Volley - M15 – Volley Club Médi
  terranée - M18
+LOCATION:Gymnase Piemontesi (Ollioules)
 DESCRIPTION:Poule MCF – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/MCF
 END:VEVENT
@@ -1142,20 +1146,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:CFE001@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T140000
+DTEND;TZID=Europe/Paris:20270124T160000
 SUMMARY:M18 F · Volley Club Méditerranée 1 – Sainte-Maxime Cogolin V
  olley
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
 BEGIN:VEVENT
 UID:CFE004@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T140000
+DTEND;TZID=Europe/Paris:20270124T160000
 SUMMARY:M18 F · Sainte-Maxime Cogolin Volley – Volley Club Hyères / P
  ierrefeu La Londe
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
@@ -1516,11 +1522,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T190000
 DTEND;TZID=Europe/Paris:20261128T210000
 SUMMARY:SENIORS F · Sainte-Maxime Cogolin Volley (M21) – Volley Club M
- éditerranée (3-1)
+ éditerranée 1 (3-0)
 LOCATION:Les Bosquettes
-DESCRIPTION:Résultat : 3-1 (25:17\, 25:19\, 23:25\, 25:14)\nPoule DFA 
- – classement et résultats : https://volley83.fr/championnats/#champio
- nnats/seniors/DFA
+DESCRIPTION:Résultat : 3-0 (25:0\, 25:0\, 25:0)\nPoule DFA – classemen
+ t et résultats : https://volley83.fr/championnats/#championnats/seniors
+ /DFA
 END:VEVENT
 BEGIN:VEVENT
 UID:DFA016@volley83.github.io
@@ -1572,8 +1578,8 @@ UID:DFA028@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20270214T123000
 DTEND;TZID=Europe/Paris:20270214T143000
-SUMMARY:SENIORS F · Volley Club Méditerranée – Sainte-Maxime Cogolin
-  Volley (M21)
+SUMMARY:SENIORS F · Volley Club Méditerranée 1 – Sainte-Maxime Cogol
+ in Volley (M21)
 LOCATION:Complexe Sportif des Lices
 DESCRIPTION:Poule DFA – classement et résultats : https://volley83.fr/
  championnats/#championnats/seniors/DFA

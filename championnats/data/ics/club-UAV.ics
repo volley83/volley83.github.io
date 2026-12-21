@@ -199,20 +199,22 @@ END:VEVENT
 BEGIN:VEVENT
 UID:CFE002@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T140000
+DTEND;TZID=Europe/Paris:20270124T160000
 SUMMARY:M18 F · Draguignan Union Club Var VB – Union Athlétique Valet
  toise
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
 BEGIN:VEVENT
 UID:CFE006@volley83.github.io
 DTSTAMP:20260901T000000Z
-DTSTART;VALUE=DATE:20270123
-DTEND;VALUE=DATE:20270124
+DTSTART;TZID=Europe/Paris:20270124T140000
+DTEND;TZID=Europe/Paris:20270124T160000
 SUMMARY:M18 F · Union Athlétique Valettoise – Volley Club Méditerran
  ée 1
+LOCATION:Pas de la Garenne (Pierrefeu)
 DESCRIPTION:Poule CFE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CFE
 END:VEVENT
@@ -563,7 +565,7 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261121T180000
 DTEND;TZID=Europe/Paris:20261121T200000
 SUMMARY:SENIORS F · Union Athlétique Valettoise – Volley Club Médite
- rranée (0-3)
+ rranée 2 (0-3)
 LOCATION:Santoni
 DESCRIPTION:Résultat : 0-3 (22:25\, 8:25\, 13:25)\nPoule DFB – classem
  ent et résultats : https://volley83.fr/championnats/#championnats/senio
@@ -575,11 +577,11 @@ DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261128T190000
 DTEND;TZID=Europe/Paris:20261128T210000
 SUMMARY:SENIORS F · Fréjus Var Volley (M21) – Union Athlétique Valet
- toise (3-2)
+ toise (0-3)
 LOCATION:Pierre Clère
-DESCRIPTION:Résultat : 3-2 (23:25\, 25:19\, 23:25\, 25:12\, 15:10)\nPoul
- e DFB – classement et résultats : https://volley83.fr/championnats/#c
- hampionnats/seniors/DFB
+DESCRIPTION:Résultat : 0-3 (0:25\, 0:25\, 0:25)\nPoule DFB – classemen
+ t et résultats : https://volley83.fr/championnats/#championnats/seniors
+ /DFB
 END:VEVENT
 BEGIN:VEVENT
 UID:DFB017@volley83.github.io
@@ -619,8 +621,8 @@ UID:DFB025@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20270131T160000
 DTEND;TZID=Europe/Paris:20270131T180000
-SUMMARY:SENIORS F · Volley Club Méditerranée – Union Athlétique Val
- ettoise
+SUMMARY:SENIORS F · Volley Club Méditerranée 2 – Union Athlétique V
+ alettoise
 LOCATION:Complexe Sportif des Lices
 DESCRIPTION:Poule DFB – classement et résultats : https://volley83.fr/
  championnats/#championnats/seniors/DFB
