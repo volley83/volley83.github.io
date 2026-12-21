@@ -416,7 +416,8 @@ const COMITE = {
   contact: 'contact@volley83.fr · 06 13 30 34 25',
   ville: 'Toulon',
 };
-const MODES = ['Chèque', 'Espèces', 'Virement', 'Carte bancaire / HelloAsso', 'Chèques vacances', 'Autre (sans reçu)', 'Autre : facturé au club'];
+// « Autre … » = pas de reçu du Comité (sansRecu, et côté SQL : paiement_mode like 'Autre%'). 21/12/2026 : « Autre (reçu HelloAsso) »
+const MODES = ['Chèque', 'Espèces', 'Virement', 'Carte bancaire / HelloAsso', 'Chèques vacances', 'Autre (sans reçu)', 'Autre (reçu HelloAsso)', 'Autre : facturé au club'];
 // Mode de paiement prévu par les parents : [code, libellé, mode de paiement correspondant, à distance ?]
 const PREVUS = [['virement', 'Virement bancaire', 'Virement', true], ['helloasso', 'En ligne (HelloAsso)', 'Carte bancaire / HelloAsso', true],
   ['cb', 'Carte bancaire sur place', 'Carte bancaire / HelloAsso', false], ['especes', 'Espèces sur place', 'Espèces', false],
@@ -899,7 +900,7 @@ function renderConv(c) {
       ${c.paye
         ? `<p><span class="status ok">✓ Paiement reçu</span></p>
            <p style="margin-top:10px">${euros(c.montant != null ? c.montant : (c.inscription ? du : c.tarif))}${c.paiement_mode && !sansRecu(c.paiement_mode) ? ' par ' + esc(c.paiement_mode.toLowerCase()) : ''}${c.paiement_date ? ' le ' + esc(fmtD(c.paiement_date)) : ''}.</p>
-           ${sansRecu(c.paiement_mode) ? '' : passe
+           ${sansRecu(c.paiement_mode) ? (/helloasso/i.test(c.paiement_mode) ? '<p class="small muted" style="margin-top:6px">Paiement par HelloAsso : votre reçu vous a été envoyé par HelloAsso.</p>' : '') : passe
              ? `<div class="btnrow"><button class="btn ok" id="recu-${c.stage_id}" onclick="downloadRecuParent(${c.stage_id})">⬇ Télécharger le reçu de paiement</button></div>`
              : '<p class="small muted" style="margin-top:6px">Le reçu sera disponible ici après le stage.</p>'}
            ${c.inscription && paid < du && !passe ? `<p class="msg info" style="margin-top:10px">Reste à régler : <b>${euros(du - paid)}</b></p>${c.paiement_infos ? `<div class="txt one dots" style="margin-top:10px">${richText(c.paiement_infos)}</div>` : ''}` : ''}`
