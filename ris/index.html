@@ -153,6 +153,21 @@ const natDe = v => D.natures.find(x => String(x.id) === String(v));
 const estCalendrier = v => { const n = natDe(v); return !!n && (RE_REPORT.test(n.designation) || RE_MODIF.test(n.designation)); };
 const autreCalendrier = v => { const n = natDe(v); if (!n) return null; const re = RE_REPORT.test(n.designation) ? RE_MODIF : RE_REPORT; return D.natures.find(x => re.test(x.designation)) || null; };
 const dFr = x => x ? fmtD(x) : '';
+// 21/12/2026 : « Licence non présentée » → un formulaire par joueur (nom, prénom, n° de licence, DHO), 6 € par joueur.
+// Les joueurs sont rangés dans les précisions 🔒 : « NOM Prénom – licence n° 1234567 – DHO 01/09/2026 ; … »
+const estLNP = v => { const n = natDe(v); return !!n && /LICENCE NON PR[EÉ]SENT/i.test(n.designation); };
+const ligneJoueur = (j = {}) => `<div class="jr" style="display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:6px">
+  <div class="field"><span class="small">Nom</span><input data-j="nom" value="${esc(j.nom || '')}"></div>
+  <div class="field"><span class="small">Prénom</span><input data-j="prenom" value="${esc(j.prenom || '')}"></div>
+  <div class="field"><span class="small">N° de licence</span><input data-j="lic" inputmode="numeric" value="${esc(j.lic || '')}"></div>
+  <div class="field"><span class="small">DHO</span><input type="date" data-j="dho" value="${esc(j.dho || '')}"></div>
+  <button type="button" class="linkbtn red" data-jx title="Retirer ce joueur">✕</button></div>`;
+const joueursDe = d => [...d.querySelectorAll('.jr')].map(r => { const g = k => r.querySelector(`[data-j=${k}]`).value.trim(); return { nom: g('nom').toUpperCase(), prenom: g('prenom'), lic: g('lic'), dho: g('dho') }; })
+  .filter(j => j.nom || j.prenom || j.lic || j.dho);
+const texteJoueurs = js => js.map(j => `${j.nom} ${j.prenom} – licence n° ${j.lic}${j.dho ? ' – DHO ' + dFr(j.dho) : ''}`).join(' ; ');
+const lireJoueurs = t => String(t || '').split(/\s*;\s*/).filter(Boolean).map(x => { const m = x.match(/^(.*?)\s+–\s+licence n°\s*(\S+)(?:\s+–\s+DHO\s+([\d/]+))?/);
+  if (!m) return { nom: x }; const t = m[1].trim().split(/\s+/), i = t.findIndex(w => /[a-zà-ÿ]/.test(w));   // NOM en capitales, puis le prénom
+  return { nom: (i > 0 ? t.slice(0, i) : t).join(' '), prenom: i > 0 ? t.slice(i).join(' ') : '', lic: m[2], dho: isoDe(m[3]) }; });
 const detailsCalendrier = d => { const g = k => d.querySelector(`[data-k=${k}]`).value;
   return [g('dd') && 'Demande du ' + dFr(g('dd')), g('di') && 'date initiale ' + dFr(g('di')), g('dr') && 'nouvelle date ' + dFr(g('dr'))].filter(Boolean).join(' · '); };
 const isoDe = t => { const m = String(t || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : ''; };
@@ -164,6 +179,10 @@ function ligneInf(v) {
     <div class="field"><label>Nature de l'infraction <span class="req">*</span></label><select data-k="nat">${optionsNature()}</select></div>
     <div class="field"><label>Intitulé de l'infraction (publié sur le RIS) <span class="req">*</span></label><input data-k="int" placeholder="Ex. : Licence non présentée – 2 joueuses"><span class="small muted">Pré-rempli selon la nature choisie. Restez général : <b>pas de nom</b> ici.</span></div>
     <div class="field" data-z="det"><label>Précisions : nom du joueur, n° de licence…</label><input data-k="det" placeholder="Ex. : DUPONT Léa, licence 1234567"><span class="small muted">🔒 Transmises au Comité et reprises sur la facture du club, mais <b>jamais publiées sur le RIS</b>.<br>👥 <b>Plusieurs joueurs pour la même infraction sur ce match ?</b> Indiquez-les tous ici, dans une seule infraction (ex. : DUPONT Léa 1234567 ; MARTIN Zoé 7654321).</span></div>
+    <div class="field" data-z="lnp" hidden><label>Joueurs sans licence présentée <span class="req">*</span></label>
+      <div data-z="jrs"></div>
+      <button type="button" class="btn ghost sm" data-jplus>＋ Ajouter un joueur</button>
+      <span class="small muted">Date du match : celle de la rencontre, en haut du formulaire. Pénalité : <b>6 € par joueur</b>. 🔒 Noms et licences transmis au Comité et repris sur la facture du club, <b>jamais publiés sur le RIS</b>.</span></div>
     <div class="field" data-z="cal" hidden><label>Précisions sur la demande <span class="req">*</span></label>
       <div class="g3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
         <div class="field"><span class="small">Date de la demande</span><input type="date" data-k="dd"></div>
@@ -178,7 +197,9 @@ function ligneInf(v) {
     <div class="field"><label>Commentaire sur cette infraction</label><textarea data-k="com" rows="2" placeholder="Circonstances, explications utiles au Comité…"></textarea></div>`;
   const majCal = () => { const nat = d.querySelector('[data-k=nat]').value, cal = estCalendrier(nat), au = cal && autreCalendrier(nat);
     d.querySelector('[data-z=nbq]').hidden = !besoinNbq(nat);
-    d.querySelector('[data-z=det]').hidden = cal; d.querySelector('[data-z=cal]').hidden = !cal;
+    const lnp = estLNP(nat); d.querySelector('[data-z=lnp]').hidden = !lnp;
+    if (lnp && !d.querySelector('.jr')) d.querySelector('[data-z=jrs]').insertAdjacentHTML('beforeend', ligneJoueur());
+    d.querySelector('[data-z=det]').hidden = cal || lnp; d.querySelector('[data-z=cal]').hidden = !cal;
     d.querySelector('[data-z=aussi]').hidden = !au || !!EDIT; if (au) d.querySelector('[data-z=aussi-nom]').textContent = intitule(au.designation); majDateMax(); };
   if (prec) d.querySelector('[data-k=club]').value = prec.value;
   if (v) {   // modification : formulaire pré-rempli
@@ -190,10 +211,18 @@ function ligneInf(v) {
     if (estCalendrier(sel.value)) { const t = String(v.details || '');
       d.querySelector('[data-k=dd]').value = isoDe((t.match(/Demande du ([\d/]+)/) || [])[1]); d.querySelector('[data-k=di]').value = isoDe((t.match(/date initiale ([\d/]+)/) || [])[1]);
       d.querySelector('[data-k=dr]').value = isoDe((t.match(/nouvelle date ([\d/]+)/) || [])[1]); }
+    else if (estLNP(sel.value)) d.querySelector('[data-z=jrs]').innerHTML = (lireJoueurs(v.details).length ? lireJoueurs(v.details) : [{}]).map(ligneJoueur).join('');
     else d.querySelector('[data-k=det]').value = v.details || '';
   }
+  // joueurs (licence non présentée) : ajouter / retirer, intitulé « Licence non présentée – n joueurs » mis à jour
+  const majLNP = () => { if (!estLNP(d.querySelector('[data-k=nat]').value)) return; const n = Math.max(1, joueursDe(d).length), n0 = natDe(d.querySelector('[data-k=nat]').value);
+    d.querySelector('[data-k=int]').value = intitule(n0.designation) + ' (' + n + ' joueur' + (n > 1 ? 's' : '') + ')'; };
+  d.querySelector('[data-jplus]').onclick = () => { d.querySelector('[data-z=jrs]').insertAdjacentHTML('beforeend', ligneJoueur()); majLNP(); d.querySelector('.jr:last-child [data-j=nom]').focus(); };
+  d.querySelector('[data-z=jrs]').onclick = e => { const x = e.target.closest('[data-jx]'); if (!x) return; const l = d.querySelectorAll('.jr');
+    if (l.length > 1) x.closest('.jr').remove(); else x.closest('.jr').querySelectorAll('input').forEach(i => i.value = ''); majLNP(); };
+  d.querySelector('[data-z=jrs]').oninput = majLNP;
   d.querySelector('[data-k=nat]').onchange = e => { const v = e.target.value, n = natDe(v), inp = d.querySelector('[data-k=int]');
-    inp.value = n ? intitule(n.designation) : v.startsWith('t:') ? v.slice(2) : ''; majCal(); if (!inp.value) inp.focus(); };
+    inp.value = n ? intitule(n.designation) : v.startsWith('t:') ? v.slice(2) : ''; majCal(); majLNP(); if (!inp.value) inp.focus(); };
   d.querySelector('.x').onclick = () => { if (document.querySelectorAll('.inf').length > 1) { d.remove(); numeroter(); } };
   $('infs').appendChild(d); majCal(); numeroter(); return d;
 }
@@ -243,8 +272,10 @@ function render(okMsg) {
     if (!match) return err('Indiquez le n° du match ou du tournoi.');
     const ps = [];
     for (const [k, d] of rows.entries()) {
-      const g = x => d.querySelector(`[data-k=${x}]`).value.trim(), nat = g('nat'), cal = estCalendrier(nat);
-      const p = { date_match, match, club: g('club'), article_id: /^\d+$/.test(nat) ? nat : null, nature: g('int'), details: cal ? detailsCalendrier(d) : g('det'), commentaire: g('com'), _row: k,
+      const g = x => d.querySelector(`[data-k=${x}]`).value.trim(), nat = g('nat'), cal = estCalendrier(nat), lnp = estLNP(nat), js = lnp ? joueursDe(d) : [];
+      if (lnp && !js.length) return err(`Infraction ${k + 1} : indiquez au moins un joueur (nom, prénom, n° de licence, DHO).`);
+      if (lnp && js.some(j => !j.nom || !j.prenom || !j.lic || !j.dho)) return err(`Infraction ${k + 1} : pour chaque joueur, remplissez le nom, le prénom, le n° de licence et la DHO.`);
+      const p = { date_match, match, club: g('club'), article_id: /^\d+$/.test(nat) ? nat : null, nature: g('int'), details: cal ? detailsCalendrier(d) : lnp ? texteJoueurs(js) : g('det'), commentaire: g('com'), _row: k,
         nb_qualifies: besoinNbq(nat) ? g('nbq') : '', nb_genre: besoinNbq(nat) ? g('genre') : '' };
       if (!p.club) return err(`Infraction ${k + 1} : choisissez le club concerné.`);
       if (!p.nature) return err(`Infraction ${k + 1} : choisissez ou précisez l'infraction.`);

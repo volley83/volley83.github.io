@@ -928,6 +928,12 @@ function sectionSignalements() {
     ${sn.length ? sn.filter(estPrincipal).map(g => { const a = art(g.article_id), grp = groupeSig(g), tous = [g, ...grp];
       const cands = sn.filter(x => memeMatch(g, x) && !tous.some(t => t.id === x.id) && estPrincipal(x));
       const details = tous.map(x => x.details).filter(Boolean).join(' ; ');
+      // 21/12/2026 : licence non présentée = prix × nombre de joueurs (n° de licence différents des précisions du ou des signalements)
+      const nbLic = new Set([...details.matchAll(/licence n°\s*(\d+)/gi)].map(m => m[1])).size;
+      const lnp = !!a && /LICENCE NON PR[EÉ]SENT/i.test(a.designation);
+      // Intitulé du RIS : « Licence non présentée (n joueurs) », n = nombre de joueurs signalés
+      const intSig = lnp && nbLic ? `${intituleArticle(a).replace(/\s*[–(-].*$/, '')} (${nbLic} joueur${nbLic > 1 ? 's' : ''})` : g.nature;
+      const prixSig = a && num(a.prix) ? num(a.prix) * (/LICENCE NON PR[EÉ]SENT/i.test(a.designation) && nbLic > 1 ? nbLic : 1) : 0;
       return `<div class="card stack" data-sig="${g.id}" data-grp="${grp.map(x => x.id).join(',')}" style="background:#FAFBFD;gap:10px">
         ${grp.length ? `<div class="msg warn small"><b>👥 ${tous.length} signalements identiques regroupés</b> (même match, même club, même infraction) : <b>une seule infraction</b> sera inscrite au RIS, avec un seul montant.
           ${tous.map(x => `<div style="margin-top:4px">• ${esc(x.auteur || '?')}${x.details ? ` · 🔒 <b>${esc(x.details)}</b>` : ''}${x.commentaire ? ` · 💬 ${esc(x.commentaire)}` : ''}</div>`).join('')}
@@ -940,8 +946,8 @@ function sectionSignalements() {
           <div class="field"><label>Rubrique</label><select data-f="rubrique">${RUBRIQUES.map((t, k) => `<option value="${k + 1}" ${(a ? rubriqueArticle(a) : 5) === k + 1 ? 'selected' : ''}>${k + 1}- ${t}</option>`).join('')}</select></div>
           <div class="field"><label>N° match</label><input data-f="match" value="${esc(g.match || '')}"></div>
           <div class="field"><label>Club</label><select data-f="club">${clubs.map(c => `<option ${c.code === g.club ? 'selected' : ''}>${esc(c.code)}</option>`).join('')}</select></div>
-          <div class="field"><label>Infraction relevée (texte du RIS)</label><input data-f="intitule" value="${esc(g.nature)}"></div>
-          <div class="field"><label>Montant €</label><input data-f="montant" class="n" value="${a && num(a.prix) ? fmtN(a.prix) : ''}" inputmode="decimal"></div>
+          <div class="field"><label>Infraction relevée (texte du RIS)</label><input data-f="intitule" value="${esc(intSig)}"></div>
+          <div class="field"><label>Montant €</label><input data-f="montant" class="n" value="${prixSig ? fmtN(prixSig) : ''}" inputmode="decimal"${prixSig && nbLic > 1 && /LICENCE NON PR[EÉ]SENT/i.test(a.designation) ? ` title="${nbLic} joueurs × ${fmtN(a.prix)} €"` : ''}></div>
         </div>
         <div class="field"><label>🔒 Précision pour la facture uniquement (nom, licence… – jamais sur le RIS)</label><input data-f="detail" value="${esc(details)}" placeholder="Ex. : DUPONT Léa, licence 1234567"></div>
         <div class="grid" style="grid-template-columns:minmax(0,1fr) 220px auto auto;gap:8px;align-items:end">
@@ -1060,7 +1066,7 @@ function renderRis(r) {
         <button class="btn ghost" onclick="mailRisClubs(${r.id})" ${its.length ? '' : 'disabled'} title="Télécharge le PDF et prépare le mail à tous les clubs (signature La Commission Sportive)">✉ Mail aux clubs</button>
         <button class="btn primary" onclick="genererRis(${r.id})" ${its.length ? '' : 'disabled'}>✓ Générer le RIS et facturer</button>
         <button class="btn danger" onclick="supprRis(${r.id})">Supprimer</button></div></div>
-    <div class="grid g3"><div class="field"><label>Arrêté au</label><input type="date" value="${esc(r.date)}" onchange="majRis(${r.id},{date:this.value})"></div>
+    <div class="grid g3"><div class="field"><label>Arrêté au</label><input type="date" value="${esc(r.date)}" onchange="if (!this.value) { this.value = '${esc(r.date)}'; return toast('La date d\'arrêt est obligatoire'); } majRis(${r.id},{date:this.value})">${afact.length && r.date !== today() ? `<span class="small muted">La date du jour vous sera proposée en générant le RIS.</span>` : ''}</div>
       <div class="field" style="grid-column:span 2"><label>Facturation</label><div class="small muted" style="padding-top:8px">${afact.length ? `Les ${afact.length} infraction(s) avec un montant iront sur ${cible ? `le <b>bordereau n° ${cible.numero}</b> (brouillon)` : 'un <b>nouveau bordereau</b>, créé automatiquement'}.` : 'Rien à facturer.'}</div></div></div>
   </div>
   <div class="card stack"><h3>Ajouter des infractions</h3>
@@ -1144,6 +1150,13 @@ async function supprRis(id) {
 }
 async function genererRis(id) {
   const r = risDe(id), afact = itemsDe(id).filter(i => num(i.montant) && !ligneRis(i));
+  // Date d'arrêt : vide → on bloque ; différente d'aujourd'hui sur un RIS pas encore facturé → on propose la date du jour
+  if (!r.date) { alert('Indique la date « Arrêté au » avant de générer le RIS.'); return; }
+  if (afact.length && r.date !== today()) {
+    if (confirm(`Le RIS n° ${r.numero} est arrêté au ${fmtD(r.date)}.\n\nOK : le passer à la date du jour (${fmtD(today())})\nAnnuler : garder le ${fmtD(r.date)}`)) {
+      try { await rpc('fac_admin_ris', { pwd: PWD, p: { id, date: today() } }); r.date = today(); } catch(e) { return fail(e); }
+    }
+  }
   let cible = bordsTries().find(b => b.statut === 'brouillon');
   const sm = itemsDe(id).filter(i => !num(i.montant) && !i.sans_sanction);
   if (sm.length && !confirm(`Attention : ${sm.length} infraction(s) n'ont pas de montant et ne seront pas facturées :\n\n${sm.map(i => `• ${i.club} – ${i.intitule}${i.match ? ' (' + i.match + ')' : ''}`).join('\n')}\n\nAnnulez pour saisir les montants (ou cochez « Pas de sanction financière »), ou validez pour continuer.`)) return;
