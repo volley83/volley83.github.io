@@ -1128,7 +1128,7 @@ function renderRis(r) {
     const rows = [...document.querySelectorAll('.ri-row')].map(d => { const q = k => d.querySelector(`[data-r="${k}"]`), a = art(q('art').value), cal = estCalRis(a), nbq = besoinNbqRis(q('int').value);
       const dates = cal ? [q('dd').value && 'Demande du ' + dFr(q('dd').value), q('di').value && 'date initiale ' + dFr(q('di').value), q('dr').value && 'nouvelle date ' + dFr(q('dr').value)].filter(Boolean).join(' · ') : '';
       return { rubrique: +q('rub').value || 5, article_id: a ? String(a.id) : null, intitule: q('int').value.trim(), montant: String(num(q('mt').value)), note: q('note').value.trim(),
-        detail: [estLnpArt(a) ? texteJoueursRis(joueursRis(d)) : '', q('detail').value.trim(), dates].filter(Boolean).join(' · '), date_match, nb_qualifies: nbq ? q('nbq').value : '', nb_genre: nbq && q('nbq').value !== '' ? q('genre').value : '' }; })
+        detail: [estLnpArt(a) ? texteJoueursRis(joueursRis(d), date_match) : '', q('detail').value.trim(), dates].filter(Boolean).join(' · '), date_match, nb_qualifies: nbq ? q('nbq').value : '', nb_genre: nbq && q('nbq').value !== '' ? q('genre').value : '' }; })
       .filter(x => x.intitule);
     if (!rows.length) return alert('Indiquez au moins une infraction.');
     if (!date_match && rows.some(x => x.rubrique !== 5)) return alert('Indiquez la date de la rencontre.');
@@ -1217,7 +1217,7 @@ const ligneJoueurRis = () => `<div class="jr" style="display:grid;grid-template-
   <button type="button" class="x" data-jx title="Retirer ce joueur" style="height:40px">✕</button></div>`;
 const joueursRis = d => [...d.querySelectorAll('.jr')].map(r => { const g = k => r.querySelector(`[data-j=${k}]`).value.trim(); return { nom: g('nom').toUpperCase(), prenom: g('prenom'), lic: g('lic'), dho: g('dho') }; })
   .filter(j => j.nom || j.prenom || j.lic || j.dho);
-const texteJoueursRis = js => js.map(j => `${j.nom} ${j.prenom} – licence n° ${j.lic}${j.dho ? ' – DHO ' + fmtD(j.dho) : ''}`).join(' ; ');
+const texteJoueursRis = (js, dm) => js.map(j => `${j.nom} ${j.prenom} – licence n° ${j.lic}${j.dho ? ' – DHO ' + fmtD(j.dho) : ''}${dm ? ' – match du ' + fmtD(dm) : ''}`).join(' ; ');
 // 21/12/2026 : PDF du RIS téléchargé une seule fois (génération puis mail aux clubs)
 const RIS_DL = { get(id) { try { return sessionStorage.getItem('ris_dl_' + id); } catch(e) { return null; } }, set(id, v) { try { sessionStorage.setItem('ris_dl_' + id, v); } catch(e) {} } };
 const cleRis = id => { const r = risDe(id) || {}; return [r.date, ...itemsDe(id).map(i => [i.id, i.club, i.match, i.intitule, i.montant, i.note].join('/'))].join('|'); };
