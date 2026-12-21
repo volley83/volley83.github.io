@@ -173,10 +173,11 @@ begin
   return to_jsonb(r);
 end $$;
 
--- Proposition pour un tournoi du Comité (chp:<id>) ou un plateau Pitchoun' (pit:<id>) : jour = date du tournoi
+-- Proposition pour un tournoi du Comité (chp:<id>) ou un plateau Pitchoun' (pit:<id>) : jour = date du tournoi,
+-- ou (21/12/2026) l'autre jour du même week-end proposé par le club (M15 / M18 4x4)
 create or replace function impl_proposer_comite(p_club text, p_comite boolean, p jsonb) returns jsonb
 language plpgsql security definer set search_path = public as $$
-declare cl text := p->>'cle'; i bigint; d date; org text; tit text; po text; h text := trim(p->>'heure');
+declare cl text := p->>'cle'; i bigint; d date; org text; tit text; po text; h text := trim(p->>'heure'); j date;
         ex impl_propositions; r impl_propositions;
 begin
   if cl !~ '^(chp|pit):\d+$' then raise exception 'Tournoi inconnu'; end if;
@@ -200,8 +201,11 @@ begin
   if coalesce(org, '') <> '' and ex.id is null then raise exception 'Ce tournoi a déjà un organisateur.'; end if;
   if h !~ '^\d{2}:\d{2}$' then raise exception 'Heure invalide'; end if;
   if not exists (select 1 from chp_gymnases where cle = p->>'gymnase') then raise exception 'Gymnase inconnu'; end if;
+  j := coalesce(nullif(p->>'jour', '')::date, d);
+  -- seulement le samedi ou le dimanche du week-end du tournoi
+  if j not in (d - ((extract(isodow from d)::int + 1) % 7), d - ((extract(isodow from d)::int + 1) % 7) + 1) then j := d; end if;
   insert into impl_propositions (campagne_id, cle, poule, titre, date_ffvb, club, jour, heure, gymnase, remarque, par_comite)
-  values (null, cl, po, tit, d, p_club, d, h, p->>'gymnase', nullif(trim(p->>'remarque'), ''), p_comite)
+  values (null, cl, po, tit, d, p_club, j, h, p->>'gymnase', nullif(trim(p->>'remarque'), ''), p_comite)
   on conflict (coalesce(campagne_id, 0), cle, club) do update set heure = excluded.heure, gymnase = excluded.gymnase,
     remarque = excluded.remarque, jour = excluded.jour, date_ffvb = excluded.date_ffvb, par_comite = excluded.par_comite, saisi_le = now()
   returning * into r;
@@ -305,6 +309,9 @@ begin
     -- Tournoi du Comité / plateau Pitchoun' : on remplit le calendrier volley83.fr (seulement les cases vides)
     select g.nom, g.ville into gn, gv from chp_gymnases g where g.cle = x.gymnase;
     if x.cle like 'chp:%' then
+      -- 21/12/2026 : le jour proposé par le club (samedi ou dimanche du même week-end) devient la date du tournoi
+      update chp_tournois set date = coalesce(x.jour, date) where id = split_part(x.cle, ':', 2)::bigint and x.jour is not null and x.jour <> date
+         and x.jour between date - 1 and date + 1;
       update chp_tournois set organisateur = coalesce(nullif(organisateur, ''), x.club), lieu = coalesce(nullif(lieu, ''), gn),
              ville = coalesce(nullif(ville, ''), gv), heure = coalesce(nullif(heure, ''), x.heure)
        where id = split_part(x.cle, ':', 2)::bigint;

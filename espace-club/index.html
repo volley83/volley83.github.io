@@ -831,7 +831,8 @@ async function chargeImplantations(msg) {
     const ts = TC.filter(g.f).sort((a, b) => a.date.localeCompare(b.date) || a.ordre - b.ordre), hs = heures('08:00', '20:00');
     ongs.push({ k: g.k, t: g.t, n: ts.filter(t => t.libre && !P['0#' + t.cle]).length, offre: true, html: `<p class="small muted" style="margin:6px 0">Tournois du calendrier du Comité encore sans organisateur. Proposez d'en recevoir un ou plusieurs : le Comité choisit si plusieurs clubs proposent le même.</p>`
       + (ts.map(t => { const x = P['0#' + t.cle];
-          return ligne({ mode: 'comite', cle: t.cle, date: t.date, jourFixe: true, hs, h: x ? x.heure : (t.heure || ''), gsel: x ? x.gymnase : gymDefaut(''), remarque: x && x.remarque,
+          // 21/12/2026 : M15 / M18 4x4, le club peut proposer le samedi ou le dimanche du week-end
+          return ligne({ mode: 'comite', cle: t.cle, date: t.date, jourFixe: t.famille !== '4x4', jour: x ? x.jour : t.date, hs, h: x ? x.heure : (t.heure || ''), gsel: x ? x.gymnase : gymDefaut(''), remarque: x && x.remarque,
             fige: (x && x.statut !== 'proposee') || (!x && !t.libre),
             entete: `<b>${esc(t.comp_nom)}</b>${t.numero ? ' · Tournoi ' + t.numero : ''} · ${esc(fmtLong(t.date, false))}`, etat: etatProp(x, !t.libre), btn: x ? 'Modifier' : 'Proposer', retirer: !!x }); }).join('')
         || '<p class="muted small">Aucun tournoi sans organisateur pour l\'instant.</p>') });
@@ -879,7 +880,7 @@ async function chargeImplantations(msg) {
         await rpc('ecl_impl_saisir', { p_jeton: JETON.get(), p: { campagne_id: +tr.dataset.camp, code_match: tr.dataset.impl, date_ffvb: tr.dataset.date, jour: v('jour'), heure: v('heure'), gymnase: v('gymnase'), remarque: v('remarque') } });
         chargeImplantations('Implantation du match ' + tr.dataset.impl + ' enregistrée.');
       } else {
-        await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { ...base, jour: mode === 'comite' ? tr.dataset.date : v('jour'), heure: v('heure'), gymnase: v('gymnase'), remarque: v('remarque') } });
+        await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { ...base, jour: v('jour') || tr.dataset.date, heure: v('heure'), gymnase: v('gymnase'), remarque: v('remarque') } });
         chargeImplantations('Proposition envoyée au Comité.');
       }
     } catch (e) { alert(e.message); }
