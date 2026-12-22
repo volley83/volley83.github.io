@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-16T12:50+00:00",
+ "maj": "2026-12-22T15:58+00:00",
  "salles": [
   {
    "cle": "ARMAND SAUVAT",
@@ -22,16 +22,6 @@
    ]
   },
   {
-   "cle": "COLEGE LE VIGNERET",
-   "nom": "GYMNASE DU COLEGE LE VIGNERET",
-   "adresse": "RTE DES SOURCES",
-   "cp": "83330",
-   "ville": "LEPAN DU CASTELLET",
-   "clubs": [
-    "SUD SAINTE-BAUME VOLLEY CLUB (salle de repli)"
-   ]
-  },
-  {
    "cle": "COLLEGE LE VIGNERET",
    "nom": "GYMNASE DU COLLEGE LE VIGNERET",
    "adresse": "RTE DES SOURCES",
@@ -39,16 +29,6 @@
    "ville": "LE PLAN DU CASTELLET",
    "clubs": [
     "SUD SAINTE-BAUME VOLLEY CLUB (salle principale)"
-   ]
-  },
-  {
-   "cle": "COLLEGE LEI GARRUS",
-   "nom": "COLLEGE LEÏ GARRUS",
-   "adresse": "394 ALLÉE DES CHÊNES KERMÈS",
-   "cp": "83470",
-   "ville": "SAINT MAXIMIN LA SAINTE BEAUME",
-   "clubs": [
-    "VOLLEY CLUB DE SAINT-MAXIMIN (salle principale)"
    ]
   },
   {
@@ -69,26 +49,6 @@
    "ville": "DRAGUIGNAN",
    "clubs": [
     "DRAGUIGNAN UNION CLUB VAR VB (salle principale)"
-   ]
-  },
-  {
-   "cle": "COMPEXE SPORTIF DU BEAUSSET",
-   "nom": "COMPEXE SPORTIF DU BEAUSSET",
-   "adresse": "QUARTIER DE LA FOURMIGUE",
-   "cp": "83330",
-   "ville": "LE BEAUSSET",
-   "clubs": [
-    "SUD SAINTE-BAUME VOLLEY CLUB (salle principale)"
-   ]
-  },
-  {
-   "cle": "COMPLEXE DU PAS DE LA GARENNE",
-   "nom": "COMPLEXE DU PAS DE LA GARENNE",
-   "adresse": "CHEM. DE LA JOSELETTE",
-   "cp": "83390",
-   "ville": "PIERREFEU",
-   "clubs": [
-    "VOLLEY CLUB HYERES/PIERREFEU LA LONDE (salle principale)"
    ]
   },
   {
@@ -189,16 +149,6 @@
    "ville": "LE PRADET",
    "clubs": [
     "VOLLEY PRADETAN GARDEEN (salle de repli)"
-   ]
-  },
-  {
-   "cle": "GOLF HOTEL",
-   "nom": "GYMNASE DU GOLF HOTEL",
-   "adresse": "ALL. GEORGES DUSSAUGE",
-   "cp": "83400",
-   "ville": "HYERES",
-   "clubs": [
-    "VOLLEY CLUB HYERES/PIERREFEU LA LONDE (salle de repli)"
    ]
   },
   {
