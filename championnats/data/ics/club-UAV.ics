@@ -390,6 +390,102 @@ DESCRIPTION:Résultat : 0-2 (21:25\, 24:26)\nPoule CMA – classement et
  résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
 END:VEVENT
 BEGIN:VEVENT
+UID:CMH001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M18 M · Union Athlétique Valettoise – Fréjus Var Volley
+LOCATION:Santoni
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH003@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M18 M · Volley Pradétan Gardéen – Union Athlétique Valettoi
+ se
+LOCATION:Jacques Troin
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH005@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M18 M · Sainte-Maxime Cogolin Volley – Union Athlétique Valet
+ toise
+LOCATION:Cosec Coulony
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M18 M · Union Athlétique Valettoise – Volley Pradétan Gardé
+ en
+LOCATION:Santoni
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M18 M · Fréjus Var Volley – Union Athlétique Valettoise
+LOCATION:Halle St Croix
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH011@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M18 M · Union Athlétique Valettoise – Sainte-Maxime Cogolin V
+ olley
+LOCATION:Santoni
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH013@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M18 M · Fréjus Var Volley – Union Athlétique Valettoise
+LOCATION:Halle St Croix
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M18 M · Union Athlétique Valettoise – Volley Pradétan Gardé
+ en
+LOCATION:Santoni
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M18 M · Union Athlétique Valettoise – Sainte-Maxime Cogolin V
+ olley
+LOCATION:Santoni
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
 UID:M4A002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261016T210000

@@ -686,6 +686,266 @@ DESCRIPTION:Résultat : 1-2 (15:25\, 26:24\, 5:15)\nPoule BMA – classem
  s/BMA
 END:VEVENT
 BEGIN:VEVENT
+UID:BME001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 M · Volley-Ball Ollioulais – Volley Club Hyères / Pierref
+ eu La Londe 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME002@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Fréjus V
+ ar Volley 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME005@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Fréjus V
+ ar Volley 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 M · Vidauban Volley-Ball – Volley Club Hyères / Pierrefeu
+  La Londe 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:M13 M · Fréjus Var Volley 2 – Volley Club Hyères / Pierrefeu
+  La Londe 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME011@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:M13 M · Draguignan Union Club Var VB – Volley Club Hyères / P
+ ierrefeu La Londe 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Pr
+ adétan Gardéen
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Fréjus V
+ ar Volley 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME020@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Draguigna
+ n Union Club Var VB
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME021@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Vidauban 
+ Volley-Ball
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME023@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 M · Volley-Ball Ollioulais – Volley Club Hyères / Pierref
+ eu La Londe 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME025@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Volley Cl
+ ub Hyères / Pierrefeu La Londe 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME028@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley-Ba
+ ll Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME030@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Volley Pradétan Gardéen – Volley Club Hyères / Pier
+ refeu La Londe 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME032@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Vidauban Volley-Ball – Volley Club Hyères / Pierrefeu
+  La Londe 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME035@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Fréjus V
+ ar Volley 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME037@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Draguigna
+ n Union Club Var VB
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME038@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Volley-Ba
+ ll Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME039@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M13 M · Volley Pradétan Gardéen – Volley Club Hyères / Pier
+ refeu La Londe 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME042@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Cl
+ ub Hyères / Pierrefeu La Londe 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME044@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M13 M · Fréjus Var Volley 1 – Volley Club Hyères / Pierrefeu
+  La Londe 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME048@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Volley Pr
+ adétan Gardéen
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME049@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 M · Draguignan Union Club Var VB – Volley Club Hyères / P
+ ierrefeu La Londe 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME051@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 M · Fréjus Var Volley 1 – Volley Club Hyères / Pierrefeu
+  La Londe 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME052@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Vidauban 
+ Volley-Ball
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME055@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 M · Fréjus Var Volley 2 – Volley Club Hyères / Pierrefeu
+  La Londe 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
 UID:CFA003@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261010T130000

@@ -171,6 +171,136 @@ DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
+UID:BME001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 M · Volley-Ball Ollioulais – Volley Club Hyères / Pierref
+ eu La Londe 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME006@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 M · Draguignan Union Club Var VB – Volley-Ball Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 M · Volley-Ball Ollioulais – Volley Pradétan Gardéen
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:M13 M · Fréjus Var Volley 1 – Volley-Ball Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:M13 M · Volley-Ball Ollioulais – Vidauban Volley-Ball
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 M · Volley Pradétan Gardéen – Volley-Ball Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME023@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 M · Volley-Ball Ollioulais – Volley Club Hyères / Pierref
+ eu La Londe 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME028@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley-Ba
+ ll Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME031@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Fréjus Var Volley 2 – Volley-Ball Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME034@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Volley-Ball Ollioulais – Draguignan Union Club Var VB
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME038@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Volley-Ba
+ ll Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME041@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M13 M · Volley-Ball Ollioulais – Fréjus Var Volley 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME050@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 M · Volley-Ball Ollioulais – Fréjus Var Volley 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME056@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 M · Vidauban Volley-Ball – Volley-Ball Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
 UID:MCF001@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270109

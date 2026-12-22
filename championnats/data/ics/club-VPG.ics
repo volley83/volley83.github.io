@@ -534,6 +534,138 @@ DESCRIPTION:Poule BPE – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/BPE
 END:VEVENT
 BEGIN:VEVENT
+UID:BME004@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 M · Volley Pradétan Gardéen – Vidauban Volley-Ball
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:M13 M · Volley-Ball Ollioulais – Volley Pradétan Gardéen
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME012@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:M13 M · Volley Pradétan Gardéen – Fréjus Var Volley 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 1 – Volley Pr
+ adétan Gardéen
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME016@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:M13 M · Draguignan Union Club Var VB – Volley Pradétan Gardé
+ en
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 M · Volley Pradétan Gardéen – Volley-Ball Ollioulais
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME022@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:M13 M · Fréjus Var Volley 2 – Volley Pradétan Gardéen
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME030@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Volley Pradétan Gardéen – Volley Club Hyères / Pier
+ refeu La Londe 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME033@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Fréjus Var Volley 1 – Volley Pradétan Gardéen
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME036@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270404
+DTEND;VALUE=DATE:20270405
+SUMMARY:M13 M · Vidauban Volley-Ball – Volley Pradétan Gardéen
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME039@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M13 M · Volley Pradétan Gardéen – Volley Club Hyères / Pier
+ refeu La Londe 1
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME046@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M13 M · Volley Pradétan Gardéen – Fréjus Var Volley 2
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME048@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 M · Volley Club Hyères / Pierrefeu La Londe 2 – Volley Pr
+ adétan Gardéen
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
+UID:BME053@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270509
+DTEND;VALUE=DATE:20270510
+SUMMARY:M13 M · Volley Pradétan Gardéen – Draguignan Union Club Var 
+ VB
+DESCRIPTION:Poule BME – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/BME
+END:VEVENT
+BEGIN:VEVENT
 UID:MCF002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20270109
@@ -1217,6 +1349,102 @@ SUMMARY:M18 M · Volley Club Hyères / Pierrefeu La Londe – Volley Prad
 LOCATION:Les Lices (Toulon)
 DESCRIPTION:Résultat : 2-0 (25:18\, 25:20)\nPoule CMA – classement et 
  résultats : https://volley83.fr/championnats/#championnats/jeunes/CMA
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH002@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:M18 M · Sainte-Maxime Cogolin Volley – Volley Pradétan Gardé
+ en
+LOCATION:Cosec Coulony
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH003@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:M18 M · Volley Pradétan Gardéen – Union Athlétique Valettoi
+ se
+LOCATION:Jacques Troin
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH006@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:M18 M · Fréjus Var Volley – Volley Pradétan Gardéen
+LOCATION:Halle St Croix
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M18 M · Union Athlétique Valettoise – Volley Pradétan Gardé
+ en
+LOCATION:Santoni
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M18 M · Volley Pradétan Gardéen – Sainte-Maxime Cogolin Voll
+ ey
+LOCATION:Jacques Troin
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH012@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M18 M · Volley Pradétan Gardéen – Fréjus Var Volley
+LOCATION:Jacques Troin
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:M18 M · Volley Pradétan Gardéen – Sainte-Maxime Cogolin Voll
+ ey
+LOCATION:Jacques Troin
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:M18 M · Union Athlétique Valettoise – Volley Pradétan Gardé
+ en
+LOCATION:Santoni
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
+END:VEVENT
+BEGIN:VEVENT
+UID:CMH018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:M18 M · Volley Pradétan Gardéen – Fréjus Var Volley
+LOCATION:Jacques Troin
+DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
+ championnats/#championnats/jeunes/CMH
 END:VEVENT
 BEGIN:VEVENT
 UID:4FA002@volley83.github.io
