@@ -1159,7 +1159,7 @@ function renderAdmin() {
 function rowAdmin(c, s) {
   const docs = s.documents || [];
   return `<tr class="row-${c.reponse}">
-    <td><b>${esc(c.nom)} ${esc(c.prenom)}</b>
+    <td><b>${esc(c.nom)} ${esc(c.prenom)}</b> <button class="linkbtn small" onclick="modifierNom(${c.id})" title="Corriger le nom ou le prénom" aria-label="Corriger le nom ou le prénom">✏️</button>
       <select class="sx" aria-label="Fille ou garçon" onchange="setSexe(${c.enfant_id}, this.value)"><option value="">?</option><option value="F" ${c.sexe === 'F' ? 'selected' : ''}>Fille</option><option value="M" ${c.sexe === 'M' ? 'selected' : ''}>Garçon</option></select>
       <div class="small muted">${esc(c.club || '')}${c.annee_naissance ? ' · ' + c.annee_naissance : ''}</div>
       ${s.inscription ? infosInsc(c, s) + (c.reponse !== 'absent' ? (valideConv(c, s) ? '<span class="status ok" style="font-size:12px;padding:3px 9px;margin-top:4px">✓ Validée</span>' : '<span class="status warn" style="font-size:12px;padding:3px 9px;margin-top:4px">À valider</span>') : '') : ''}
@@ -1283,6 +1283,16 @@ async function modifierMail(cid) {
   if (m && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)) { alert('Cette adresse mail ne semble pas valide.'); return; }
   try { await rpc('stg_admin_update_enfant', { pwd: ADMIN_PWD, eid: c.enfant_id, p: { email_parent: m } });
     ADMIN.convocations.filter(x => x.enfant_id === c.enfant_id).forEach(x => { x.email_parent = m || null; }); renderAdmin(); }
+  catch(e) { alert('Enregistrement impossible : ' + e.message); }
+}
+// 22/12/2026 : correction du nom / prénom d'un enfant (vaut pour tous ses stages)
+async function modifierNom(cid) {
+  const c = ADMIN.convocations.find(x => x.id === cid);
+  const n = prompt('Nom :', c.nom || ''); if (n === null) return;
+  const pr = prompt('Prénom :', c.prenom || ''); if (pr === null) return;
+  if (!n.trim() || !pr.trim()) { alert('Le nom et le prénom sont obligatoires.'); return; }
+  try { await rpc('stg_admin_update_enfant', { pwd: ADMIN_PWD, eid: c.enfant_id, p: { nom: n.trim(), prenom: pr.trim() } });
+    ADMIN.convocations.filter(x => x.enfant_id === c.enfant_id).forEach(x => { x.nom = n.trim().toUpperCase(); x.prenom = pr.trim(); }); renderAdmin(); loadPublic(); }
   catch(e) { alert('Enregistrement impossible : ' + e.message); }
 }
 async function setSexe(eid, v) {

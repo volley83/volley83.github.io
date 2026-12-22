@@ -519,3 +519,4 @@ Points décidés ou appris dans la toute première conversation, qui ne figuraie
 - `facturation/` RIS, « Ajouter des infractions » : même formulaire par joueur pour la licence non présentée (intitulé « (n joueurs) », montant prix × n, joueurs dans la précision facture).
 - Licence non présentée : chaque joueur se termine par « – match du jj/mm/aaaa » dans les précisions (page vérificateurs et saisie Comité), pour que le club voie le délai sur sa facture.
 - Licence non présentée : « – match du jj/mm/aaaa (n jours après la DHO, délai toléré 15 jours) » ; vérificateurs bloqués si un joueur est à 15 jours ou moins de sa DHO, Comité averti (confirmation). Règle des 15 jours : MLDA Amendes 2026-27 FFvolley, « Licence non présentée (saisie informatique + 15 j.) » (la DHO provisoire = jour de la saisie).
+- `stages/` admin : ✏️ à côté du nom de l'enfant pour corriger nom / prénom (`stg_admin_update_enfant`, vaut pour tous ses stages) — 22/12/2026.
