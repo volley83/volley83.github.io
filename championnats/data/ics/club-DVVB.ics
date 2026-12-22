@@ -1856,6 +1856,83 @@ DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT
 BEGIN:VEVENT
+UID:4EB002@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270111T203000
+DTEND;TZID=Europe/Paris:20270111T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sainte-Maxime Cogolin Volley 1 – Dragui
+ gnan Union Club Var VB 1
+LOCATION:Omnisports Pastorelli
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB008@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270118T203000
+DTEND;TZID=Europe/Paris:20270118T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Draguignan Union Club Var VB 1 – Volley
+ -Ball Ollioulais 2
+LOCATION:Gymnase Collège Rostand
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270201T200000
+DTEND;TZID=Europe/Paris:20270201T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Méditerranée – Draguignan
+  Union Club Var VB 1
+LOCATION:Complexe Sportif des Lices
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB016@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270215T203000
+DTEND;TZID=Europe/Paris:20270215T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club de Saint-Maximin – Draguign
+ an Union Club Var VB 1
+LOCATION:College Leï Garrus
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270308T203000
+DTEND;TZID=Europe/Paris:20270308T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Draguignan Union Club Var VB 1 – Sud Sa
+ inte-Baume Volley Club 1
+LOCATION:Gymnase Collège Rostand
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB023@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270329T210000
+DTEND;TZID=Europe/Paris:20270329T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Draguignan U
+ nion Club Var VB 1
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB027@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270412T203000
+DTEND;TZID=Europe/Paris:20270412T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Draguignan Union Club Var VB 1 – Volley
+  Club Hyères / Pierrefeu La Londe 4
+LOCATION:Gymnase Collège Rostand
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
 UID:M4F002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261016T210000

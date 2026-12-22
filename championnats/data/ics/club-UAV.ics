@@ -486,6 +486,149 @@ DESCRIPTION:Poule CMH – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CMH
 END:VEVENT
 BEGIN:VEVENT
+UID:4EA001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270115T211500
+DTEND;TZID=Europe/Paris:20270115T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 2 – Sud Sa
+ inte-Baume Volley Club 2
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA004@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270115T211500
+DTEND;TZID=Europe/Paris:20270115T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Rocbar
+ on Club Volley-Ball 1
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA005@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270122T211500
+DTEND;TZID=Europe/Paris:20270122T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Sud Sa
+ inte-Baume Volley Club 2
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA008@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270118T210000
+DTEND;TZID=Europe/Paris:20270118T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 1 – Union Athlé
+ tique Valettoise 2
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270205T211500
+DTEND;TZID=Europe/Paris:20270205T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 2 – Club S
+ portif Brignolais
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA012@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270201T203000
+DTEND;TZID=Europe/Paris:20270201T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sainte-Maxime Cogolin Volley 2 – Union 
+ Athlétique Valettoise 1
+LOCATION:Omnisports Pastorelli
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270219T211500
+DTEND;TZID=Europe/Paris:20270219T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Volley
+  Club Hyères / Pierrefeu La Londe 1
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270216T210000
+DTEND;TZID=Europe/Paris:20270216T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 1 – Union Ath
+ létique Valettoise 2
+LOCATION:Gymnase Gassendi
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270312T211500
+DTEND;TZID=Europe/Paris:20270312T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 2 – Union 
+ Athlétique Valettoise 1
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA022@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270329T203000
+DTEND;TZID=Europe/Paris:20270329T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sainte-Maxime Cogolin Volley 2 – Union 
+ Athlétique Valettoise 2
+LOCATION:Omnisports Pastorelli
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA023@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270402T211500
+DTEND;TZID=Europe/Paris:20270402T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Six-Fo
+ urs Beach Volley 1
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA026@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270412T200000
+DTEND;TZID=Europe/Paris:20270412T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Club Sportif Brignolais – Union Athlét
+ ique Valettoise 1
+LOCATION:Gymnase Jean-Jacques Marcel
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA028@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270416T211500
+DTEND;TZID=Europe/Paris:20270416T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 2 – Volley
+  Club Hyères / Pierrefeu La Londe 1
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
 UID:M4A002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261016T210000

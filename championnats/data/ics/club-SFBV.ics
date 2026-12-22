@@ -134,6 +134,160 @@ DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
  championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
+UID:4EA002@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270115T210000
+DTEND;TZID=Europe/Paris:20270115T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 1 – Six-Fours Beach Volley 1
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA008@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270118T210000
+DTEND;TZID=Europe/Paris:20270118T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 1 – Union Athlé
+ tique Valettoise 2
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270204T213000
+DTEND;TZID=Europe/Paris:20270204T233000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sud Sainte-Baume Volley Club 2 – Six-Fo
+ urs Beach Volley 1
+LOCATION:Compexe Sportif du Beausset
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA016@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270215T200000
+DTEND;TZID=Europe/Paris:20270215T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Club Sportif Brignolais – Six-Fours Bea
+ ch Volley 1
+LOCATION:Gymnase Jean-Jacques Marcel
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270308T210000
+DTEND;TZID=Europe/Paris:20270308T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 1 – Rocbaron Clu
+ b Volley-Ball 1
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA023@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270402T211500
+DTEND;TZID=Europe/Paris:20270402T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Six-Fo
+ urs Beach Volley 1
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA027@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270412T210000
+DTEND;TZID=Europe/Paris:20270412T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 1 – Sainte-Maxim
+ e Cogolin Volley 2
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB004@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270111T210000
+DTEND;TZID=Europe/Paris:20270111T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Sud Sainte-B
+ aume Volley Club 1
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB005@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270118T210000
+DTEND;TZID=Europe/Paris:20270118T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Volley Club 
+ Méditerranée
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB012@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270205T210000
+DTEND;TZID=Europe/Paris:20270205T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 4 – Six-Fours Beach Volley 3
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270215T210000
+DTEND;TZID=Europe/Paris:20270215T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Sainte-Maxim
+ e Cogolin Volley 1
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB019@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270308T193000
+DTEND;TZID=Europe/Paris:20270308T213000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 2 – Six-Fours Be
+ ach Volley 3
+LOCATION:La Cordeille
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB023@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270329T210000
+DTEND;TZID=Europe/Paris:20270329T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Draguignan U
+ nion Club Var VB 1
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB026@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270412T203000
+DTEND;TZID=Europe/Paris:20270412T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club de Saint-Maximin – Six-Four
+ s Beach Volley 3
+LOCATION:College Leï Garrus
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
 UID:M4B002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261012T193000

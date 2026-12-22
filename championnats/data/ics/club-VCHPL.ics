@@ -1336,6 +1336,160 @@ DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT
 BEGIN:VEVENT
+UID:4EA002@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270115T210000
+DTEND;TZID=Europe/Paris:20270115T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 1 – Six-Fours Beach Volley 1
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270118T200000
+DTEND;TZID=Europe/Paris:20270118T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Club Sportif Brignolais – Volley Club H
+ yères / Pierrefeu La Londe 1
+LOCATION:Gymnase Jean-Jacques Marcel
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA011@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270205T210000
+DTEND;TZID=Europe/Paris:20270205T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 1 – Rocbaron Club Volley-Ball 1
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA014@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270219T211500
+DTEND;TZID=Europe/Paris:20270219T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Volley
+  Club Hyères / Pierrefeu La Londe 1
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA020@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270312T210000
+DTEND;TZID=Europe/Paris:20270312T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 1 – Sainte-Maxime Cogolin Volley 2
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA021@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270402T210000
+DTEND;TZID=Europe/Paris:20270402T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 1 – Sud Sainte-Baume Volley Club 2
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA028@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270416T211500
+DTEND;TZID=Europe/Paris:20270416T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 2 – Volley
+  Club Hyères / Pierrefeu La Londe 1
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB003@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270115T210000
+DTEND;TZID=Europe/Paris:20270115T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 4 – Volley Club de Saint-Maximin
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB006@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270121T213000
+DTEND;TZID=Europe/Paris:20270121T233000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sud Sainte-Baume Volley Club 1 – Volley
+  Club Hyères / Pierrefeu La Londe 4
+LOCATION:Compexe Sportif du Beausset
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB012@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270205T210000
+DTEND;TZID=Europe/Paris:20270205T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 4 – Six-Fours Beach Volley 3
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB013@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270219T210000
+DTEND;TZID=Europe/Paris:20270219T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 4 – Volley Club Méditerranée
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB020@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270308T203000
+DTEND;TZID=Europe/Paris:20270308T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sainte-Maxime Cogolin Volley 1 – Volley
+  Club Hyères / Pierrefeu La Londe 4
+LOCATION:Omnisports Pastorelli
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB022@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270402T210000
+DTEND;TZID=Europe/Paris:20270402T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 4 – Volley-Ball Ollioulais 2
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB027@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270412T203000
+DTEND;TZID=Europe/Paris:20270412T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Draguignan Union Club Var VB 1 – Volley
+  Club Hyères / Pierrefeu La Londe 4
+LOCATION:Gymnase Collège Rostand
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
 UID:M4B001@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261103T210000

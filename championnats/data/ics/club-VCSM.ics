@@ -25,6 +25,83 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:4EB003@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270115T210000
+DTEND;TZID=Europe/Paris:20270115T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 4 – Volley Club de Saint-Maximin
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270118T203000
+DTEND;TZID=Europe/Paris:20270118T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club de Saint-Maximin – Sainte-M
+ axime Cogolin Volley 1
+LOCATION:College Leï Garrus
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270201T193000
+DTEND;TZID=Europe/Paris:20270201T213000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 2 – Volley Club 
+ de Saint-Maximin
+LOCATION:La Cordeille
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB016@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270215T203000
+DTEND;TZID=Europe/Paris:20270215T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club de Saint-Maximin – Draguign
+ an Union Club Var VB 1
+LOCATION:College Leï Garrus
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270308T200000
+DTEND;TZID=Europe/Paris:20270308T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Méditerranée – Volley Clu
+ b de Saint-Maximin
+LOCATION:Complexe Sportif des Lices
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB024@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270401T213000
+DTEND;TZID=Europe/Paris:20270401T233000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sud Sainte-Baume Volley Club 1 – Volley
+  Club de Saint-Maximin
+LOCATION:Compexe Sportif du Beausset
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB026@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270412T203000
+DTEND;TZID=Europe/Paris:20270412T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club de Saint-Maximin – Six-Four
+ s Beach Volley 3
+LOCATION:College Leï Garrus
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
 UID:M4C002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261012T203000

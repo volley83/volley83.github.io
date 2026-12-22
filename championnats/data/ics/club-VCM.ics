@@ -636,6 +636,83 @@ DESCRIPTION:Poule CME – classement et résultats : https://volley83.fr/
  championnats/#championnats/jeunes/CME
 END:VEVENT
 BEGIN:VEVENT
+UID:4EB001@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270111T193000
+DTEND;TZID=Europe/Paris:20270111T213000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley-Ball Ollioulais 2 – Volley Club 
+ Méditerranée
+LOCATION:La Cordeille
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB005@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270118T210000
+DTEND;TZID=Europe/Paris:20270118T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 3 – Volley Club 
+ Méditerranée
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB009@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270201T200000
+DTEND;TZID=Europe/Paris:20270201T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Méditerranée – Draguignan
+  Union Club Var VB 1
+LOCATION:Complexe Sportif des Lices
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB013@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270219T210000
+DTEND;TZID=Europe/Paris:20270219T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 4 – Volley Club Méditerranée
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270308T200000
+DTEND;TZID=Europe/Paris:20270308T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Méditerranée – Volley Clu
+ b de Saint-Maximin
+LOCATION:Complexe Sportif des Lices
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB021@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270329T203000
+DTEND;TZID=Europe/Paris:20270329T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sainte-Maxime Cogolin Volley 1 – Volley
+  Club Méditerranée
+LOCATION:Omnisports Pastorelli
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
+UID:4EB025@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270412T200000
+DTEND;TZID=Europe/Paris:20270412T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Méditerranée – Sud Sainte
+ -Baume Volley Club 1
+LOCATION:Complexe Sportif des Lices
+DESCRIPTION:Poule 4EB – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EB
+END:VEVENT
+BEGIN:VEVENT
 UID:M4H001@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261012T200000

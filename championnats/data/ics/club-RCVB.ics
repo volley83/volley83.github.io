@@ -135,6 +135,83 @@ DESCRIPTION:Poule 4FA – classement et résultats : https://volley83.fr/
  championnats/#championnats/competlib/4FA
 END:VEVENT
 BEGIN:VEVENT
+UID:4EA004@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270115T211500
+DTEND;TZID=Europe/Paris:20270115T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 1 – Rocbar
+ on Club Volley-Ball 1
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA006@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270119T210000
+DTEND;TZID=Europe/Paris:20270119T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 1 – Sainte-Ma
+ xime Cogolin Volley 2
+LOCATION:Gymnase Gassendi
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA011@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270205T210000
+DTEND;TZID=Europe/Paris:20270205T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Volley Club Hyères / Pierrefeu La Londe 
+ 1 – Rocbaron Club Volley-Ball 1
+LOCATION:Complexe du Pas de la Garenne
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA015@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270216T210000
+DTEND;TZID=Europe/Paris:20270216T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 1 – Union Ath
+ létique Valettoise 2
+LOCATION:Gymnase Gassendi
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA018@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270308T210000
+DTEND;TZID=Europe/Paris:20270308T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Six-Fours Beach Volley 1 – Rocbaron Clu
+ b Volley-Ball 1
+LOCATION:Complexe Sportif du Verger
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA024@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270330T210000
+DTEND;TZID=Europe/Paris:20270330T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 1 – Club Spor
+ tif Brignolais
+LOCATION:Gymnase Gassendi
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA025@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270415T213000
+DTEND;TZID=Europe/Paris:20270415T233000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sud Sainte-Baume Volley Club 2 – Rocbar
+ on Club Volley-Ball 1
+LOCATION:Compexe Sportif du Beausset
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
 UID:M4B001@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;TZID=Europe/Paris:20261103T210000

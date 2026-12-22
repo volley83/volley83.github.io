@@ -25,6 +25,83 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:4EA003@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270111T203000
+DTEND;TZID=Europe/Paris:20270111T223000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sainte-Maxime Cogolin Volley 2 – Club S
+ portif Brignolais
+LOCATION:Omnisports Pastorelli
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA007@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270118T200000
+DTEND;TZID=Europe/Paris:20270118T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Club Sportif Brignolais – Volley Club H
+ yères / Pierrefeu La Londe 1
+LOCATION:Gymnase Jean-Jacques Marcel
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA010@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270205T211500
+DTEND;TZID=Europe/Paris:20270205T231500
+SUMMARY:COMPET'LIB 4X4 MIXTE · Union Athlétique Valettoise 2 – Club S
+ portif Brignolais
+LOCATION:Santoni
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA016@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270215T200000
+DTEND;TZID=Europe/Paris:20270215T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Club Sportif Brignolais – Six-Fours Bea
+ ch Volley 1
+LOCATION:Gymnase Jean-Jacques Marcel
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA017@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270311T213000
+DTEND;TZID=Europe/Paris:20270311T233000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Sud Sainte-Baume Volley Club 2 – Club S
+ portif Brignolais
+LOCATION:Compexe Sportif du Beausset
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA024@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270330T210000
+DTEND;TZID=Europe/Paris:20270330T230000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Rocbaron Club Volley-Ball 1 – Club Spor
+ tif Brignolais
+LOCATION:Gymnase Gassendi
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
+UID:4EA026@volley83.github.io
+DTSTAMP:20260901T000000Z
+DTSTART;TZID=Europe/Paris:20270412T200000
+DTEND;TZID=Europe/Paris:20270412T220000
+SUMMARY:COMPET'LIB 4X4 MIXTE · Club Sportif Brignolais – Union Athlét
+ ique Valettoise 1
+LOCATION:Gymnase Jean-Jacques Marcel
+DESCRIPTION:Poule 4EA – classement et résultats : https://volley83.fr/
+ championnats/#championnats/competlib/4EA
+END:VEVENT
+BEGIN:VEVENT
 UID:M4D002@volley83.github.io
 DTSTAMP:20260901T000000Z
 DTSTART;VALUE=DATE:20261017
