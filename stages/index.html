@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="/cde/fiche.js?v=1"></script>
 <style>
   :root {
     --navy: #0B2149; --navy2: #14305f; --blue: #1E4FA3; --accent: #F6C21B;
@@ -812,8 +813,8 @@ function renderChild() {
   if (PARENT.limites === undefined) {
     PARENT.limites = {}; PARENT.modes = PARENT.modes || {};
     const id = { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code };
-    Promise.all([rpc('stg_parent_limites', id).catch(() => ({})), rpc('stg_parent_modes', id).catch(() => ({})), rpc('stg_parent_versements', id).catch(() => ({}))])
-      .then(([l, m, v]) => { PARENT.limites = l || {}; PARENT.modes = m || {}; PARENT.vers = v || {}; if (!$('child-view').hidden) renderChild(); });
+    Promise.all([rpc('stg_parent_limites', id).catch(() => ({})), rpc('stg_parent_modes', id).catch(() => ({})), rpc('stg_parent_versements', id).catch(() => ({})), rpc('stg_parent_fiches', id).catch(() => ({}))])
+      .then(([l, m, v, fb]) => { PARENT.fiches = fb || {}; PARENT.limites = l || {}; PARENT.modes = m || {}; PARENT.vers = v || {}; if (!$('child-view').hidden) renderChild(); });
   }
   $('login-form').hidden = true;
   const v = $('child-view'); v.hidden = false;
@@ -890,6 +891,11 @@ function renderConv(c) {
       ${manquants.length ? `<p class="msg info" style="margin-top:12px">Merci de ${c.inscription ? 'télécharger, remplir et ' : ''}renvoyer ${manquants.length > 1 ? 'les documents manquants' : 'le document manquant'} par mail à <a href="mailto:${contactMail}?subject=${encodeURIComponent('Documents stage – ' + c.titre + ' – ' + PARENT.data.prenom + ' ' + PARENT.data.nom)}">${contactMail}</a>, ou de ${manquants.length > 1 ? 'les' : 'le'} remettre au début du stage.</p>` : '<p class="msg ok" style="margin-top:12px">Dossier complet, merci !</p>'}
     </div>` : ''}
 
+    ${(PARENT.fiches || {})[c.stage_id] ? `<div class="block">
+      <h3>Fiche bilan du stage</h3>
+      <p>Le bilan des entraîneurs et les points travaillés, à imprimer, à signer et à ranger dans le classeur de suivi.</p>
+      <div class="btnrow"><button class="btn accent" onclick="FicheCDE.ouvrir(PARENT.fiches[${c.stage_id}])">📄 Télécharger la fiche bilan</button></div>
+    </div>` : ''}
     ${c.points_url ? `<div class="block">
       <h3>Classeur de suivi</h3>
       <p>Les points travaillés pendant ce stage, à imprimer, découper et coller dans le classeur de suivi.</p>

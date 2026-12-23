@@ -10,6 +10,7 @@
 --    frm_officiels : responsable des formations d'officiels (arbitre, marqueur)
 --    verif_open    : vérificateur des licenciés OPEN et M15 · M18 4x4 (en construction)
 --    ris           : signalement des infractions sportives (page /ris/)
+--    cde           : encadrement des stages CDE, fiches bilan (page /cde/, sql/stages/supabase-cde-fiches.sql)
 --  Accès entraîneur : créé par le club dans son espace club du Comité
 --    (table acc_clubs) → suivi des licenciés en stage et tournois du week-end.
 --
@@ -100,7 +101,8 @@ create or replace function acc_role_libelle(r text) returns text
 language sql immutable as $$
   select case r when 'frm_officiels' then 'Responsable des formations d''officiels (arbitre, marqueur)'
                 when 'verif_open'    then 'Vérificateur des licenciés OPEN et M15 · M18 4x4'
-                when 'ris'           then 'Signalement des infractions sportives (RIS)' else r end;
+                when 'ris'           then 'Signalement des infractions sportives (RIS)'
+                when 'cde'           then 'Encadrement des stages du Centre Départemental (CDE)' else r end;
 $$;
 
 create or replace function acc_norm_mail(m text) returns text
@@ -441,7 +443,7 @@ begin
     -- anciens codes RIS pas encore reliés à un accès personnel
     'saisisseurs', (select coalesce(jsonb_agg(jsonb_build_object('id', s.id, 'nom', s.nom, 'email', s.email) order by s.nom), '[]')
                       from fac_saisisseurs s where s.actif and s.personne_id is null),
-    'roles', (select jsonb_agg(jsonb_build_object('code', r, 'libelle', acc_role_libelle(r))) from unnest(array['frm_officiels', 'ris', 'verif_open']) r));
+    'roles', (select jsonb_agg(jsonb_build_object('code', r, 'libelle', acc_role_libelle(r))) from unnest(array['frm_officiels', 'ris', 'verif_open', 'cde']) r));
 end $$;
 
 -- p = {id?, nom, email, roles[], saisisseur_id?} (création / modification)
@@ -457,7 +459,7 @@ begin
     if coalesce(trim(p->>'nom'), '') = '' then raise exception 'Indiquez le nom'; end if;
     if m !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' then raise exception 'Adresse mail incorrecte'; end if;
     select coalesce(array_agg(distinct r), '{}') into rs from jsonb_array_elements_text(coalesce(p->'roles', '[]')) r
-     where r in ('frm_officiels', 'verif_open', 'ris');
+     where r in ('frm_officiels', 'verif_open', 'ris', 'cde');
     if exists (select 1 from acc_personnes where lower(email) = m and id is distinct from pid) then
       raise exception 'Cette adresse a déjà un accès : modifiez-le plutôt';
     end if;

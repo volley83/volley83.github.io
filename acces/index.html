@@ -106,6 +106,7 @@ const suite = () => { const s = new URLSearchParams(location.search).get('suite'
 const ROLES = {
   frm_officiels: { ic: '🎓', titre: 'Formations d\'officiels', txt: 'Inscrits aux formations d\'arbitre et de marqueur, en consultation.', url: '/formations/#responsable', bouton: 'Voir les inscrits' },
   ris: { ic: '📋', titre: 'Signaler une infraction', txt: 'Infractions sportives relevées (feuilles de match, licences, absences…), vérifiées par le Comité avant le RIS.', url: '/ris/', bouton: 'Signaler une infraction' },
+  cde: { ic: '🏐', titre: 'Stage CDE', txt: 'Stages du Centre Départemental : fiches bilan des enfants de votre groupe et points travaillés.', url: '/cde/', bouton: 'Ouvrir les fiches' },
   verif_open: { ic: '✅', titre: 'Vérification des licenciés OPEN', txt: 'OPEN 2x2 / 4x4 et M15 · M18 4x4 : contrôle des licences d\'après les feuilles de composition.', soon: true }
 };
 
@@ -285,7 +286,7 @@ function vueComite(msg) {
     ${nRis ? `<div class="msg warn row" style="justify-content:space-between"><span><b>${nRis} vérificateur${nRis > 1 ? 's' : ''} RIS</b> n'${nRis > 1 ? 'ont' : 'a'} pas encore reçu le lien de son nouvel accès. Leur ancien code marche jusqu'au 31 décembre 2026.</span><button class="btn primary sm" id="g-ris">Envoyer le lien à ${nRis > 1 ? 'tous les ' + nRis : 'ce vérificateur'}</button></div>`
       : nTous ? `<div class="msg warn row" style="justify-content:space-between"><span>${nTous} accès pas encore envoyé${nTous > 1 ? 's' : ''}.</span><button class="btn primary sm" id="g-tous">Envoyer le lien à ${nTous > 1 ? 'tous' : 'cette personne'}</button></div>` : ''}
 
-    <section class="card"><div class="ttl"><span class="ic" aria-hidden="true">👤</span><div><h2>Accès donnés par le Comité</h2><div class="small muted">Responsable des formations d'officiels, vérificateurs RIS, vérificateurs des licenciés OPEN</div></div></div>
+    <section class="card"><div class="ttl"><span class="ic" aria-hidden="true">👤</span><div><h2>Accès donnés par le Comité</h2><div class="small muted">Responsable des formations d'officiels, vérificateurs RIS, vérificateurs des licenciés OPEN, encadrants des stages CDE</div></div></div>
       <div id="fp-zone">${EDIT ? '' : formPers(null)}</div>
       ${comite.length ? `<div>${comite.map(p => EDIT && EDIT === p.id ? `<div class="pers" style="grid-template-columns:1fr">${formPers(p)}</div>` : lignePers(p)).join('')}</div>` : '<p class="muted">Aucun accès pour le moment.</p>'}
     </section>

@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <script src="/comite/session.js?v=20261207"></script>
+<script src="/cde/fiche.js?v=1"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -425,6 +426,9 @@ async function chargeEntraineurs(apercu, msg) {
   try { L = await rpc('acc_club_entraineurs', { p_jeton: JETON.get() }); }
   catch (e) { box.innerHTML = `<div class="msg err">Accès entraîneurs indisponible pour le moment : ${esc(/function|schema cache/i.test(e.message) ? 'bientôt en service.' : e.message)}</div>`; return; }
   box.className = '';
+  // « Enfants en stage CDE » : case visible par les clubs quand le Comité ouvre les fiches bilan (avant : aperçu Comité seulement)
+  let CDE = null; try { const r = await rpc('acc_club_cde', { p_jeton: JETON.get() }); if (r.ouvert || apercu) CDE = r; } catch (e) {}
+  const cdeDe = p => (CDE && CDE.sexes[p.id]) || [];
   const etat = p => !p.actif ? '<span class="badge b-bad">Accès coupé par le Comité</span>'
     : p.active_le ? `<span class="badge b-ok">Activé le ${esc(fmtJ(p.active_le))}</span>`
     : `<span class="badge b-new">Lien envoyé le ${esc(fmtJ(p.lien_envoye_le))}, pas encore activé</span>`;
@@ -432,6 +436,7 @@ async function chargeEntraineurs(apercu, msg) {
     ${L.length ? `<table class="tbl"><tbody>${L.map(p => `<tr><td data-l="Entraîneur"><b>${esc(p.nom)}</b><div class="small muted">${esc(p.email)}</div></td>
       <td data-l="Accès">${etat(p)}${p.derniere_connexion ? `<div class="small muted">Dernière connexion : ${esc(fmtJ(p.derniere_connexion))}</div>` : ''}</td>
       <td data-l="Tournois reçus"><label style="display:flex;gap:6px;align-items:center;font-size:13.5px"><input type="checkbox" data-entt="${p.id}" ${p.tournois ? 'checked' : ''} ${apercu ? 'disabled' : ''} style="width:auto"> Gère les tournois reçus</label></td>
+      ${CDE ? `<td data-l="Enfants en stage CDE"><div style="font-size:13.5px">Enfants en stage CDE</div><div class="row" style="gap:12px">${[['F', 'Féminin'], ['M', 'Masculin']].map(([k, t]) => `<label style="display:flex;gap:6px;align-items:center;font-size:13.5px"><input type="checkbox" data-cde="${p.id}" value="${k}" ${cdeDe(p).includes(k) ? 'checked' : ''} ${apercu ? 'disabled' : ''} style="width:auto"> ${t}</label>`).join('')}</div></td>` : ''}
       <td class="r">${apercu ? '' : `${!p.active_le && p.actif ? `<button class="btn ghost sm" data-en="renvoyer" data-id="${p.id}">Renvoyer le lien</button> ` : ''}<button class="btn red sm" data-en="retirer" data-id="${p.id}">Retirer l'accès</button>`}</td></tr>`).join('')}</tbody></table>`
       : '<p class="muted">Aucun entraîneur n\'a d\'accès pour le moment.</p>'}
     ${apercu ? '<p class="small muted">Aperçu Comité : le club ajoute lui-même ses entraîneurs.</p>' : `<form id="en-f" class="grid2" style="align-items:end">
@@ -439,7 +444,7 @@ async function chargeEntraineurs(apercu, msg) {
       <div class="field"><label for="en-m">Son adresse mail</label><input id="en-m" type="email" required></div>
       <div><button class="btn primary" type="submit">Ajouter et envoyer le lien</button></div></form>
       <div class="msg err" id="en-err" hidden></div>
-      <p class="small muted">« Gère les tournois reçus » : l'entraîneur voit aussi les tournois et plateaux organisés par le club (inscrits, documents, saisie du classement et des résultats). L'entraîneur reçoit un mail avec un lien (valable 7 jours) pour choisir son mot de passe, puis se connecte sur <b>volley83.fr/acces</b>. Quand un entraîneur quitte le club, retirez son accès : les autres ne sont pas touchés.</p>`}`;
+      <p class="small muted">${CDE ? '« Enfants en stage CDE » : l\'entraîneur voit les fiches bilan des filles, des garçons ou des deux, après chaque stage du Centre Départemental. ' : ''}« Gère les tournois reçus » : l'entraîneur voit aussi les tournois et plateaux organisés par le club (inscrits, documents, saisie du classement et des résultats). L'entraîneur reçoit un mail avec un lien (valable 7 jours) pour choisir son mot de passe, puis se connecte sur <b>volley83.fr/acces</b>. Quand un entraîneur quitte le club, retirez son accès : les autres ne sont pas touchés.</p>`}`;
   if (apercu) return;
   $('en-f').onsubmit = async ev => { ev.preventDefault(); const e = $('en-err'); e.hidden = true;
     try { const r = await rpc('acc_club_entraineur', { p_jeton: JETON.get(), p: { action: 'ajouter', nom: $('en-n').value, email: $('en-m').value } });
@@ -447,6 +452,10 @@ async function chargeEntraineurs(apercu, msg) {
     catch (x) { e.textContent = x.message; e.hidden = false; } };
   box.querySelectorAll('[data-entt]').forEach(c => c.onchange = async () => {
     try { await rpc('acc_club_entraineur', { p_jeton: JETON.get(), p: { action: 'tournois', id: +c.dataset.entt, valeur: c.checked } }); }
+    catch (x) { alert(x.message); c.checked = !c.checked; } });
+  box.querySelectorAll('[data-cde]').forEach(c => c.onchange = async () => {
+    const id = +c.dataset.cde, sx = [...box.querySelectorAll(`[data-cde="${id}"]:checked`)].map(x => x.value);
+    try { await rpc('acc_club_cde_maj', { p_jeton: JETON.get(), p_id: id, p_sexes: sx }); }
     catch (x) { alert(x.message); c.checked = !c.checked; } });
   box.querySelectorAll('[data-en]').forEach(b => b.onclick = async () => {
     const p = L.find(x => x.id === +b.dataset.id), a = b.dataset.en;
@@ -665,6 +674,8 @@ async function chargeStages() {
   let L;
   try { L = await rpc('ecl_stages', { p_jeton: JETON.get() }); }
   catch (e) { box.innerHTML = `<div class="msg err">Suivi des stages indisponible pour le moment : ${esc(/function|schema cache/i.test(e.message) ? 'bientôt en service.' : e.message)}</div>`; return; }
+  // Fiches bilan CDE validées (sql/stages/supabase-cde-fiches.sql) : club = tous ses licenciés, entraîneur = groupes cochés par son club
+  let FB = { ouvert: false, fiches: [] }; try { FB = await rpc('ecl_fiches', { p_jeton: JETON.get() }) || FB; } catch (e) {}
   box.className = '';
   if (!L.length) { box.innerHTML = '<p class="muted">Aucun licencié de votre club n\'est convoqué ou inscrit à un stage du Comité cette saison.</p>'; return; }
   const typeNom = s => s.type === 'beach' ? 'Beach-volley' : s.type === 'ete' ? 'Stage d\'été' : 'Centre Départemental';
@@ -683,6 +694,7 @@ async function chargeStages() {
         ? `<div class="msg small" style="background:#F3E8FF;color:#6B21A8">${pl(sr, 'licencié(e) n\'a pas répondu', 'licencié(e)s n\'ont pas répondu')} avant la date limite.</div>`
         : `<div class="msg warn small">${pl(sr, 'licencié(e) en attente de réponse', 'licencié(e)s en attente de réponse')} : pensez à relancer les familles avant la date limite.</div>`) : ''}
       ${listeEnfants(s, es)}
+      ${blocFiches(s)}
       ${s.termine ? (s.points_url ? `<div class="row"><a class="btn ghost sm" href="${esc(s.points_url)}" target="_blank" rel="noopener">📄 Points travaillés pendant le stage</a></div>` : '<div class="small muted">Le document des points travaillés sera mis en ligne prochainement.</div>') : ''}
     </div>`; };
   // filles et garçons en deux colonnes (moins long pour les clubs qui ont beaucoup de licenciés en stage)
@@ -692,10 +704,15 @@ async function chargeStages() {
     if (g.length < 2) return tableEnfants(s, es);
     return `<div class="sx">${g.map(([n, l]) => `<div><div class="small" style="font-weight:700;color:var(--navy)">${n} (${l.length})</div>${tableEnfants(s, l)}</div>`).join('')}</div>`;
   };
+  const blocFiches = s => { const l = FB.fiches.filter(x => x.stage_id === s.id); if (!l.length) return '';
+    return `<div><div class="small" style="font-weight:700;color:var(--navy)">Fiches bilan des entraîneurs du stage</div>${FB.ouvert ? '' : '<div class="msg warn small">Aperçu Comité : les clubs ne voient pas encore ces fiches.</div>'}
+      <div class="row" style="margin-top:6px">${l.map(x => `<button class="btn ghost sm" data-fb="${FB.fiches.indexOf(x)}">📄 ${esc(x.doc.prenom)} ${esc(x.doc.nom)}</button>`).join('')}${l.length > 1 ? `<button class="btn ghost sm" data-fbs="${s.id}">Toutes en un seul PDF</button>` : ''}</div></div>`; };
   const venir = L.filter(s => !s.termine), finis = L.filter(s => s.termine);
   box.innerHTML = `${venir.map(bloc).join('')}
     ${finis.length ? `<details ${venir.length ? '' : 'open'}><summary class="small" style="cursor:pointer;font-weight:700">Stages terminés de la saison (${finis.length})</summary><div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">${finis.map(bloc).join('')}</div></details>` : ''}
     <p class="small muted">Seuls vos licencié(e)s sont affiché(e)s, avec leur réponse à la convocation (ou leur inscription). Les coordonnées et les paiements restent entre les familles et le Comité. Un licencié manquant ou rattaché au mauvais club : écrivez au Comité, <a href="mailto:${MAIL_COMITE}">${MAIL_COMITE}</a>.</p>`;
+  box.querySelectorAll('[data-fb]').forEach(b => b.onclick = () => FicheCDE.ouvrir(FB.fiches[+b.dataset.fb].doc));
+  box.querySelectorAll('[data-fbs]').forEach(b => b.onclick = () => FicheCDE.ouvrir(FB.fiches.filter(x => x.stage_id === +b.dataset.fbs).map(x => x.doc)));
 }
 
 /* ---------- Vos implantations (visible par les clubs à partir du mardi 15/12/2026 à 12 h ; avant : seulement en aperçu Comité) ----------
