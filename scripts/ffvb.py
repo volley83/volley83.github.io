@@ -5,7 +5,7 @@ sur le site de la FFvolley et les enregistre dans championnats/data/ffvb.json.
 Lancé automatiquement par GitHub Actions (.github/workflows/ffvb.yml).
 Usage local : python3 scripts/ffvb.py [dossier_de_pages_html]  (sinon téléchargement en ligne)
 """
-import json, re, sys, os, time, hashlib, unicodedata, urllib.request, urllib.parse
+import json, re, sys, os, time, hashlib, unicodedata, urllib.request, urllib.parse, urllib.error
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 
@@ -42,7 +42,7 @@ def lire(url, local=None):
         except Exception as e:
             if essai == 2:
                 raise
-            time.sleep(5)
+            time.sleep(20)
 
 
 class Lignes(HTMLParser):
@@ -504,4 +504,13 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    # 25/12/2026 : quand le site FFvolley est en panne ou en maintenance (erreur 5xx, délai dépassé),
+    # on garde les données de la dernière mise à jour et on termine sans erreur (pas de mail d'échec).
+    try:
+        main()
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ConnectionError) as e:
+        code = getattr(e, 'code', None)
+        if code is not None and code < 500:
+            raise
+        print(f'::warning::Site FFvolley indisponible ({e}) : données inchangées, nouvel essai au prochain passage.')
+        sys.exit(0)
