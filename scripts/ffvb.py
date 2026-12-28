@@ -190,10 +190,13 @@ def plateaux(journees):
         if len(eq) != 3 or len({m.get('date') for m in t}) != 1 or not t[0].get('date'):
             return journees
         tri.append(t)
-    dates = sorted({t[0]['date'] for t in tri})
+    # 28/12/2026 : une journée = un week-end (semaine ISO), pas une date exacte : un plateau déplacé au dimanche
+    # reste dans sa journée et garde son numéro (les implantations sont rattachées à « Journée n · Plateau k »).
+    sem = lambda d: datetime.strptime(d, '%Y-%m-%d').isocalendar()[:2]
+    semaines = sorted({sem(t[0]['date']) for t in tri})
     out, vus = [], {}
     for t in tri:
-        k = dates.index(t[0]['date']) + 1
+        k = semaines.index(sem(t[0]['date'])) + 1
         vus[k] = vus.get(k, 0) + 1
         out.append({'titre': f'Journée {k} · Plateau {vus[k]}', 'matchs': t, 'hote': t[0]['dom']})
     return out
