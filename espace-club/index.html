@@ -763,6 +763,12 @@ const tournoisCampagne = cp => { const ts = [];
       ts.push({ cle: p.code + '|' + j.titre, poule: p.code, cat: /M15\s*\/\s*M18/i.test(p.titre) ? p.titre.split(/\s+-\s+/)[0] : c.titre, titre: j.titre, date: ms.map(m => m.date).sort()[0], hote: j.hote || null,
         heure: ms.map(m => m.heure).filter(Boolean).sort()[0] || '', lieu: (ms.find(m => m.lieu) || {}).lieu || '', equipes: j.hote ? [j.hote] : [...eqs] }); }); }));
   return ts; };
+// 28/12/2026 : plateau final OPEN (même n° et même date en 2x2 et 4x4) → une seule implantation :
+// 4x4 le matin, 2x2 l'après-midi, même club et même gymnase
+const OPENS = ['O11', 'O13'];
+const pairFinale = (TC, t) => t && OPENS.includes(t.competition)
+  ? TC.find(o => o !== t && OPENS.includes(o.competition) && o.competition !== t.competition && o.date === t.date && String(o.numero) === String(t.numero) && t.statut !== 'annule' && o.statut !== 'annule') || null : null;
+const MSG_FINALE = "🔗 Plateau final : l'OPEN 4x4 se joue le matin et l'OPEN 2x2 l'après-midi, dans le même gymnase, chez le même club. Proposer l'un propose aussi l'autre.";
 const GROUPES_COMITE = [
   { k: 'O11', t: 'OPEN 2 contre 2', f: x => x.competition === 'O11' },
   { k: 'O13', t: 'OPEN 4 contre 4', f: x => x.competition === 'O13' },
@@ -851,7 +857,7 @@ async function chargeImplantations(msg) {
           // 21/12/2026 : M15 / M18 4x4 et Pitchoun', le club peut proposer le samedi ou le dimanche du week-end (OPEN : jour fixe)
           return ligne({ mode: 'comite', cle: t.cle, date: t.date, jourFixe: !['4x4', 'pitchoun'].includes(t.famille), jour: x ? x.jour : t.date, hs, h: x ? x.heure : (t.heure || ''), gsel: x ? x.gymnase : gymDefaut(''), remarque: x && x.remarque,
             fige: (x && x.statut !== 'proposee') || (!x && !t.libre),
-            entete: `<b>${esc(t.comp_nom)}</b>${t.numero ? ' · Tournoi ' + t.numero : ''} · ${esc(fmtLong(t.date, false))}`, etat: etatProp(x, !t.libre), btn: x ? 'Modifier' : 'Proposer', retirer: !!x }); }).join('')
+            entete: `<b>${esc(t.comp_nom)}</b>${t.numero ? ' · Tournoi ' + t.numero : ''} · ${esc(fmtLong(t.date, false))}${pairFinale(TC, t) ? `<div class="small" style="color:#8A5A00;margin-top:3px">${esc(MSG_FINALE)}</div>` : ''}`, etat: etatProp(x, !t.libre), btn: x ? 'Modifier' : 'Proposer', retirer: !!x }); }).join('')
         || '<p class="muted small">Aucun tournoi sans organisateur pour l\'instant.</p>') });
   });
   // 19/12/2026 : implantations à donner obligatoirement (plateaux reçus, matchs à domicile) en premier, poules complètes en dernier ;
@@ -887,7 +893,10 @@ async function chargeImplantations(msg) {
     const mode = tr.dataset.mode, base = { campagne_id: tr.dataset.camp ? +tr.dataset.camp : '', cle: tr.dataset.impl, poule: tr.dataset.poule, titre: tr.dataset.titre, date_ffvb: tr.dataset.date };
     if (ev.target.closest('[data-iretirer]')) {
       if (!confirm('Retirer votre proposition pour ce tournoi ?')) return;
-      try { await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { ...base, retirer: true } }); chargeImplantations('Proposition retirée.'); } catch (e) { alert(e.message); } return;
+      const tq = mode === 'comite' ? TC.find(x => x.cle === tr.dataset.impl) : null, pq = pairFinale(TC, tq);
+      try { await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { ...base, retirer: true } });
+        if (pq && P['0#' + pq.cle]) await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { campagne_id: '', cle: pq.cle, date_ffvb: pq.date, retirer: true } });
+        chargeImplantations(pq ? 'Propositions retirées (plateau final 4x4 et 2x2).' : 'Proposition retirée.'); } catch (e) { alert(e.message); } return;
     }
     if (!ev.target.closest('[data-isave]')) return;
     if (!v('heure')) return alert('Choisissez l\'heure.');
@@ -897,7 +906,18 @@ async function chargeImplantations(msg) {
         await rpc('ecl_impl_saisir', { p_jeton: JETON.get(), p: { campagne_id: +tr.dataset.camp, code_match: tr.dataset.impl, date_ffvb: tr.dataset.date, jour: v('jour'), heure: v('heure'), gymnase: v('gymnase'), remarque: v('remarque') } });
         chargeImplantations('Implantation du match ' + tr.dataset.impl + ' enregistrée.');
       } else {
+        const tq = mode === 'comite' ? TC.find(x => x.cle === tr.dataset.impl) : null, pq = pairFinale(TC, tq);
+        if (pq) {   // plateau final : 4x4 le matin, 2x2 l'après-midi
+          const matin = tq.competition === 'O13';
+          if (matin && v('heure') >= '12:00') return alert("Plateau final : l'OPEN 4x4 se joue le matin. Choisissez une heure avant midi.");
+          if (!matin && v('heure') < '12:00') return alert("Plateau final : l'OPEN 2x2 se joue l'après-midi. Choisissez une heure à partir de midi.");
+        }
         await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { ...base, jour: v('jour') || tr.dataset.date, heure: v('heure'), gymnase: v('gymnase'), remarque: v('remarque') } });
+        if (pq && pq.libre) {   // même club, même jour, même gymnase pour l'autre tournoi du plateau final
+          const xp = P['0#' + pq.cle], hp = xp && xp.heure ? xp.heure : (pq.competition === 'O13' ? '09:00' : '14:00');
+          await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { campagne_id: '', cle: pq.cle, date_ffvb: pq.date, jour: pq.date, heure: hp, gymnase: v('gymnase'), remarque: xp ? xp.remarque || '' : 'Plateau final, avec le ' + (tq.comp_nom || '') } });
+          return chargeImplantations(`Proposition envoyée au Comité pour le plateau final : ${tq.competition === 'O13' ? '4x4 à ' + v('heure') + ', 2x2 à ' + hp : '4x4 à ' + hp + ', 2x2 à ' + v('heure')} (heure modifiable sur l'autre ligne).`);
+        }
         chargeImplantations('Proposition envoyée au Comité.');
       }
     } catch (e) { alert(e.message); }
@@ -1323,7 +1343,10 @@ async function vueImplComite(msg) {
     const n = ts.filter(t => (PP['0#' + t.cle] || []).some(x => x.statut === 'proposee') && !(PP['0#' + t.cle] || []).some(x => x.statut === 'retenue')).length;
     ongs.push({ k: g.k, t: g.t, n, html: `<div class="card" style="margin-bottom:14px"><h2 style="margin:0">${esc(g.t)}</h2>
       <p class="small muted">Tournois à venir sans organisateur dans le calendrier volley83.fr. « Retenir » remplit le calendrier (organisateur, gymnase, ville, heure s'ils sont vides) : le tournoi disparaît alors de la liste des clubs.</p>
-      ${ts.map(t => `<div class="impl-l"><div class="impl-h"><span><b>${esc(t.comp_nom)}</b>${t.numero ? ' · Tournoi ' + t.numero : ''} · ${esc(jC(t.date))}${t.ville ? ' · ' + esc(t.ville) : ''}</span>${t.libre ? '' : '<span class="badge b-ok">Organisateur saisi</span>'}</div>${blocProps(PP['0#' + t.cle])}</div>`).join('') || '<p class="muted">Aucun tournoi sans organisateur.</p>'}</div>` });
+      ${ts.map(t => `<div class="impl-l"><div class="impl-h"><span><b>${esc(t.comp_nom)}</b>${t.numero ? ' · Tournoi ' + t.numero : ''} · ${esc(jC(t.date))}${t.ville ? ' · ' + esc(t.ville) : ''}</span>${t.libre ? '' : '<span class="badge b-ok">Organisateur saisi</span>'}</div>${(() => { const pq = pairFinale(TC, t); if (!pq) return '';
+        const mes = (PP['0#' + t.cle] || []).filter(x => x.statut !== 'non_retenue'), aut = PP['0#' + pq.cle] || [], seuls = mes.filter(x => !aut.some(y => y.club === x.club));
+        return `<div class="small" style="color:#8A5A00;margin:4px 0">${esc(MSG_FINALE.replace('Proposer l\'un propose aussi l\'autre.', 'Retenir un club ici le retient aussi sur le ' + (pq.competition === 'O13' ? '4x4' : '2x2') + '.'))}</div>`
+          + (seuls.length ? `<div class="small" style="color:var(--bad);margin:4px 0">⚠ ${seuls.map(x => esc(x.club_nom || x.club)).join(', ')} : pas de proposition sur le ${pq.competition === 'O13' ? '4x4' : '2x2'} du même plateau final.</div>` : ''); })()}${blocProps(PP['0#' + t.cle])}</div>`).join('') || '<p class="muted">Aucun tournoi sans organisateur.</p>'}</div>` });
   });
   // saisies complètes après les autres (avant « Nouvelle saisie »)
   ongs.sort((a, b) => (a.complet ? 1 : 0) - (b.complet ? 1 : 0));
@@ -1349,7 +1372,13 @@ async function vueImplComite(msg) {
       vueImplComite(sall ? 'Implantations marquées comme saisies sur le site fédéral.' : sa.dataset.v === '1' ? 'Saisie sur le site fédéral notée.' : 'Remise « à saisir ».'); }
       catch (e) { alert(/impl_admin_saisie|function/i.test(e.message) ? 'Relancez d\'abord sql/espace-club/supabase-implantations.sql dans Supabase.' : e.message); } return; }
     const dc = ev.target.closest('[data-dec]');
-    if (dc) { try { await rpc('impl_admin_decider', { pwd: PWD, p_id: +dc.dataset.dec, p_statut: dc.dataset.st }); vueImplComite(dc.dataset.st === 'retenue' ? 'Proposition retenue.' : 'Décision enregistrée.'); } catch (e) { alert(e.message); } return; }
+    if (dc) { try {
+      // 28/12/2026 : plateau final OPEN → la même décision pour le 4x4 et le 2x2 du même club
+      const x = (R.propositions || []).find(y => y.id === +dc.dataset.dec), tq = x && !x.campagne_id ? TC.find(t => t.cle === x.cle) : null, pq = pairFinale(TC, tq);
+      const y = pq ? (R.propositions || []).find(z => !z.campagne_id && z.cle === pq.cle && z.club === x.club) : null;
+      if (pq && !y && dc.dataset.st === 'retenue' && !confirm(`${x.club_nom || x.club} n'a pas proposé le ${pq.competition === 'O13' ? '4x4' : '2x2'} du même plateau final.\n\nRetenir quand même ce seul tournoi ?`)) return;
+      await rpc('impl_admin_decider', { pwd: PWD, p_id: +dc.dataset.dec, p_statut: dc.dataset.st });
+      if (y && y.statut !== dc.dataset.st) await rpc('impl_admin_decider', { pwd: PWD, p_id: y.id, p_statut: dc.dataset.st }); vueImplComite(dc.dataset.st === 'retenue' ? 'Proposition retenue.' : 'Décision enregistrée.'); } catch (e) { alert(e.message); } return; }
     const f = ev.target.closest('[data-cform]');
     if (f && ev.target.closest('[data-csave]')) {
       const g = k => (f.querySelector(`[data-f="${k}"]`) || {});
