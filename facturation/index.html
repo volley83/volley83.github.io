@@ -332,7 +332,7 @@ function mailInfoClubs(bid) {
   const sans = cs.filter(c => !c.email_finances && !c.email).map(c => c.code);
   const vars = { numero: b.numero, saison: b.saison.replace('-', '/'), date: fmtD(b.date), contenu: b.mail_contenu || contenuPropose(b.id), lien: LIEN_ESPACE_CLUB };
   const rep = t => String(t || '').replace(/\{(\w+)\}/g, (m, k) => vars[k] != null ? vars[k] : m);
-  window.open('https://mail.google.com/mail/?view=cm&fs=1&bcc=' + encodeURIComponent(adr.join(',')) + '&su=' + encodeURIComponent(rep(reglage('info_objet', 'Bordereau de facturation N° {numero} – saison {saison}'))) + '&body=' + encodeURIComponent(rep(reglage('info_modele', '{contenu}'))), '_blank');
+  window.open('https://mail.google.com/mail/?view=cm&fs=1&bcc=' + encodeURIComponent(adr.join(',')) + '&su=' + encodeURIComponent(rep(reglage('info_objet', 'Bordereau de facturation N° {numero} – saison {saison}'))) + '&body=' + encodeURIComponent(avecTresorier(rep(reglage('info_modele', '{contenu}')))), '_blank');
   toast(sans.length ? `Mail préparé. Pas d'adresse pour : ${sans.join(', ')} (onglet Clubs)` : `✓ Mail préparé : ${cs.length} clubs en copie cachée`, sans.length ? 'err' : 'ok');
 }
 async function supprBordereau(b) {
@@ -1357,6 +1357,11 @@ async function pdfClubs(bid, codes) {
   doc.save(codes.length === 1 ? `Facture-${facNum(b, codes[0])}.pdf` : `Bordereau-${b.numero}-${b.saison}.pdf`);
 }
 // Liste « Ce bordereau comprend notamment » proposée d'après les lignes du bordereau
+// Adresse de la trésorerie dans les mails de facturation (demandé le 29/12/2026) : ajoutée à la phrase de contact si le modèle ne la contient pas
+const MAIL_TRESORIER = 'tresorier@volley83.fr';
+const avecTresorier = t => String(t || '').includes(MAIL_TRESORIER) ? t
+  : /n'h[ée]sitez pas [àa] nous contacter\s*\.?/i.test(t) ? t.replace(/n'h[ée]sitez pas [àa] nous contacter\s*\.?/i, m => m.replace(/\s*\.?$/, '') + ' : ' + MAIL_TRESORIER + '.')
+  : t + '\n\nContact trésorerie : ' + MAIL_TRESORIER;
 function contenuPropose(bid) {
   const ls = lignesDe(bid), cats = new Set(ls.map(l => (art(l.article_id) || {}).categorie).filter(Boolean)), out = [];
   const has = re => ls.some(l => re.test(norm(l.designation)));
@@ -1366,8 +1371,7 @@ function contenuPropose(bid) {
   if (cats.has("Pitchoun' Volley") || ls.some(l => l.source === 'pitchoun')) out.push("l'engagement au Pitchoun' Volley");
   if (cats.has('Beach') || has(/^engagements? beach/)) out.push('les engagements beach');
   if (ls.some(l => String(l.source || '').startsWith('cde:')) || has(/participation des clubs aux stages/)) {
-    const st = [...new Set(ls.filter(l => /participation des clubs aux stages/.test(norm(l.designation))).map(l => (l.designation.split('–')[1] || '').trim()).filter(Boolean))];
-    out.push(`la participation aux stages du Centre Départemental${st.length ? ' (' + st.map(x => x.replace(/\s*\(.*$/, '').toLowerCase().replace(/\b(toussaint|noël|noel|février|pâques|paques)\b/g, w => w[0].toUpperCase() + w.slice(1))).join(', ') + ')' : ''}`);
+      out.push('la participation aux stages du Centre Départemental');
   }
   if (ls.some(l => /^stage:/.test(l.source || ''))) out.push('les stages réglés par le club');
   if (cats.has('Formations') || has(/formation/)) out.push('les formations');
@@ -1393,7 +1397,7 @@ function texteMail(b, code) {
     if (k >= 0) lignes.splice(k, 1, txtAvoir); else lignes.push('', txtAvoir);
     corps = lignes.join('\n');
   }
-  return { objet: rep(reglage('mail_objet', 'Bordereau de facturation N° {numero} – saison {saison} – {club}')), corps: rep(corps) };
+  return { objet: rep(reglage('mail_objet', 'Bordereau de facturation N° {numero} – saison {saison} – {club}')), corps: avecTresorier(rep(corps)) };
 }
 // Bordereaux envoyés et pas (entièrement) réglés pour un club
 function impayes(code) {
