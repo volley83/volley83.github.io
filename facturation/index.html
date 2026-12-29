@@ -310,17 +310,14 @@ function nouveauBordereau() {
 async function majBordereau(b, p) {
   try { await rpc('fac_admin_bordereau', { pwd: PWD, p: { id: b.id, ...p } }); Object.assign(b, p); toast('✓ Enregistré'); route(); } catch(e) { fail(e); }
 }
-// Date d'envoi : la date du bordereau (et des lignes qui portaient cette date) devient celle du jour
+// Date d'envoi : la date du bordereau (date de clôture) devient celle du jour ; les lignes gardent leur date de saisie
 async function passerDateDuJour(b) {
-  const t = today(), suivre = lignesDe(b.id).filter(l => l.date_ligne === b.date);
-  suivre.forEach(l => { l.date_ligne = t; });
-  if (suivre.length) await enregistrerLignes(suivre);
+  const t = today();
   await rpc('fac_admin_bordereau', { pwd: PWD, p: { id: b.id, date: t } }); b.date = t;
 }
 async function envoyerBordereau(bid) {
   const b = bord(bid), t = today(), change = b.date !== t;
-  const n = change ? lignesDe(b.id).filter(l => l.date_ligne === b.date).length : 0;
-  if (!confirm(`Marquer le bordereau n° ${b.numero} comme envoyé ?${change ? `\n\nSa date passera du ${fmtD(b.date)} au ${fmtD(t)} (date d'envoi), sur l'en-tête des factures${n ? ` et sur les ${n} ligne(s) datées du ${fmtD(b.date)}` : ''}.` : ''}\nLes factures ne seront plus modifiables (vous pourrez le rouvrir).`)) return;
+  if (!confirm(`Marquer le bordereau n° ${b.numero} comme envoyé ?${change ? `\n\nSa date passera du ${fmtD(b.date)} au ${fmtD(t)} (date de clôture), sur l'en-tête des factures. Les lignes gardent leur date de saisie.` : ''}\nLes factures ne seront plus modifiables (vous pourrez le rouvrir).`)) return;
   try { if (change) await passerDateDuJour(b); } catch(e) { return fail(e); }
   await majBordereau(b, { statut: 'envoye' });
   const n2 = clubsInformes(b).length;
