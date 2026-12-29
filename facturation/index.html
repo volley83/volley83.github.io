@@ -445,7 +445,7 @@ async function enregistrerLignes(lignes, suppr) {
 }
 async function ajoutArticle(bid, code, aid) {
   const a = art(aid), b = bord(bid);
-  const l = { bordereau_id: bid, club: code, article_id: a.id, date_ligne: b.date, code_compta: a.code_compta, designation: desArticle(a), quantite: 1, prix: num(a.prix), ordre: lignesDe(bid, code).length };
+  const l = { bordereau_id: bid, club: code, article_id: a.id, date_ligne: today(), code_compta: a.code_compta, designation: desArticle(a), quantite: 1, prix: num(a.prix), ordre: lignesDe(bid, code).length };
   try {
     const [id] = await enregistrerLignes([l]); D.lignes.push({ ...l, id });
     renderFacture(b, code); toast('✓ Ligne ajoutée');
@@ -455,7 +455,7 @@ async function ajoutArticle(bid, code, aid) {
 async function ajoutLibre() {
   const [, , bid, code] = location.hash.match(/^#(b)\/(\d+)\/(.+)$/) || [];
   const b = bord(bid), c = decodeURIComponent(code);
-  const l = { bordereau_id: b.id, club: c, date_ligne: b.date, designation: 'NOUVELLE LIGNE', quantite: 1, prix: 0, ordre: lignesDe(b.id, c).length };
+  const l = { bordereau_id: b.id, club: c, date_ligne: today(), designation: 'NOUVELLE LIGNE', quantite: 1, prix: 0, ordre: lignesDe(b.id, c).length };
   try {
     const [id] = await enregistrerLignes([l]); D.lignes.push({ ...l, id }); renderFacture(b, c);
     const inp = document.querySelector(`#fac-t tr[data-id="${id}"] [data-k="designation"]`); if (inp) { inp.focus(); inp.select(); }
@@ -491,7 +491,7 @@ function renderGroupe(b) {
     <div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr) 150px">
       <div class="field"><label>Article</label><select id="g-art"><option value="">— Choisir —</option>${articlesManuels().map(a => `<option value="${a.id}">${esc((a.code_compta ? a.code_compta + ' · ' : '') + a.designation)} (${euros(a.prix)})</option>`).join('')}</select></div>
       <div class="field"><label>Prix unitaire €</label><input id="g-prix" inputmode="decimal"></div>
-      <div class="field"><label>Date</label><input id="g-date" type="date" value="${esc(b.date || today())}"></div>
+      <div class="field"><label>Date</label><input id="g-date" type="date" value="${today()}"></div>
     </div>
     <div class="grid g2"><div class="field"><label>Désignation (modifiable)</label><input id="g-des"></div><div class="field"><label>Précisions (facultatif, pour tous les clubs)</label><input id="g-pre" placeholder="Ex. : 1re phase, tournoi du 21/11…"></div></div>
     <div class="tablebox"><table class="t"><thead><tr><th>Club</th><th style="width:130px">Nombre</th><th class="r">Montant</th><th>Déjà sur la facture</th></tr></thead>
@@ -648,7 +648,7 @@ async function renderAuto(b, recharger = true) {
     if (!sel.length) return alert('Rien de coché.');
     const n = {};
     const lignes = sel.map(p => { n[p.club] = n[p.club] == null ? lignesDe(b.id, p.club).length : n[p.club] + 1;
-      return { bordereau_id: b.id, club: p.club, article_id: p.article_id, date_ligne: p.date_ligne || b.date, code_compta: p.code_compta, designation: p.designation, precisions: p.precisions || '', quantite: p.quantite, prix: p.prix, source: p.source, ordre: n[p.club] }; });
+      return { bordereau_id: b.id, club: p.club, article_id: p.article_id, date_ligne: p.date_ligne || today(), code_compta: p.code_compta, designation: p.designation, precisions: p.precisions || '', quantite: p.quantite, prix: p.prix, source: p.source, ordre: n[p.club] }; });
     try { await enregistrerLignes(lignes); await load(); toast(`✓ ${lignes.length} ligne(s) ajoutée(s)`); location.hash = 'b/' + b.id; } catch(e) { fail(e); }
   };
 }
