@@ -680,6 +680,19 @@ async function chargeStages() {
   catch (e) { box.innerHTML = `<div class="msg err">Suivi des stages indisponible pour le moment : ${esc(/function|schema cache/i.test(e.message) ? 'bientôt en service.' : e.message)}</div>`; return; }
   // Fiches bilan CDE validées (sql/stages/supabase-cde-fiches.sql) : club = tous ses licenciés, entraîneur = groupes cochés par son club
   let FB = { ouvert: false, fiches: [] }; try { FB = await rpc('ecl_fiches', { p_jeton: JETON.get() }) || FB; } catch (e) {}
+  // Points travaillés des garçons, si différents de ceux des filles (sql/stages/supabase-points-filles-garcons.sql)
+  let PM = {}; try { PM = await rpc('ecl_stages_points_m', { p_jeton: JETON.get() }) || {}; } catch (e) {}
+  const boutonPoints = (url, t) => `<a class="btn ghost sm" href="${esc(url)}" target="_blank" rel="noopener">📄 ${t}</a>`;
+  const blocPoints = s => {
+    if (!s.termine) return '';
+    const m = PM[s.id], es = s.enfants || [];
+    if (!m) return s.points_url ? `<div class="row">${boutonPoints(s.points_url, 'Points travaillés pendant le stage')}</div>`
+      : '<div class="small muted">Le document des points travaillés sera mis en ligne prochainement.</div>';
+    const b = [];
+    if (s.points_url && es.some(x => x.sexe !== 'M')) b.push(boutonPoints(s.points_url, 'Points travaillés · filles'));
+    if (es.some(x => x.sexe === 'M')) b.push(boutonPoints(m, 'Points travaillés · garçons'));
+    return b.length ? `<div class="row">${b.join(' ')}</div>` : '<div class="small muted">Le document des points travaillés sera mis en ligne prochainement.</div>';
+  };
   box.className = '';
   if (!L.length) { box.innerHTML = '<p class="muted">Aucun licencié de votre club n\'est convoqué ou inscrit à un stage du Comité cette saison.</p>'; return; }
   const typeNom = s => s.type === 'beach' ? 'Beach-volley' : s.type === 'ete' ? 'Stage d\'été' : 'Centre Départemental';
@@ -699,7 +712,7 @@ async function chargeStages() {
         : `<div class="msg warn small">${pl(sr, 'licencié(e) en attente de réponse', 'licencié(e)s en attente de réponse')} : pensez à relancer les familles avant la date limite.</div>`) : ''}
       ${listeEnfants(s, es)}
       ${blocFiches(s)}
-      ${s.termine ? (s.points_url ? `<div class="row"><a class="btn ghost sm" href="${esc(s.points_url)}" target="_blank" rel="noopener">📄 Points travaillés pendant le stage</a></div>` : '<div class="small muted">Le document des points travaillés sera mis en ligne prochainement.</div>') : ''}
+      ${blocPoints(s)}
     </div>`; };
   // filles et garçons en deux colonnes (moins long pour les clubs qui ont beaucoup de licenciés en stage)
   const tableEnfants = (s, es) => `<table class="tbl"><tbody>${es.map(x => { const [k, t] = etat(s, x); return `<tr><td data-l="Licencié(e)"><b>${esc(x.prenom)} ${esc(x.nom)}</b></td><td data-l="${s.inscription ? 'Inscription' : 'Réponse'}" class="r"><span class="badge ${k}">${t}</span></td></tr>`; }).join('')}</tbody></table>`;

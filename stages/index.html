@@ -813,8 +813,8 @@ function renderChild() {
   if (PARENT.limites === undefined) {
     PARENT.limites = {}; PARENT.modes = PARENT.modes || {};
     const id = { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code };
-    Promise.all([rpc('stg_parent_limites', id).catch(() => ({})), rpc('stg_parent_modes', id).catch(() => ({})), rpc('stg_parent_versements', id).catch(() => ({})), rpc('stg_parent_fiches', id).catch(() => ({}))])
-      .then(([l, m, v, fb]) => { PARENT.fiches = fb || {}; PARENT.limites = l || {}; PARENT.modes = m || {}; PARENT.vers = v || {}; if (!$('child-view').hidden) renderChild(); });
+    Promise.all([rpc('stg_parent_limites', id).catch(() => ({})), rpc('stg_parent_modes', id).catch(() => ({})), rpc('stg_parent_versements', id).catch(() => ({})), rpc('stg_parent_fiches', id).catch(() => ({})), rpc('stg_parent_points', id).catch(() => null)])
+      .then(([l, m, v, fb, pts]) => { PARENT.points = pts || 'ancien'; PARENT.fiches = fb || {}; PARENT.limites = l || {}; PARENT.modes = m || {}; PARENT.vers = v || {}; if (!$('child-view').hidden) renderChild(); });
   }
   $('login-form').hidden = true;
   const v = $('child-view'); v.hidden = false;
@@ -896,10 +896,10 @@ function renderConv(c) {
       <p>Le bilan des entraîneurs et les points travaillés, à imprimer, à signer et à ranger dans le classeur de suivi.</p>
       <div class="btnrow"><button class="btn accent" onclick="FicheCDE.ouvrir(PARENT.fiches[${c.stage_id}])">📄 Télécharger la fiche bilan</button></div>
     </div>` : ''}
-    ${c.points_url ? `<div class="block">
+    ${pointsUrl(c) ? `<div class="block">
       <h3>Classeur de suivi</h3>
       <p>Les points travaillés pendant ce stage, à imprimer, découper et coller dans le classeur de suivi.</p>
-      <div class="btnrow"><a class="btn accent" href="${esc(c.points_url)}" target="_blank" rel="noopener">📄 Points travaillés</a></div>
+      <div class="btnrow"><a class="btn accent" href="${esc(pointsUrl(c))}" target="_blank" rel="noopener">📄 Points travaillés</a></div>
     </div>` : ''}
     <div class="block">
       <h3>${passe ? '' : '3. '}Paiement</h3>
@@ -1332,6 +1332,13 @@ async function activer(cid) {
   catch(e) { alert(e.message); return; }
   if (c.email_parent && confirm(`${c.prenom} est ${s.inscription ? 'inscrit(e)' : 'convoqué(e)'}.\n\nPréparer le mail pour prévenir la famille (${c.email_parent}) ?`)) mailCode(cid, true);
 }
+// Points travaillés de l'espace parents : document du groupe de l'enfant (stg_parent_points) ; rien tant qu'il n'est pas chargé,
+// pour qu'un garçon ne voie pas un instant le document des filles ; 'ancien' = fonction pas encore installée, lien commun
+function pointsUrl(c) {
+  const P = PARENT.points;
+  if (P === undefined) return '';
+  return P === 'ancien' ? (c.points_url || '') : (P[c.stage_id] || '');
+}
 const convUrl = (s, c) => (c.sexe === 'M' && s.convocation_url_m) ? s.convocation_url_m : (s.convocation_url || '');
 // Mail individuel avec le code (remplaçant, famille qui a perdu le mail…) : ouvre un brouillon Gmail prérempli
 function mailCode(cid, remplacement) {
@@ -1535,7 +1542,10 @@ function stageForm(s) {
       <div class="field"><label>Lien du PDF de la convocation</label><input name="convocation_url" type="url" value="${v('convocation_url')}" placeholder="https://…"><span class="small muted">Bouton « Convocation » dans l'espace parents et lien dans le mail « Envoyer le code ».</span></div>
       <div class="field"><label>Convocation des garçons, si différente</label><input name="convocation_url_m" type="url" value="${v('convocation_url_m')}" placeholder="Laisser vide si la même pour tous"></div>
     </div>
-    <div class="field"><label>Lien du document des points travaillés (à découper et coller dans le classeur)</label><input name="points_url" type="url" value="${v('points_url')}" placeholder="https://… (fichier PDF sur Google Drive, ou dans le dépôt GitHub)"><span class="small muted">Visible uniquement dans l'espace parents des enfants convoqués. Laisser vide tant que le document n'est pas prêt.</span></div>
+    <div class="grid2">
+      <div class="field"><label>Points travaillés des filles (ou de tous), à découper et coller dans le classeur</label><input name="points_url" type="url" value="${v('points_url')}" placeholder="https://… (PDF sur Google Drive, ou dans le dépôt GitHub)"><span class="small muted">Espace parents des enfants convoqués, et espace club une fois le stage terminé. Laisser vide tant que le document n'est pas prêt.</span></div>
+      <div class="field"><label>Points travaillés des garçons, si différent</label><input name="points_url_m" type="url" value="${v('points_url_m')}" placeholder="Laisser vide si le même pour tous"><span class="small muted">Rempli : les filles ne voient que le premier document, les garçons que celui-ci.</span></div>
+    </div>
     <div class="field"><label>Documents demandés (un par ligne)</label><textarea name="documents" style="min-height:80px">${esc((s.documents || []).map(d => (s.documents_liens || {})[d] ? d + ' | ' + s.documents_liens[d] : d).join('\n'))}</textarea><span class="small muted">Pour proposer le document vierge aux familles, ajouter son lien après une barre : <code>Fiche sanitaire | https://…</code></span></div>
     <label class="chk"><input type="checkbox" name="liste_publique" ${s.liste_publique !== false ? 'checked' : ''}>Afficher la liste des convoqués (prénom, nom, club) sur la page publique</label>
     <label class="chk"><input type="checkbox" name="actif" ${s.actif !== false ? 'checked' : ''}>Stage visible sur le site</label>
@@ -1566,7 +1576,12 @@ async function saveStage(ev, id) {
     liste_publique: g('liste_publique').checked, actif: g('actif').checked,
     type: g('type').value, places: g('places').value, contact: g('contact').value.trim(), inscription: g('inscription').checked, par_jour: g('par_jour').checked };
   if (!s.titre || !s.date_debut) { alert('Le titre et le premier jour sont obligatoires.'); return; }
-  try { CUR = await rpc('stg_admin_save_stage', { pwd: ADMIN_PWD, s }); await loadAdmin(); loadPublic(); }
+  try {
+    CUR = await rpc('stg_admin_save_stage', { pwd: ADMIN_PWD, s });
+    // Document des garçons (sql/stages/supabase-points-filles-garcons.sql)
+    const pm = g('points_url_m').value.trim(), avant = id ? (ADMIN.stages.find(x => x.id === id) || {}).points_url_m || '' : '';
+    if (pm !== avant) await rpc('stg_admin_save_points_m', { pwd: ADMIN_PWD, sid: CUR, p_url: pm });
+    await loadAdmin(); loadPublic(); }
   catch(e) { alert('Enregistrement impossible : ' + e.message); }
 }
 async function supprimerStage(id) {
