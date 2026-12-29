@@ -214,6 +214,7 @@ async function vueClub(msg) {
       <button class="linkbtn" id="out">${APERCU ? '← Revenir à l\'Espace Comité' : 'Se déconnecter'}</button></div>
     ${APERCU ? `<div class="msg warn"><b>👁 Aperçu Comité</b> : vous voyez l'espace tel que ${esc(CLUB.club.nom)} le voit, en lecture seule. Rien ne peut être envoyé au nom du club (demande, réponse, mot de passe). Le club n'est pas déconnecté et sa date de dernière connexion ne change pas.</div>` : ''}
     ${msg ? `<div class="msg ok">${esc(msg)}</div>` : ''}
+    ${ORGA ? '' : '<div id="ag-club" hidden></div>'}
     <div id="we-bandeau"></div>
     ${ORGA ? `<div class="msg info">Vous êtes connecté avec l'<b>accès organisateur</b> du club : vous voyez seulement les tournois et les plateaux que le club organise (équipes inscrites, documents, saisie des classements et des résultats).</div>` : ''}
     ${!ORGA && !APERCU && CLUB.compte && !CLUB.compte.mdp_change_le ? `<div class="msg info">Vous utilisez le mot de passe envoyé par le Comité. Vous pouvez le remplacer par le vôtre en bas de cette page.</div>` : ''}
@@ -221,7 +222,6 @@ async function vueClub(msg) {
 
 
     ${ORGA ? '' : '<div id="vote-club" hidden></div>'}
-    ${ORGA ? '' : '<div id="ag-club" hidden></div>'}
 
     ${ORGA ? '' : '<div id="frm-encart" hidden></div>'}
 
@@ -620,7 +620,7 @@ const nomEquipeJoli = n => String(n || '').toLowerCase().replace(/(^|[\s\-'’(]
 // d'abord les demandes de modification, puis les implantations à donner. Ordre fixe quel que soit l'ordre de chargement.
 const PRIO_CARTES = {};
 function remonterCartes() {
-  let ref = $('ag-club') || $('vote-club'); if (!ref) return;   // sous la carte Assemblée Générale
+  let ref = $('vote-club'); if (!ref) return;   // sous les votes (la carte Assemblée Générale est tout en haut)
   ['modifs', 'impl-card'].forEach(id => { const el = $(id); if (el && PRIO_CARTES[id]) { ref.after(el); ref = el; } });
 }
 async function chargeModifs(msg) {
