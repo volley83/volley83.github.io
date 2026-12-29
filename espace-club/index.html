@@ -931,7 +931,7 @@ async function chargeImplantations(msg) {
         }
         await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { ...base, jour: v('jour') || tr.dataset.date, heure: v('heure'), gymnase: v('gymnase'), remarque: v('remarque') } });
         if (pq && pq.libre) {   // même club, même jour, même gymnase pour l'autre tournoi du plateau final
-          const xp = P['0#' + pq.cle], hp = xp && xp.heure ? xp.heure : (pq.competition === 'O13' ? '09:00' : '14:00');
+          const xp = P['0#' + pq.cle], hp = xp && xp.heure ? xp.heure : (pq.competition === 'O13' ? '09:00' : '13:30');
           await rpc('ecl_impl_proposer', { p_jeton: JETON.get(), p: { campagne_id: '', cle: pq.cle, date_ffvb: pq.date, jour: pq.date, heure: hp, gymnase: v('gymnase'), remarque: xp ? xp.remarque || '' : 'Plateau final, avec le ' + (tq.comp_nom || '') } });
           return chargeImplantations(`Proposition envoyée au Comité pour le plateau final : ${tq.competition === 'O13' ? '4x4 à ' + v('heure') + ', 2x2 à ' + hp : '4x4 à ' + hp + ', 2x2 à ' + v('heure')} (heure modifiable sur l'autre ligne).`);
         }
