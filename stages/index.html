@@ -1062,7 +1062,7 @@ let MP = {};   // id de convocation → {mode prévu par les parents, le, relanc
 let TARD = new Map();   // id de convocation → date limite personnelle (convocation + 7 jours)
 const limiteConv = (c, s) => TARD.get(c.id) || s.date_limite;
 const delaiDepasse = (c, s) => { const l = limiteConv(c, s); return !!l && l < today(); };
-// Sans réponse à la date limite (stages sur convocation) : ni dans les dossiers incomplets, ni sur la liste des présents.
+// Sans réponse à la date limite (stages sur convocation) : ni dans les dossiers incomplets, ni dans les non payés, ni sur la liste des présents.
 // La réponse reste « attente » en base : la participation du club est toujours facturée (fac_admin_sources).
 const sansReponseTard = (c, s) => !s.inscription && (NR.has(c.id) || (c.reponse === 'attente' && delaiDepasse(c, s)));
 async function loadAdmin() {
@@ -1094,18 +1094,19 @@ function renderAdmin() {
   const nF = all.filter(c => c.sexe === 'F').length, nM = all.filter(c => c.sexe === 'M').length, nX = all.length - nF - nM;
   const sx = (key, lbl, n) => `<button class="stage-tab ${SEXE === key ? 'on' : ''}" onclick="SEXE='${key}';renderAdmin()">${lbl} (${n})</button>`;
   const dossierIncomplet = c => c.reponse !== 'absent' && !sansReponseTard(c, s) && docs.some(d => !(c.docs_recus || []).includes(d));
+  const nonPaye = c => c.reponse !== 'absent' && !sansReponseTard(c, s) && !c.paye;
   const k = {
     tous: list.length,
     present: list.filter(c => c.reponse === 'present').length,
     absent: list.filter(c => c.reponse === 'absent').length,
     attente: list.filter(c => c.reponse === 'attente').length,
     docs: list.filter(dossierIncomplet).length,
-    impaye: list.filter(c => c.reponse !== 'absent' && !c.paye).length,
+    impaye: list.filter(nonPaye).length,
     valider: list.filter(c => c.reponse !== 'absent' && !valideConv(c, s)).length,
     valide: list.filter(c => c.reponse !== 'absent' && valideConv(c, s)).length,
   };
   const shown = list.filter(c => FILTRE === 'tous' || (FILTRE === 'docs' ? dossierIncomplet(c)
-    : FILTRE === 'impaye' ? c.reponse !== 'absent' && !c.paye
+    : FILTRE === 'impaye' ? nonPaye(c)
     : FILTRE === 'valider' ? c.reponse !== 'absent' && !valideConv(c, s)
     : FILTRE === 'valide' ? c.reponse !== 'absent' && valideConv(c, s) : c.reponse === FILTRE));
   const insc = !!s.inscription, mixte = (s.type || 'cde') !== 'cde';
