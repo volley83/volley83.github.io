@@ -13,6 +13,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="/facturation/facture-commun.js"></script>
+<script src="/ag/ag-commun.js?v=20261229"></script>
+<script src="/ag/ag-espace-club.js?v=20261229"></script>
 <script src="/formations/en-ligne.js?v=20261203"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -219,6 +221,7 @@ async function vueClub(msg) {
 
 
     ${ORGA ? '' : '<div id="vote-club" hidden></div>'}
+    ${ORGA ? '' : '<div id="ag-club" hidden></div>'}
 
     ${ORGA ? '' : '<div id="frm-encart" hidden></div>'}
 
@@ -303,6 +306,7 @@ async function vueClub(msg) {
   chargeFournitures(APERCU);
   if (!APERCU && !ORGA) rpc('ecl_vu', { p_jeton: JETON.get() }).catch(() => {});   // dernière visite du club (supabase-derniere-visite.sql)
   if (!ORGA) chargeVotes(APERCU);
+  if (!ORGA) chargeAG(APERCU);   // Assemblée Générale (ag/ag-espace-club.js, script sql/ag/supabase-ag.sql)
   chargeModifs();
   chargeAut(APERCU);
   chargeStages();
@@ -616,7 +620,7 @@ const nomEquipeJoli = n => String(n || '').toLowerCase().replace(/(^|[\s\-'’(]
 // d'abord les demandes de modification, puis les implantations à donner. Ordre fixe quel que soit l'ordre de chargement.
 const PRIO_CARTES = {};
 function remonterCartes() {
-  let ref = $('vote-club'); if (!ref) return;
+  let ref = $('ag-club') || $('vote-club'); if (!ref) return;   // sous la carte Assemblée Générale
   ['modifs', 'impl-card'].forEach(id => { const el = $(id); if (el && PRIO_CARTES[id]) { ref.after(el); ref = el; } });
 }
 async function chargeModifs(msg) {
@@ -1079,7 +1083,7 @@ function vueLoginComite(err) {
   $('lg').onsubmit = ev => { ev.preventDefault(); entrerComite($('pwd').value); };
 }
 async function entrerComite(pwd) {
-  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : location.hash === '#comite/autorisations' ? vueAutComite() : vueComite(); }
+  try { ADM = await rpc('ecl_admin_get', { pwd }); PWD = pwd; try { sessionStorage.setItem('ecl_admin', pwd); } catch (e) {} location.hash === '#comite/demandes' ? vueDemandesComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : location.hash === '#comite/ag' ? vueAGComite() : location.hash === '#comite/autorisations' ? vueAutComite() : vueComite(); }
   catch (e) { try { sessionStorage.removeItem('ecl_admin'); } catch (x) {} vueLoginComite(/refus/i.test(e.message) ? 'Mot de passe incorrect.' : e.message); }
 }
 function vueComite(msg, nouveau) {
@@ -1156,7 +1160,7 @@ Vous pourrez remplacer ce mot de passe par le vôtre une fois connecté. Il est 
 }
 
 /* ---------- Accès Comité : demandes de modification ---------- */
-const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite/implantations" class="${on === 'impl' ? 'on' : ''}">📍 Implantations</a><a href="#comite/fournitures" class="${on === 'four' ? 'on' : ''}">🛒 Fournitures</a><a href="#comite/votes" class="${on === 'votes' ? 'on' : ''}">🗳 Votes</a><a href="#comite/autorisations" class="${on === 'aut' ? 'on' : ''}">📝 Dérogations</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
+const ongletsComite = on => `<div class="row" style="justify-content:space-between"><div class="tabsC"><a href="#comite/demandes" class="${on === 'demandes' ? 'on' : ''}">📅 Demandes de modification</a><a href="#comite/stages" class="${on === 'stages' ? 'on' : ''}">🎓 Clubs des stagiaires</a><a href="#comite/implantations" class="${on === 'impl' ? 'on' : ''}">📍 Implantations</a><a href="#comite/fournitures" class="${on === 'four' ? 'on' : ''}">🛒 Fournitures</a><a href="#comite/votes" class="${on === 'votes' ? 'on' : ''}">🗳 Votes</a><a href="#comite/ag" class="${on === 'ag' ? 'on' : ''}">🏛 AG</a><a href="#comite/autorisations" class="${on === 'aut' ? 'on' : ''}">📝 Dérogations</a><a href="#comite" class="${on === 'acces' ? 'on' : ''}">🔑 Accès des clubs</a></div><button class="linkbtn" id="out">Se déconnecter</button></div>`;
 const lierSortie = () => { $('out').onclick = () => { PWD = ''; try { sessionStorage.removeItem('ecl_admin'); if (JETON.apercu()) { sessionStorage.removeItem('ecl_jeton'); sessionStorage.removeItem('ecl_apercu'); } } catch (e) {} location.hash = ''; route(); }; };
 let MODA = null;
 async function vueDemandesComite(msg) {
@@ -2055,8 +2059,8 @@ async function vueVotesComite(msg, edit) {
 
 /* ---------- Aiguillage ---------- */
 function route() {
-  if (['#comite', '#comite/demandes', '#comite/stages', '#comite/implantations', '#comite/fournitures', '#comite/votes', '#comite/autorisations'].includes(location.hash)) {
-    if (PWD) return location.hash === '#comite' ? vueComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : location.hash === '#comite/autorisations' ? vueAutComite() : vueDemandesComite();
+  if (['#comite', '#comite/demandes', '#comite/stages', '#comite/implantations', '#comite/fournitures', '#comite/votes', '#comite/ag', '#comite/autorisations'].includes(location.hash)) {
+    if (PWD) return location.hash === '#comite' ? vueComite() : location.hash === '#comite/stages' ? vueStagesComite() : location.hash === '#comite/implantations' ? vueImplComite() : location.hash === '#comite/fournitures' ? vueFournituresComite() : location.hash === '#comite/votes' ? vueVotesComite() : location.hash === '#comite/ag' ? vueAGComite() : location.hash === '#comite/autorisations' ? vueAutComite() : vueDemandesComite();
     let mem = ''; try { mem = sessionStorage.getItem('ecl_admin') || ''; } catch (e) {}
     return mem ? entrerComite(mem) : vueLoginComite();
   }
