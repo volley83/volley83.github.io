@@ -1662,6 +1662,10 @@ async function docListe(sid, fmt, mode) {
   const conv = ADMIN.convocations.filter(c => c.stage_id === sid && !enAttente(c) && (BEACH || c.sexe === sx) && (PRES ? !sansReponseTard(c, s) : c.reponse !== 'absent')).sort(byNom);
   const att = PRES ? [] : ADMIN.convocations.filter(c => c.stage_id === sid && enAttente(c) && (BEACH || c.sexe === sx)).sort((a, b) => (a.rang_attente || 0) - (b.rang_attente || 0));
   if (!conv.length) { alert('Aucun' + (F ? 'e convoquée' : ' convoqué') + ' pour ce stage.'); return; }
+  // Sigle du club de la base des clubs (VPG, VCHPL…) à la place du nom tapé par la famille
+  let SIG = {};
+  try { SIG = await rpc('stg_admin_sigles', { pwd: ADMIN_PWD, p_clubs: [...new Set(conv.concat(att).map(c => c.club).filter(Boolean))] }) || {}; } catch (err) {}
+  const clubAff = c => SIG[c.club] || c.club || '';
   if (fmt === 'pdf' && !window.jspdf) { alert('Le module PDF n\'a pas pu se charger. Vérifiez votre connexion et réessayez.'); return; }
   try { await Promise.all(['800 40px "Barlow Condensed"', '600 40px "Barlow Condensed"', '400 20px Inter', '600 20px Inter', '700 20px Inter', 'italic 600 20px Inter'].map(f => document.fonts.load(f))); } catch(err) {}
   const [lFF, lCom, lCDE, lSel, lBeach] = await Promise.all(['logo-ffvolley.jpg', 'logo-comite-var.jpg', 'logo-centre-departemental.jpg', 'logo-selection-var.jpg', 'logo-commission-beach.jpg'].map(loadImg));
@@ -1693,9 +1697,12 @@ async function docListe(sid, fmt, mode) {
   const top = 412, bottomReserve = 470, X = [60, 640], CW = 540, cols = [0, 262, 432, 540];
   // Stage sur inscription à la journée : une liste des présents par jour (samedi, dimanche…), demandé le 01/01/2027
   const JRS = PRES && s.inscription && (s.jours || []).length > 1 ? s.jours : null;
-  const GR = JRS ? JRS.map(d => ({ d, list: conv.filter(c => c.reponse !== 'absent' && (c.jours && c.jours.length ? c.jours : s.jours).includes(d)) })) : null;
+  const GR = JRS ? JRS.map(d => { const list = conv.filter(c => c.reponse !== 'absent' && (c.jours && c.jours.length ? c.jours : s.jours).includes(d));
+    // stage beach : garçons à gauche, filles à droite ; sinon la liste sur 2 colonnes
+    const G2 = BEACH ? [list.filter(c => c.sexe !== 'F'), list.filter(c => c.sexe === 'F')] : null;
+    return { d, list, G2, n: Math.max(1, G2 ? Math.max(G2[0].length, G2[1].length) : Math.ceil(list.length / 2)) }; }) : null;
   const rc = Math.ceil(conv.length / 2), ra = Math.ceil(att.length / 2);
-  const units = GR ? GR.reduce((t, x) => t + Math.max(1, Math.ceil(x.list.length / 2)) + 2.4, 0) : rc + ra + 1 + (att.length ? 2.4 : 0);
+  const units = GR ? GR.reduce((t, x) => t + x.n + 2.4, 0) : rc + ra + 1 + (att.length ? 2.4 : 0);
   const rh = Math.min(50, Math.floor((H - bottomReserve - top) / units));
   const fs = Math.max(11, Math.min(23, rh * 0.46));
   const head = (y) => {
@@ -1705,10 +1712,10 @@ async function docListe(sid, fmt, mode) {
     });
     return y + rh;
   };
-  const rows = (list, y, n, ranked) => {
+  const rows = (list, y, n, ranked, cols2) => {
     for (let r = 0; r < n; r++) {
       X.forEach((x, ci) => {
-        const i = ci * n + r, c = list[i];
+        const i = ci * n + r, c = cols2 ? cols2[ci][r] : list[i];
         g.fillStyle = r % 2 ? '#F4F6FA' : '#fff'; g.fillRect(x, y + r * rh, CW, rh);
         g.fillStyle = LINE; g.fillRect(x, y + (r + 1) * rh - 1, CW, 1);
         if (!c) return;
@@ -1720,7 +1727,7 @@ async function docListe(sid, fmt, mode) {
         if (ranked) { txt(String(i + 1), nx + 12, cy, `800 ${fs * 0.85}px ${BODY}`, WAIT, 'center'); nx += 34; }
         txt(String(c.nom).toUpperCase(), nx, cy, `600 ${fs}px ${BODY}`, cN, 'left', cols[1] - (nx - x) - 8);
         txt(c.prenom, x + cols[1] + 14, cy, `${nr ? 'italic ' : ''}400 ${fs}px ${BODY}`, cP, 'left', cols[2] - cols[1] - 20);
-        txt(abs ? 'ABSENT' + e.toUpperCase() : pnr ? 'PAS DE RÉPONSE' : c.club || '', x + (cols[2] + cols[3]) / 2, cy, `${abs ? 800 : 600} ${fs * (abs ? 0.72 : 0.9)}px ${BODY}`, cC, 'center', cols[3] - cols[2] - 10);
+        txt(abs ? 'ABSENT' + e.toUpperCase() : pnr ? 'PAS DE RÉPONSE' : clubAff(c), x + (cols[2] + cols[3]) / 2, cy, `${abs ? 800 : 600} ${fs * (abs ? 0.72 : 0.9)}px ${BODY}`, cC, 'center', cols[3] - cols[2] - 10);
         if (abs) { g.font = `600 ${fs}px ${BODY}`; const w = Math.min(g.measureText(String(c.nom).toUpperCase()).width, cols[1] - (nx - x) - 8); g.fillStyle = '#B42318'; g.fillRect(nx, cy, w, 2); }
       });
     }
@@ -1735,7 +1742,8 @@ async function docListe(sid, fmt, mode) {
       g.fillStyle = '#E8EEF8'; g.fillRect(60, y, W - 120, rh);
       const jl = jourCourt(x.d);
       txt(`${jl.charAt(0).toUpperCase() + jl.slice(1)}  ·  ${x.list.length} présent${e}${x.list.length > 1 ? 's' : ''}`.toUpperCase(), W / 2, y + rh / 2, `800 ${fs * 1.25}px ${COND}`, NAVY, 'center');
-      y = rows(x.list, head(y + rh), Math.max(1, Math.ceil(x.list.length / 2)), false);
+      if (x.G2) { txt('Garçons', X[0] + 14, y + rh / 2, `700 ${fs * 0.85}px ${BODY}`, '#2B4C8C'); txt('Filles', X[1] + CW - 14, y + rh / 2, `700 ${fs * 0.85}px ${BODY}`, '#B0306A', 'right'); }
+      y = rows(x.list, head(y + rh), x.n, false, x.G2);
     });
   } else y = rows(conv, head(top), rc, false);
   if (att.length) {
