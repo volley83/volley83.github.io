@@ -423,12 +423,16 @@ const MODES = ['Chèque', 'Espèces', 'Virement', 'Carte bancaire / HelloAsso', 
 const PREVUS = [['virement', 'Virement bancaire', 'Virement', true], ['helloasso', 'En ligne (HelloAsso)', 'Carte bancaire / HelloAsso', true],
   ['cb', 'Carte bancaire sur place', 'Carte bancaire / HelloAsso', false], ['especes', 'Espèces sur place', 'Espèces', false],
   ['cheque', 'Chèque sur place', 'Chèque', false], ['ancv', 'Chèques vacances (ANCV) sur place', 'Chèques vacances', false]];
-const prevu = k => PREVUS.find(x => x[0] === k);
+// Plusieurs modes possibles (01/01/2027) : codes séparés par des virgules (« helloasso,virement ») → [codes, « A + B », mode du 1er, à distance ?]
+const prevu = k => { const L = String(k || '').split(',').map(x => PREVUS.find(p => p[0] === x.trim())).filter(Boolean);
+  return !L.length ? undefined : L.length === 1 ? L[0] : [L.map(x => x[0]).join(','), L.map(x => x[1]).join(' + '), L[0][2], L.some(x => x[3])]; };
+const aMode = (k, m) => String(k || '').split(',').includes(m);
+const modesCoches = el => [...el.querySelectorAll('input:checked')].map(i => i.value).join(',');
 // Mode de paiement prévu obligatoire (16/12/2026) : pour les stages payants qui commencent après le stage CDE de Noël 2026.
 // Demandé avec la réponse « présent » (convocation) ou dans le formulaire d'inscription ; avant, la question reste facultative.
 const MODE_OBLIG_DES = '2026-12-24';
 const modeOblig = (debut, tarif) => (debut || '') >= MODE_OBLIG_DES && Number(tarif || 0) > 0;
-const radiosModes = (name, choisi) => `<div class="modes-prevus">${PREVUS.map(([k, l]) => `<label class="chk"><input type="radio" name="${name}" value="${k}" ${choisi === k ? 'checked' : ''}> ${l}</label>`).join('')}</div>`;
+const radiosModes = (name, choisi) => `<div class="modes-prevus" data-modes="${name}">${PREVUS.map(([k, l]) => `<label class="chk"><input type="checkbox" name="${name}" value="${k}" ${aMode(choisi, k) ? 'checked' : ''}> ${l}</label>`).join('')}</div><p class="small muted" style="margin-top:4px">Plusieurs choix possibles (par exemple une partie en ligne et le reste par virement).</p>`;
 const sansRecu = m => /^autre/i.test(m || '');
 const DOCS_DEFAUT = ['Fiche de renseignements et autorisation parentale', 'Fiche sanitaire', 'Code de vie'];
 
@@ -710,7 +714,7 @@ async function envoyerInscription(ev, sid) {
   if (!p.niveau) manque.push('le niveau');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) manque.push('un mail valide');
   if (p.tel.replace(/\D/g, '').length < 9) manque.push('le téléphone');
-  const modeP = (f.querySelector('input[name=mode_prevu]:checked') || {}).value || '';
+  const modeP = [...f.querySelectorAll('input[name=mode_prevu]:checked')].map(i => i.value).join(',');
   if (modeOblig(s.date_debut, s.tarif) && !modeP) manque.push('le mode de paiement prévu');
   if (!g('accord').checked) manque.push('la case de confirmation');
   if (manque.length) { msg.textContent = 'Merci de compléter : ' + manque.join(', ') + '.'; msg.hidden = false; return; }
@@ -914,7 +918,8 @@ function renderConv(c) {
              <p style="margin-top:8px">Reçu : <b>${euros(recuV)}</b> sur ${euros(du)} (${vers.map(v => `${euros(v.montant)}${v.mode ? ' par ' + esc(String(v.mode).toLowerCase()) : ''} le ${esc(fmtD(v.date))}`).join(', ')}).</p>
              <p class="msg info" style="margin-top:8px">Reste à régler : <b>${euros(Math.max(0, du - recuV))}</b></p>` : ''}${c.inscription ? `<p style="margin-bottom:10px">Montant : <b>${euros(du)}</b>${nbJ > 1 ? ` (${nbJ} jours × ${euros(c.tarif)})` : ''}.</p>` : ''}${c.paiement_infos ? `<div class="txt one dots">${richText(c.paiement_infos)}</div>` : (Number(c.tarif) ? `<p>Participation : <b>${euros(c.tarif)}</b>.</p>` : '')}
            ${!passe && Number(c.inscription ? du : c.tarif) > 0 ? `<div style="margin-top:14px"><p style="font-weight:700;margin-bottom:8px">Comment prévoyez-vous de payer ?</p>
-             <div class="modes-prevus">${PREVUS.map(([k, l]) => `<label class="chk"><input type="radio" name="mp-${c.stage_id}" value="${k}" ${(PARENT.modes || {})[c.stage_id] === k ? 'checked' : ''} onchange="saveModePrevu(${c.stage_id}, this.value)"> ${l}</label>`).join('')}</div>
+             <div class="modes-prevus" id="mpc-${c.stage_id}">${PREVUS.map(([k, l]) => `<label class="chk"><input type="checkbox" name="mp-${c.stage_id}" value="${k}" ${aMode((PARENT.modes || {})[c.stage_id], k) ? 'checked' : ''} onchange="saveModePrevu(${c.stage_id}, modesCoches($('mpc-${c.stage_id}')))"> ${l}</label>`).join('')}</div>
+             <p class="small muted" style="margin-top:4px">Plusieurs choix possibles.</p>
              <div class="msg" id="mp-msg-${c.stage_id}" hidden style="margin-top:8px"></div></div>` : ''}
            <p class="small muted" style="margin-top:6px">Une fois le paiement enregistré par le Comité, le reçu sera disponible ici après le stage.</p>`}
     </div>
@@ -927,7 +932,7 @@ async function saveModePrevu(sid, mode) {
     const ok = await rpc('stg_parent_mode', { p_nom: PARENT.nom, p_annee: +PARENT.naissance, p_code: PARENT.code, p_stage: sid, p_mode: mode });
     if (!ok) throw new Error('refus');
     PARENT.modes = { ...(PARENT.modes || {}), [sid]: mode };
-    m.className = 'msg ok'; m.textContent = '✓ Merci, c\'est noté : ' + prevu(mode)[1].toLowerCase() + '.' + (mode === 'virement' ? ' Pensez à indiquer le nom de l\'enfant dans le libellé du virement.' : ''); m.hidden = false;
+    m.className = 'msg ok'; m.textContent = !mode ? '✓ C\'est noté.' : '✓ Merci, c\'est noté : ' + prevu(mode)[1].toLowerCase() + '.' + (aMode(mode, 'virement') ? ' Pensez à indiquer le nom de l\'enfant dans le libellé du virement.' : ''); m.hidden = false;
   } catch (e) { m.className = 'msg err'; m.textContent = 'L\'enregistrement n\'a pas fonctionné. Réessayez dans quelques instants.'; m.hidden = false; }
 }
 function pick(sid, val) {
@@ -941,7 +946,7 @@ function pick(sid, val) {
 async function saveReponse(sid) {
   const rep = $('rep-' + sid).value, msg = $('msg-' + sid);
   if (!rep) { msg.className = 'msg err'; msg.textContent = 'Indiquez si votre enfant sera présent ou absent.'; msg.hidden = false; return; }
-  const mpBox = $('mpr-' + sid), mode = mpBox && rep === 'present' ? (mpBox.querySelector('input:checked') || {}).value : null;
+  const mpBox = $('mpr-' + sid), mode = mpBox && rep === 'present' ? modesCoches(mpBox) : null;
   if (mpBox && rep === 'present' && !mode) { msg.className = 'msg err'; msg.textContent = 'Indiquez comment vous prévoyez de payer.'; msg.hidden = false; return; }
   const btn = $('save-' + sid); btn.disabled = true;
   try {
@@ -1468,10 +1473,10 @@ async function mailRelancePaiement(cid) {
   const enfants = fr.length ? fr : [c];
   const prenoms = enfants.map(x => x.prenom).join(', ').replace(/, ([^,]*)$/, ' et $1');
   const montant = enfants.reduce((t, x) => t + Number(x.montant != null ? x.montant : duConv(x, s)), 0);
-  const v = MP[cid].mode === 'virement';
+  const v = aMode(MP[cid].mode, 'virement'), h = aMode(MP[cid].mode, 'helloasso');
   const sujet = `Paiement – ${s.titre} – ${prenoms}`;
   const corps = `Bonjour,\n\n`
-    + `Vous avez indiqué régler la participation de ${prenoms} au ${s.titre} (${fmtDates(s.date_debut, s.date_fin)}) ${v ? 'par virement' : 'en ligne sur HelloAsso'}. `
+    + `Vous avez indiqué régler la participation de ${prenoms} au ${s.titre} (${fmtDates(s.date_debut, s.date_fin)}) ${v && h ? 'par virement et en ligne sur HelloAsso' : v ? 'par virement' : 'en ligne sur HelloAsso'}. `
     + `Sauf erreur de notre part, nous n'avons pas encore reçu ce paiement (${euros(montant)}).\n\n`
     + (s.paiement_infos ? `Pour rappel, les modalités de paiement :\n${String(s.paiement_infos).replace(/\*\*|__/g, '')}\n\n` : '')
     + (v ? `Merci d'indiquer le nom de l'enfant dans le libellé du virement.\n\n` : '')

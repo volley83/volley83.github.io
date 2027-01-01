@@ -14,7 +14,9 @@ create or replace function stg_parent_mode(p_nom text, p_annee int, p_code text,
 returns boolean language plpgsql security definer set search_path = public as $$
 declare eid bigint := stg_find_child(p_nom, p_annee, p_code);
 begin
-  if eid is null or coalesce(p_mode, '') not in ('', 'virement', 'helloasso', 'cb', 'especes', 'cheque', 'ancv') then return false; end if;
+  -- plusieurs modes possibles, séparés par des virgules (01/01/2027) : « helloasso,virement »
+  if eid is null or length(coalesce(p_mode, '')) > 80 or exists (select 1 from unnest(string_to_array(coalesce(p_mode, ''), ',')) m
+     where m <> '' and m not in ('virement', 'helloasso', 'cb', 'especes', 'cheque', 'ancv')) then return false; end if;
   update stg_convocations set mode_prevu = nullif(p_mode, ''), mode_prevu_le = now()
    where enfant_id = eid and stage_id = p_stage and not coalesce(paye, false);
   return found;
