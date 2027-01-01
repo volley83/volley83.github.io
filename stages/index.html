@@ -1653,12 +1653,14 @@ function loadImg(src) { return new Promise(r => { const i = new Image(); i.onloa
 async function docListe(sid, fmt, mode) {
   const PRES = mode === 'presents';   // après les réponses : absents en rouge, repêchés inclus, sans liste d'attente
   const s = ADMIN.stages.find(x => x.id === sid);
-  const sx = SEXE === 'F' || SEXE === 'M' ? SEXE : null;
-  if (!sx) { alert('Choisissez d\'abord l\'onglet « Filles » ou « Garçons » au-dessus : une liste est créée pour chacun.'); return; }
+  // Stage beach : filles et garçons sur la même liste, au nom de la Commission Beach Volley (demande du 01/01/2027)
+  const BEACH = (s.type || 'cde') === 'beach';
+  const sx = BEACH ? null : SEXE === 'F' || SEXE === 'M' ? SEXE : null;
+  if (!sx && !BEACH) { alert('Choisissez d\'abord l\'onglet « Filles » ou « Garçons » au-dessus : une liste est créée pour chacun.'); return; }
   const F = sx === 'F', e = F ? 'e' : '';
   const byNom = (a, b) => (a.nom + ' ' + a.prenom).localeCompare(b.nom + ' ' + b.prenom, 'fr');
-  const conv = ADMIN.convocations.filter(c => c.stage_id === sid && !enAttente(c) && c.sexe === sx && (PRES ? !sansReponseTard(c, s) : c.reponse !== 'absent')).sort(byNom);
-  const att = PRES ? [] : ADMIN.convocations.filter(c => c.stage_id === sid && enAttente(c) && c.sexe === sx).sort((a, b) => (a.rang_attente || 0) - (b.rang_attente || 0));
+  const conv = ADMIN.convocations.filter(c => c.stage_id === sid && !enAttente(c) && (BEACH || c.sexe === sx) && (PRES ? !sansReponseTard(c, s) : c.reponse !== 'absent')).sort(byNom);
+  const att = PRES ? [] : ADMIN.convocations.filter(c => c.stage_id === sid && enAttente(c) && (BEACH || c.sexe === sx)).sort((a, b) => (a.rang_attente || 0) - (b.rang_attente || 0));
   if (!conv.length) { alert('Aucun' + (F ? 'e convoquée' : ' convoqué') + ' pour ce stage.'); return; }
   if (fmt === 'pdf' && !window.jspdf) { alert('Le module PDF n\'a pas pu se charger. Vérifiez votre connexion et réessayez.'); return; }
   try { await Promise.all(['800 40px "Barlow Condensed"', '600 40px "Barlow Condensed"', '400 20px Inter', '600 20px Inter', '700 20px Inter', 'italic 600 20px Inter'].map(f => document.fonts.load(f))); } catch(err) {}
@@ -1682,15 +1684,18 @@ async function docListe(sid, fmt, mode) {
   txt('COMITÉ DÉPARTEMENTAL DU VAR', W / 2, 92, `800 50px ${COND}`, NAVY, 'center', 760);
   txt('de la Fédération Française de Volley', W / 2, 138, `600 32px ${COND}`, '#2B4C8C', 'center', 760);
   g.fillStyle = LINE; g.fillRect(60, 190, W - 120, 2);
-  txt('COMMISSION TECHNIQUE', W / 2, 236, `700 30px ${COND}`, MUTED, 'center');
+  txt(BEACH ? 'COMMISSION BEACH VOLLEY' : 'COMMISSION TECHNIQUE', W / 2, 236, `700 30px ${COND}`, MUTED, 'center');
   const periode = String(s.titre).split(/\s[–-]\s/).slice(1).join(' – ') || s.titre;
   txt(`Liste des ${PRES ? 'présent' : 'convoqué'}${e}s – ${periode}`, W / 2, 292, `800 58px ${COND}`, NAVY, 'center', W - 140);
   g.fillStyle = GOLD; g.fillRect(W / 2 - 70, 330, 140, 6);
-  txt(`Stage ${F ? 'féminin' : 'masculin'} · ${fmtDates(s.date_debut, s.date_fin)}${s.lieu ? ' · ' + s.lieu.split(',')[0] : ''}`, W / 2, 374, `500 26px ${BODY}`, MUTED, 'center', W - 140);
+  txt(`${BEACH ? 'Stage beach-volley' : 'Stage ' + (F ? 'féminin' : 'masculin')} · ${fmtDates(s.date_debut, s.date_fin)}${s.lieu ? ' · ' + s.lieu.split(',')[0] : ''}`, W / 2, 374, `500 26px ${BODY}`, MUTED, 'center', W - 140);
   // Tableau : deux colonnes, remplies de haut en bas puis à droite
   const top = 412, bottomReserve = 470, X = [60, 640], CW = 540, cols = [0, 262, 432, 540];
+  // Stage sur inscription à la journée : une liste des présents par jour (samedi, dimanche…), demandé le 01/01/2027
+  const JRS = PRES && s.inscription && (s.jours || []).length > 1 ? s.jours : null;
+  const GR = JRS ? JRS.map(d => ({ d, list: conv.filter(c => c.reponse !== 'absent' && (c.jours && c.jours.length ? c.jours : s.jours).includes(d)) })) : null;
   const rc = Math.ceil(conv.length / 2), ra = Math.ceil(att.length / 2);
-  const units = rc + ra + 1 + (att.length ? 2.4 : 0);
+  const units = GR ? GR.reduce((t, x) => t + Math.max(1, Math.ceil(x.list.length / 2)) + 2.4, 0) : rc + ra + 1 + (att.length ? 2.4 : 0);
   const rh = Math.min(50, Math.floor((H - bottomReserve - top) / units));
   const fs = Math.max(11, Math.min(23, rh * 0.46));
   const head = (y) => {
@@ -1722,7 +1727,17 @@ async function docListe(sid, fmt, mode) {
     X.forEach(x => { g.strokeStyle = LINE; g.lineWidth = 1; g.strokeRect(x + 0.5, y - rh + 0.5, CW - 1, rh * (n + 1) - 1); });
     return y + n * rh;
   };
-  let y = rows(conv, head(top), rc, false);
+  let y;
+  if (GR) {
+    y = top;
+    GR.forEach((x, i) => {
+      if (i) y += rh * 0.4;
+      g.fillStyle = '#E8EEF8'; g.fillRect(60, y, W - 120, rh);
+      const jl = jourCourt(x.d);
+      txt(`${jl.charAt(0).toUpperCase() + jl.slice(1)}  ·  ${x.list.length} présent${e}${x.list.length > 1 ? 's' : ''}`.toUpperCase(), W / 2, y + rh / 2, `800 ${fs * 1.25}px ${COND}`, NAVY, 'center');
+      y = rows(x.list, head(y + rh), Math.max(1, Math.ceil(x.list.length / 2)), false);
+    });
+  } else y = rows(conv, head(top), rc, false);
   if (att.length) {
     y += rh * 0.4;
     g.fillStyle = WAITBG; g.fillRect(60, y, W - 120, rh);
@@ -1731,13 +1746,17 @@ async function docListe(sid, fmt, mode) {
   }
   // Notes
   y += 44;
-  if (PRES) {
+  if (GR) {
+    txt(GR.map(x => { const jl = jourCourt(x.d); return `${jl.charAt(0).toUpperCase() + jl.slice(1)} : ${x.list.length} présent${e}${x.list.length > 1 ? 's' : ''}`; }).join('  ·  '), W / 2, y, `700 22px ${BODY}`, NAVY, 'center', W - 140);
+    y += 46;
+  } else if (PRES) {
     const nA = conv.filter(c => c.reponse === 'absent' && !NR.has(c.id)).length, nR = conv.filter(c => c.reponse === 'attente' || NR.has(c.id)).length, nP = conv.length - nA - nR;
     txt(`${nP} présent${e}${nP > 1 ? 's' : ''}  ·  ${nA} absent${e}${nA > 1 ? 's' : ''} (en rouge, convocation déclinée)${nR ? `  ·  ${nR} sans réponse (en gris)` : ''}`, W / 2, y, `700 22px ${BODY}`, NAVY, 'center', W - 140);
     y += 46;
   }
   if (att.length) { txt(`${F ? 'Les joueuses' : 'Les joueurs'} de la liste d'attente seront convoqué${e}s, dans l'ordre, au fur et à mesure que des places se libèrent.`, W / 2, y, `italic 600 21px ${BODY}`, '#B42318', 'center', W - 140); y += 46; }
-  const rappel = `${F ? 'Les joueuses' : 'Les joueurs'} qui n'auront pas donné leur réponse (positive ou négative) avant la date limite indiquée sur la convocation ne seront plus convoqué${e}s pour les autres stages de la saison. ${F ? 'Les joueuses indisponibles' : 'Les joueurs indisponibles'} sur ces vacances seront convoqué${e}s sur un prochain stage.`;
+  const rappel = s.inscription ? `Merci de prévenir le Comité au plus vite en cas d'absence (contact@volley83.fr). ${F ? 'Les joueuses' : 'Les joueurs'} inscrit${e}s à la journée ne figurent que sur la liste des jours choisis.`
+    : `${F ? 'Les joueuses' : 'Les joueurs'} qui n'auront pas donné leur réponse (positive ou négative) avant la date limite indiquée sur la convocation ne seront plus convoqué${e}s pour les autres stages de la saison. ${F ? 'Les joueuses indisponibles' : 'Les joueurs indisponibles'} sur ces vacances seront convoqué${e}s sur un prochain stage.`;
   g.font = `500 20px ${BODY}`;
   const lines = [], words = ('Rappel : ' + rappel).split(' ');
   let cur = '';
@@ -1751,7 +1770,7 @@ async function docListe(sid, fmt, mode) {
   y += 8;
   txt('Réponse des familles et informations pratiques : volley83.fr/stages (espace parents)', W / 2, y, `600 19px ${BODY}`, '#2B4C8C', 'center', W - 160);
   // Logos et pied de page
-  logo(lCDE, W / 2 - 150, H - 222, 122, 'center'); logo(lSel, W / 2 + 150, H - 212, 104, 'center');
+  if (!BEACH) { logo(lCDE, W / 2 - 150, H - 222, 122, 'center'); logo(lSel, W / 2 + 150, H - 212, 104, 'center'); }
   g.fillStyle = LINE; g.fillRect(60, H - 82, W - 120, 2);
   txt('Maison des sports du Var – 133, boulevard du Général Brosset – 83200 Toulon', W / 2, H - 56, `600 18px ${BODY}`, NAVY, 'center');
   txt('06 13 30 34 25 · contact@volley83.fr · www.volley83.fr', W / 2, H - 30, `400 17px ${BODY}`, MUTED, 'center');
