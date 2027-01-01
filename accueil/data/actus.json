@@ -2,11 +2,19 @@
  "posts": [
   {
    "page": "comite",
-   "id": "555416511265788_1905805670900899",
-   "date": "2026-12-31T23:05:22+0000",
-   "texte": "Meilleurs Vœux pour 2027 ! ! 🎉🥂🎉🍾🎉",
-   "lien": "https://www.facebook.com/1846973570117443/posts/1905805670900899",
-   "image": ""
+   "id": "555416511265788_1906415710839895",
+   "date": "2027-01-01T08:56:41+0000",
+   "texte": "Meilleurs vœux à tous pour cette nouvelle année 2027 ! \n\nMerci à Histo'Graphik - Mélanie Robeau pour la réalisation de la carte de vœux.",
+   "lien": "https://www.facebook.com/1846973570117443/posts/1906415710839895",
+   "image": "data/img/7b93e920cca3ecc9.jpg"
+  },
+  {
+   "page": "tip",
+   "id": "153504378165081_1708133787779175",
+   "date": "2027-01-01T07:00:00+0000",
+   "texte": "🎉 Bonne année 2027 !\n\nUne nouvelle année qui commence par une bonne nouvelle : les inscriptions au TIP ouvrent dans 2 semaines.\n\n📅 Vendredi 15 janvier · 👉 volley83.fr/tip",
+   "lien": "https://www.facebook.com/1675166641075890/posts/1708133787779175",
+   "image": "data/img/e1c30a2f5d70d64d.jpg"
   },
   {
    "page": "comite",
@@ -111,14 +119,6 @@
    "texte": "2 ème journée du stage est termine ,)🎃",
    "lien": "https://www.facebook.com/reel/2118606589015589/",
    "image": "data/img/118930de531eb1a2.jpg"
-  },
-  {
-   "page": "tip",
-   "id": "153504378165081_1643195664272988",
-   "date": "2026-10-30T10:03:35+0000",
-   "texte": "J-3 avant toutes les informations ! ! ! 🤩🥳🤩🏐👏",
-   "lien": "https://www.facebook.com/1675166641075890/posts/1643195664272988",
-   "image": "data/img/8b7d693771ab3c35.jpg"
   }
  ]
 }
