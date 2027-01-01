@@ -1664,7 +1664,7 @@ async function docListe(sid, fmt, mode) {
   if (!conv.length) { alert('Aucun' + (F ? 'e convoquée' : ' convoqué') + ' pour ce stage.'); return; }
   if (fmt === 'pdf' && !window.jspdf) { alert('Le module PDF n\'a pas pu se charger. Vérifiez votre connexion et réessayez.'); return; }
   try { await Promise.all(['800 40px "Barlow Condensed"', '600 40px "Barlow Condensed"', '400 20px Inter', '600 20px Inter', '700 20px Inter', 'italic 600 20px Inter'].map(f => document.fonts.load(f))); } catch(err) {}
-  const [lFF, lCom, lCDE, lSel] = await Promise.all(['logo-ffvolley.jpg', 'logo-comite-var.jpg', 'logo-centre-departemental.jpg', 'logo-selection-var.jpg'].map(loadImg));
+  const [lFF, lCom, lCDE, lSel, lBeach] = await Promise.all(['logo-ffvolley.jpg', 'logo-comite-var.jpg', 'logo-centre-departemental.jpg', 'logo-selection-var.jpg', 'logo-commission-beach.jpg'].map(loadImg));
   const W = 1240, H = 1754, k = fmt === 'pdf' ? 2 : 1.5;
   const cv = document.createElement('canvas'); cv.width = W * k; cv.height = H * k;
   const g = cv.getContext('2d'); g.scale(k, k);
@@ -1770,7 +1770,8 @@ async function docListe(sid, fmt, mode) {
   y += 8;
   txt('Réponse des familles et informations pratiques : volley83.fr/stages (espace parents)', W / 2, y, `600 19px ${BODY}`, '#2B4C8C', 'center', W - 160);
   // Logos et pied de page
-  if (!BEACH) { logo(lCDE, W / 2 - 150, H - 222, 122, 'center'); logo(lSel, W / 2 + 150, H - 212, 104, 'center'); }
+  if (BEACH) logo(lBeach, W / 2, H - 222, 122, 'center');   // logo de la Commission Beach Volley
+  else { logo(lCDE, W / 2 - 150, H - 222, 122, 'center'); logo(lSel, W / 2 + 150, H - 212, 104, 'center'); }
   g.fillStyle = LINE; g.fillRect(60, H - 82, W - 120, 2);
   txt('Maison des sports du Var – 133, boulevard du Général Brosset – 83200 Toulon', W / 2, H - 56, `600 18px ${BODY}`, NAVY, 'center');
   txt('06 13 30 34 25 · contact@volley83.fr · www.volley83.fr', W / 2, H - 30, `400 17px ${BODY}`, MUTED, 'center');
